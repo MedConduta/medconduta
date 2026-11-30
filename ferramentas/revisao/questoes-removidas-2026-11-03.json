@@ -22539,5 +22539,54 @@
    "classificacao": "manual",
    "soNaProva": true
   }
+ },
+ {
+  "motivos": [
+   "alternativas desalinhadas: as opções de correlação estão no enunciado e as alternativas trazem os casos clínicos"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q49780",
+   "codigo": "SUS-SP|2025|R1|009",
+   "instituicao": "SUS-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 9,
+   "origem": "MedCof",
+   "enunciado": "Correlacionar imagens tomográficas com quadro clínico:",
+   "alternativas": [
+    "Homem de meia idade, tabagista, dispneia progressiva aos esforços com meses de evolução, espirometria com vef1/cvf > 70, estertores predominando no final da inspiração ao exame físico.",
+    "Mulher de 67 anos de idade, tabagista, tosse crônica, dispneia aos esforços, policitemia no hemograma, tempo expiratório prolongado, ausculta pulmonar com murmúrios vesiculares reduzidos globalmente.",
+    "Homem de 68 anos de idade, hipertenso mal-controlado, cardiopata, piora da dispneia, edema de membros inferiores, ortopneia, ausculta abolida em bases e estertores em ápice pulmonar.",
+    "Jovem de 27 anos de idade, com antecedente, de hepatopatia em investigação, com relatos de dispneia durante os esforços físicos, ausculta com murmúrios vesiculares diminuído em bases pulmonares.\nA) A-4, 8-3, C-1, D-2. B) A-3, 8-2, C-1, D-4. C) A-3, B-2, C-4, D-1. D) A-3, B-1, C-2, D-4.",
+    "A-4, 8-3, C-2, D-1."
+   ],
+   "gabarito": "A",
+   "imagens": [
+    "imagens/questoes/sus-sp/2025/2025-f4452b0c-q009-1.webp",
+    "imagens/questoes/sus-sp/2025/2025-f4452b0c-q009-2.webp",
+    "imagens/questoes/sus-sp/2025/2025-f4452b0c-q009-3.webp",
+    "imagens/questoes/sus-sp/2025/2025-f4452b0c-q009-4.webp"
+   ],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "dpoc-exacerbado",
+   "tema": "DPOC Exacerbado",
+   "subtema": null,
+   "palavrasChave": [
+    "murmúrios vesiculares",
+    "esforços",
+    "dispneia",
+    "bases",
+    "reduzidos globalmente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
