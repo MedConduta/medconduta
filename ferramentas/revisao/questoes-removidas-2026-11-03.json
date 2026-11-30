@@ -22095,5 +22095,48 @@
    "revisado": true,
    "fonte": "Processo Seletivo de Residência Médica SES-PE 2025.2"
   }
+ },
+ {
+  "motivos": [
+   "alternativas embaralhadas na importação (C contém a D original; a D do gabarito não corresponde)"
+  ],
+  "arquivo": "data/questoes/otorrinolaringologia.json",
+  "questao": {
+   "id": "q80882",
+   "codigo": "ENARE|2025|R+CIRURGIACRANIOMAXILOFACI|008",
+   "instituicao": "ENARE",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia Crânio-Maxilo-Facial",
+   "numero": 8,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 57 anos, recuperando-se de infarto agudo do miocárdio e da revascularização deste com dois stents farmacológicos, encontra-se agora em uso de dupla antiagregação plaquetária pelos próximos 6 meses. Descobriu, durante a investigação do infarto, um nódulo tireoidiano em 1⁄3 superior de lobo direito, isoecoico, regular, altamente vascularizado, com margens regulares, mais largo do que alto, medindo 2,2x1,8x3 cm. Seu TSH é 0,8 (N = 0,40 a 5,8 μUI/mL). Foi solicitada a citologia do nódulo, que resultou em Bethesda IV (neoplasia folicular). Nesse cenário, os resultados que indicariam baixo risco de malignidade e permitiriam, com isso, evitar uma cirurgia nesse momento são:",
+   "alternativas": [
+    "PET-Scan (Baixo SUV no nódulo), calcitonina baixa e cintilografia não captante no nódulo.",
+    "cintilografia não captante no nódulo, teste molecular negativo, calcitonina baixa.",
+    "PET-Scan (Baixo SUV no nódulo), revisão de lâmina Bethesda II e cintilografia não captante no nódulo. D) PET-Scan (Baixo SUV no nódulo), teste molecular negativo, calcitonina baixa.",
+    "PET-Scan (Alto SUV no nódulo), teste molecular negativo, cintilografia captante no nódulo."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Otorrinolaringologia",
+   "temaId": "cirurgia-cabeca-pescoco-tireoide",
+   "tema": "Cirurgia de Cabeça e Pescoço: Nódulos e Câncer de Tireoide",
+   "subtema": null,
+   "palavrasChave": [
+    "teste molecular",
+    "nódulo",
+    "calcitonina",
+    "bethesda",
+    "cintilografia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ENARE 2025 — R+ — Cirurgia Crânio-Maxilo-Facial",
+   "classificacao": "automática"
+  }
  }
 ]
