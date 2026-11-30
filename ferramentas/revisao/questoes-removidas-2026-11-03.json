@@ -22312,5 +22312,281 @@
    "fonte": "Prova de Residência Médica USP-RP 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "ECG citado no enunciado ausente"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q50805",
+   "codigo": "SUS-SP|2025|R+MEDICINAPALIATIVA|001",
+   "instituicao": "SUS-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 1,
+   "origem": "MedCof",
+   "enunciado": "Um homem de 63 anos de idade dirigiu‐se ao serviço de emergência com dor precordial iniciada ao realizar esforço físico há 2 horas da admissão. Antecedentes pessoais: DM2; dislipidemia; has; e tabagismo. Foi realizado um eletrocardiograma, conforme demonstrado a seguir.\nAssinale a alternativa com a conduta adequada.",
+   "alternativas": [
+    "Cateterismo precoce",
+    "AAS + clopidogrel + morfina e cateterismo para estratificação em um segundo momento, antes da alta.",
+    "AAS, clopidogrel e angiotomografia de coronária ambulatorialmente.",
+    "AAS, clopidogrel, heparina e cateterismo na mesma internação, antes da alta.",
+    "AAS, clopidogrel e angiotomografia de coronária na mesma internação."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "angina-instavel-iamssst",
+   "tema": "Angina Instável e IAM sem Supra de ST (SCA sem Supra)",
+   "subtema": null,
+   "palavrasChave": [
+    "clopidogrel",
+    "mesma internação",
+    "cateterismo",
+    "coronária",
+    "angiotomografia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2025 — R+ — Medicina Paliativa",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado sem o caso clínico; duplicata incompleta de questão completa (q50853/q50972-q50974)"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q50806",
+   "codigo": "SUS-SP|2025|R+MEDICINAPALIATIVA|002",
+   "instituicao": "SUS-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 2,
+   "origem": "MedCof",
+   "enunciado": "Com base nessa situação hipotética, assinale a alternativa correta.",
+   "alternativas": [
+    "A conduta inicial adequada seria proceder à intubação orotraqueal.",
+    "Dado que a paciente satura 92% com a máscara a 12 litros por minuto, pode-se aumentar o aporte de O2, e não iniciar procedimentos para a intubação nesse momento.",
+    "Deve-se proceder com realização de VNI, para evitar que o paciente piore e necessite de intubação.",
+    "Deve-se trombolisar a paciente e, em caso de ela não melhorar, proceder à IOT.",
+    "Deve-se fazer VINI e, por se tratar de uma mulher jovem sem antecedentes, trata-se quadro ansioso. Dessa forma, deve-se infundir benzodiazepínico e reavaliar a melhora."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "introducao-pneumologia",
+   "tema": "Introdução à Pneumologia: Anatomia e Semiologia Respiratória",
+   "subtema": null,
+   "palavrasChave": [
+    "proceder",
+    "intubação",
+    "necessite",
+    "inicial adequada",
+    "infundir"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2025 — R+ — Medicina Paliativa",
+   "classificacao": "automática",
+   "soNaProva": true
+  }
+ },
+ {
+  "motivos": [
+   "enunciado sem o caso clínico; duplicata incompleta de questão completa (q50853/q50972-q50974)"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q50807",
+   "codigo": "SUS-SP|2025|R+MEDICINAPALIATIVA|003",
+   "instituicao": "SUS-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 3,
+   "origem": "MedCof",
+   "enunciado": "Considere o eletrocardiograma a seguir: Com base na situação hipotética apresentada e nos dados apresentados, é correto afirmar que os achados do eletrocardiograma indicam",
+   "alternativas": [
+    "S1 Q3 T3.",
+    "Taquicardia sinusal, sem mais alterações.",
+    "Fibrilação atrial.",
+    "Taquicardia atrial multifocal.",
+    "Flutter atrial."
+   ],
+   "gabarito": "A",
+   "imagens": [
+    "imagens/questoes/sus-sp/2025/2025-10bdce05-q003-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "tep",
+   "tema": "Tromboembolismo Pulmonar (TEP)",
+   "subtema": null,
+   "palavrasChave": [
+    "atrial",
+    "considere eletrocardiograma",
+    "hipotética apresentada",
+    "eletrocardiograma seguir",
+    "taquicardia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2025 — R+ — Medicina Paliativa",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado sem o caso clínico; duplicata incompleta de questão completa (q50853/q50972-q50974)"
+  ],
+  "arquivo": "neurologia.json",
+  "questao": {
+   "id": "q50808",
+   "codigo": "SUS-SP|2025|R+MEDICINAPALIATIVA|004",
+   "instituicao": "SUS-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 4,
+   "origem": "MedCof",
+   "enunciado": "Ainda com base na situação hipotética apresentada, posteriormente, a paciente foi estabilizada, sendo realizada angiotomografia de crânio, que evidenciou área isquêmica em região occipital e sem lesões vasculares encontradas tanto em sistema nervoso central como em carótidas e angiotomografia, com protocolo tep positiva para embolia pulmonar em ramos segmentares bilateralmente e ecocardiograma transtorácico sem alterações.\nCom base nessa situação hipotética, assinale a alternativa correta, a respeito da causa do AVC.",
+   "alternativas": [
+    "Cardioembólico, dado o eletrocardiograma apresentado, e exames de imagem.",
+    "Há uma provável etiologia ateroembólica de grandes vasos.",
+    "Paciente possui etiologia criptogênica e não necessita de maiores investigações.",
+    "Paciente possui ecocardiograma transtorácico sem alterações, logo pode‐se descartar a presença de forame oval patente e podem‐se investigar, também, outras etiologias, como neuroinfecções e vasculites.",
+    "Dado o contexto clínico global e achados de exames de imagem, seria prudente a realização de um ecocardiograma com teste de microbolhas."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Neurologia",
+   "temaId": "avc-isquemico",
+   "tema": "AVC Isquêmico Agudo",
+   "subtema": null,
+   "palavrasChave": [
+    "ecocardiograma transtorácico",
+    "situação hipotética",
+    "angiotomografia",
+    "cardioembólico",
+    "criptogênica"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2025 — R+ — Medicina Paliativa",
+   "classificacao": "automática",
+   "soNaProva": true
+  }
+ },
+ {
+  "motivos": [
+   "enunciado sem o caso clínico; duplicata incompleta de questão completa (q50853/q50972-q50974)"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q50809",
+   "codigo": "SUS-SP|2025|R+MEDICINAPALIATIVA|005",
+   "instituicao": "SUS-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 5,
+   "origem": "MedCof",
+   "enunciado": "Considerem‐se as imagens a seguir. Ainda com base na situação hipotética apresentada, as imagens indicam a realização de POCUS em uma paciente. Com base nessas imagens, assinale a alternativa correta.",
+   "alternativas": [
+    "Paciente possui alterações ecocardiográficas sugestivas de insuficiência cardíaca, como cava turgida e aumento da espessura do ventrículo esquerdo.",
+    "Paciente possui alterações ecocardiográficas que podem sugerir embolia pulmonar com comprometimento cardíaco.",
+    "Paciente não possui alterações ecocardiográficas sugestivas de comprometimento cardíaco pela embolia pulmonar.",
+    "Paciente possui ecocardiograma sugestivo de grande derrame pericárdico associado a sinais de tamponamento.",
+    "Paciente possui alterações ecocardiográficas típicas de amiloidose cardíaca."
+   ],
+   "gabarito": "B",
+   "imagens": [
+    "imagens/questoes/sus-sp/2025/2025-10bdce05-q005-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "cardiomiopatias",
+   "tema": "Miocardiopatias: Dilatada, Hipertrófica e Restritiva",
+   "subtema": null,
+   "palavrasChave": [
+    "comprometimento cardíaco",
+    "possui",
+    "sugestivas",
+    "imagens",
+    "embolia pulmonar"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2025 — R+ — Medicina Paliativa",
+   "classificacao": "manual",
+   "soNaProva": true
+  }
+ },
+ {
+  "motivos": [
+   "alternativas desalinhadas: as opções de correlação estão no enunciado e as alternativas trazem os casos clínicos"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q49780",
+   "codigo": "SUS-SP|2025|R1|009",
+   "instituicao": "SUS-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 9,
+   "origem": "MedCof",
+   "enunciado": "Correlacionar imagens tomográficas com quadro clínico:",
+   "alternativas": [
+    "Homem de meia idade, tabagista, dispneia progressiva aos esforços com meses de evolução, espirometria com vef1/cvf > 70, estertores predominando no final da inspiração ao exame físico.",
+    "Mulher de 67 anos de idade, tabagista, tosse crônica, dispneia aos esforços, policitemia no hemograma, tempo expiratório prolongado, ausculta pulmonar com murmúrios vesiculares reduzidos globalmente.",
+    "Homem de 68 anos de idade, hipertenso mal-controlado, cardiopata, piora da dispneia, edema de membros inferiores, ortopneia, ausculta abolida em bases e estertores em ápice pulmonar.",
+    "Jovem de 27 anos de idade, com antecedente, de hepatopatia em investigação, com relatos de dispneia durante os esforços físicos, ausculta com murmúrios vesiculares diminuído em bases pulmonares.\nA) A-4, 8-3, C-1, D-2. B) A-3, 8-2, C-1, D-4. C) A-3, B-2, C-4, D-1. D) A-3, B-1, C-2, D-4.",
+    "A-4, 8-3, C-2, D-1."
+   ],
+   "gabarito": "A",
+   "imagens": [
+    "imagens/questoes/sus-sp/2025/2025-f4452b0c-q009-1.webp",
+    "imagens/questoes/sus-sp/2025/2025-f4452b0c-q009-2.webp",
+    "imagens/questoes/sus-sp/2025/2025-f4452b0c-q009-3.webp",
+    "imagens/questoes/sus-sp/2025/2025-f4452b0c-q009-4.webp"
+   ],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "dpoc-exacerbado",
+   "tema": "DPOC Exacerbado",
+   "subtema": null,
+   "palavrasChave": [
+    "murmúrios vesiculares",
+    "esforços",
+    "dispneia",
+    "bases",
+    "reduzidos globalmente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
