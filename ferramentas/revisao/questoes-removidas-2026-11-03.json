@@ -22934,5 +22934,263 @@
    "fonte": "Prova de Residência Médica ABC-SP 2025 — R+ — Mastologia",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "gabarito errado: PD-L1 é expressão avaliada por imuno-histoquímica, não mutação; a resposta correta é sequenciamento de nova geração (B)"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q43705",
+   "codigo": "FAMERP|2025|R+CIR|008",
+   "instituicao": "FAMERP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 8,
+   "origem": "MedCof",
+   "enunciado": "Uma mulher de 69 anos é encaminhada ao ambulatório de oncologia torácica com um novo diagnóstico de câncer de pulmão, A tomografia computadorizada mostra uma massa de 4.0 cm no lobo inferior direito múltiplos nódulos pulmonares de até 1,5 cm, linfadenopatia hilar direita e mediastinal bilateral e três lesões realçadas no fígado de até 2.4 cm. A biópsia percutânea por agulha grossa de um dos nódulos hepáticos revela carcinoma pouco diferenciado que é imunohistoquimicamente positivo para CK7, TTF- 1 e napsina A e negativo para CK20, p63 e CK 5/6. Quais estudos do diagnóstico molecular seriam úteis para determinar a terapia de primeira linha apropriada para esse paciente?",
+   "alternativas": [
+    "Sequenciamento genético para mutação PD-L1.",
+    "Sequenciamento de próxima geração para mutações genéticas.",
+    "Concentração sérica do fator de crescimento endotelial vascular (VEGF).",
+    "Imuno-histoquímica para expressão do receptor do fator de crescimento epidérmico (EGFR)."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "nodulo-mama-ca-mama",
+   "tema": "Nódulo de Mama e Câncer de Mama",
+   "subtema": null,
+   "palavrasChave": [
+    "sequenciamento",
+    "crescimento epidérmico",
+    "linfadenopatia hilar",
+    "nódulos hepáticos",
+    "pouco diferenciado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2025 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "alternativa correta (A) com texto corrompido e incompreensível"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q44242",
+   "codigo": "FAMERP|2025|R+CM|021",
+   "instituicao": "FAMERP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 21,
+   "origem": "MedCof",
+   "enunciado": "Mulher de 58 anos é encaminhada ao ambulatório de especialidade para avaliar osteoporose diagnosticada em densitometria óssea (T-score em coluna: -2,6 e em colo de fêmur: -2,8). Relata que teve menopausa aos 49 anos e nunca fez reposição hormonal. Nega fraturas e litíase renal. Refere que sua ingestão diária de cálcio fica em torno de 2 copos de leite desnatado por dia. Refer que faz exercício de Pilates 2 vezes por semana. Ao exame: bom estado geral, Peso: 58,2 Kg; estatura: 1,55m; PA: 110 x 80 mmHg. Os exames laboratoriais são: cálcio sérico: 10,5 mg/dL (8,2\n- 10,2), 25 hidroxi-vitamina D de 11 ng/mL; PTH: 154 pg/mL (18-65), creatinina: 0,9 mg/dl. Qual deveria ser a melhor conduta a ser tomada, levando em consideração a hipótese diagnóstica?",
+   "alternativas": [
+    "Substituir cálcio urina 24 horas, cálcio total e PTH.",
+    "Prescrever calcitriol e solicitar cálcio na urina de 24 horas.",
+    "Prescrever reposição hormonal da menopausa e vitamina D.",
+    "Solicitar cintilografia de paratireoide com sestamibi para programação cirúrgica."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "disturbios-calcio-paratireoide",
+   "tema": "Distúrbios do Cálcio: Hiperparatireoidismo e Hipoparatireoidismo",
+   "subtema": null,
+   "palavrasChave": [
+    "cálcio",
+    "reposição hormonal",
+    "pilates",
+    "prescrever reposição",
+    "consideração hipótese"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2025 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito questionável: Hb 11,2 e ferritina 30 não configuram anemia nem ferropenia; dose terapêutica de ferro não se justifica"
+  ],
+  "arquivo": "hematologia.json",
+  "questao": {
+   "id": "q44807",
+   "codigo": "FAMERP|2025|R+PED|008",
+   "instituicao": "FAMERP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 8,
+   "origem": "MedCof",
+   "enunciado": "Na consulta de rotina de um lactente de 15 meses em aleitamento materno e boa aceitação de alimentação, você avalia os exames de triagem de anemia e encontra: Hb: 11,2 mg/dl Ht: 33% Ferritina: 30 ng/ml e Indice de saturação de transferrina: 18%. Qual sua orientação atual para esse seu paciente?",
+   "alternativas": [
+    "Aumentar a dose de ferro para 4 mg/kg por 3 meses, orientar tomar antes das refeições e usar fruta cítrica após as refeições",
+    "Aumentar a dose de ferro para 4 mg/kg por 3 meses, orientar tomar antes das refeições, evitar consumo de leite materno e usar fruta cítrica após as refeições",
+    "Manter dose habitual de ferro, orientar consumo de alimentos rico em ferro e uso de frutas cítricas após as refeições",
+    "Manter dose habitual de ferro, orientar consumo de alimentos rico em ferro, evitar consumo de leito materno e uso de frutas cítricas após as refeições"
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Hematologia",
+   "temaId": "anemias-carenciais",
+   "tema": "Anemias Carenciais (Ferropriva e Megaloblástica)",
+   "subtema": null,
+   "palavrasChave": [
+    "refeições",
+    "orientar tomar",
+    "cítricas",
+    "fruta",
+    "ferro"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2025 — R+ — Pediatria",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito sem fundamento: PA controlada com BRA em dose máxima; trocar losartana por valsartana não tem indicação"
+  ],
+  "arquivo": "nefrologia.json",
+  "questao": {
+   "id": "q43014",
+   "codigo": "FAMERP|2025|R1|008",
+   "instituicao": "FAMERP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 8,
+   "origem": "MedCof",
+   "enunciado": "Homem de 62 anos com doença renal crônica estágio G3aA3, hipertenso e diabético vem à consulta para avaliação da pressão arterial. Está em uso de anlodipinino 10 mg/dia; losartana 100 mg/dia e carvedilol 6,25 mg 2 x ao dia. Ele também faz uso de atorvastatina, aspirina e dapagliflozina. Ele não monitoriza sua pressão em domicílio. Ao exame físico, sua pressão encontrase 117/80 mmHg e sua frequência cardíaca de 72 bpm. Sua creatinina sérica é 2,2 mg/dL (referência: 0,7-1,3) e sua relação proteína/creatinina urinária é 0,5 mg/mg (referência < 0,2). Qual medida deve ser tomada em relação ao seu controle pressórico:",
+   "alternativas": [
+    "Sem mudanças.",
+    "Suspender carvedilol.",
+    "Suspender anlodipino.",
+    "Trocar losartana por valsartana."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Nefrologia",
+   "temaId": "drc",
+   "tema": "Doença Renal Crônica (DRC)",
+   "subtema": null,
+   "palavrasChave": [
+    "carvedilol",
+    "monitoriza",
+    "losartana",
+    "encontrase",
+    "suspender anlodipino"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "alternativas A e B fundidas/corrompidas no texto"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q43045",
+   "codigo": "FAMERP|2025|R1|043",
+   "instituicao": "FAMERP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 43,
+   "origem": "MedCof",
+   "enunciado": "Criança com 2 meses e 10 dias de idade, nascida de parto domiciliar, recebendo aleitamento materno exclusivo até 2m e 10 dias, quando é abandonada pela mãe na casa da vizinha. A criança não passou por consulta na puericultura e não tem Carteira de Vacinação, pois desde o nascimento não recebeu nenhuma vacina. A primeira providência da vizinha foi levar a criança para ser avaliada na Unidade Básica de Saúde do bairro. Segundo o Programa Nacional de Imunização (PNI) do Ministério da Saúde, 2024, quais vacinas esta criança deve receber?",
+   "alternativas": [
+    "BCG, Hepatite B, Pentavalente (Difteria, Tétano, Pertussis, Hepatite B e Haemophilus influenzae",
+    ", Poliomielite (VIP), Pneumocóccica 10 valente E meningocócica C. B) BCG, Hepatite B, Pentavalente (Difteria, Tétano, Pertussis, Hepatite B e Haemophilus influenzae B), Poliomielite (VIP), Meningocócica C e Rotavirus.",
+    "BCG, Hepatite B, Pentavalente (Difteria, Tétano, Pertussis, Hepatite B e Haemophilus influenzae B), Poliomielite (VIP), Pneumocóccica 10 valente e Rotavirus.",
+    "BCG, Hepatite B, Pentavalente (Difteria, Tétano, Pertussis, Hepatite B e Haemophilus influenzae B), Poliomielite (VOP), Pneumocócica 10 valente e Rotavirus."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "imunizacoes",
+   "tema": "Imunizações: Calendário Nacional de Vacinação e Regras Gerais",
+   "subtema": null,
+   "palavrasChave": [
+    "hepatite haemophilus",
+    "pertussis",
+    "difteria tétano",
+    "pentavalente",
+    "poliomielite"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "alternativas B e C idênticas (questão sem resposta única)"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q43052",
+   "codigo": "FAMERP|2025|R1|051",
+   "instituicao": "FAMERP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 51,
+   "origem": "MedCof",
+   "enunciado": "Recém-nascido (Rn) de 39 semanas nasceu hipotônico e sem chorar, realizado clampeamento imediato e levado a mesa de reanimação para realização dos passos iniciais. Quais serão as ações realizadas nesse momento?",
+   "alternativas": [
+    "Colocar Rn sob fonte de calor radiante, secagem e retirada de campos úmidos, aspiração de vias aéreas se necessário, posicionamento com leve extensão do pescoço e colocação de oximetria de pulso em membro superior direito e monitor cardíaco.",
+    "Colocar Rn sob fonte de calor radiante, secagem e retirada de campos úmidos, aspiração de vias aéreas se necessário, posicionamento com leve extensão do pescoço e avaliação da frequência cardíaca e respiração.",
+    "Colocar Rin sob fonte de calor radiante, secagem e retirada de campos úmidos, aspiração de vias aéreas se necessário, posicionamento com leve extensão do pescoço e avaliação de frequência cardíaca e respiração.",
+    "Colocar Rn sob fonte de calor radiante, secagem e retirada de campos úmidos, aspiração de vias aéreas se necessário, posicionamento com leve extensão do pescoço e colocação de oximetria de pulso em membro superior direito e monitor cardíaco e iniciar ventilação com pressão positiva."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "reanimacao-neonatal",
+   "tema": "Reanimação Neonatal na Sala de Parto",
+   "subtema": null,
+   "palavrasChave": [
+    "secagem",
+    "úmidos",
+    "calor radiante",
+    "colocar",
+    "campos"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
