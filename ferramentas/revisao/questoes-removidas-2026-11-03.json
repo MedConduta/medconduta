@@ -27153,5 +27153,263 @@
    "fonte": "Prova de Residência Médica HMMG-SP 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "gabarito controverso: mordedura profunda (atinge subcutâneo) por cão observável = acidente grave; MS indica vacina (dias 0 e 3) + observação (B), gabarito A"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q103614",
+   "codigo": "HPP-PR|2025|R+CIR|050",
+   "instituicao": "HPP-PR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 50,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 37 anos foi vítima de mordedura de cão em perna direita com ferimento atingindo pele e subcutâneo. Não tem sangramento ativo. O cão é da família e foi vacinado. Qual a conduta quanto a profilaxia antirrábica?",
+   "alternativas": [
+    "Apenas observar o cão por 10 dias e caso não apresente sinais da doença encerrar o caso.",
+    "Iniciar a vacinação antirrábica com 2 doses e encerrar o caso se o cão não apresentar sintomas em 10 dias.",
+    "Realizar esquema de vacinação antirrábica com 5 doses e se o cão apresentar sintomas, realizar o soro.",
+    "Realizar o soro e a vacinação antirrábica com 5 doses independente de sintomas."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "acidentes-animais-peconhentos",
+   "tema": "Acidentes por Animais Peçonhentos, Raiva e Tétano",
+   "subtema": null,
+   "palavrasChave": [
+    "vacinação antirrábica",
+    "encerrar",
+    "apresentar sintomas",
+    "doses",
+    "profilaxia antirrábica"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HPP-PR 2025 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito controverso: pelo MS, contato ≥10 anos assintomático faz PT (ou IGRA) e RX só se positivo (B); gabarito D"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q103629",
+   "codigo": "HPP-PR|2025|R+PED|016",
+   "instituicao": "HPP-PR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 16,
+   "origem": "MedCof",
+   "enunciado": "No Ambulatório de Infectologia do Sistema Único de Saúde, chega uma criança, contactante domiciliar de portador de Tuberculose em tratamento, e que encontra-se assintomática. Qual a conduta ambulatorial de investigação a ser tomada?",
+   "alternativas": [
+    "Se menor de 10 anos deve-se fazer o IGRA e o RX de Tórax.",
+    "Se maior de 10 anos deve-se fazer a Prova Tuberculínica e se positiva realizar o RX de Tórax.",
+    "Independente da idade deve-se realizar sempre a Prova Tuberculínica e o RX de Tórax.",
+    "Se maior de 10 anos deve-se fazer a Prova Tuberculínica ou IGRA e RX de Tórax."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "tuberculose-pediatrica",
+   "tema": "Tuberculose na Infância",
+   "subtema": null,
+   "palavrasChave": [
+    "fazer prova",
+    "prova tuberculínica",
+    "saúde chega",
+    "tórax",
+    "contactante"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HPP-PR 2025 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: AR inicial, mesmo de alto risco, começa com metotrexato em monoterapia (± corticoide); biológico só após falha (A), gabarito C"
+  ],
+  "arquivo": "reumatologia.json",
+  "questao": {
+   "id": "q103514",
+   "codigo": "HPP-PR|2025|R1|036",
+   "instituicao": "HPP-PR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 36,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 52 anos, previamente saudável, apresenta dor nas articulações das mãos e dos joelhos, acompanhada de rigidez matinal que dura cerca de uma hora. Ao exame físico, observa-se edema e sensibilidade nas articulações metacarpofalângicas e interfalângicas proximais. Exames laboratoriais mostram fator reumatoide positivo, anticorpo anti-CCP positivo e aumento da proteína C-reativa (PCR). A radiografia das mãos revela erosões ósseas. De acordo com as diretrizes atuais, qual deve ser a conduta inicial adequada para este paciente com diagnóstico de artrite reumatoide de alto risco?",
+   "alternativas": [
+    "A hipótese principal é de artrite reumatoide e a conduta deve ser iniciar tratamento com metotrexato em monoterapia.",
+    "A hipótese principal é de artrite reumatoide e a conduta deve ser iniciar tratamento com corticosteroides orais e anti-inflamatórios não esteroides (AINEs).",
+    "A hipótese principal é de artrite reumatoide e a conduta deve ser iniciar tratamento com metotrexato combinado com um biológico, como um inibidor de TNF.",
+    "A hipótese principal é de artrite reumatoide e a conduta deve ser iniciar tratamento com sulfassalazina e hidroxicloroquina."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Reumatologia",
+   "temaId": "artrite-reumatoide",
+   "tema": "Artrite Reumatoide",
+   "subtema": null,
+   "palavrasChave": [
+    "reumatoide",
+    "iniciar tratamento",
+    "artrite",
+    "metotrexato",
+    "corticosteroides orais"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HPP-PR 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "duas alternativas corretas (C: terlipressina + EDA em 12 h; D: octreotide + antibiótico + transfusão)"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q103515",
+   "codigo": "HPP-PR|2025|R1|037",
+   "instituicao": "HPP-PR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 37,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 55 anos com histórico de cirrose hepática causada por hepatite C apresentase ao pronto-socorro com hematêmese. Ao exame físico, o paciente está pálido, taquicárdico (FC 110 bpm) e hipotenso (PA 90/60 mmHg). O exame abdominal revela ascite e circulação colateral. Exames laboratoriais mostram hemoglobina de 7 g/dL, plaquetas de 70.000/mm3 e INR de 1,8. Qual deve ser a conduta inicial adequada para este paciente com suspeita de hemorragia digestiva alta varicosa?",
+   "alternativas": [
+    "A hipótese principal é de hemorragia digestiva alta varicosa e a conduta deve ser iniciar transfusão de concentrado de hemácias e realizar endoscopia digestiva alta imediatamente.",
+    "A hipótese principal é de hemorragia digestiva alta varicosa e a conduta deve ser iniciar antibiótico profilático e betabloqueador.",
+    "A hipótese principal é de hemorragia digestiva alta varicosa e a conduta deve ser iniciar terlipressina e realizar endoscopia digestiva alta dentro de 12 horas.",
+    "A hipótese principal é de hemorragia digestiva alta varicosa e a conduta deve ser iniciar octreotide, antibiótico profilático e transfusão de concentrado de hemácias."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "hda",
+   "tema": "Hemorragia Digestiva Alta (HDA)",
+   "subtema": null,
+   "palavrasChave": [
+    "varicosa",
+    "hemorragia digestiva",
+    "antibiótico profilático",
+    "concentrado",
+    "iniciar terlipressina"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HPP-PR 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito (imunidade cruzada a sorotipos não vacinais) sem respaldo; a alternativa A é a correta"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q103634",
+   "codigo": "HPP-PR|2025|R+PED|021",
+   "instituicao": "HPP-PR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 21,
+   "origem": "MedCof",
+   "enunciado": "A realização da vacina antipneumocócica antes do primeiro episódio de otite em uma criança é importante pois:",
+   "alternativas": [
+    "Confere imunidade apenas para os sorotipos vacinais e que são os mais frequentes.",
+    "Confere imunidade cruzada para outros sorotipos que não estão na vacina.",
+    "Confere 100% de proteção para os sorotipos 3 que é o mais comum.",
+    "Confere 100% de proteção para os sorotipos 6C e 19A que são os mais comuns."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "imunizacoes",
+   "tema": "Imunizações: Calendário Nacional de Vacinação e Regras Gerais",
+   "subtema": null,
+   "palavrasChave": [
+    "sorotipos",
+    "confere",
+    "imunidade",
+    "vacina antipneumocócica",
+    "proteção"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HPP-PR 2025 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "não há norma de intervalo de 2 semanas entre influenza e vacina COVID; regra geral é vacinar após a resolução do quadro agudo"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q103635",
+   "codigo": "HPP-PR|2025|R+PED|022",
+   "instituicao": "HPP-PR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 22,
+   "origem": "MedCof",
+   "enunciado": "Após um episódio de infecção por influenza, quanto tempo o paciente poderá tomar a vacina contra o Covid?",
+   "alternativas": [
+    "Imediatamente após a cura da doença.",
+    "2 semanas após melhora dos sintomas.",
+    "1 mês após a melhora dos sintomas.",
+    "7 dias após melhora dos sintomas."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "sindromes-respiratorias-virais",
+   "tema": "Influenza e COVID-19",
+   "subtema": null,
+   "palavrasChave": [
+    "tomar vacina",
+    "melhora",
+    "quanto tempo",
+    "contra covid",
+    "sintomas"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HPP-PR 2025 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
  }
 ]
