@@ -25542,5 +25542,137 @@
    "fonte": "Prova de Residência Médica UNOESTE 2025 — R+ — Clínica Médica",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "gabarito B (toda lesão pancreática é cirúrgica) contraria a literatura; lesões grau I-II são não operatórias"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q86250",
+   "codigo": "AMP-PR|2025|R+CIR|040",
+   "instituicao": "AMP-PR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 40,
+   "origem": "MedCof",
+   "enunciado": "Um paciente jovem foi vítima de uma colisão auto x anteparo de alta energia. Estava sem cinto e a equipe de socorristas reportou que o volante do carro estava quebrado. Ao exame mostrou via aérea livre, MV + bilateral e simétrico, PA: 110x80 mmHg, FC: 95 bpm, FR: 22 mpm. Abdome flácido e doloroso difusamente, sem peritonite. Glasgow 15, pupilas ISO/FR, movimentando os 4 membros, sem déficits, sem sangramento externo e com escoriações na face. Realizou tomografia computadorizada de abdome que mostrou líquido retroperitoneal peripancreático, sem outras lesões. Em relação a esta lesão suspeita, sua investigação, evolução e prognóstico, assinale a assertiva correta:",
+   "alternativas": [
+    "O trauma contuso é o mecanismo mais comumente encontrado.",
+    "Lesões pancreáticas de qualquer grau requerem tratamento cirúrgico.",
+    "Embora seja uma lesão grave, por estar confinada ao retroperitônio, não tem uma mortalidade significativa.",
+    "A colangiopancreatografia endoscópica retrógrada não tem valia no arsenal diagnóstico dessas lesões.",
+    "A amilase sérica, mesmo não sendo específica, pode contribuir para o diagnóstico e sua elevação ocorre após 12 horas do trauma."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-abdominal",
+   "tema": "Trauma Abdominal: Avaliação e Conduta",
+   "subtema": null,
+   "palavrasChave": [
+    "arsenal diagnóstico",
+    "flácido doloroso",
+    "lesões pancreáticas",
+    "mostrou líquido",
+    "quebrado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica AMP-PR 2025 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado truncado, depende da questão anterior ('deste agente')"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q85649",
+   "codigo": "AMP-PR|2025|R1|014",
+   "instituicao": "AMP-PR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 14,
+   "origem": "MedCof",
+   "enunciado": "Diversas considerações importantes influenciam a tomada de decisão sobre o uso empírico apropriado de agentes antibacterianos em lactentes e crianças. É importante conhecer o diagnóstico diferencial para a idade em relação a possíveis patógenos. Essa informação afeta a escolha do agente antimicrobiano e a urgência de sua administração. A resistência antimicrobiana deste agente se dá principalmente por:",
+   "alternativas": [
+    "Destruição do antibiótico betalactâmico.",
+    "Aumento da produção de betalactamase.",
+    "Enzimas modificadoras de aminoglicosideos.",
+    "Modificação da proteína de ligação à penicilina.",
+    "Modificação da estrutura de betalactamase residente."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "antibioticoterapia-principios",
+   "tema": "Antibioticoterapia: Princípios e Principais Classes",
+   "subtema": null,
+   "palavrasChave": [
+    "betalactamase",
+    "modificação",
+    "agente antimicrobiano",
+    "antibiótico betalactâmico",
+    "resistência antimicrobiana"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica AMP-PR 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito fenticonazol (antifúngico) para vaginose bacteriana em etilista; correta seria clindamicina"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q85674",
+   "codigo": "AMP-PR|2025|R1|040",
+   "instituicao": "AMP-PR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 40,
+   "origem": "MedCof",
+   "enunciado": "Flávia, 18 anos, solteira, procura emergência médica com quadro de corrimento com mau cheiro há 7 dias. Na anamnese refere ingerir bebida alcoólica diariamente e ser dependente química de cocaína. Ao exame especular apresenta conteúdo, homogêneo, amarelo-acinzentado moderado com odor fétido. O pH vaginal está aumentado. Ao toque vaginal sem alterações. O melhor tratamento, considerando o perfil da paciente é:",
+   "alternativas": [
+    "Miconazol.",
+    "Clotrimazol.",
+    "Fenticonazol.",
+    "Clindamicina.",
+    "Metronidazol."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "vulvovaginites",
+   "tema": "Vulvovaginites e Corrimento Vaginal",
+   "subtema": null,
+   "palavrasChave": [
+    "dependente química",
+    "clotrimazol",
+    "miconazol",
+    "cheiro",
+    "acinzentado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica AMP-PR 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
