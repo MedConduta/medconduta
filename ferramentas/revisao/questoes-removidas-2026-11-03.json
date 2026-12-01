@@ -23364,5 +23364,181 @@
    "fonte": "Prova de Residência Médica SUS-BA 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "enunciado depende de radiografia ausente"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q87748",
+   "codigo": "UEPA|2025|R+CIR|012",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 12,
+   "origem": "MedCof",
+   "enunciado": "Paciente masculino, 35 anos, vítima de politraumatismo após acidente automobilístico, é admitido no pronto-socorro. Ao exame inicial, apresenta-se intubado e com dreno torácico inserido no hemitórax esquerdo devido a suspeita de pneumotórax. Os sinais vitais incluem pressão arterial de 90/60 mmHg, frequência cardíaca de 120 bpm, frequência respiratória de 30 irpm e saturação de oxigênio de 88% em ventilação mecânica. Foi realizada a seguinte radiografia de tórax: Com base no caso clínico acima e nos achados da imagem, o diagnóstico mais provável é:",
+   "alternativas": [
+    "Intubação seletiva do brônquio-fonte direito.",
+    "Pneumomediastino superior extenso.",
+    "Hérnia diafragmática esquerda traumática.",
+    "Hemotórax moderado à direita.",
+    "Pneumotórax hipertensivo não resolvido."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-toracico",
+   "tema": "Trauma Torácico: Lesões que Ameaçam a Vida",
+   "subtema": null,
+   "palavrasChave": [
+    "pneumotórax",
+    "esquerdo devido",
+    "intubação seletiva",
+    "moderado direita",
+    "fonte direito"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "duas corretas: pelo NCCN atual (≥50 anos e ≥20 maços-ano, sem limite de tempo de cessação) A e B preenchem critério"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q87753",
+   "codigo": "UEPA|2025|R+CIR|017",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 17,
+   "origem": "MedCof",
+   "enunciado": "O rastreamento para detecção precoce de câncer de pulmão utilizando Tomografia Computadorizada (TC) helicoidal de baixa dose é recomendado para populações específicas com base no risco relacionado ao tabagismo e outros fatores. A alternativa que representa um paciente que preenche os critérios para o rastreamento segundo as recomendações da National Comprehensive Cancer Network (NCCN) é:",
+   "alternativas": [
+    "Homem, 60 anos, ex-fumante, histórico de 25 maços-ano, parou de fumar há 20 anos.",
+    "Mulher, 55 anos, fumante atual, histórico de 30 maços-ano.",
+    "Homem, 48 anos, fumante atual, histórico de 25 maços-ano, com risco de câncer de pulmão estimado em 1,0%.",
+    "Mulher, 50 anos, ex-fumante, histórico de 18 maços-ano, parou de fumar há 10 anos.",
+    "Homem, 70 anos, ex-fumante, histórico de 15 maços-ano, parou de fumar há 12 anos."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "neoplasias-pulmonares",
+   "tema": "Neoplasias Pulmonares: Nódulo Pulmonar Solitário e Câncer de Pulmão",
+   "subtema": null,
+   "palavrasChave": [
+    "fumante",
+    "maços",
+    "fumar",
+    "parou",
+    "histórico"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "ambígua: histologia germinativa (D) é o fator de melhor prognóstico no registro internacional, tanto quanto intervalo livre >3 anos (B)"
+  ],
+  "arquivo": "oncologia.json",
+  "questao": {
+   "id": "q87755",
+   "codigo": "UEPA|2025|R+CIR|019",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 19,
+   "origem": "MedCof",
+   "enunciado": "Pacientes com metástases pulmonares isoladas podem apresentar melhores taxas de sobrevida após ressecção cirúrgica, desde que atendam a critérios prognósticos específicos. Dos fatores abaixo, o que está mais associado a um prognóstico favorável após ressecção de metástases pulmonares é:",
+   "alternativas": [
+    "Presença de metástases bilaterais com nódulos múltiplos detectados na tomografia.",
+    "Intervalo livre de doença relacionada ao sítio tumoral primário superior a 3 anos.",
+    "Controle parcial do tumor primário após tratamento combinado com quimioterapia e radioterapia, mas com lesão residual estável.",
+    "Histologia de células germinativas com intervalo livre de doença superior a 1 ano e resposta favorável à quimioterapia.",
+    "Indicação de quimioterapia neoadjuvante para reduzir o tamanho das metástases antes da ressecção."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Oncologia",
+   "temaId": "oncologia-principios-basicos",
+   "tema": "Oncologia: Princípios Básicos de Estadiamento e Tratamento",
+   "subtema": null,
+   "palavrasChave": [
+    "intervalo livre",
+    "metástases pulmonares",
+    "quimioterapia",
+    "favorável",
+    "ressecção"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito sem base: pressão do EEI ≤26 mmHg não é critério de acalasia; D (espasmo: contrações simultâneas em ≥10% das deglutições, critério clássico) é a correta"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q87766",
+   "codigo": "UEPA|2025|R+CIR|030",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 30,
+   "origem": "MedCof",
+   "enunciado": "Em relação às alterações da motilidade esofagiana, assinale a alternativa correta.",
+   "alternativas": [
+    "Na acalasia há aumento de peristalse no corpo esofágico.",
+    "No esôfago em quebra nozes a duração média das contrações é maior que 10 segundos.",
+    "Na acalasia a pressão do esfíncter esofagiano inferior é menor ou igual a 26 mmHg.",
+    "No espasmo difuso do esôfago há contrações não peristálticas em mais de 10% das deglutições úmidas.",
+    "O esfíncter esofagiano inferior hipertenso é caracterizado por um relaxamento anormal do mesmo."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "sindrome-disfagica",
+   "tema": "Síndrome Disfágica e Acalasia",
+   "subtema": null,
+   "palavrasChave": [
+    "esofagiano inferior",
+    "esfíncter esofagiano",
+    "acalasia",
+    "inferior hipertenso",
+    "nozes"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
  }
 ]
