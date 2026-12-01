@@ -24889,5 +24889,179 @@
    "fonte": "Prova de Residência Médica UNESP 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "enunciado não informa frequência da dor e da regurgitação para calcular o escore de Eckardt"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q70080",
+   "codigo": "UNICAMP|2025|R+CIR|015",
+   "instituicao": "UNICAMP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 15,
+   "origem": "MedCof",
+   "enunciado": "Mulher, 35a, com diagnóstico de acalasia idiopática refere em consulta ambulatorial queixa de disfagia ocasional, dor retroesternal e regurgitação após refeições, além de perda de peso de 4kg nos últimos três meses. Segundo o escore de eckardt, esta paciente apresenta pontuação de:",
+   "alternativas": [
+    "Quatro pontos.",
+    "Seis pontos.",
+    "Oito pontos.",
+    "Dez pontos."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "sindrome-disfagica",
+   "tema": "Síndrome Disfágica e Acalasia",
+   "subtema": null,
+   "palavrasChave": [
+    "pontos",
+    "disfagia ocasional",
+    "segundo escore",
+    "retroesternal regurgitação",
+    "acalasia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNICAMP 2025 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "depende do caso clínico da questão anterior, que não está no banco"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q70788",
+   "codigo": "UNICAMP|2025|R+CM|028",
+   "instituicao": "UNICAMP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 28,
+   "origem": "MedCof",
+   "enunciado": "No exame anatomopatológico referente à paciente da questão anterior, foi confirmado o diagnóstico de um adenocarcinoma moderadamente diferenciado. Exame imunoistoquímico: citoqueratina 7 (CK7) = positivo, citoqueratina 20 (CK20) = negativo e TTF-1 = positivo. O exame com maior chance de impactar no tratamento e no prognóstico desta paciente é:",
+   "alternativas": [
+    "Pesquisa de expressão de PDL-1 por imunoistoquímica.",
+    "Pesquisa de mutações de EGFR por NGS (“Next Generation Sequencing”).",
+    "Pesquisa de amplificação de Her-2 por FISH (imunohibridização in situ).",
+    "Pesquisa de mutações de BRCA por NGS."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "nodulo-mama-ca-mama",
+   "tema": "Nódulo de Mama e Câncer de Mama",
+   "subtema": null,
+   "palavrasChave": [
+    "mutações",
+    "pesquisa",
+    "imunoistoquímico",
+    "imunoistoquímica",
+    "impactar"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNICAMP 2025 — R+ — Clínica Médica",
+   "classificacao": "automática",
+   "soNaProva": true
+  }
+ },
+ {
+  "motivos": [
+   "refere-se a um caso clínico que não está no enunciado"
+  ],
+  "arquivo": "nefrologia.json",
+  "questao": {
+   "id": "q71870",
+   "codigo": "UNICAMP|2025|R+PED|015",
+   "instituicao": "UNICAMP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 15,
+   "origem": "MedCof",
+   "enunciado": "De acordo com o caso, é verdadeiro afirmar:",
+   "alternativas": [
+    "Considerando-se o valor absoluto do sódio urinário e da fração de excreção de sódio, a formação do edema deve estar ocorrendo seguindo um mecanismo de transbordamento.",
+    "Pelo cálculo, o valor da fração de excreção de sódio é de 0,04%, que está em concordância com o valor elevado da densidade urinária e com o baixo valor da albuminemia.",
+    "De acordo com os dados clínicos e laboratoriais, na conduta do edema, o emprego de furosemida endovenosa está indicado para melhorar a diurese e a pressão arterial.",
+    "O aumento da creatinina observado indica a presença de lesão renal aguda, KDIGO 3, que, de acordo com a fração de excreção do sódio, está associada à necrose tubular aguda."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Nefrologia",
+   "temaId": "lra",
+   "tema": "Lesão Renal Aguda (LRA)",
+   "subtema": null,
+   "palavrasChave": [
+    "excreção",
+    "fração",
+    "valor",
+    "sódio",
+    "aguda kdigo"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNICAMP 2025 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "refere-se ao caso anterior, que não está no enunciado"
+  ],
+  "arquivo": "nefrologia.json",
+  "questao": {
+   "id": "q71871",
+   "codigo": "UNICAMP|2025|R+PED|016",
+   "instituicao": "UNICAMP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 16,
+   "origem": "MedCof",
+   "enunciado": "Considerando o caso anterior, é verdadeiro afirmar:",
+   "alternativas": [
+    "O diagnóstico da síndrome nefrótica é confirmado com a biopsia renal.",
+    "Em torno de 50% de casos semelhantes a este terão negativação da proteinúria com o uso da corticoterapia.",
+    "As principais complicações da síndrome nefrótica descompensada incluem infecções, eventos tromboembólicos e lesão renal aguda.",
+    "A maioria dos casos de síndrome nefrótica na faixa etária pediátrica tem herança do tipo autossômica recessiva."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Nefrologia",
+   "temaId": "sindrome-nefrotica",
+   "tema": "Síndrome Nefrótica e Glomerulopatias nas Doenças Sistêmicas",
+   "subtema": null,
+   "palavrasChave": [
+    "síndrome nefrótica",
+    "incluem infecções",
+    "infecções eventos",
+    "aguda maioria",
+    "casos semelhantes"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNICAMP 2025 — R+ — Pediatria",
+   "classificacao": "automática",
+   "soNaProva": true
+  }
  }
 ]
