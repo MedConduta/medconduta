@@ -25368,5 +25368,91 @@
    "fonte": "Prova de Residência Médica SES-GO 2025 — R+ — Pediatria",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "gabarito (arritmia como achado inespecífico de pré-escolar) sem base; duplicada de q94235, já removida"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q93235",
+   "codigo": "SES-GO|2025|R1|085",
+   "instituicao": "SES-GO",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 85,
+   "origem": "MedCof",
+   "enunciado": "Qual é o achado clínico inespecífico comumente encontrado em crianças pré-escolares, na apresentação inicial da miocardite?",
+   "alternativas": [
+    "Letargia.",
+    "Irritabilidade.",
+    "Hiporexia.",
+    "Arritmia."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "cardiomiopatias",
+   "tema": "Miocardiopatias: Dilatada, Hipertrófica e Restritiva",
+   "subtema": null,
+   "palavrasChave": [
+    "irritabilidade hiporexia",
+    "apresentação inicial",
+    "clínico inespecífico",
+    "letargia irritabilidade",
+    "comumente encontrado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-GO 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: CIV não dá sopro vibratório de Still (inocente); nenhuma alternativa descreve o sopro holossistólico da CIV"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q93242",
+   "codigo": "SES-GO|2025|R1|092",
+   "instituicao": "SES-GO",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 92,
+   "origem": "MedCof",
+   "enunciado": "Leia o caso a seguir:\nUma criança de oito anos de idade foi diagnosticada com CIV (Comunicação Interventricular). A partir do caso apresentado, o paciente possui qual tipo de sopro cardíaco?",
+   "alternativas": [
+    "Vibratório de Still.",
+    "De ejeção pulmonar.",
+    "Sistólico supraclavicular.",
+    "Zumbido venoso."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "cardiopatias-congenitas-comuns",
+   "tema": "Cardiopatias Congênitas Mais Comuns",
+   "subtema": null,
+   "palavrasChave": [
+    "ejeção pulmonar",
+    "zumbido venoso",
+    "vibratório",
+    "still",
+    "supraclavicular"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-GO 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
