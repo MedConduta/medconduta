@@ -23540,5 +23540,181 @@
    "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Cirurgia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "gabarito errado: quadro leve sem sinais de gravidade; A (antibiótico EV) é falsa e B é a correta"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q88146",
+   "codigo": "UEPA|2025|R+CM|037",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 37,
+   "origem": "MedCof",
+   "enunciado": "João, 45 anos, sexo masculino, vem à consulta com queixa de diarreia há 3 dias, com aproximadamente 6 evacuações líquidas por dia, sem sangue ou muco. Relata dor abdominal difusa, tipo cólica, sem febre. Não refere viagens recentes ou uso de antibióticos. Não apresenta náuseas ou vômitos. O paciente trabalha num restaurante e menciona que comeu frango na noite anterior ao início dos sintomas. Sobre o quadro acima marque a alternativa correta.",
+   "alternativas": [
+    "O paciente possui sinais clínicos de gravidade e deve ser tratado com antibióticos endovenoso.",
+    "A presença de sangue nas fezes indica a necessidade de realizar exames complementares e início de tratamento com antibiótico.",
+    "A hidratação venosa deve ser realizada neste caso e a solicitação de hemograma e PCR para avaliar terapia com antibiótico.",
+    "O paciente apresenta uma gastroenterite viral, provavelmente relacionada com a alimentação. O Clostridium difficile é o principal agente relacionado.",
+    "A síndrome do intestino irritável é uma possibilidade etiológica nesse caso e o uso de psicoterapia pode ser necessária."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "sindromes-disabsortivas",
+   "tema": "Síndromes Disabsortivas (Doença Celíaca e Outras)",
+   "subtema": null,
+   "palavrasChave": [
+    "antibiótico hidratação",
+    "gastroenterite viral",
+    "provavelmente relacionada",
+    "comeu",
+    "menciona"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "duas corretas: além do bicarbonato (C), lactato venoso como marcador prognóstico (D) também é verdadeiro"
+  ],
+  "arquivo": "medicina-intensiva.json",
+  "questao": {
+   "id": "q88149",
+   "codigo": "UEPA|2025|R+CM|040",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 40,
+   "origem": "MedCof",
+   "enunciado": "Paciente admitido em sala vermelha de grande pronto-socorro devido infecção de trato urinário. Na avaliação inicial, observado pressão arterial de 80 x 50 mmHg, FC 132 bpm e FR 24 ipm, iniciado protocolo sepse vigente no hospital. Sobre o tratamento inicial da sepse, assinale a alternativa correta.",
+   "alternativas": [
+    "Deve-se iniciar a reposição volêmica de 1000ml de SF 0,9% e se não for efetiva (PAM> 65mmHg) iniciar noradrenalina associado com dobutamina.",
+    "O uso do antibiótico deve ser imediato, na primeira hora, preferencialmente via oral, já que a punção do acesso venoso pode ser difícil.",
+    "O uso de HCO3 endovenoso é recomendado se o paciente permanecer com pH< 7,20, HCO3 <20 e injuria renal aguda após as medidas iniciais realizadas.",
+    "O lactato sérico deve ser utilizado como parâmetro prognóstico das medidas realizadas e pode ser avaliado a partir da gasometria venosa.",
+    "Critérios como o qSOFA são utilizados na triagem de pacientes com suspeita de sepse e levam em consideração a saturação de O2 e a pressão arterial."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Medicina Intensiva",
+   "temaId": "sepse",
+   "tema": "Sepse e Choque Séptico",
+   "subtema": null,
+   "palavrasChave": [
+    "sepse",
+    "realizadas",
+    "iniciado protocolo",
+    "devido infecção",
+    "iniciar noradrenalina"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: a transmissão por inoculação traumática (B) é correta; a incorreta é D (excisão cirúrgica é o tratamento de escolha, azóis pouco eficazes)"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q88274",
+   "codigo": "UEPA|2025|R+ENDO|036",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 36,
+   "origem": "MedCof",
+   "enunciado": "A Síndrome de Jorge Lobo é uma micose crônica e de evolução lenta causada pelo fungo Lacazia loboi. A infecção acomete, principalmente, as regiões de pele exposta e está associada a lesões nodulares e quelóides, que podem evoluir sem tratamento adequado. Sobre a Síndrome de Jorge Lobo, assinale a alternativa INCORRETA.",
+   "alternativas": [
+    "A doença é endêmica em áreas da Amazônia e frequentemente afeta trabalhadores rurais.",
+    "A transmissão ocorre pelo contato com solo contaminado e através de feridas abertas.",
+    "O diagnóstico pode ser confirmado pela identificação do fungo em exames micológicos diretos.",
+    "O tratamento de escolha é com antifúngicos como itraconazol e fluconazol.",
+    "A doença pode apresentar lesões nodulares com aspecto quelóide que acometem principalmente os membros inferiores."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "micoses-invasivas",
+   "tema": "Micoses Invasivas Sistêmicas",
+   "subtema": null,
+   "palavrasChave": [
+    "jorge",
+    "fungo",
+    "lesões nodulares",
+    "doença endêmica",
+    "acometem principalmente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Endoscopia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "duas incorretas: resposta verbal orientada vale 5 (D) e descerebração vale 2, não 3 (E)"
+  ],
+  "arquivo": "neurologia.json",
+  "questao": {
+   "id": "q88275",
+   "codigo": "UEPA|2025|R+ENDO|037",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 37,
+   "origem": "MedCof",
+   "enunciado": "A Escala de Coma de Glasgow (ECG) é um sistema usado para avaliar o nível de consciência em pacientes com lesão cerebral, medindo respostas oculares, verbais e motoras. Seu escore varia de 3 a 15, indicando gravidade crescente da alteração neurológica. Sobre a Escala de Coma de Glasgow, assinale a alternativa INCORRETA.",
+   "alternativas": [
+    "Flexão anormal (decorticação) na resposta motora contabiliza escore 3.",
+    "A ausência de resposta verbal conta como 1 ponto.",
+    "A abertura ocular em resposta à dor contabiliza escore 2.",
+    "A resposta verbal orientada conta com escore 4.",
+    "A extensão anormal (descerebração) contabiliza escore 3."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Neurologia",
+   "temaId": "tce-avaliacao-neurologica",
+   "tema": "Traumatismo Cranioencefálico: Avaliação Neurológica (Glasgow, HIC)",
+   "subtema": null,
+   "palavrasChave": [
+    "escore",
+    "verbal",
+    "anormal",
+    "gravidade crescente",
+    "indicando gravidade"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Endoscopia",
+   "classificacao": "automática"
+  }
  }
 ]
