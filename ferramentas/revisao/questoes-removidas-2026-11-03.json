@@ -25763,5 +25763,48 @@
    "classificacao": "manual",
    "classificacaoDuvidosa": true
   }
+ },
+ {
+  "motivos": [
+   "gabarito (intubação/UTI) errado: paciente melhorando com SpO2 89% e FR 28; correto é internar (C)"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q45421",
+   "codigo": "PSU-MG|2025.2|R1|037",
+   "instituicao": "PSU-MG",
+   "ano": 2025,
+   "edicao": "2025.2",
+   "prova": "R1 — Acesso Direto",
+   "numero": 37,
+   "origem": "MedCof",
+   "enunciado": "Homem de 80 anos com doença pulmonar obstrutiva crônica (DPOC) moderadamente grave se apresenta ao pronto-socorro pela 2a vez seguida com dispneia progressivamente pior e tosse cada vez mais produtiva. Ele mora sozinho. Mais recentemente, recebeu alta do hospital há três semanas após tratamento de exacerbações da DPOC com broncodilatadores e antibiótico. Seus sinais vitais iniciais incluem saturação de oxigênio de 87% em ar ambiente, frequência respiratória de 32 incursões respiratórias por minuto, pressão arterial de 138x82mmHg e pulso de 102 batimentos por minuto. Após o tratamento com nebulizador com albuterol e ipratrópio, sua frequência respiratória melhorou, indo para 28 incursões respiratórias por minuto e sua saturação de oxigênio subiu para 89% em ar ambiente. Qual das seguintes afirmativas é VERDADEIRA sobre o manejo adicional da DPOC para este paciente?",
+   "alternativas": [
+    "Ele deve ser medicado com tiotrópio e receber alta para casa, com acompanhamento com seu médico de atenção primária em dois dias.",
+    "Ele deve ser medicado com corticosteroides orais e receber alta para casa, com acompanhamento com seu médico de atenção primária em dois dias.",
+    "Ele deve ser hospitalizado para tratamento adicional da exacerbação da DPOC.",
+    "Ele deve ser intubado e internado na unidade de terapia intensiva."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "dpoc-exacerbado",
+   "tema": "DPOC Exacerbado",
+   "subtema": null,
+   "palavrasChave": [
+    "incursões respiratórias",
+    "medicado",
+    "minuto",
+    "recentemente recebeu",
+    "afirmativas verdadeira"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica PSU-MG 2025.2 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
