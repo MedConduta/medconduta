@@ -25282,5 +25282,177 @@
    "fonte": "Prova de Residência Médica FAMEMA 2025 — R+ — Clínica Médica",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "duas alternativas corretas pela EAU (A e B são recomendações literais de re-RTUB)"
+  ],
+  "arquivo": "urologia.json",
+  "questao": {
+   "id": "q93579",
+   "codigo": "SES-GO|2025|R+CIR|044",
+   "instituicao": "SES-GO",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 44,
+   "origem": "MedCof",
+   "enunciado": "Boa parte dos tumores vesicais não músculo-invasivos é tratada apenas com uma Ressecção Transuretral de Bexiga (RTUB) seguida ou não de instilações intravesicais de imuno ou quimioterápicos. Alguns casos necessitam de uma segunda RTUB (re-RTUB) em curto espaço de tempo, geralmente entre 2 e 6 semanas após a 1a RTUB. Considera-se uma segunda RTUB (re- RTUB) em:",
+   "alternativas": [
+    "Casos de RTUB inicial incompleta ou em caso de dúvida sobre a integralidade de uma RTUB.",
+    "Situações em que o músculo detrusor não apareceu na amostra após a ressecção inicial, com exceção de tumores Ta de baixo grau/G1 ou CIS primário ou concorrente.",
+    "Tumores T1 ou Ta de alto grau.",
+    "Tumores múltiplos maiores que 3 cm."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Urologia",
+   "temaId": "tumores-urologicos",
+   "tema": "Tumores Urológicos: Próstata, Bexiga, Rim e Testículo",
+   "subtema": null,
+   "palavrasChave": [
+    "tumores",
+    "músculo",
+    "casos necessitam",
+    "ressecção",
+    "vesicais"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-GO 2025 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito (arritmia como achado inespecífico de pré-escolar) sem base; letargia, irritabilidade e hiporexia são os achados inespecíficos"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q94235",
+   "codigo": "SES-GO|2025|R+PED|003",
+   "instituicao": "SES-GO",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 3,
+   "origem": "MedCof",
+   "enunciado": "Crianças e adolescentes ao apresentarem quadro de miocardite viral, mostram-nos certas particularidades na sua etiologia e, ao mesmo tempo, têm seu diagnóstico subestimado. Qual é o achado clínico inespecífico comumente encontrado em crianças pré-escolares, na apresentação inicial da miocardite?",
+   "alternativas": [
+    "Letargia.",
+    "Irritabilidade.",
+    "Hiporexia.",
+    "Arritmia."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "cardiomiopatias",
+   "tema": "Miocardiopatias: Dilatada, Hipertrófica e Restritiva",
+   "subtema": null,
+   "palavrasChave": [
+    "miocardite",
+    "irritabilidade hiporexia",
+    "apresentação inicial",
+    "clínico inespecífico",
+    "subestimado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-GO 2025 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito (arritmia como achado inespecífico de pré-escolar) sem base; duplicada de q94235, já removida"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q93235",
+   "codigo": "SES-GO|2025|R1|085",
+   "instituicao": "SES-GO",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 85,
+   "origem": "MedCof",
+   "enunciado": "Qual é o achado clínico inespecífico comumente encontrado em crianças pré-escolares, na apresentação inicial da miocardite?",
+   "alternativas": [
+    "Letargia.",
+    "Irritabilidade.",
+    "Hiporexia.",
+    "Arritmia."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "cardiomiopatias",
+   "tema": "Miocardiopatias: Dilatada, Hipertrófica e Restritiva",
+   "subtema": null,
+   "palavrasChave": [
+    "irritabilidade hiporexia",
+    "apresentação inicial",
+    "clínico inespecífico",
+    "letargia irritabilidade",
+    "comumente encontrado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-GO 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: CIV não dá sopro vibratório de Still (inocente); nenhuma alternativa descreve o sopro holossistólico da CIV"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q93242",
+   "codigo": "SES-GO|2025|R1|092",
+   "instituicao": "SES-GO",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 92,
+   "origem": "MedCof",
+   "enunciado": "Leia o caso a seguir:\nUma criança de oito anos de idade foi diagnosticada com CIV (Comunicação Interventricular). A partir do caso apresentado, o paciente possui qual tipo de sopro cardíaco?",
+   "alternativas": [
+    "Vibratório de Still.",
+    "De ejeção pulmonar.",
+    "Sistólico supraclavicular.",
+    "Zumbido venoso."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "cardiopatias-congenitas-comuns",
+   "tema": "Cardiopatias Congênitas Mais Comuns",
+   "subtema": null,
+   "palavrasChave": [
+    "ejeção pulmonar",
+    "zumbido venoso",
+    "vibratório",
+    "still",
+    "supraclavicular"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-GO 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
