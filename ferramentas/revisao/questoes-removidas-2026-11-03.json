@@ -23364,5 +23364,665 @@
    "fonte": "Prova de Residência Médica SUS-BA 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "enunciado depende de radiografia ausente"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q87748",
+   "codigo": "UEPA|2025|R+CIR|012",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 12,
+   "origem": "MedCof",
+   "enunciado": "Paciente masculino, 35 anos, vítima de politraumatismo após acidente automobilístico, é admitido no pronto-socorro. Ao exame inicial, apresenta-se intubado e com dreno torácico inserido no hemitórax esquerdo devido a suspeita de pneumotórax. Os sinais vitais incluem pressão arterial de 90/60 mmHg, frequência cardíaca de 120 bpm, frequência respiratória de 30 irpm e saturação de oxigênio de 88% em ventilação mecânica. Foi realizada a seguinte radiografia de tórax: Com base no caso clínico acima e nos achados da imagem, o diagnóstico mais provável é:",
+   "alternativas": [
+    "Intubação seletiva do brônquio-fonte direito.",
+    "Pneumomediastino superior extenso.",
+    "Hérnia diafragmática esquerda traumática.",
+    "Hemotórax moderado à direita.",
+    "Pneumotórax hipertensivo não resolvido."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-toracico",
+   "tema": "Trauma Torácico: Lesões que Ameaçam a Vida",
+   "subtema": null,
+   "palavrasChave": [
+    "pneumotórax",
+    "esquerdo devido",
+    "intubação seletiva",
+    "moderado direita",
+    "fonte direito"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "duas corretas: pelo NCCN atual (≥50 anos e ≥20 maços-ano, sem limite de tempo de cessação) A e B preenchem critério"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q87753",
+   "codigo": "UEPA|2025|R+CIR|017",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 17,
+   "origem": "MedCof",
+   "enunciado": "O rastreamento para detecção precoce de câncer de pulmão utilizando Tomografia Computadorizada (TC) helicoidal de baixa dose é recomendado para populações específicas com base no risco relacionado ao tabagismo e outros fatores. A alternativa que representa um paciente que preenche os critérios para o rastreamento segundo as recomendações da National Comprehensive Cancer Network (NCCN) é:",
+   "alternativas": [
+    "Homem, 60 anos, ex-fumante, histórico de 25 maços-ano, parou de fumar há 20 anos.",
+    "Mulher, 55 anos, fumante atual, histórico de 30 maços-ano.",
+    "Homem, 48 anos, fumante atual, histórico de 25 maços-ano, com risco de câncer de pulmão estimado em 1,0%.",
+    "Mulher, 50 anos, ex-fumante, histórico de 18 maços-ano, parou de fumar há 10 anos.",
+    "Homem, 70 anos, ex-fumante, histórico de 15 maços-ano, parou de fumar há 12 anos."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "neoplasias-pulmonares",
+   "tema": "Neoplasias Pulmonares: Nódulo Pulmonar Solitário e Câncer de Pulmão",
+   "subtema": null,
+   "palavrasChave": [
+    "fumante",
+    "maços",
+    "fumar",
+    "parou",
+    "histórico"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "ambígua: histologia germinativa (D) é o fator de melhor prognóstico no registro internacional, tanto quanto intervalo livre >3 anos (B)"
+  ],
+  "arquivo": "oncologia.json",
+  "questao": {
+   "id": "q87755",
+   "codigo": "UEPA|2025|R+CIR|019",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 19,
+   "origem": "MedCof",
+   "enunciado": "Pacientes com metástases pulmonares isoladas podem apresentar melhores taxas de sobrevida após ressecção cirúrgica, desde que atendam a critérios prognósticos específicos. Dos fatores abaixo, o que está mais associado a um prognóstico favorável após ressecção de metástases pulmonares é:",
+   "alternativas": [
+    "Presença de metástases bilaterais com nódulos múltiplos detectados na tomografia.",
+    "Intervalo livre de doença relacionada ao sítio tumoral primário superior a 3 anos.",
+    "Controle parcial do tumor primário após tratamento combinado com quimioterapia e radioterapia, mas com lesão residual estável.",
+    "Histologia de células germinativas com intervalo livre de doença superior a 1 ano e resposta favorável à quimioterapia.",
+    "Indicação de quimioterapia neoadjuvante para reduzir o tamanho das metástases antes da ressecção."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Oncologia",
+   "temaId": "oncologia-principios-basicos",
+   "tema": "Oncologia: Princípios Básicos de Estadiamento e Tratamento",
+   "subtema": null,
+   "palavrasChave": [
+    "intervalo livre",
+    "metástases pulmonares",
+    "quimioterapia",
+    "favorável",
+    "ressecção"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito sem base: pressão do EEI ≤26 mmHg não é critério de acalasia; D (espasmo: contrações simultâneas em ≥10% das deglutições, critério clássico) é a correta"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q87766",
+   "codigo": "UEPA|2025|R+CIR|030",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 30,
+   "origem": "MedCof",
+   "enunciado": "Em relação às alterações da motilidade esofagiana, assinale a alternativa correta.",
+   "alternativas": [
+    "Na acalasia há aumento de peristalse no corpo esofágico.",
+    "No esôfago em quebra nozes a duração média das contrações é maior que 10 segundos.",
+    "Na acalasia a pressão do esfíncter esofagiano inferior é menor ou igual a 26 mmHg.",
+    "No espasmo difuso do esôfago há contrações não peristálticas em mais de 10% das deglutições úmidas.",
+    "O esfíncter esofagiano inferior hipertenso é caracterizado por um relaxamento anormal do mesmo."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "sindrome-disfagica",
+   "tema": "Síndrome Disfágica e Acalasia",
+   "subtema": null,
+   "palavrasChave": [
+    "esofagiano inferior",
+    "esfíncter esofagiano",
+    "acalasia",
+    "inferior hipertenso",
+    "nozes"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: quadro leve sem sinais de gravidade; A (antibiótico EV) é falsa e B é a correta"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q88146",
+   "codigo": "UEPA|2025|R+CM|037",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 37,
+   "origem": "MedCof",
+   "enunciado": "João, 45 anos, sexo masculino, vem à consulta com queixa de diarreia há 3 dias, com aproximadamente 6 evacuações líquidas por dia, sem sangue ou muco. Relata dor abdominal difusa, tipo cólica, sem febre. Não refere viagens recentes ou uso de antibióticos. Não apresenta náuseas ou vômitos. O paciente trabalha num restaurante e menciona que comeu frango na noite anterior ao início dos sintomas. Sobre o quadro acima marque a alternativa correta.",
+   "alternativas": [
+    "O paciente possui sinais clínicos de gravidade e deve ser tratado com antibióticos endovenoso.",
+    "A presença de sangue nas fezes indica a necessidade de realizar exames complementares e início de tratamento com antibiótico.",
+    "A hidratação venosa deve ser realizada neste caso e a solicitação de hemograma e PCR para avaliar terapia com antibiótico.",
+    "O paciente apresenta uma gastroenterite viral, provavelmente relacionada com a alimentação. O Clostridium difficile é o principal agente relacionado.",
+    "A síndrome do intestino irritável é uma possibilidade etiológica nesse caso e o uso de psicoterapia pode ser necessária."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "sindromes-disabsortivas",
+   "tema": "Síndromes Disabsortivas (Doença Celíaca e Outras)",
+   "subtema": null,
+   "palavrasChave": [
+    "antibiótico hidratação",
+    "gastroenterite viral",
+    "provavelmente relacionada",
+    "comeu",
+    "menciona"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "duas corretas: além do bicarbonato (C), lactato venoso como marcador prognóstico (D) também é verdadeiro"
+  ],
+  "arquivo": "medicina-intensiva.json",
+  "questao": {
+   "id": "q88149",
+   "codigo": "UEPA|2025|R+CM|040",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 40,
+   "origem": "MedCof",
+   "enunciado": "Paciente admitido em sala vermelha de grande pronto-socorro devido infecção de trato urinário. Na avaliação inicial, observado pressão arterial de 80 x 50 mmHg, FC 132 bpm e FR 24 ipm, iniciado protocolo sepse vigente no hospital. Sobre o tratamento inicial da sepse, assinale a alternativa correta.",
+   "alternativas": [
+    "Deve-se iniciar a reposição volêmica de 1000ml de SF 0,9% e se não for efetiva (PAM> 65mmHg) iniciar noradrenalina associado com dobutamina.",
+    "O uso do antibiótico deve ser imediato, na primeira hora, preferencialmente via oral, já que a punção do acesso venoso pode ser difícil.",
+    "O uso de HCO3 endovenoso é recomendado se o paciente permanecer com pH< 7,20, HCO3 <20 e injuria renal aguda após as medidas iniciais realizadas.",
+    "O lactato sérico deve ser utilizado como parâmetro prognóstico das medidas realizadas e pode ser avaliado a partir da gasometria venosa.",
+    "Critérios como o qSOFA são utilizados na triagem de pacientes com suspeita de sepse e levam em consideração a saturação de O2 e a pressão arterial."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Medicina Intensiva",
+   "temaId": "sepse",
+   "tema": "Sepse e Choque Séptico",
+   "subtema": null,
+   "palavrasChave": [
+    "sepse",
+    "realizadas",
+    "iniciado protocolo",
+    "devido infecção",
+    "iniciar noradrenalina"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: a transmissão por inoculação traumática (B) é correta; a incorreta é D (excisão cirúrgica é o tratamento de escolha, azóis pouco eficazes)"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q88274",
+   "codigo": "UEPA|2025|R+ENDO|036",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 36,
+   "origem": "MedCof",
+   "enunciado": "A Síndrome de Jorge Lobo é uma micose crônica e de evolução lenta causada pelo fungo Lacazia loboi. A infecção acomete, principalmente, as regiões de pele exposta e está associada a lesões nodulares e quelóides, que podem evoluir sem tratamento adequado. Sobre a Síndrome de Jorge Lobo, assinale a alternativa INCORRETA.",
+   "alternativas": [
+    "A doença é endêmica em áreas da Amazônia e frequentemente afeta trabalhadores rurais.",
+    "A transmissão ocorre pelo contato com solo contaminado e através de feridas abertas.",
+    "O diagnóstico pode ser confirmado pela identificação do fungo em exames micológicos diretos.",
+    "O tratamento de escolha é com antifúngicos como itraconazol e fluconazol.",
+    "A doença pode apresentar lesões nodulares com aspecto quelóide que acometem principalmente os membros inferiores."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "micoses-invasivas",
+   "tema": "Micoses Invasivas Sistêmicas",
+   "subtema": null,
+   "palavrasChave": [
+    "jorge",
+    "fungo",
+    "lesões nodulares",
+    "doença endêmica",
+    "acometem principalmente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Endoscopia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "duas incorretas: resposta verbal orientada vale 5 (D) e descerebração vale 2, não 3 (E)"
+  ],
+  "arquivo": "neurologia.json",
+  "questao": {
+   "id": "q88275",
+   "codigo": "UEPA|2025|R+ENDO|037",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 37,
+   "origem": "MedCof",
+   "enunciado": "A Escala de Coma de Glasgow (ECG) é um sistema usado para avaliar o nível de consciência em pacientes com lesão cerebral, medindo respostas oculares, verbais e motoras. Seu escore varia de 3 a 15, indicando gravidade crescente da alteração neurológica. Sobre a Escala de Coma de Glasgow, assinale a alternativa INCORRETA.",
+   "alternativas": [
+    "Flexão anormal (decorticação) na resposta motora contabiliza escore 3.",
+    "A ausência de resposta verbal conta como 1 ponto.",
+    "A abertura ocular em resposta à dor contabiliza escore 2.",
+    "A resposta verbal orientada conta com escore 4.",
+    "A extensão anormal (descerebração) contabiliza escore 3."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Neurologia",
+   "temaId": "tce-avaliacao-neurologica",
+   "tema": "Traumatismo Cranioencefálico: Avaliação Neurológica (Glasgow, HIC)",
+   "subtema": null,
+   "palavrasChave": [
+    "escore",
+    "verbal",
+    "anormal",
+    "gravidade crescente",
+    "indicando gravidade"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Endoscopia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duas corretas: B (crise focal sem perda de consciência) e E (TCG com confusão pós-ictal) são verdadeiras"
+  ],
+  "arquivo": "neurologia.json",
+  "questao": {
+   "id": "q88282",
+   "codigo": "UEPA|2025|R+ENDO|044",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 44,
+   "origem": "MedCof",
+   "enunciado": "As crises convulsivas são eventos neurológicos caracterizados por descargas elétricas anormais no cérebro, resultando em sintomas motores, sensoriais ou psíquicos. Elas podem ser classificadas em diferentes tipos, como crises generalizadas, que afetam ambos os hemisférios cerebrais, e crises focais, que se originam em uma área específica do cérebro. O diagnóstico e o tratamento das crises convulsivas são complexos, frequentemente requerendo uma abordagem multidisciplinar. Sobre crises convulsivas, assinale a alternativa correta.",
+   "alternativas": [
+    "As crises convulsivas são sempre acompanhadas de perda de consciência, independentemente do tipo.",
+    "Crises focais podem se manifestar como alterações sensoriais ou motoras localizadas, sem necessariamente afetar a consciência do paciente.",
+    "A epilepsia é a única condição médica que pode causar crises convulsivas em um paciente.",
+    "O tratamento das crises convulsivas é feito exclusivamente com medicamentos antipsicóticos, visando estabilizar a atividade elétrica do cérebro.",
+    "Crises convulsivas generalizadas podem resultar em movimentos tônicos e clônicos, frequentemente seguidos de um período de confusão ou amnésia."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Neurologia",
+   "temaId": "crise-convulsiva-epilepsia",
+   "tema": "Crise Convulsiva e Estado de Mal Epiléptico",
+   "subtema": null,
+   "palavrasChave": [
+    "crises convulsivas",
+    "crises focais",
+    "cérebro",
+    "sensoriais",
+    "generalizadas"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Endoscopia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "sem alternativa correta: só 2 e 5 são verdadeiras e nenhuma opção traz essa combinação (gabarito 1 e 5)"
+  ],
+  "arquivo": "oncologia.json",
+  "questao": {
+   "id": "q88283",
+   "codigo": "UEPA|2025|R+ENDO|045",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 45,
+   "origem": "MedCof",
+   "enunciado": "Os oncogenes e os genes supressores de tumores desempenham papéis cruciais na regulação do ciclo celular e na manutenção da homeostase tecidual. Os oncogenes são versões mutadas de genes normais que promovem o crescimento celular descontrolado, enquanto os genes supressores de tumores atuam como freios para o crescimento celular, inibindo a proliferação excessiva. O desequilíbrio entre esses dois tipos de genes pode levar ao desenvolvimento de câncer. A seguir, estão apresentadas algumas afirmativas sobre oncogenes e genes supressores de tumores. Nesse sentido analise as afirmativas abaixo. 1. Os oncogenes são frequentemente formados por mutações que resultam em uma proteína que inibe o crescimento celular, contribuindo assim para a progressão tumoral. 2. A inativação de genes supressores de tumores, como o TP53, é uma alteração comum em diversos tipos de câncer, permitindo a proliferação celular não controlada. 3. Os oncogenes são sempre herdados de um dos pais e, portanto, sua presença em um indivíduo garante o desenvolvimento de câncer. 4. Os genes supressores de tumores são irrelevantes na carcinogênese, uma vez que sua função é apenas regular o metabolismo celular. 5. A ativação de oncogenes pode ocorrer através de mutações, amplificação ou translocações, resultando em proteínas que estimulam o crescimento celular. A alternativa que contém todas as afirmativas corretas é:",
+   "alternativas": [
+    "1 e 5.",
+    "1, 3 e 5.",
+    "2 e 4.",
+    "3 e 5.",
+    "1, 2, 3 e 5."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Oncologia",
+   "temaId": "oncologia-principios-basicos",
+   "tema": "Oncologia: Princípios Básicos de Estadiamento e Tratamento",
+   "subtema": null,
+   "palavrasChave": [
+    "genes supressores",
+    "crescimento celular",
+    "tumores",
+    "mutações",
+    "proliferação"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R+ — Endoscopia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito contraria o conceito clássico: teste de rastreamento prioriza sensibilidade (A), não acurácia (E)"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q87325",
+   "codigo": "UEPA|2025|R1|005",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 5,
+   "origem": "MedCof",
+   "enunciado": "Para instituir um teste de rastreio de autismo na população infantil em nível nacional, deve-se observar a capacidade do teste:",
+   "alternativas": [
+    "Sensibilidade, já que buscamos os de fato autistas.",
+    "Especificidade, já que buscamos os de fato não autistas.",
+    "Especificidade, já que buscamos os de fato autistas.",
+    "Sensibilidade, já que buscamos os de fato não autistas.",
+    "Acurácia, elevada sensibilidade e especificidade."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "testes-diagnosticos-acuracia",
+   "tema": "Testes Diagnósticos: Sensibilidade, Especificidade e Valores Preditivos",
+   "subtema": null,
+   "palavrasChave": [
+    "especificidade",
+    "sensibilidade",
+    "população infantil",
+    "nível nacional",
+    "autismo"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duas corretas: febre amarela pode ser simultânea à pneumocócica 10 (B) e inativadas com imunoglobulina (D)"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q87334",
+   "codigo": "UEPA|2025|R1|014",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 14,
+   "origem": "MedCof",
+   "enunciado": "No que se refere a administração de vacinas assinale a alternativa correta.",
+   "alternativas": [
+    "As vacinas de vírus vivos quando não são administradas simultaneamente devem ser realizadas em um intervalo de 15 dias entre elas.",
+    "A vacina da febre amarela pode ser administrada simultaneamente com a pneumocócica 10 valente.",
+    "A taxa de soro conversão é superior no caso de administração das vacinas de maneira isolada.",
+    "A vacina inativada ou toxóide podem ser utilizados simultaneamente com imunoglobulinas.",
+    "A aplicação de vacina após transfusão de sangue total deve ser realizada após o intervalo de 30 dias."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Certa (D): vacinas inativadas e toxoides podem ser dados junto com imunoglobulinas.\nErradas: entre vacinas vivas não simultâneas o intervalo é 30 dias (A); a soroconversão não é melhor isoladamente (C); após transfusão o intervalo para vacinas vivas é de meses (E); a alternativa B não é a pedida.\nDica: imunoglobulina interfere em vacinas vivas parenterais (tríplice viral, varicela).",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "imunizacoes",
+   "tema": "Imunizações: Calendário Nacional de Vacinação e Regras Gerais",
+   "subtema": null,
+   "palavrasChave": [
+    "simultaneamente",
+    "vacinas",
+    "sangue total",
+    "vírus vivos",
+    "intervalo"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "mais de uma correta: hipotireoidismo e hiperprolactinemia também causam SUA (disfunção ovulatória, PALM-COEIN)"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q87388",
+   "codigo": "UEPA|2025|R1|070",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 70,
+   "origem": "MedCof",
+   "enunciado": "O sangramento uterino anormal é um sinal presente em diversas patologias ginecológicas, trazendo muitas vezes prejuízos sociais, econômicos e emocionais a paciente. É uma causa de sangramento uterino anormal:",
+   "alternativas": [
+    "Hipotireoidismo.",
+    "Hiperprolactinemia.",
+    "Adenomiose.",
+    "Sinéquias uterinas.",
+    "Endometriose peritoneal."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "sua",
+   "tema": "Sangramento Uterino Anormal (SUA)",
+   "subtema": null,
+   "palavrasChave": [
+    "uterino anormal",
+    "sangramento uterino",
+    "diversas patologias",
+    "endometriose peritoneal",
+    "patologias ginecológicas"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito sem base: INCA orienta repetir citologia 3 meses após o parto em gestante com LSIL, não no 3º trimestre"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q87390",
+   "codigo": "UEPA|2025|R1|072",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 72,
+   "origem": "MedCof",
+   "enunciado": "Gestante de 24 anos de idade, retorna com 8 semanas de gestação a consulta de pré-natal com resultado de exame realizado há 10 dias de citopatológico para detecção de câncer de colo do útero evidenciando Lesão Intraepitelial de baixo grau (LSIL). A conduta adequada para a gestante, de acordo com as Diretrizes brasileiras para o rastreamento do câncer do colo do útero, é:",
+   "alternativas": [
+    "Repetir o exame citopatológico durante o terceiro trimestre de gestação.",
+    "Realizar colposcopia imediatamente.",
+    "Qualquer abordagem diagnóstica deve ser feita após 3 meses do parto.",
+    "Realizar biópsia do colo uterino.",
+    "Indicar traquelectomia."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "nodulo-mama-ca-mama",
+   "tema": "Nódulo de Mama e Câncer de Mama",
+   "subtema": null,
+   "palavrasChave": [
+    "citopatológico",
+    "colposcopia imediatamente",
+    "evidenciando lesão",
+    "traquelectomia",
+    "útero"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: hipotensão (80x40 aos 10 anos), pulsos finos e enchimento de 4 s configuram choque séptico (D), não só sepse"
+  ],
+  "arquivo": "medicina-intensiva.json",
+  "questao": {
+   "id": "q87414",
+   "codigo": "UEPA|2025|R1|097",
+   "instituicao": "UEPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 97,
+   "origem": "MedCof",
+   "enunciado": "Maria, 10 anos de idade, com história de febre há 5 dias, evoluindo há 24 horas com piora clínica, dispneia, do ventilatório dependente, sonolência, tosse produtiva. Ao exame físico: sonolenta, pálida, dispneica, hidratada, tiragem sub e intercostal AP: crepitações em hemitórax direito FR: 30 ipm SO2: 90% em ar ambiente Fc: 165 bpm, ritmo sinusal Pulsos periféricos finos Pcp: 4 segundos PA: 80x40 mmhg Ecg: 10 Ante o exposto, o possível diagnóstico do quadro que a trouxe a urgência é:",
+   "alternativas": [
+    "Pneumonia.",
+    "Choque cardiogênico.",
+    "Sepse.",
+    "Choque séptico.",
+    "Abcesso pulmonar."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Medicina Intensiva",
+   "temaId": "sepse",
+   "tema": "Sepse e Choque Séptico",
+   "subtema": null,
+   "palavrasChave": [
+    "sonolência tosse",
+    "periféricos finos",
+    "dispneica",
+    "sepse choque",
+    "possível diagnóstico"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
