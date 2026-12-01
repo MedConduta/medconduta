@@ -25719,5 +25719,92 @@
    "fonte": "Prova de Residência Médica DANTE-SP 2025 — R+ — Cirurgia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "depende do caso anterior (cirurgia não informada; continuação de outra questão)"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q45960",
+   "codigo": "PSU-MG|2025|R+CLINICAMEDICATIPO1|002",
+   "instituicao": "PSU-MG",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica Tipo 1",
+   "numero": 2,
+   "origem": "MedCof",
+   "enunciado": "Cerca de oito meses depois, a paciente apresenta cinco episódios ao dia de evacuação com fezes líquidas, sem sangue, muco, pus ou restos alimentares. O sintoma iniciou logo após a alta hospitalar da internação para a cirurgia eletiva. As evacuações ocorrem predominantemente no período diurno principalmente após as refeições nega emagrecimento Desconhece comorbidades e nega uso de medicamentos. O estudo por endoscopia digestiva alta e colonoscopia não revelam anormalidades. EXAMES DE LABORATÓRIO: hemoglobina 15,2g/dL; leucócitos 6.300/mm3; proteína C reactiva 3 mg/L; anti-transglutaminase tecidual IgA não reagente; IgA total 280mg/dL; anti-HIV não reagente; exame parasitológico de fezes: negativo. Assinale a alternativa que indica o tratamento MAIS ADEQUADO nesse caso:",
+   "alternativas": [
+    "Amitriptilina.",
+    "Colestiramina.",
+    "Duspatalin.",
+    "Loperamida."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "sindrome-intestino-irritavel",
+   "tema": "Síndrome do Intestino Irritável",
+   "subtema": null,
+   "palavrasChave": [
+    "reagente",
+    "período diurno",
+    "ocorrem predominantemente",
+    "revelam anormalidades",
+    "fezes negativo"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica PSU-MG 2025 — R+ — Clínica Médica Tipo 1",
+   "classificacao": "manual",
+   "classificacaoDuvidosa": true
+  }
+ },
+ {
+  "motivos": [
+   "gabarito (intubação/UTI) errado: paciente melhorando com SpO2 89% e FR 28; correto é internar (C)"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q45421",
+   "codigo": "PSU-MG|2025.2|R1|037",
+   "instituicao": "PSU-MG",
+   "ano": 2025,
+   "edicao": "2025.2",
+   "prova": "R1 — Acesso Direto",
+   "numero": 37,
+   "origem": "MedCof",
+   "enunciado": "Homem de 80 anos com doença pulmonar obstrutiva crônica (DPOC) moderadamente grave se apresenta ao pronto-socorro pela 2a vez seguida com dispneia progressivamente pior e tosse cada vez mais produtiva. Ele mora sozinho. Mais recentemente, recebeu alta do hospital há três semanas após tratamento de exacerbações da DPOC com broncodilatadores e antibiótico. Seus sinais vitais iniciais incluem saturação de oxigênio de 87% em ar ambiente, frequência respiratória de 32 incursões respiratórias por minuto, pressão arterial de 138x82mmHg e pulso de 102 batimentos por minuto. Após o tratamento com nebulizador com albuterol e ipratrópio, sua frequência respiratória melhorou, indo para 28 incursões respiratórias por minuto e sua saturação de oxigênio subiu para 89% em ar ambiente. Qual das seguintes afirmativas é VERDADEIRA sobre o manejo adicional da DPOC para este paciente?",
+   "alternativas": [
+    "Ele deve ser medicado com tiotrópio e receber alta para casa, com acompanhamento com seu médico de atenção primária em dois dias.",
+    "Ele deve ser medicado com corticosteroides orais e receber alta para casa, com acompanhamento com seu médico de atenção primária em dois dias.",
+    "Ele deve ser hospitalizado para tratamento adicional da exacerbação da DPOC.",
+    "Ele deve ser intubado e internado na unidade de terapia intensiva."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "dpoc-exacerbado",
+   "tema": "DPOC Exacerbado",
+   "subtema": null,
+   "palavrasChave": [
+    "incursões respiratórias",
+    "medicado",
+    "minuto",
+    "recentemente recebeu",
+    "afirmativas verdadeira"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica PSU-MG 2025.2 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
