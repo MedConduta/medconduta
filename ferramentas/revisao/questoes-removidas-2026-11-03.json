@@ -25063,5 +25063,181 @@
    "classificacao": "automática",
    "soNaProva": true
   }
+ },
+ {
+  "motivos": [
+   "gabarito incoerente: empiema loculado sem melhora após 5 dias pede drenagem/videotoracoscopia, não corticoide"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q104175",
+   "codigo": "HSL-SP|2025|R+CM|047",
+   "instituicao": "HSL-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 47,
+   "origem": "MedCof",
+   "enunciado": "Mulher, 38 anos de idade, tabagista (10 maços-ano), está internada por pneumonia comunitária. Há 20 dias, começou com dispneia aos grandes esforços, febre e calafrios. Após uma semana de sintomas progressivos, procurou atendimento, sendo diagnosticada com pneumonia. Fez uso domiciliar de amoxicilina com clavulanato por 6 dias e não teve melhora clínica, voltando a procurar atendimento. Neste segundo atendimento médico, notaram murmúrios reduzidos e associados com estertores crepitantes até o terço médio esquerdo. Exames complementares: hemoglobina: 10,2 g/dL, leucócitos: 22,5 mil/mm3 (84% de neutrófilos), PCR: 233 mg/dL. Uma tomografia de tórax evidenciou consolidação pulmonar com derrame pleural loculado de moderado volume e espessamento pleural, todos os achados à esquerda. Uma tentativa de punção do líquido pleural conseguiu coletar pouco material, que foi encaminhado para a cultura. Após 5 dias de tratamento antibiótico, a paciente manteve febre e dispneia. Novos hemograma, PCR e tomografia não revelaram alterações. O melhor plano terapêutico para a paciente neste momento inclui:",
+   "alternativas": [
+    "Ceftriaxone e azitromicina; discutir videotoracoscopia.",
+    "Meropenem e itraconazol; passagem de dreno tubular.",
+    "Ceftriaxone e metronidazol; discutir videotoracoscopia.",
+    "Ceftriaxone e azitromicina; adicionar metilprednisolona.",
+    "Ceftriaxone e metronidazol; adicionar metilprednisolona."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "derrame-pleural",
+   "tema": "Derrame Pleural: Transudato x Exsudato",
+   "subtema": null,
+   "palavrasChave": [
+    "ceftriaxone azitromicina",
+    "ceftriaxone metronidazol",
+    "discutir",
+    "adicionar",
+    "videotoracoscopia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HSL-SP 2025 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "nenhuma alternativa traz o esquema recomendado de ácido tranexâmico (1 g em 10 min + 1 g em 8 h); gabarito (dose única de 1 g) duvidoso"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q104218",
+   "codigo": "HSL-SP|2025|R+ENDO|049",
+   "instituicao": "HSL-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 49,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 22 anos, vítima de acidente auto x auto, apresentando sinais de fratura de bacia e fémur bilateral, associado a choque hemorrágico grau III, além de traumatismo craniano grave demando intubação orotraqueal. A recomendação mais atual e baseada em evidências, sobre prescrição de ácido tranexâmico, é, dentre as opções:",
+   "alternativas": [
+    "2 g de ataque, seguido de 1 g em infusão lenta.",
+    "1 g de ataque, seguido de 2 g em infusão lenta.",
+    "1 g dose única.",
+    "não administrar.",
+    "3 g dose única."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-choque",
+   "tema": "Trauma-Choque: Reconhecimento e Manejo Inicial",
+   "subtema": null,
+   "palavrasChave": [
+    "ataque seguido",
+    "infusão lenta",
+    "fémur bilateral",
+    "craniano grave",
+    "apresentando sinais"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HSL-SP 2025 — R+ — Endoscopia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: síndrome compartimental exige fasciotomia aberta ampla; incisões pequenas semifechadas não são suficientes, e nenhuma outra alternativa está correta"
+  ],
+  "arquivo": "ortopedia-e-traumatologia.json",
+  "questao": {
+   "id": "q104239",
+   "codigo": "HSL-SP|2025|R+ENDO|070",
+   "instituicao": "HSL-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 70,
+   "origem": "MedCof",
+   "enunciado": "Sobre a síndrome compartimental após revascularização de membro inferior com isquemia critica em paciente de 67 anos diabético insulinodependente, é correto afirmar que:",
+   "alternativas": [
+    "Fasciotomias semifechadas, por incisões cutâneas pequenas, geralmente são suficientes.",
+    "O diagnóstico é tomográfico.",
+    "Apenas o exame físico não é suficiente para o diagnóstico.",
+    "O tratamento é clínico e deve ser realizado com hidratação vigorosa e controle glicêmico com bomba de insulina.",
+    "As rápidas elevações de creatinofosfoquinase e mioglobinas séricas indicam necessidade de amputação do membro."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Ortopedia e Traumatologia",
+   "temaId": "complicacoes-trauma-ortopedico",
+   "tema": "Complicações do Trauma Ortopédico",
+   "subtema": null,
+   "palavrasChave": [
+    "vigorosa controle",
+    "diagnóstico tomográfico",
+    "incisões",
+    "isquemia critica",
+    "diabético insulinodependente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HSL-SP 2025 — R+ — Endoscopia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito duvidoso: na síndrome de Lynch a redução de risco inclui histerectomia (câncer de endométrio), ainda mais em uso de tamoxifeno; a alternativa B seria a correta"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q104303",
+   "codigo": "HSL-SP|2025|R+MAST|058",
+   "instituicao": "HSL-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Mastologia",
+   "numero": 58,
+   "origem": "MedCof",
+   "enunciado": "Mulher, 48 anos, com diagnóstico de síndrome de Lynch, refere ter realizado quadrantectomia e radioterapia por carcinoma in situ de mama há 1 ano. Em relação às recomendações de manejo para diminuição de riscos para câncer de mama e ovário, além do tamoxifeno, sugere-se:",
+   "alternativas": [
+    "Ooforectomia bilateral.",
+    "Histerectomia total e salpingooforectomia bilateral.",
+    "Mastectomia bilateral.",
+    "Salpingooforectomia bilateral.",
+    "Hemicolectomia."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "nodulo-mama-ca-mama",
+   "tema": "Nódulo de Mama e Câncer de Mama",
+   "subtema": null,
+   "palavrasChave": [
+    "salpingooforectomia bilateral",
+    "mastectomia bilateral",
+    "hemicolectomia",
+    "quadrantectomia",
+    "lynch"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HSL-SP 2025 — R+ — Mastologia",
+   "classificacao": "automática"
+  }
  }
 ]
