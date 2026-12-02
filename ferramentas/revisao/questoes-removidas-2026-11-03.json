@@ -35712,5 +35712,91 @@
    "fonte": "Prova de Residência Médica DASA 2025 — R1 — Acesso Direto",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "duas defensáveis: pela nota técnica do MS, o LF-LAM é indicado para PVHA gravemente doentes (B) e também para PVHA ambulatoriais sintomáticas com CD4 ≤ 100 (C)"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q108499",
+   "codigo": "DASA|2025|R+CM|031",
+   "instituicao": "DASA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 31,
+   "origem": "MedCof",
+   "enunciado": "Em 2021, incorporou-se ao SUS um teste rápido para rastreio e diagnóstico da tuberculose pulmonar e extrapulmonar nas pessoas vivendo com HIV e AIDS (PVHA). O LF-LAM é um teste 'point-of-care' que detecta a presença do antígeno lipoarabinomanano em amostra de urina. Tratase de um teste de baixa complexidade para execução, com resultado rápido e elevado valor preditivo positivo em pacientes com contagem de LT-CD4 < 100 células/mm3. Indica-se como rastreio em PVHA aqueles que obedecem aos seguintes critérios:",
+   "alternativas": [
+    "PVHA assintomáticos e LT-CD4 > 500 células/mm3.",
+    "PVHA gravemente doentes, independentemente da contagem de LT-CD4.",
+    "PVHA com sinais e sintomas de tuberculose pulmonar e LT-CD4 <100 células/mm3.",
+    "PVHA com sinais e sintomas de tuberculose pulmonar e LT-CD4 < 200 células/mm3."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "hiv-aids",
+   "tema": "Infecção pelo HIV e AIDS",
+   "subtema": null,
+   "palavrasChave": [
+    "tuberculose pulmonar",
+    "células",
+    "rastreio",
+    "sinais sintomas",
+    "elevado valor"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica DASA 2025 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito contraria diretrizes: cirrótico hipotenso com creatinina 2,1 (LRA/possível SHR) não deve receber furosemida e espironolactona (C); conduta é suspender diuréticos, expandir com albumina e tratar a encefalopatia"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q108503",
+   "codigo": "DASA|2025|R+CM|035",
+   "instituicao": "DASA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 35,
+   "origem": "MedCof",
+   "enunciado": "Homem, 55 anos, com histórico de consumo crônico de álcool há 30 anos. É trazido à emergência com quadro de dor e aumento do volume abdominal e confusão mental progressiva nas últimas 24 horas. Ao exame físico está sonolento e desorientado no tempo e espaço, apresenta eritema palmar, ginecomastia, telangiectasias em tronco, abdome distendido, com circulação colateral e macicez móvel. Sinais vitais: PA 90×60 mmHg, FC 110 bpm, FR 22 irpm, temperatura 37,5°C. Exames laboratoriais: Hb 10,2 g/dL leucócitos 3.200/uL neutrófilos 2.300/uL linfócitos 900/uL Plaquetas: 95.000/mm3 Albumina: 2,5 g/dL Bilirrubina total: 3,8 mg/dL (indireta: 1,0 mg/dL) Creatinina: 2,1 mg/dL INR: 1,8 Paracentese diagnóstica evidenciou gradiente de albumina soro-ascite (GASA) > 1,1 g/dL e ausência de leucócitos polimorfonucleares no líquido ascítico. Qual a conduta inicial mais apropriada neste paciente?",
+   "alternativas": [
+    "Iniciar antibiótico de amplo espectro.",
+    "Iniciar albumina e hemodiálise.",
+    "Iniciar lactulose, furosemida e espironolactona.",
+    "Reposição de albumina e prescrever antibiótico profilático."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "cirrose-complicacoes",
+   "tema": "Cirrose Hepática e suas Complicações",
+   "subtema": null,
+   "palavrasChave": [
+    "albumina",
+    "mental progressiva",
+    "espectro iniciar",
+    "palmar ginecomastia",
+    "consumo crônico"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica DASA 2025 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
  }
 ]
