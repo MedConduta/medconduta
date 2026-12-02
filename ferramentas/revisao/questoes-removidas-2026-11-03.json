@@ -35368,5 +35368,91 @@
    "fonte": "Prova de Residência Médica FUBOG 2025 — R1 — Acesso Direto",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "duas defensáveis: DM2 com HbA1c 9,2% e sintomas catabólicos (perda de peso, poliúria) tem indicação de insulina (B) pela SBD, além do iSGLT2 do gabarito (C)"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q109380",
+   "codigo": "USCS|2025|R1|012",
+   "instituicao": "USCS",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 12,
+   "origem": "MedCof",
+   "enunciado": "Um homem de 58 anos, com histórico de diabetes mellitus tipo 2 há 8 anos, vem ao consultório para acompanhamento. Relata que tem seguido sua dieta de forma irregular e não pratica atividade física regularmente. Faz uso de metformina 850 mg, 3 vezes ao dia, mas há meses não monitora sua glicemia em casa. Refere poliúria e polidipsia nos últimos meses, além de ter perdido 4 kg de peso sem motivo aparente. No exame físico, apresenta IMC 29 kg/m2 e pressão arterial de 140/85 mmHg. Os exames laboratoriais mostram hemoglobina glicada (HbA1c) de 9,2%'(valor de referência: < 5,7%), glicemia de jejum de 185 mg/dL (valor de referência: 70-99 mg/dL), colesterol LDL de 140 mg/dL (valor de referência: < 100 mg/dL) e creatinina sérica de 1,1 mg/dL (valor de referência: 0,6-1,2 mg/dL). Com base no quadro clínico e laboratorial, assinale a alternativa que indica qual seria a conduta terapêutica mais adequada para este paciente:",
+   "alternativas": [
+    "Aumentar a dose de metformina e orientar aumento da ingestão de carboidratos para evitar hipoglicemia.",
+    "Iniciar insulina basal, manter a metformina e reforçar medidas de controle alimentar e exercício físico.",
+    "Associar um inibidor de SGLT2 à metformina e recomendar ajustes no estilo de vida. 5/31",
+    "Substituir a metformina por uma sulfonilureia e recomendar o uso de estatina para controle lipídico."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "dm2",
+   "tema": "Diabetes Mellitus Tipo 2 (DM2)",
+   "subtema": null,
+   "palavrasChave": [
+    "metformina",
+    "referência",
+    "valor",
+    "recomendar",
+    "físico associar"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USCS 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito contraria diretrizes: hipertensão pulmonar do grupo 3 (DPOC) não tem indicação de vasodilatador pulmonar específico (ESC/ERS 2022); tratamento é diurético, oxigênio e tratar a DPOC"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q109382",
+   "codigo": "USCS|2025|R1|015",
+   "instituicao": "USCS",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 15,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 68 anos, sexo masculino, com história de hipertensão arterial pulmonar secundária à doença pulmonar obstrutiva crônica (DPOC), comparece ao ambulatório com queixa de dispneia aos mínimos esforços, ortopneia e edema progressivo em membros inferiores há 4 meses. Relata também desconforto abdominal e distensão progressiva. Ao exame físico, apresenta turgência jugular a 45°, refluxo hepatojugular positivo, hepatomegalia dolorosa e edema 3+ em membros inferiores. Exames laboratoriais revelam: Hemoglobina: 14,0 g/dL (valores de referência: 13,5-17,5 g/dL), Creatinina: 1,0 mg/dL (valores de referência: 0,6-1,2 mg/dL), Sódio: 135 mEq/L (valores de referência: 135-145 mEg/L), Potássio: 4,2 mEq/L (valores de referência: 3,5-5,0 mEq/L), Peptídeo natriurético tipo B (BNP): 400 pg/mL (valores de referência: < 100 pg/mL), Ecocardiograma: dilatação ventricular direita, pressão sistólica de artéria pulmonar aumentada, função ventricular esquerda preservada com fração de ejeção (FEVE) de 60%. Com base no quadro clinico e nos exames, assinale a alterntiva que indica o diagnóstico mais provável e a inicial mais adequada:",
+   "alternativas": [
+    "Iniciar diurético de alça e digital.",
+    "Iniciar diurético de alça, betabloqueador e espironolactona.",
+    "Iniciar diurético de alça e vasodilatador pulmonar específico.",
+    "Encaminhamento para transplante cardíaco."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "ic",
+   "tema": "Insuficiência Cardíaca (IC)",
+   "subtema": null,
+   "palavrasChave": [
+    "iniciar diurético",
+    "valores",
+    "referência",
+    "direita pressão",
+    "positivo hepatomegalia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USCS 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
