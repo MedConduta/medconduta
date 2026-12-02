@@ -37274,5 +37274,137 @@
    "fonte": "Prova de Residência Médica SCM-ARACATUBA 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Alternativas D e E corrompidas/fundidas no enunciado"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q108522",
+   "codigo": "SMS-MACAE|2025|R1|005",
+   "instituicao": "SMS-MACAE",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 5,
+   "origem": "MedCof",
+   "enunciado": "Em relação ao trauma abdominal, Cerca de 25% das vítimas politraumatizadas irão necessitar de exploração cirúrgica abdominal. O trauma fechado é o mecanismo mais frequente de lesão abdominal, sendo algumas áreas de difícil avaliação ao exame clinico do abdome, como a retroperitônio. Relacionados aos exames complementares do abdome podemos afirmar que:",
+   "alternativas": [
+    "Pacientes vítimas de ferimentos perfurantes no abdome que se encontram instáveis hemodinamicamente, chocados ou com sinais de peritonite difusa deverão inicialmente ser submetidos a uma Tomografia de abdome total para avaliar a indicação de uma laparotomia exploradora.",
+    "O exame de lavado peritoneal diagnóstico tem uma especificidade e sensibilidade alta em lesões de órgãos como: bexiga, diafragma, duodeno, pâncreas e rins.",
+    "Em relação a tomografia de abdome total podemos afirmar que é o exame atualmente mais utilizado para pacientes estáveis com trauma abdominal fechado, onde podemos avaliar melhor o retroperitônio, lesões de órgãos sólidos e tem pouca acurácia em lesões de vísceras ocas.",
+    "O",
+    "Fast (Extended Focused Assessment with Sonography for Trauma) é um exame diagnóstico que tem como vantagem ter custo baixo, ser um exame não invasivo e tem maior sensibilidade em lesões no retroperitônio e lesões de viscera oca. E) O lavado peritoneal no trauma abdominal fechado tem sensibilidade e especificidade superior ao E- Fast."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-abdominal",
+   "tema": "Trauma Abdominal: Avaliação e Conduta",
+   "subtema": null,
+   "palavrasChave": [
+    "retroperitônio",
+    "trauma abdominal",
+    "abdominal fechado",
+    "lavado peritoneal",
+    "abdome total"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SMS-MACAE 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito C errado: eritropoietina aumenta risco em tumores sólidos/mieloma; nenhuma alternativa correta"
+  ],
+  "arquivo": "nefrologia.json",
+  "questao": {
+   "id": "q108533",
+   "codigo": "SMS-MACAE|2025|R1|021",
+   "instituicao": "SMS-MACAE",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 21,
+   "origem": "MedCof",
+   "enunciado": "Qual das alternativas está correta em relação ao tratamento da anemia em pacientes portadores de doença renal crônica em estágio avançado?",
+   "alternativas": [
+    "A meta de valor de hemoglobina no tratamento com eritropoietina é de 12g/dL.",
+    "A eritropoietina está indicada apenas nos pacientes em hemodiálise e deve ser aplicada nas sessões de hemodiálise.",
+    "O tratamento com eritropoietina é seguro em pacientes com tumores sólidos e mieloma múltiplo.",
+    "O uso de ferro parenteral está contraindicado em pacientes com ferritina acima de 300 ng/ml.",
+    "O uso empírico de vitamina B12 e ácido fólico é sugerido."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Nefrologia",
+   "temaId": "drc",
+   "tema": "Doença Renal Crônica (DRC)",
+   "subtema": null,
+   "palavrasChave": [
+    "eritropoietina",
+    "hemodiálise",
+    "ferro parenteral",
+    "tumores sólidos",
+    "estágio avançado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SMS-MACAE 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Alternativa E contém texto de outra questão (Whipple); também 'não está presente' no qSOFA"
+  ],
+  "arquivo": "medicina-intensiva.json",
+  "questao": {
+   "id": "q108548",
+   "codigo": "SMS-MACAE|2025|R1|036",
+   "instituicao": "SMS-MACAE",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 36,
+   "origem": "MedCof",
+   "enunciado": "A SEPSE é uma causa importante de gravidade e de morte de pacientes internados em ambiente hospitalar. O QUICK-SOFA é um alerta a beira do leito que pode identificar o paciente com infecção e deterioração clínica. Assinale a alternativa que não está presente na identificação de SEPSE de acordo com o QUICK-SOFA.",
+   "alternativas": [
+    "Presença de. taquipnela ou frequência respiratória de acima de 22 irpm.",
+    "Exame demonstrando leucocitose acima de 10.000/mm3.",
+    "Alteração do nivel de consciência, Glasgow abaixo de 15.",
+    "Hipotensão com pressão arterial sistólica abaixo de 100 mmHg.",
+    "A atividade reduzida das enzimas pancreáticas na doença e whipple justifica a síndrome de má absorção intestinal."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Medicina Intensiva",
+   "temaId": "sepse",
+   "tema": "Sepse e Choque Séptico",
+   "subtema": null,
+   "palavrasChave": [
+    "quick",
+    "leucocitose acima",
+    "consciência glasgow",
+    "sepse",
+    "enzimas pancreáticas"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SMS-MACAE 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
