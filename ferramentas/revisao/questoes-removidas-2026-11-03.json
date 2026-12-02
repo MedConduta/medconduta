@@ -38539,5 +38539,220 @@
    "fonte": "Prova de Residência Médica UNICESUMAR 2025 — R+ — Clínica Médica",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Gabarito errado: idosa dependente com demência grave = paciente muito complexo (ADA/SBD), meta é evitar hipo/hiper com jejum 100-180 (D), não HbA1c <8%"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q108098",
+   "codigo": "UERN|2025|R1|002",
+   "instituicao": "UERN",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 2,
+   "origem": "MedCof",
+   "enunciado": "Uma idosa com comprometimento cognitivo importante, totalmente dependente de um cuidador, deve manter suas metas de controle do diabetes em:",
+   "alternativas": [
+    "HbAlc menor que 7,0%; Glicemia de jejum entre 70 e 130mg/dl.",
+    "HbAlc menor que 8,0%; Glicemia de jejum entre 90 e 150mg/dl.",
+    "HbAlc menor que 7,5%; Glicemia de jejum entre 80 e 130mg/dl.",
+    "Evitar hiper ou hipoglicemia; Glicemia de jejum entre 100 e 180mg/dl."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "dm2",
+   "tema": "Diabetes Mellitus Tipo 2 (DM2)",
+   "subtema": null,
+   "palavrasChave": [
+    "jejum",
+    "glicemia",
+    "totalmente dependente",
+    "comprometimento cognitivo",
+    "cuidador"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UERN 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Alternativas fundidas/truncadas (A e B misturadas), gabarito 'todas corretas' inaferível"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q108124",
+   "codigo": "UERN|2025|R1|034",
+   "instituicao": "UERN",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 34,
+   "origem": "MedCof",
+   "enunciado": "Francisca, 33 anos, está grávida há dois meses. Muito preocupada, durante a consulta com o médico de família e comunidade, em sua UBS, questionou sobre os exames de hepatite. Sua preocupação era porque no ano passado tinha apresentado um quadro de icterícia com diarréia, embora não tenha relatado contato com sangue e tenha tido contato sexual apenas com seu parceiro. Sabendo da preocupação em relação à hepatite B, assinale abaixo a questão mais CORRETA:",
+   "alternativas": [
+    "O anti-HBs (anticorpo superficial do vírus da hepatite.",
+    "em altos níveis identifica imunidade. É um marcador que serve como resposta vacinal. B) O HBsAg (antígeno de superfície do vírus da hepatite. B) é o primeiro marcador a aparecer, muitas vezes antes da sintomatologia de hepatite, estando presente no portador crônico.",
+    "O HBsAg presente em mulheres grávidas representa um risco de transmissão vertical.",
+    "Todas as respostas estão corretas."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "hepatites-virais",
+   "tema": "Hepatites Virais (A, B e C)",
+   "subtema": null,
+   "palavrasChave": [
+    "hepatite",
+    "hbsag",
+    "preocupação",
+    "tenha",
+    "marcador"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UERN 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "FAB anterior estável: TC e laparoscopia diagnóstica igualmente defensáveis (ATLS)"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q108130",
+   "codigo": "UERN|2025|R1|045",
+   "instituicao": "UERN",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 45,
+   "origem": "MedCof",
+   "enunciado": "Homem, 37 anos de idade, foi vítima de ferimento por arma branca na região periumbilical há 1 hora admitido no serviço: falando (hálito etílico), normotenso, saturação 96% em ar ambiente, glasgow 15, obeso com ferimento na parede anterior do abdome, de 2 cm, próximo à cicatriz umbilical, sem sangramento ativo, com dor apenas no local. Qual a melhor conduta?",
+   "alternativas": [
+    "TC de abdome.",
+    "Laparoscopia diagnostica.",
+    "Repetir FAST em 6h.",
+    "Rx de abdome em 3 posições."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-abdominal",
+   "tema": "Trauma Abdominal: Avaliação e Conduta",
+   "subtema": null,
+   "palavrasChave": [
+    "ferimento",
+    "hálito etílico",
+    "região periumbilical",
+    "posições",
+    "abdome"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UERN 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "B também correta: fraturas posteriores da pelve sangram sobretudo de plexo venoso, pouco responsivo à embolização"
+  ],
+  "arquivo": "ortopedia-e-traumatologia.json",
+  "questao": {
+   "id": "q108134",
+   "codigo": "UERN|2025|R1|049",
+   "instituicao": "UERN",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 49,
+   "origem": "MedCof",
+   "enunciado": "Homem, 55 anos, vítima de queda de moto, dá entrada no Hospital de Trauma, com vias aéreas pérvias, ventilando bem, FC 110 bpm e PA 100x 60 mmHg (após 2000 ml de soro ringer lactato) e Glasgow de 14. Refere dor em região hipogástrica. Radiografia do tórax normal e da bacia com fratura dos elementos posteriores da pelve. Sobre este caso, marque a alternativa CORRETA:",
+   "alternativas": [
+    "De imediato, deverá ser passado sonda vesical para avaliação do débito urinário.",
+    "Fratura dos elementos posteriores da pelve estão frequentemente associados aos sangramentos de origem venosos, dificilmente controlados com embolização.",
+    "Devido à alta incidência de lesões intra-abdominais associadas, deve ser realizada uma ultrassonografia FAST ou um LPD infraumbilical.",
+    "Se houver indicação clara para a exploração abdominal, o hematoma pélvico não deve ser explorado."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Ortopedia e Traumatologia",
+   "temaId": "trauma-raquimedular-politrauma-ortopedico",
+   "tema": "Politrauma Ortopédico e Trauma Raquimedular",
+   "subtema": null,
+   "palavrasChave": [
+    "elementos posteriores",
+    "pelve",
+    "houver indicação",
+    "intra abdominais",
+    "indicação clara"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UERN 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Abscesso pós-apendicectomia é polimicrobiano; B. fragilis (D) tão ou mais defensável que E. coli"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q108139",
+   "codigo": "UERN|2025|R1|054",
+   "instituicao": "UERN",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 54,
+   "origem": "MedCof",
+   "enunciado": "É o mais provável responsável por um abscesso intra-peritonial em um paciente submetido a uma apendicectomia devido a uma apendicite supurada:",
+   "alternativas": [
+    "Streptococcus faecalis.",
+    "Serratia marcescens.",
+    "Escherichia coli.",
+    "Bacterioide fragilis."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "abdome-agudo",
+   "tema": "Abdome Agudo Inflamatório — Apendicite Aguda",
+   "subtema": null,
+   "palavrasChave": [
+    "streptococcus faecalis",
+    "abscesso intra",
+    "peritonial",
+    "serratia",
+    "supurada"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UERN 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
