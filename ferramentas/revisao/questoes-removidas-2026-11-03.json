@@ -39934,5 +39934,180 @@
    "fonte": "Prova de Residência Médica SABARA-SP 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "imagem mostra o bregma (deflexão de 1º grau na classificação brasileira, conduta expectante), mas gabarito B diz 2º grau com cesárea"
+  ],
+  "arquivo": "obstetricia.json",
+  "questao": {
+   "id": "q107519",
+   "codigo": "SABARA-SP|2025|R1|032",
+   "instituicao": "SABARA-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 32,
+   "origem": "MedCof",
+   "enunciado": "Mulher de 28 anos de idade, está na sua segunda gestação, com idade gestacional de 39 semanas e 4 dias, procura a unidade de sangramento com contrações rítmicas há 6 horas. Tem história de um parto normal prévio. Ao exame, o toque vaginal apresenta dilatação de 7cm, com colo fino e anteriorizado, bolsa íntegra e dinâmica uterina com 4 contrações moderadas em 10 minutos. A cardiotocografia apresentou resultado categoria 1. Foi internada no centro obstétrico para assistência ao parto. Após 3 horas, a paciente se encontra com dilatação total e a seguinte apresentação ao toque no plano -1 de DeLee: Considerando as informações do caso e a imagem, qual é a variedade de posição e qual é a conduta a ser tomada neste momento?",
+   "alternativas": [
+    "Defletida de 1o grau. Assistência ao trabalho de parto.",
+    "Defletida de 2o grau. Parto cesáreo.",
+    "Defletida de 2o grau. Assistência ao trabalho de parto.",
+    "Defletida de 3o grau. Parto cesáreo.",
+    "Occipito à esquerda posterior. Parto fórcipe."
+   ],
+   "gabarito": "B",
+   "imagens": [
+    "imagens/questoes/sabara-sp/2025/2025-32e3ea9c-q032-1.webp"
+   ],
+   "comentario": "Certa (B): defletida de 2º grau (apresentação de bregma, com o losango do bregma palpável no centro) → cesariana.\nErradas: A e C – na de 1º grau (apresentação de bregma) há quem fale em 'sincipital', e o parto vaginal com feto a termo em bregma persistente é desaconselhado; D – 3º grau é a de face (palpa-se nariz, boca, mento); E – na occipitoposterior palpa-se a lambda, não o bregma.\nDica: grau de deflexão: 1º bregma (ponto de referência bregma), 2º fronte (nariz), 3º face (mento). Nesta classificação da banca, a apresentação de bregma é chamada de 2º grau.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Obstetrícia",
+   "temaId": "assistencia-parto-partograma",
+   "tema": "Assistência ao Parto e Partograma",
+   "subtema": null,
+   "palavrasChave": [
+    "defletida",
+    "parto cesáreo",
+    "assistência",
+    "contrações rítmicas",
+    "anteriorizado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SABARA-SP 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "dengue sem sinal de alarme: hidratação oral; gabarito A (fluidos IV e suporte hemodinâmico) errado e nenhuma alternativa correta"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q108789",
+   "codigo": "HSA-GUARUJA|2025|R1|006",
+   "instituicao": "HSA-GUARUJA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 6,
+   "origem": "MedCof",
+   "enunciado": "Um jovem de 22 anos apresenta-se com febre, cefaleia, exantema maculopapular e artralgia. Relata ter viajado recentemente para uma área endêmica de dengue. Exames laboratoriais mostram trombocitopenia e teste NS1 positivo para dengue. Qual é a abordagem clínica mais adequada?",
+   "alternativas": [
+    "Administração de fluidos IV, monitoramento de sinais de choque e suporte hemodinâmico.",
+    "Prescrição de antibióticos de amplo espectro e isolamento do paciente.",
+    "Administração de corticosteroides para controle da resposta inflamatória.",
+    "Início imediato de antivirais específicos para dengue."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "dengue",
+   "tema": "Dengue e Arboviroses",
+   "subtema": null,
+   "palavrasChave": [
+    "dengue",
+    "antivirais específicos",
+    "abordagem clínica",
+    "administração",
+    "suporte hemodinâmico"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HSA-GUARUJA 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Cushing confirmado: próximo passo é dosar ACTH, não RM de hipófise; nenhuma alternativa correta"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q108791",
+   "codigo": "HSA-GUARUJA|2025|R1|008",
+   "instituicao": "HSA-GUARUJA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 8,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 55 anos, com obesidade e hipertensão, apresenta-se com níveis elevados de cortisol no sangue e na urina, intolerância à glicose e músculos fracos. O teste de supressão com dexametasona falha em suprimir o cortisol. Qual é o próximo passo diagnóstico apropriado?",
+   "alternativas": [
+    "Tomografia computadorizada do abdômen para avaliar as adrenais.",
+    "Pet scan para detecção de carcinoma adrenal.",
+    "Ressonância magnética da hipófise para identificar adenoma.",
+    "Teste de estimulação com ACTH para confirmar doença de Addison."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "disturbios-adrenais",
+   "tema": "Distúrbios da Glândula Adrenal: Insuficiência Adrenal e Síndrome de Cushing",
+   "subtema": null,
+   "palavrasChave": [
+    "cortisol",
+    "diagnóstico apropriado",
+    "carcinoma adrenal",
+    "passo diagnóstico",
+    "suprimir"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HSA-GUARUJA 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "hipogonadismo: antes de repor testosterona é preciso repetir dosagem e dosar LH/FSH/prolactina; nenhuma alternativa correta"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q108793",
+   "codigo": "HSA-GUARUJA|2025|R1|010",
+   "instituicao": "HSA-GUARUJA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 10,
+   "origem": "MedCof",
+   "enunciado": "Um homem de 34 anos é diagnosticado com hipogonadismo masculino com base em sintomas clínicos de fadiga, diminuição da libido e teste de testosterona sérica baixa. Qual é a abordagem recomendada para o tratamento?",
+   "alternativas": [
+    "Iniciar terapia de reposição de testosterona.",
+    "Encaminhar para aconselhamento psicológico e avaliação de estilo de vida.",
+    "Administrar inibidores da aromatase.",
+    "Realizar karyotipagem para excluir alterações cromossômicas."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "hipofise-hiperprolactinemia",
+   "tema": "Hipófise: Hiperprolactinemia e Prolactinoma",
+   "subtema": null,
+   "palavrasChave": [
+    "testosterona",
+    "hipogonadismo masculino",
+    "fadiga diminuição",
+    "alterações cromossômicas",
+    "sérica baixa"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HSA-GUARUJA 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
  }
 ]
