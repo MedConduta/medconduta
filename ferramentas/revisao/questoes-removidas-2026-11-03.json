@@ -31200,5 +31200,94 @@
    "fonte": "Prova de Residência Médica USP-BAURU 2025 — R+ — Cirurgia Crânio Maxilo Facial",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "profilaxia de leptospirose pós-enchente: recomendações divergem (MS x notas estaduais de 2024 com doxiciclina em exposição prolongada); gabarito não é consenso"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q105772",
+   "codigo": "HPEV-SP|2025|R1|022",
+   "instituicao": "HPEV-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 22,
+   "origem": "MedCof",
+   "enunciado": "Mulher, de 32 anos de idade, comparece ao ambulatório, pois está preocupada que talvez precise fazer profilaxia para leptospirose. Ela relata que a sua casa foi inundada por enchentes há três dias, sendo que ela ficou em contato com a água até metade da coxa por cerca de duas horas. Não ingeriu água da enchente. Negou ter ferimentos ou lesões de pele em membros inferiores no momento do contato. Qual é a orientação que deve ser dada à paciente quanto à antibioticoterapia profilática neste caso?",
+   "alternativas": [
+    "Só haverá indicação caso tenha novo contato com águas da enchente.",
+    "A profilaxia deve ser indicada, com prescrição de dose única de azitromicina.",
+    "A profilaxia deve ser indicada, com prescrição de dose única de doxiciclina.",
+    "A paciente não tem indicação de realização de profilaxia."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "leptospirose",
+   "tema": "Leptospirose",
+   "subtema": null,
+   "palavrasChave": [
+    "enchente",
+    "profilaxia",
+    "contato",
+    "quanto antibioticoterapia",
+    "precise"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HPEV-SP 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "CCN 5s6d x DUM 6s4d diferem 5 dias (<9 sem mantém DUM); gabarito 'não determinável' conflita com ACOG/FEBRASGO"
+  ],
+  "arquivo": "obstetricia.json",
+  "questao": {
+   "id": "q105801",
+   "codigo": "HPEV-SP|2025|R1|052",
+   "instituicao": "HPEV-SP",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 52,
+   "origem": "MedCof",
+   "enunciado": "Mulher primigesta, com idade gestacional 6 semanas e 4 dias pela data da última menstruação, comparece à unidade de emergência com queixa de sangramento vaginal avermelhado, em pequena quantidade, que se iniciou hoje. Nega comorbidades ou uso de medicações. Refere já ter passado na primeira consulta do pré-natal, mas ainda não havia retornado para entregar o resultado dos exames. Realizou hoje a primeira ultrassonografia obstétrica, já previamente agendada, cujas imagens e alterações podem ser vistas a seguir: Saco gestacional de diâmetro interno médio 10 mm, compatível com 6 semanas e 0 dia. Comprimento cabeça-nádega 3 mm, compatível com 5 semanas e 6 dias. Batimento cardíaco fetal ausente. O que podemos afirmar sobre a idade gestacional neste momento?",
+   "alternativas": [
+    "A idade gestacional é de 5 semanas e 6 dias. Trata-se de um erro de data, devendo ser considerada a datação da ultrassonografia.",
+    "A idade gestacional ainda não pode ser determinada, recomendando-se repetir a ultrassonografia em 14 dias.",
+    "A idade gestacional é de 6 semanas e 4 dias. A data da última menstruação é compatível com a ultrassonografia, devendo ser considerada.",
+    "A idade gestacional é de 6 semanas. Trata-se de um erro de data, devendo ser considerada a datação da ultrassonografia."
+   ],
+   "gabarito": "B",
+   "imagens": [
+    "imagens/questoes/hpev-sp/2025/2025-6d08f511-q052-1.webp",
+    "imagens/questoes/hpev-sp/2025/2025-6d08f511-q052-2.webp"
+   ],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Obstetrícia",
+   "temaId": "pre-natal-baixo-alto-risco",
+   "tema": "Pré-Natal de Baixo e Alto Risco",
+   "subtema": null,
+   "palavrasChave": [
+    "datação",
+    "gestacional",
+    "devendo",
+    "compatível",
+    "última menstruação"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HPEV-SP 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
