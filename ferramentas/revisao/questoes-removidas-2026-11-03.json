@@ -29932,5 +29932,93 @@
    "fonte": "Prova de Residência Médica UNESC-ES 2025 — R+ — Cirurgia",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "duas alternativas corretas (B e E: TLR4/LPS e neutrófilos/macrófagos na resposta inata)"
+  ],
+  "arquivo": "medicina-intensiva.json",
+  "questao": {
+   "id": "q106188",
+   "codigo": "UNESC-ES|2025|R1|041",
+   "instituicao": "UNESC-ES",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 41,
+   "origem": "MedCof",
+   "enunciado": "Um paciente, de 45 anos, previamente saudável, é internado após sofrer um acidente de trânsito com múltiplas fraturas e lesões teciduais significativas. Três dias após a admissão, ele desenvolve febre, hipotensão e elevação de marcadores inflamatórios. A investigação revela a presença de bactérias Gram-negativas na hemocultura, e o paciente é diagnosticado com choque séptico. Qual das seguintes afirmações descreve corretamente a resposta imune inata e adaptativa, no contexto do trauma e infecção bacteriana?",
+   "alternativas": [
+    "As células T reguladoras são as primeiras a serem ativadas em uma resposta inflamatória inata, promovendo a eliminação dos patógenos intracelulares.",
+    "A ativação do receptor Toll-like 4 por lipopolissacarídeos de bactérias Gram-negativas desempenha um papel crucial na ativação da resposta inflamatória inicial.",
+    "A produção de IL-4 e IL-10 pelas células Th1 aumenta a resposta pró-inflamatória no choque séptico.",
+    "As células NK são fundamentais na resposta imune adaptativa, promovendo a produção de anticorpos pelas células B.",
+    "A resposta inata inicial depende da ativação dos neutrófilos e macrófagos para a eliminação dos patógenos extracelulares."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Medicina Intensiva",
+   "temaId": "sepse",
+   "tema": "Sepse e Choque Séptico",
+   "subtema": null,
+   "palavrasChave": [
+    "adaptativa",
+    "pelas células",
+    "ativação",
+    "promovendo",
+    "patógenos"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNESC-ES 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duas alternativas defensáveis (C e D sobre o papel dos macrófagos)"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q106189",
+   "codigo": "UNESC-ES|2025|R1|042",
+   "instituicao": "UNESC-ES",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 42,
+   "origem": "MedCof",
+   "enunciado": "A respeito dos eventos celulares e moleculares envolvidos na fase inflamatória da cicatrização de feridas, assinale a alternativa que melhor descreve o papel dos macrófagos no controle da resposta inflamatória e nos processos subsequentes de reparo tecidual:",
+   "alternativas": [
+    "Os macrófagos são recrutados precocemente na fase inflamatória e, ao lado dos neutrófilos, têm a função principal de fagocitar agentes infecciosos, com baixa influência sobre os fibroblastos e a angiogênese.",
+    "A principal função dos macrófagos durante a fase inflamatória é liberar mediadores inflamatórios, como a prostaglandina F2α, que promovem a vasoconstrição e aumentam a deposição de colágeno no local da ferida.",
+    "Após a apoptose dos neutrófilos, os macrófagos migram para o local da ferida, onde desempenham papel central na fagocitose de células mortas e resíduos celulares, além de estimular fibroblastos e promover angiogênese, por meio da liberação de citocinas como TGF-ß e PDGF-BB.",
+    "A ação dos macrófagos é mais intensa durante a fase inflamatória, mas eles também continuam atuando na fase proliferativa, auxiliando na regeneração tecidual e na remoção de agentes infecciosos.",
+    "Os macrófagos são responsáveis pela indução da apoptose dos fibroblastos após a formação do tecido de granulação, limitando o processo cicatricial e impedindo a progressão para a remodelação do tecido."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "cicatrizacao-feridas",
+   "tema": "Cicatrização de Feridas",
+   "subtema": null,
+   "palavrasChave": [
+    "macrófagos",
+    "fibroblastos",
+    "apoptose",
+    "angiogênese",
+    "agentes infecciosos"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNESC-ES 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
