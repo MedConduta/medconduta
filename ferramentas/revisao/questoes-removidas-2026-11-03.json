@@ -29715,5 +29715,134 @@
    "fonte": "Prova de Residência Médica HUJBB-PA 2025 — R1 — Acesso Direto",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "Edema agudo de pulmão por estenose mitral na gestação: betabloqueador + diurético (A) é a conduta de diretriz (controle da FC); gabarito C (nitroglicerina) é discutível; mais de uma alternativa defensável."
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q102736",
+   "codigo": "HEVV-ES|2025|R+CM|012",
+   "instituicao": "HEVV-ES",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 12,
+   "origem": "MedCof",
+   "enunciado": "Uma paciente de 25 anos de idade, na 32a semana de gestação, procurou atendimento de emergência com queixa de dispneia progressiva no último mês, mais intensa no último dia. Não apresenta febre, calafrios ou astenia. Ela desconhece doenças crônicas e tem realizado pré-natal. O exame físico apresentou frequência respiratória de 28 rpm, SpO2 de 94% em ar ambiente, PA de 142 × 80 mmHg, FC de 115 bpm, estertoração pulmonar até terço médio bilateralmente, sopro mitral em ruflar 2+/6+ e segunda bulha hiperfonética. Nesse caso, qual é o tratamento ideal que deve ser realizado imediatamente?",
+   "alternativas": [
+    "Administração de metoprolol venoso e furosemida venosa, deixar pernas pendentes e iniciar suporte ventilatório com CPAP.",
+    "Administração de nitroprussiato venoso e furosemida venosa, deixar pernas pendentes e iniciar suporte ventilatório com CPAP.",
+    "Administração de nitroglicerina venosa e furosemida venosa, deixar pernas pendentes e iniciar suporte ventilatório com CPAP.",
+    "Administração de nitroglicerina venosa e realização de valvoplastia mitral percutânea por cateter-balão."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "emergencia-hipertensiva",
+   "tema": "Crise Hipertensiva: Emergência x Urgência Hipertensiva",
+   "subtema": null,
+   "palavrasChave": [
+    "iniciar suporte",
+    "pendentes",
+    "suporte ventilatório",
+    "deixar",
+    "venosa"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HEVV-ES 2025 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito C afirma que a dor não eleva a PA a esses níveis, o que é falso (dor causa pseudocrise hipertensiva); nenhuma alternativa correta."
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q102658",
+   "codigo": "HEVV-ES|2025|R1|005",
+   "instituicao": "HEVV-ES",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 5,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 31 anos de idade chegou ao pronto-socorro com muita dor em fossa ilíaca direita. No exame físico, foi notada pressão arterial (PA) de 190 × 130 mmHg e Blumberg positivo. Na tomografia computadorizada sem contraste, foi constatado apêndice inflamado. Sobre a PA desse paciente, assinale a alternativa correta:",
+   "alternativas": [
+    "Trata-se de um provável caso de pseudo-hipertensão.",
+    "Quando a PA > 180 x 120 mmHg, existe uma emergência hipertensiva, necessitando de redução de 25% da PA em uma hora.",
+    "A dor não é capaz de aumentar a PA a níveis tão altos, sendo o diagnóstico mais provável de urgência hipertensiva e apendicite.",
+    "Independentemente do diagnóstico, a PA deve ser abaixada com medicamento intravenoso."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "emergencia-hipertensiva",
+   "tema": "Crise Hipertensiva: Emergência x Urgência Hipertensiva",
+   "subtema": null,
+   "palavrasChave": [
+    "hipertensiva",
+    "pseudo hipertensão",
+    "blumberg positivo",
+    "inflamado",
+    "notada"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HEVV-ES 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Aneurisma torácico de 5,5 cm: dor torácica (aneurisma sintomático, B) também é indicação cirúrgica clássica, e o limiar de A (> 5 cm) não é o padrão (≥ 5,5 cm); mais de uma alternativa defensável."
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q102667",
+   "codigo": "HEVV-ES|2025|R1|014",
+   "instituicao": "HEVV-ES",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 14,
+   "origem": "MedCof",
+   "enunciado": "Um homem de 61 anos de idade é diagnosticado com um aneurisma de aorta torácica de 5,5 cm. Nesse caso, a indicação para cirurgia é quando:",
+   "alternativas": [
+    "O diâmetro do aneurisma for maior que 5 cm.",
+    "Houver dor torácica irradiada para as costas.",
+    "Houver diagnóstico de hipertensão.",
+    "Existir a presença de coarctação da aorta."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "disseccao-aorta",
+   "tema": "Dissecção Aguda de Aorta",
+   "subtema": null,
+   "palavrasChave": [
+    "aneurisma",
+    "houver diagnóstico",
+    "aorta",
+    "torácica irradiada",
+    "cirurgia quando"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HEVV-ES 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
