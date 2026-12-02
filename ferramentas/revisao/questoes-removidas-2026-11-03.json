@@ -34250,5 +34250,91 @@
    "fonte": "Prova de Residência Médica FMJ 2025 — R+ — Cirurgia",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "IC descompensada com congestão pulmonar e Na 125: internação (D) e restrição hídrica (C) são tão defensáveis quanto o gabarito (B)"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q106551",
+   "codigo": "SMS-CURITIBA|2025|R1|012",
+   "instituicao": "SMS-CURITIBA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 12,
+   "origem": "MedCof",
+   "enunciado": "Paciente feminina, 68 anos, portadora de insuficiência cardíaca (IC), procura atendimento com quadro de ortopneia e edema de membros inferiores (MMII). Faz uso regular de enalapril 20 mg ao dia, carvedilol 25 mg 2 vezes ao dia e furosemida 40 mg, esporadicamente. Encontra-se lúcida, orientada, dispneica, acianótica, pressão arterial 110/90 mmHg, frequência cardíaca 65 bpm, frequência respiratória 22 rpm, estertores pulmonares difusos, edema de MMII +++/4. Os exames laboratoriais mostraram Hemoglobina: 12,0 g/dL (VR: 13 a 17 g/dL), Hematócrito: 40,0% (VR: 38 a 50%), Leucócitos: 7.500/ mm3 (VR: 4.500 a 11.000/mm3), Bastões: 0% (VR: 0 a 4%), Plaquetas: 260 mil/mm3 (VR:150.000 a 400.000/ mm3), Glicose em jejum: 100 mg/dL (VR: 70 a 99 mg/dl), Ureia: 20 mg/dL (VR: 15 a 38 mg/dL), Creatinina: 0,9 mg/dL (VR: 0,5 a 1,2 mg/dL), Sódio: 125 mEq/L (VR: 135 a 145mEq/L), Potássio: 3,8 mEq/L (VR: 3,5 a 45 mEq/L). De acordo com o quadro clínico descrito, qual o manejo adequado para essa paciente?",
+   "alternativas": [
+    "Aumentar a dose de furosemida para controle do edema e da congestão pulmonar, com monitorização rigorosa da função renal e dos eletrólitos.",
+    "Iniciar espironolactona, otimizar a dose de furosemida, para o controle da hiponatremia e do edema, com monitorização cuidadosa do potássio sérico.",
+    "Restringir a ingesta hídrica a 1 litro por dia e otimizar a dose de furosemida, com monitorização diária do peso e dos eletrólitos.",
+    "Hospitalizar a paciente para administração endovenosa de diuréticos de alça em altas doses e monitorização intensiva da função cardíaca, renal e dos eletrólitos."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "ic",
+   "tema": "Insuficiência Cardíaca (IC)",
+   "subtema": null,
+   "palavrasChave": [
+    "eletrólitos",
+    "furosemida",
+    "monitorização",
+    "otimizar",
+    "difusos edema"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SMS-CURITIBA 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Nenhuma alternativa confirma AHAI quente: o gabarito (hemoglobinúria + haptoglobina baixa) só indica hemólise intravascular; a confirmação seria Coombs direto IgG"
+  ],
+  "arquivo": "hematologia.json",
+  "questao": {
+   "id": "q106622",
+   "codigo": "SMS-CURITIBA|2025|R+CM|033",
+   "instituicao": "SMS-CURITIBA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 33,
+   "origem": "MedCof",
+   "enunciado": "As anemias hemolíticas autoimunes são condições complexas, frequentemente associadas a doenças autoimunes, neoplasias e infecções. O diagnóstico envolve a identificação de marcadores específicos que indicam hemólise imunomediada. Em um paciente com suspeita de anemia hemolítica autoimune (AHAI) por anticorpos quentes, qual dos achados laboratoriais abaixo é mais característico e confirma o diagnóstico?",
+   "alternativas": [
+    "Esplenomegalia e aumento do volume corpuscular médio (VCM).",
+    "Presença de hemoglobina livre na urina e diminuição do haptoglobina.",
+    "Teste de Coombs direto positivo para IgM.",
+    "Esquizócitos no sangue periférico e elevação da bilirrubina indireta."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Hematologia",
+   "temaId": "anemias-hemoliticas",
+   "tema": "Anemias Hemolíticas",
+   "subtema": null,
+   "palavrasChave": [
+    "autoimunes",
+    "hemólise imunomediada",
+    "associadas doenças",
+    "hemoglobina livre",
+    "anemias hemolíticas"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SMS-CURITIBA 2025 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
