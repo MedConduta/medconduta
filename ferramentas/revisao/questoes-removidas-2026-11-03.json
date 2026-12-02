@@ -27976,5 +27976,136 @@
    "fonte": "Prova de Residência Médica FELUMA 2025 — R+ — Cirurgia",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "depende de imagem não liberada pela instituição"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q106377",
+   "codigo": "FELUMA|2025|R+CIR|029",
+   "instituicao": "FELUMA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 29,
+   "origem": "MedCof",
+   "enunciado": "A cirurgia de hérnia inguinal por videolaparoscopia está sendo cada vez mais feita devido ao uso de novas tecnologias. É importante conhecer a anatomia para realizar uma cirurgia com segurança e evitar complicações graves. Observe a imagem a seguir de um paciente do sexo masculino, portador de hérnia inguinal. Com relação ao quadro clínico descrito acima, o triângulo invertido observado na imagem é constituído por quais estruturas?",
+   "alternativas": [
+    "Ligamento inguinal, vasos femorais e ducto deferente.",
+    "Vasos femorais, ducto deferente e vasos espermáticos.",
+    "Vasos epigástricos inferiores, ducto deferente e vasos femorais.",
+    "Vasos epigástricos inferiores, ducto deferente e vasos espermáticos."
+   ],
+   "gabarito": "D",
+   "imagens": [
+    "imagens/questoes/feluma/2025/2025-19047953-q029-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "hernias-parede-abdominal",
+   "tema": "Hérnias de Parede Abdominal",
+   "subtema": null,
+   "palavrasChave": [
+    "vasos",
+    "femorais",
+    "epigástricos inferiores",
+    "ducto",
+    "inguinal"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FELUMA 2025 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "mais de uma alternativa defensável: B (hemograma de rotina não indicado em ASA I), C (gabarito) e D (IVAS leve afebril não exige adiar)"
+  ],
+  "arquivo": "anestesiologia.json",
+  "questao": {
+   "id": "q106375",
+   "codigo": "FELUMA|2025|R+CIR|027",
+   "instituicao": "FELUMA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 27,
+   "origem": "MedCof",
+   "enunciado": "Paciente com 4 anos de idade, otite média de repetição, indicado pela otorrinolaringologista adenoidectomia e timpanotomia. Solicitado pela médica assistente hemograma com contagem de plaquetas e avaliação pré-anestésica. No retorno para agendamento da cirurgia, exames laboratoriais mostram Hb: 12,0 g/dl e plaquetas: 100.000/mm3 Classificação ASA I. Agendada a cirurgia com as recomendações pré-operatórias habituais. Com relação ao pré-operatório na cirurgia da criança, assinale a alternativa CORRETA.",
+   "alternativas": [
+    "Para procedimentos eletivos e de maior porte, é mandatório que a contagem de plaquetas esteja acima de 150.000/mm3.",
+    "A detecção de anemia laboratorial, não diagnosticada clinicamente, é extremamente baixa, não se justificando a realização de hemograma de rotina.",
+    "Deve-se evitar longo tempo de jejum, de modo que o leite materno pode ser administrado até duas a três horas antes do início do procedimento cirúrgico.",
+    "Criança com quadro de coriza serosa, afebril e sem manifestações sistêmicas pode ser anestesiada com segurança, não sendo necessário adiar o ato operatório."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Anestesiologia",
+   "temaId": "avaliacao-pre-anestesica-asa",
+   "tema": "Avaliação Pré-Anestésica e Classificação ASA",
+   "subtema": null,
+   "palavrasChave": [
+    "plaquetas",
+    "eletivos",
+    "esteja acima",
+    "contagem",
+    "longo tempo"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FELUMA 2025 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito A errado como redigido: o dado da literatura é que >95% dos pacientes com CA 19-9 >1.000 têm doença irressecável, não o inverso"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q106381",
+   "codigo": "FELUMA|2025|R+CIR|034",
+   "instituicao": "FELUMA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 34,
+   "origem": "MedCof",
+   "enunciado": "Paciente com 65 anos de idade, etilista, tabagista, iniciou com icterícia, acolia fecal e colúria. Negava dor abdominal. Relatava emagrecimento de 8 kg nos últimos 2 meses. Procurou seu médico de referência que solicitou ultrassonografia abdominal sem evidência de colelitíase. Colangiorressonância mostrou nódulo em cabeça de pâncreas com dilatação da via biliar principal e intra-hepática. Dessa forma, foi encaminhado para o cirurgião geral que solicitou risco cirúrgico com dosagem de CA 19-9. Com relação à importância da solicitação do nível sérico de CA 19-9, assinale a alternativa CORRETA.",
+   "alternativas": [
+    "Mais de 95% dos pacientes com doença irressecável têm níveis acima de 1.000 U/mL.",
+    "Níveis de CA19-9 entre 500 e 1000 U/mL podem significar possibilidade de sobrevida muito reduzida além de um ano.",
+    "Em pacientes com câncer pancreático com CA19-9 detectável no soro, o seu nível não tem se relacionado com a carga tumoral.",
+    "Os níveis séricos de CA19-9 estão elevados nos pacientes com câncer pancreático com lesões ressecáveis, sendo importante ferramenta de triagem."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "anatomia-fisiologia-pancreas-neoplasias",
+   "tema": "Anatomia e Fisiologia do Pâncreas e Neoplasias Pancreáticas",
+   "subtema": null,
+   "palavrasChave": [
+    "pancreático",
+    "solicitou",
+    "fecal colúria",
+    "cirurgião geral",
+    "ressecáveis"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FELUMA 2025 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
  }
 ]
