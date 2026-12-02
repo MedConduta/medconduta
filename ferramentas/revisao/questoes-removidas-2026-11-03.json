@@ -40718,5 +40718,93 @@
    "fonte": "Prova de Residência Médica SES-PE 2024 — R+ — Cirurgia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Duas alternativas corretas: B (DM1 e potássio 5,6) e E (DM1) – a finerenona só é indicada no diabetes tipo 2 (KDIGO), então ambas são cenários para evitar."
+  ],
+  "arquivo": "nefrologia.json",
+  "questao": {
+   "id": "q79047",
+   "codigo": "SES-PE|2024|R+CM|039",
+   "instituicao": "SES-PE",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 39,
+   "origem": "MedCof",
+   "enunciado": "No dia 16 de janeiro de 2023, tivemos a aprovação do registro da finerenona pela Agência Nacional de Vigilância Sanitária (ANVISA), com o nome comercial de Firialta, já disponível no mercado brasileiro. Qual dos seguintes cenários é uma indicação para evitar o uso de finerenona, de acordo com as diretrizes do Kidney Disease: Improving Global Outcomes (KDIGO) 2023?",
+   "alternativas": [
+    "Um paciente com diabetes tipo 2, TFGe de 50 mL/min por 1,73 m2 e concentração sérica de 4,0 mmol/L.",
+    "Um paciente com diabetes tipo 1, TFGe de 30 mL/min por 1,73 m2 e Albuminuria severa (RAC 300 mg/g) e potássio de 5,6 mmol/L.",
+    "Um paciente com diabetes tipo 2, TFGe de 70 mL/min por 1,73 m2 e insuficiência cardíaca.",
+    "Um paciente com diabetes tipo 2, TFGe de 35 mL/min por 1,73 m2 e concentração sérica de potássio de 4,5 mmol/L.",
+    "Um paciente com diabetes tipo 1, TFGe de 55 mL/min por 1,73 m2 e Albuminuria moderada (RAC: 150 mg/g) e potássio de 4,5 mmol/L."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Nefrologia",
+   "temaId": "drc",
+   "tema": "Doença Renal Crônica (DRC)",
+   "subtema": null,
+   "palavrasChave": [
+    "finerenona",
+    "concentração sérica",
+    "albuminuria",
+    "diabetes",
+    "potássio"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-PE 2024 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito incorreto: ácido metilmalônico elevado é específico da deficiência (funcional) de vitamina B12 – na deficiência de folato o AMM é normal e só a homocisteína sobe."
+  ],
+  "arquivo": "hematologia.json",
+  "questao": {
+   "id": "q79048",
+   "codigo": "SES-PE|2024|R+CM|040",
+   "instituicao": "SES-PE",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 40,
+   "origem": "MedCof",
+   "enunciado": "Uma paciente do sexo feminino, 40 anos, é encaminhada com fraqueza progressiva, fadiga constante e dificuldade de concentração. Ela relata uma história de dieta restritiva nas últimas décadas devido a preferências alimentares. Exames de sangue mostram hemoglobina de 8,3 g/dL (referência: 12,0-15,5 g/dL), VCM elevado e níveis de ácido metilmalônico aumentados. No entanto, os níveis de vitamina B12 estão dentro da faixa normal (referência: 200-900 pg/mL). Qual é o diagnóstico mais provável?",
+   "alternativas": [
+    "Anemia Ferropriva.",
+    "Anemia Aplástica.",
+    "Anemia Hemolítica Autoimune.",
+    "Talassemia.",
+    "Anemia Megaloblástica por Deficiência de Folato."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Hematologia",
+   "temaId": "anemias-carenciais",
+   "tema": "Anemias Carenciais (Ferropriva e Megaloblástica)",
+   "subtema": null,
+   "palavrasChave": [
+    "anemia",
+    "sangue mostram",
+    "dieta restritiva",
+    "faixa normal",
+    "ácido metilmalônico"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-PE 2024 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
