@@ -38320,5 +38320,224 @@
    "fonte": "Prova de Residência Médica SMS-CG 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Gabarito errado: supra em V1-V2 = septal (DA proximal/ramos septais); ramo diagonal dá parede lateral alta (I, aVL)"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q109510",
+   "codigo": "UNICESUMAR|2025|R+CM|001",
+   "instituicao": "UNICESUMAR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 1,
+   "origem": "MedCof",
+   "enunciado": "G. S. A., do sexo feminino, 65 anos, portadora de hipertensão arterial sistêmica e diabetes mellitus tipo 2, deu entrada no pronto-socorro com queixa de dor torácica precordial ao esforço, que melhora com repouso e de caráter progressivo, com piora nas últimas 4 horas. O eletrocardiograma (ECG), realizado em 10 minutos da admissão, identificou a presença de supradesnivelamento do segmento ST em V1 e V2. Em relação à alteração vista no ECG, a provável coronária comprometida foi a(o):",
+   "alternativas": [
+    "Artéria descendente posterior direita.",
+    "Artéria marginal direita.",
+    "Terço médio da artéria descendente anterior esquerda.",
+    "Ramo diagonal da artéria descendente anterior esquerda.",
+    "Artéria circunflexa esquerda."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "iam",
+   "tema": "Infarto Agudo do Miocárdio (IAM)",
+   "subtema": null,
+   "palavrasChave": [
+    "artéria descendente",
+    "anterior esquerda",
+    "descendente anterior",
+    "descendente posterior",
+    "torácica precordial"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNICESUMAR 2025 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Alternativas fundidas (A contém a B original, com rodízio a cada 4 min, que é falso); gabarito inconsistente"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q109501",
+   "codigo": "UNICESUMAR|2025|R1|042",
+   "instituicao": "UNICESUMAR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 42,
+   "origem": "MedCof",
+   "enunciado": "A Ressuscitação Cardiopulmonar (RCP) envolve um conjunto de medidas que visam evitar ou reverter uma Parada Cardiorrespiratória (PCR) por meio do suporte ventilatório e circulatório. Sobre a RCP na pediatria, assinale a alternativa correta:",
+   "alternativas": [
+    "Em situações com pulso < 60 bpm e sinais de hipoperfusão (cianose, palidez, pele mosqueada), apesar de oxigenação e ventilação adequada, deve-se iniciar a RCP. B) O rodízio de funções dos ressuscitadores é recomendado a cada 4 minutos, pois a fadiga do compressor pode comprometer a qualidade da RCP.",
+    "A Fibrilação Ventricular (FV) e a Taquicardia Ventricular (TV) sem pulso são consideradas ritmos não chocáveis.",
+    "A checagem de pulso pode levar até 20 segundos.",
+    "Na checagem de pulso em lactentes, é recomendado o pulso carotídeo."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "emergencias-pediatricas-geral",
+   "tema": "Emergências Pediátricas: Abordagem Geral",
+   "subtema": null,
+   "palavrasChave": [
+    "checagem",
+    "pulso",
+    "ventilação adequada",
+    "oxigenação ventilação",
+    "recomendado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNICESUMAR 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Exantema com artralgia, linfonodomegalia e petéquias sem tosse/coriza: rubéola, LES e mono também defensáveis; sarampo pouco compatível"
+  ],
+  "arquivo": "dermatologia.json",
+  "questao": {
+   "id": "q109519",
+   "codigo": "UNICESUMAR|2025|R+CM|010",
+   "instituicao": "UNICESUMAR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 10,
+   "origem": "MedCof",
+   "enunciado": "L. F. T., feminino, 18 anos, sem comorbidades ou uso de medicações contínuas, comparece ao consultório com queixas de febre, erupções cutâneas, dor nas articulações, vermelhidão nos olhos e linfadenopatia generalizada. Ao exame físico, nota-se conjuntivite não purulenta, exantema maculopapular e petéquias, principalmente em face, tórax e membros superiores, poupando região palmo-plantar. Qual é a principal hipótese diagnóstica nesse caso?",
+   "alternativas": [
+    "Sarampo.",
+    "Síndrome de Stevens-Johnson.",
+    "Mononucleose infecciosa.",
+    "Lúpus Eritematoso Sistêmico.",
+    "Malária."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Dermatologia",
+   "temaId": "farmacodermias",
+   "tema": "Farmacodermias: Reações Cutâneas a Medicamentos",
+   "subtema": null,
+   "palavrasChave": [
+    "medicações contínuas",
+    "poupando região",
+    "erupções cutâneas",
+    "região palmo",
+    "diagnóstica nesse"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNICESUMAR 2025 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Reflexos patológicos + atrofia sugerem ELA, não polimiosite; gabarito inconsistente com o enunciado"
+  ],
+  "arquivo": "neurologia.json",
+  "questao": {
+   "id": "q109520",
+   "codigo": "UNICESUMAR|2025|R+CM|011",
+   "instituicao": "UNICESUMAR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 11,
+   "origem": "MedCof",
+   "enunciado": "M. G. O., feminino, 70 anos, apresenta quadro de fraqueza progressiva nos membros inferiores, dificuldade para subir escadas e caminhar. Ao exame físico, paciente apresenta reflexos patológicos e atrofia muscular simétrica. Em relação ao caso apresentado, assinale a alternativa que apresenta a principal hipótese diagnóstica e a conduta inicial a ser seguida:",
+   "alternativas": [
+    "Doença de Charcot-Marie-Tooth; suporte fisioterápico.",
+    "Miastenia Gravis; uso de inibidores da acetilcolinesterase.",
+    "Esclerose Lateral Amiotrófica; suporte ventilatório.",
+    "Esclerose Múltipla; imunomodulação.",
+    "Polimiosite; corticoterapia."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Neurologia",
+   "temaId": "guillain-barre",
+   "tema": "Síndrome de Guillain-Barré",
+   "subtema": null,
+   "palavrasChave": [
+    "esclerose",
+    "fisioterápico",
+    "imunomodulação",
+    "inferiores dificuldade",
+    "muscular simétrica"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNICESUMAR 2025 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Duas corretas: doença de Bechterew é sinônimo de espondilite anquilosante"
+  ],
+  "arquivo": "reumatologia.json",
+  "questao": {
+   "id": "q109524",
+   "codigo": "UNICESUMAR|2025|R+CM|015",
+   "instituicao": "UNICESUMAR",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 15,
+   "origem": "MedCof",
+   "enunciado": "A. R. S., masculino, 30 anos, procura atendimento devido a quadro de dor intensa e contínua em região lombar, acompanhada de rigidez matinal superior a 30 minutos e com piora noturna. A radiografia de coluna revela alterações sugestivas de sacroileíte. Qual é a principal hipótese diagnóstica?",
+   "alternativas": [
+    "Doença de Bechterew.",
+    "Espondilite anquilosante.",
+    "Artrose de coluna.",
+    "Fratura por osteoporose.",
+    "Doença de Paget."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Reumatologia",
+   "temaId": "espondiloartrites",
+   "tema": "Espondiloartrites (Espondilite Anquilosante e Correlatas)",
+   "subtema": null,
+   "palavrasChave": [
+    "matinal superior",
+    "noturna radiografia",
+    "osteoporose doença",
+    "coluna",
+    "revela alterações"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNICESUMAR 2025 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
