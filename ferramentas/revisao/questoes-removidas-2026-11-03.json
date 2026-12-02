@@ -42271,5 +42271,51 @@
    "fonte": "Prova de Residência Médica ENARE 2024 — R+ — Pediatria",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "ECG da imagem mostra taquicardia de QRS estreito regular, incompatível com o gabarito FA (B)"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q29701",
+   "codigo": "ENARE|2024|R1|016",
+   "instituicao": "ENARE",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 16,
+   "origem": "MedCof",
+   "enunciado": "Uma mulher de 58 anos apresentou-se à sala de emergência com palpitações intensas, dor torácica e dispneia. Ela relatou que as palpitações começaram repentinamente enquanto estava em repouso em casa. Não havia histórico prévio de arritmias. A seguir está o eletrocardiograma realizado:\nSinais vitais: frequência cardíaca estimada em cerca de 150 bpm; pressão arterial: 80/50 mmHg. Assinale a alternativa que apresenta o diagnóstico e a conduta adequada para esse caso.",
+   "alternativas": [
+    "Taquicardia supraventricular / Sedação leve e cardioversão química.",
+    "Fibrilação atrial / Sedação leve e cardioversão elétrica.",
+    "Flutter atrial / Desfibrilação.",
+    "Taquicardia sinusal / Conduta expectante.",
+    "Fibrilação atrial / Sedação leve e cardioversão química."
+   ],
+   "gabarito": "B",
+   "imagens": [
+    "imagens/questoes/enare/2024/2024-c267364e-q016-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "fa",
+   "tema": "Fibrilação Atrial (FA)",
+   "subtema": null,
+   "palavrasChave": [
+    "sedação",
+    "cardioversão química",
+    "atrial",
+    "palpitações",
+    "repentinamente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ENARE 2024 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
  }
 ]
