@@ -31988,5 +31988,137 @@
    "fonte": "Prova de Residência Médica UESPI 2025 — R1 — Acesso Direto",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "Duas alternativas incorretas: E (bloqueio é em até 72 h) e D (IgM materna não diagnostica infecção fetal)"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q106949",
+   "codigo": "UESPI|2025|R1|093",
+   "instituicao": "UESPI",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 93,
+   "origem": "MedCof",
+   "enunciado": "O exantema pode ser de causa infecciosa, alérgica, inflamatória, tóxica, física ou autoimune. Assinale a alternativa INCORRETA sobre os exantemas.",
+   "alternativas": [
+    "A utilização de vacinas preventivas contra o sarampo e a rubéola em larga escala levou ao controle do sarampo e à eliminação da rubéola.",
+    "A vacinação de rotina de crianças para sarampo consiste em duas doses: a primeira aos 12 meses, com a vacina SCR, e a segunda aos 15 meses, com a formulação da vacina tetraviral (sarampo, caxumba, rubéola e varicela [SCRV]).",
+    "Quanto mais precoce a rubéola se manifestar na gestação, maior o risco de desenvolvimento da SRC.",
+    "O diagnóstico da rubéola congênita é feito ainda durante a gravidez, por meio da dosagem de anticorpos contra a rubéola da classe IgM presentes no sangue da mãe, ou ainda por meio do isolamento do vírus por técnica de PCR no líquido amniótico.",
+    "A vacinação de bloqueio consiste em vacinar os contatos de casos em até duas semanas após a exposição, o que pode evitar que as pessoas adoeçam ou fazer com que apresentem quadros mais leves e com menor possibilidade de complicações."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "doencas-exantematicas",
+   "tema": "Doenças Exantemáticas da Infância",
+   "subtema": null,
+   "palavrasChave": [
+    "rubéola",
+    "sarampo",
+    "exantemas",
+    "consiste",
+    "doses primeira"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UESPI 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito errado: a forma mais prevalente de lesão renal na COVID-19 é a tubular (NTA), não a glomerulopatia colapsante"
+  ],
+  "arquivo": "nefrologia.json",
+  "questao": {
+   "id": "q106966",
+   "codigo": "UESPI|2025|R+CM|031",
+   "instituicao": "UESPI",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 31,
+   "origem": "MedCof",
+   "enunciado": "Nos casos graves de COVID-19, ocorre uma resposta imune exacerbada: linfo-histiocitose hemofagocítica, conhecida como 'tempestade de citocinas', com perda de tolerância periférica aos próprios órgãos, que se tornam antigênicos, desencadeando uma rápida progressão para SARS, extensa inflamação e autodestruição tecidual em múltiplos órgãos. A endotelite sistêmica e o tropismo viral direto às células tubulares proximais renais e podócitos são mecanismos fisiopatológicos importantes que levam à lesão renal em pacientes com infecção mais crítica, com uma apresentação clínica que varia de proteinúria e/ou hematúria glomerular a LRA fulminante, exigindo terapias renais substitutivas. A forma mais prevalente de acometimento renal na COVID- 19 é:",
+   "alternativas": [
+    "Glomerulopatia colapsante.",
+    "Lesão renal tubular.",
+    "Glomerulonefrite membranosa.",
+    "Glomerulonefrite membranoproliferativa.",
+    "Lesão renal indireta por mecanismos imunomediados."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Nefrologia",
+   "temaId": "lra",
+   "tema": "Lesão Renal Aguda (LRA)",
+   "subtema": null,
+   "palavrasChave": [
+    "lesão renal",
+    "renais",
+    "glomerulonefrite",
+    "covid",
+    "mecanismos"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UESPI 2025 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Duas alternativas incorretas: D (Hashimoto com hipertireoidismo) e C (miastenia não causa exoftalmia)"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q106947",
+   "codigo": "UESPI|2025|R1|091",
+   "instituicao": "UESPI",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 91,
+   "origem": "MedCof",
+   "enunciado": "Sobre hipertireoidismo, assinale a alternativa INCORRETA.",
+   "alternativas": [
+    "A tríade clássica da doença de Graves (hipertireoidismo + bócio + oftalmopatia) raramente é detectada em crianças.",
+    "A oftalmopatia está presente em apenas 25% dos casos, sendo menos frequente na faixa etária pediátrica.",
+    "A exoftalmia não é uma alteração exclusiva da doença de Graves, já que outras doenças podem apresentar o sinal, como a miastenia grave.",
+    "A tireoidite de Hashimoto é uma doença autoimune tireoidiana causada pelos anticorpos antitireoglobulina (anti-TGB) e anti-tireoperoxidase (anti-TPO) e cursa com disfunção da tireoide e hipertireoidismo, sendo que alguns casos podem cursar com hipotireoidismo transitório por destruição das células e liberação dos hormônios tireoidianos intracelulares.",
+    "A tireoidite infecciosa pode ser aguda - sendo os principais agentes o Staphylococcus aureus, Streptococcus pyogenes e S. pneumoniae - ou subaguda, após uma infecção viral de vias aéreas superiores (adenovírus, coxsackie e influenza), um quadro conhecido como tireoidite de Quervain."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "tireoidopatias",
+   "tema": "Hipotireoidismo, Hipertireoidismo e Nódulo de Tireoide",
+   "subtema": null,
+   "palavrasChave": [
+    "oftalmopatia",
+    "tireoidite",
+    "hipertireoidismo",
+    "miastenia grave",
+    "apresentar sinal"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UESPI 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
