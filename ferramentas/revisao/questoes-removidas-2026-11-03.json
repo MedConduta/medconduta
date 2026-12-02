@@ -44423,5 +44423,91 @@
    "fonte": "Prova de Residência Médica SES-DF 2024 — R+ — Cirurgia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Sinais flogísticos (eritema, calor) com secreção não são seroma; diagnóstico do gabarito incoerente com o quadro de ISC superficial"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q64450",
+   "codigo": "SES-DF|2024|R+CIR|096",
+   "instituicao": "SES-DF",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 96,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 55 anos de idade foi submetido a uma herniorrafia inguinal direita eletiva.\nNo quarto dia pós-operatório, o paciente apresenta aumento da temperatura corporal, eritema, calor e edema na região da ferida cirúrgica com saída de secreção serosa. Os sinais vitais demonstram PA = 120 mmHg x 80 mmHg, FC = 92 bpm, FR = 18 irpm, temperatura = 37,5 °C e SatO2 = 97% em ar ambiente. Conforme esse quadro, qual é a suspeita diagnóstica e a conduta mais apropriada para esse paciente.",
+   "alternativas": [
+    "Celulite da ferida operatória; deve-se iniciar antibioticoterapia com cobertura para Staphylococcus aureus.",
+    "Deiscência da ferida operatória; deve-se realizar revisão cirúrgica imediata.",
+    "Seroma de ferida operatória; deve-se cuidados locais com ferida operatória, avaliar necessidade de abertura de pontos intercalados e lavagem diária da ferida com soro fisiológico.",
+    "Abscesso da parede abdominal; deve-se realizar drenagem percutânea guiada por imagem."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "iras-infeccao-sitio-cirurgico",
+   "tema": "Infecções Relacionadas à Assistência à Saúde: Infecção de Sítio Cirúrgico e Antibioticoprofilaxia",
+   "subtema": null,
+   "palavrasChave": [
+    "ferida operatória",
+    "eritema calor",
+    "revisão cirúrgica",
+    "avaliar necessidade",
+    "intercalados"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-DF 2024 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Nenhuma alternativa reflete o ERAS (abreviação do jejum com carboidrato oral até 2 h; refeição leve até 6 h); gabarito discutível"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q64454",
+   "codigo": "SES-DF|2024|R+CIR|100",
+   "instituicao": "SES-DF",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 100,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 65 anos de idade está programado para uma cirurgia de ressecção de cólon por causa de um adenocarcinoma. Durante a avaliação pré-operatória, os sinais vitais se mostraram estáveis, com PA = 120 mmHg x 80 mmHg, FC = 75 bpm, FR = 16 irpm, temperatura = 37 °C e SatO2 = 98% em ar ambiente. O paciente não tem comorbidades significativas e não apresenta alterações importantes nos exames laboratoriais. Qual é a abordagem mais apropriada para a reposição nutricional e hidroeletrolítica desse paciente cirúrgico?",
+   "alternativas": [
+    "Administração de líquidos intravenosos contendo glicose e eletrólitos no pré-operatório.",
+    "Dieta zero nas 8 horas que antecedem o procedimento cirúrgico, sem necessidade de reposição endovenosa.",
+    "Iniciar nutrição parenteral total (NPT) no pré-operatório para garantir a adequada oferta de nutrientes.",
+    "Iniciar uma dieta oral leve até 2 horas antes do procedimento cirúrgico."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "nutricao-cirurgia-eras",
+   "tema": "Nutrição em Cirurgia e Protocolos de Aceleração da Recuperação Pós-Operatória (ERAS)",
+   "subtema": null,
+   "palavrasChave": [
+    "procedimento cirúrgico",
+    "iniciar nutrição",
+    "reposição endovenosa",
+    "antecedem",
+    "operatório"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-DF 2024 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
  }
 ]
