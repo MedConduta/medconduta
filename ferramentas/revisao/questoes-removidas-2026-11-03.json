@@ -37582,5 +37582,220 @@
    "fonte": "Prova de Residência Médica SMS-MACAE 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Alternativas B e C têm o mesmo sentido ('não afeta a depuração e não/ou a meia-vida')"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q109097",
+   "codigo": "SCM-OURINHOS|2025|R1|002",
+   "instituicao": "SCM-OURINHOS",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 2,
+   "origem": "MedCof",
+   "enunciado": "A glipizida e a gliclazida sofrem metabolismo hepático quase completo:",
+   "alternativas": [
+    "Gerando metabólitos inativos. A função renal, portanto, teoricamente afeta a depuração ou a meia-vida, podendo estas serem usadas, com cautela e com titulação da dose, quando a TFGe <30 mL/min/1,73m2.",
+    "Gerando metabólitos inativos. A função renal, portanto, teoricamente não afeta a depuração e não a meia-vida, podendo estas serem usadas, com cautela e com titulação da dose, quando a TFGe <30 mL/min/1,73m2.",
+    "Gerando metabólitos inativos. A função renal, portanto, teoricamente não afeta a depuração ou a meia-vida, podendo estas serem usadas, com cautela e com titulação da dose, quando a TFGe <30 mL/min/1,73m2.",
+    "Gerando metabólitos ativos. A função renal, portanto, teoricamente não afeta a depuração ou a meia-vida, podendo estas serem usadas, com cautela e com titulação da dose, quando a TFGe <30 mL/min/1,73m2."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "dm2",
+   "tema": "Diabetes Mellitus Tipo 2 (DM2)",
+   "subtema": null,
+   "palavrasChave": [
+    "teoricamente",
+    "metabólitos",
+    "inativos",
+    "depuração",
+    "cautela"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-OURINHOS 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito D diz 'colecistostomia videolaparoscópica' (erro: o correto seria colecistectomia)"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q109120",
+   "codigo": "SCM-OURINHOS|2025|R1|025",
+   "instituicao": "SCM-OURINHOS",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 25,
+   "origem": "MedCof",
+   "enunciado": "Assinale a alternativa que apresenta a principal escolha para o tratamento da colecistite aguda:",
+   "alternativas": [
+    "Colecistostomia percutânea.",
+    "Cirurgia aberta.",
+    "Laparotomia exploradora.",
+    "Colecistostomia videolaparoscópica."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "colecistite-colangite",
+   "tema": "Colecistite e Colangite Aguda",
+   "subtema": null,
+   "palavrasChave": [
+    "percutânea cirurgia",
+    "cirurgia aberta",
+    "videolaparoscópica",
+    "colecistite aguda",
+    "laparotomia exploradora"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-OURINHOS 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Esquema de atraso discutível: gabarito B omite febre amarela (9 meses); A e B incompletas"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q109123",
+   "codigo": "SCM-OURINHOS|2025|R1|028",
+   "instituicao": "SCM-OURINHOS",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 28,
+   "origem": "MedCof",
+   "enunciado": "Durante um atendimento de rotina na UBS você checa uma carteira de vacinação de uma criança de 12 meses com as seguintes doses: - Penta de células inteiras; VIP aos 2, 4 e 6 meses; VPC10 aos 2 e 4 meses, MenC aos 3 e 5 meses; e dose zero da SCR aos 6 meses. Quais as doses de vacinas em atraso e que, portanto, devem ser recomendadas?",
+   "alternativas": [
+    "Uma dose da DTPw e da VIP (ou dTpa-VIP), uma dose da VPC10 (ou VPC13), duas doses da SCR, uma dose da MenC (ou uma dose da MenACWY), duas doses da MenB, uma dose da VFA, uma dose da VHA.",
+    "Uma dose da DTPw e da VIP (ou Penta acelular), uma dose da VPC10 (ou VPC13), duas doses das vacinas SCR e da VV (ou tetraviral), uma dose da MenC (ou uma dose da MenACWY), três doses da MenB, duas doses da VHA.",
+    "Uma dose da DTPw e da VIP (ou dTpa-VIP), uma dose da VPC10 (ou VPC13), uma dose de SCR e duas doses de VV, uma dose de MenC (ou uma dose de MenACWY e uma de MenB), uma dose da VHA.",
+    "Uma dose da DTPw e da VIP (ou d Ta-VIP), uma dose da VPC10 (ou VPC13), duas doses das vacinas SCR e VV (ou tetraviral), uma dose da MenC (ou uma dose da MenACWY e duas da MenB), duas doses da VHA."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "imunizacoes",
+   "tema": "Imunizações: Calendário Nacional de Vacinação e Regras Gerais",
+   "subtema": null,
+   "palavrasChave": [
+    "penta",
+    "doses",
+    "tetraviral",
+    "vacinas",
+    "células inteiras"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-OURINHOS 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito C errado: criptosporidiose trata-se com nitazoxanida; A (teníase) é correta"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q109127",
+   "codigo": "SCM-OURINHOS|2025|R1|032",
+   "instituicao": "SCM-OURINHOS",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 32,
+   "origem": "MedCof",
+   "enunciado": "Assinale a alternativa correta sobre as sugestões de terapia específica para as parasitoses:",
+   "alternativas": [
+    "Teníase: albendazol e nitazoxanida.",
+    "Estrongiloidiase: tinidazol e secnidazol.",
+    "Criptosporidiose: albendazol.",
+    "Ancilostomíase: ivermectina."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "parasitoses-intestinais",
+   "tema": "Parasitoses Intestinais",
+   "subtema": null,
+   "palavrasChave": [
+    "albendazol",
+    "terapia específica",
+    "criptosporidiose",
+    "nitazoxanida",
+    "tinidazol"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-OURINHOS 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Depende de TC de crânio que não está disponível"
+  ],
+  "arquivo": "neurologia.json",
+  "questao": {
+   "id": "q109134",
+   "codigo": "SCM-OURINHOS|2025|R1|039",
+   "instituicao": "SCM-OURINHOS",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 39,
+   "origem": "MedCof",
+   "enunciado": "Paciente masculino, 46 anos de idade, vítima de queda do telhado de sua casa há 2 horas, é trazido ao serviço de emergência já em intubação orotraqueal devido a rebaixamento do nível de consciência na cena. Realizada tomografia computadorizada de crânio abaixo. Qual o diagnóstico e a conduta a ser realizada?",
+   "alternativas": [
+    "Concussão cerebral e suporte clínico.",
+    "Hematoma epidural e abordagem neurocirúrgica para drenagem.",
+    "Hematoma subdural e abordagem neurocirúrgica para drenagem.",
+    "Lesão axonal difusa e suporte clínico."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Neurologia",
+   "temaId": "tce-avaliacao-neurologica",
+   "tema": "Traumatismo Cranioencefálico: Avaliação Neurológica (Glasgow, HIC)",
+   "subtema": null,
+   "palavrasChave": [
+    "neurocirúrgica",
+    "suporte clínico",
+    "hematoma",
+    "orotraqueal devido",
+    "telhado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-OURINHOS 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
