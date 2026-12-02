@@ -30284,5 +30284,93 @@
    "fonte": "Prova de Residência Médica HU-UEL 2025 — R1 — Acesso Direto",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "gabarito discutível: medicamentos são de fato a principal causa não fisiológica de hiperprolactinemia (IV), tornando E defensável"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q103014",
+   "codigo": "HU-UEL|2025|R1|047",
+   "instituicao": "HU-UEL",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 47,
+   "origem": "MedCof",
+   "enunciado": "Paciente, 29 anos de idade, consulta a ginecologista queixando-se de amenorreia, há 7 meses, e galactorreia espontânea bilateral. Não faz uso de medicamentos contínuos e seu atual método contraceptivo é o preservativo. Refere menarca aos 11 anos de idade e sexarca aos 16 anos. Os exames laboratoriais mostram: beta-HCG negativo, prolactina (80 ng/mL) com função tireoidiana normal. A ressonância magnética de sela túrcica foi solicitada e encontra-se em análise. Diante desse quadro, considere as afirmativas a seguir.\nI. As disfunções tireoidianas são causas comuns de hiperprolactinemia, portanto devem ser avaliadas;\nII. Adenoma hipofisário é causa patológica de hiperprolactinemia em mulheres e deve ser investigado por meio de exames de imagem, como a ressonância magnética;\nIII. Mesmo mulheres que usam métodos contraceptivos devem descartar uma possível gestação como diagnóstico diferencial;\nIV. O uso de medicamentos, como antipsicóticos e antidepressivos, é a principal causa de hiperprolactinemia.\nAssinale a alternativa correta.",
+   "alternativas": [
+    "Somente as afirmativas I e II são corretas.",
+    "Somente as afirmativas I e IV são corretas.",
+    "Somente as afirmativas III e IV são corretas.",
+    "Somente as afirmativas I, II e III são corretas.",
+    "Somente as afirmativas II, III e IV são corretas."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "hipofise-hiperprolactinemia",
+   "tema": "Hipófise: Hiperprolactinemia e Prolactinoma",
+   "subtema": null,
+   "palavrasChave": [
+    "corretas somente",
+    "hiperprolactinemia",
+    "afirmativas",
+    "medicamentos contínuos",
+    "negativo prolactina"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HU-UEL 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito contraria o escore Phoenix: 1 ponto respiratório é P/F < 400 ou S/F < 292 com qualquer suporte, não < 200/< 220"
+  ],
+  "arquivo": "medicina-intensiva.json",
+  "questao": {
+   "id": "q103028",
+   "codigo": "HU-UEL|2025|R1|061",
+   "instituicao": "HU-UEL",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 61,
+   "origem": "MedCof",
+   "enunciado": "Recentemente, foi publicado em periódicos científicos, com acesso para a comunidade médica, o escore Phoenix para o diagnóstico de sepse. Em relação às recomendações desse escore, atribua V (verdadeiro) ou F (falso) às afirmativas a seguir. () Definição de SEPSE como disfunção orgânica potencialmente fatal, no contexto de uma infecção suspeita ou confirmada, operacionalizada por meio de uma pontuação no Escore de Sepse de Phoenix de, pelo menos, 2 pontos, quantificados em 4 categorias funcionais. () O diagnóstico de choque séptico é estabelecido em crianças com sepse que apresentam, pelo menos, 2 pontos no componente cardiovascular do Escore de Sepse de Phoenix, ou seja, hipotensão grave para a idade, lactato sanguíneo > 45 mg/dL (ou maior ou igual a 5 mmol/L), ou necessidade de medicação vasoativa. () A pontuação pode ser calculada na ausência de algumas variáveis, por exemplo, mesmo que o nível de lactato não seja medido e medicamentos vasoativos não sejam usados, uma pontuação cardiovascular ainda pode ser determinada usando a pressão arterial. () A disfunção respiratória de 1 ponto pode ser avaliada em qualquer paciente que receba oxigênio, cânula nasal de alto fluxo, pressão positiva não invasiva ou suporte respiratório invasivo (VPM), e inclui uma relação PaO2:FIO2 inferior a 200 e uma relação SpO2:FIO2 inferior a 220 em crianças que não estão recebendo VPM. () A pontuação da Escala de Coma de Glasgow mede o nível de consciência com base em resposta verbal, ocular e motora (variação de 3 a 15, com uma pontuação mais alta indicando melhor função neurológica), no entanto, esse subescore de disfunção neurológica não foi validado pragmaticamente em pacientes sedados. Assinale a alternativa que contém, de cima para baixo, a sequência correta.",
+   "alternativas": [
+    "V, V, F, F, F.",
+    "V, F, V, V, F.",
+    "V, F, F, F, V.",
+    "F, V, V, F, V.",
+    "F, V, F, V, F."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Medicina Intensiva",
+   "temaId": "sepse",
+   "tema": "Sepse e Choque Séptico",
+   "subtema": null,
+   "palavrasChave": [
+    "pontuação",
+    "sepse",
+    "escore",
+    "disfunção",
+    "orgânica potencialmente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HU-UEL 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
