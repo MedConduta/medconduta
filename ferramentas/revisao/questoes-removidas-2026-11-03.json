@@ -30152,5 +30152,137 @@
    "fonte": "Prova de Residência Médica UNESC-ES 2025 — R+ — Clínica Médica",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "alternativas embaralhadas na importação (exemplos no lugar das associações)"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q102992",
+   "codigo": "HU-UEL|2025|R1|023",
+   "instituicao": "HU-UEL",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 23,
+   "origem": "MedCof",
+   "enunciado": "Sobre o conceito de prevenções em saúde coletiva, relacione o tipo de prevenção, na coluna da esquerda, com exemplos práticos, na coluna da direita. (I) Prevenção primária. (II) Prevenção secundária. (III) Prevenção terciária. (IV) Prevenção quaternária.",
+   "alternativas": [
+    "Rastreamentos.",
+    "Medidas de reabilitação em casos de doença ou lesão já estabelecida.",
+    "Evitar iatrogenias.",
+    "Campanhas de vacinação.\nAssinale a alternativa que contém a associação correta.\nA) I-A, II-B, III-C, IV-D. B) I-A, II-D, III-C, IV-B. C) I-C, II-D, III-B, IV-A. D) I-D, II-A, III-B, IV-C.",
+    "I-D, II-B, III-A, IV-C."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "processo-saude-doenca",
+   "tema": "Processo Saúde-Doença: Modelos Explicativos e Determinantes Sociais",
+   "subtema": null,
+   "palavrasChave": [
+    "prevenção",
+    "práticos",
+    "iatrogenias",
+    "coluna",
+    "contém associação"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HU-UEL 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duas alternativas defensáveis (B difícil visualização e E baixa intensidade: cálculo é vazio de sinal na RM)"
+  ],
+  "arquivo": "urologia.json",
+  "questao": {
+   "id": "q102988",
+   "codigo": "HU-UEL|2025|R1|018",
+   "instituicao": "HU-UEL",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 18,
+   "origem": "MedCof",
+   "enunciado": "Assinale a alternativa que apresenta, corretamente, como a imagem do cálculo de oxalato de cálcio aparece nas imagens da Ressonância Nuclear Magnética.",
+   "alternativas": [
+    "Imagem clara como sinal ósseo.",
+    "Imagem de difícil visualização.",
+    "Imagem como hipersinal em T1.",
+    "Imagem como hipersinal em T2.",
+    "Imagem de baixa intensidade."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Urologia",
+   "temaId": "nefrolitiase",
+   "tema": "Nefrolitíase (Cólica Renal)",
+   "subtema": null,
+   "palavrasChave": [
+    "hipersinal",
+    "imagem",
+    "difícil visualização",
+    "baixa intensidade",
+    "oxalato"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HU-UEL 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito discutível: EAU recomenda medir resíduo pós-miccional antes do tratamento (B), banca deu A"
+  ],
+  "arquivo": "urologia.json",
+  "questao": {
+   "id": "q102989",
+   "codigo": "HU-UEL|2025|R1|019",
+   "instituicao": "HU-UEL",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 19,
+   "origem": "MedCof",
+   "enunciado": "Homem, 65 anos de idade, referiu diminuição da força do jato urinário, hesitação pré-miccional e po-laciúria. No exame físico, foi feito toque retal que identificou um aumento benigno da próstata, com, aproximadamente, 45 g. O exame laboratorial do PSA foi de 2,5 ng/mL e urina tipo 1 com resultado normal. O escore de sintomas urinários (AUA Symptom Score) foi 21. Com base nesse caso, assinale a alternativa que apresenta, corretamente, o exame a que o paciente deveria se submeter antes de iniciar o tratamento medicamentoso.",
+   "alternativas": [
+    "Nenhum outro exame.",
+    "Análise do volume pós-miccional.",
+    "Estudo urodinâmico.",
+    "Uretro/Cistoscopia.",
+    "Urofluxometria."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Urologia",
+   "temaId": "hiperplasia-prostatica-benigna",
+   "tema": "Hiperplasia Prostática Benigna e Disfunção Miccional",
+   "subtema": null,
+   "palavrasChave": [
+    "miccional",
+    "symptom",
+    "nenhum outro",
+    "hesitação",
+    "cistoscopia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HU-UEL 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
  }
 ]
