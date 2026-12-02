@@ -35497,5 +35497,91 @@
    "fonte": "Prova de Residência Médica USCS 2025 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "duas defensáveis: amoxicilina 50 mg/kg/dia por 5 dias (D) tem evidência e recomendação atual (CAP-IT, IDSA/PIDS 2025) tanto quanto 7 dias (A)"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q108210",
+   "codigo": "CESUPA|2025|R1|045",
+   "instituicao": "CESUPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 45,
+   "origem": "MedCof",
+   "enunciado": "Paciente 8 anos, deu entrada no pronto atendimento com queixa de há 2 dias estar apresentando febre associada à tosse produtiva e desconforto respiratório. Ao exame físico, apresentava febre de 38,5oC, taquipneia leve e estertores crepitantes à ausculta pulmonar. O médico responsável pelo atendimento o diagnosticou com Pneumonia adquirida na comunidade (PAC), que é causada por germes provenientes do meio domiciliar, escolar e comunitário. Sobre o tratamento da PAC, marque a alternativa que indica a medicação de primeira escolha, com sua respectiva dose e o tempo adequado de tratamento:",
+   "alternativas": [
+    "Amoxicilina 50 mg/kg/dia, durante 7 dias.",
+    "Amoxicilina 80 mg/kg/dia, durante 7 dias.",
+    "Amoxicilina 50 mg/kg/dia, durante 10 dias.",
+    "Amoxicilina 50 mg/kg/dia, durante 5 dias."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "pneumonia-pediatrica",
+   "tema": "Pneumonia Adquirida na Comunidade na Infância",
+   "subtema": null,
+   "palavrasChave": [
+    "amoxicilina",
+    "tempo adequado",
+    "provenientes",
+    "associada tosse",
+    "febre associada"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica CESUPA 2025 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito desatualizado: pela NT 193/2024 do MS a 1ª dose da vacina rotavírus pode ser dada até 11 meses e 29 dias; o limite de 3m15d (gabarito A) não vale mais"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q108214",
+   "codigo": "CESUPA|2025|R1|050",
+   "instituicao": "CESUPA",
+   "ano": 2025,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 50,
+   "origem": "MedCof",
+   "enunciado": "Lactente, 3 meses e 20 dias, está com o calendário vacinal desatualizado (pendentes as vacinas de 2 e 3 meses) conforme o calendário do Programação Nacional de Imunização (PNI). É levado por sua mãe ao posto de saúde para atualização do calendário vacinal, mas, a mãe é informada que a criança não poderá receber a primeira dose da vacina contra o rotavírus por ter ultrapassado a idade limite para a administração dessa vacina. Diante do exposto, marque a alternativa correta:",
+   "alternativas": [
+    "Esta conduta está correta, pois o limite de idade para a primeira dose da vacina contra o rotavírus é de 3 meses e 15 dias.",
+    "Esta conduta está incorreta, pois o limite de idade da primeira dose para vacina contra o rotavírus é de 3 meses e 29 dias.",
+    "Esta conduta está incorreta, pois não há limite de idade para a vacina contra o rotavírus.",
+    "Esta conduta está correta, pois o limite de idade para a primeira dose da vacina contra o rotavírus é de 2 meses e 15 dias."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "imunizacoes",
+   "tema": "Imunizações: Calendário Nacional de Vacinação e Regras Gerais",
+   "subtema": null,
+   "palavrasChave": [
+    "contra rotavírus",
+    "vacina contra",
+    "limite",
+    "calendário",
+    "dessa vacina"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica CESUPA 2025 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
