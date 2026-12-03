@@ -54385,5 +54385,136 @@
    "fonte": "Prova de Residência Médica HIAE-SP 2024 — R+ — Cirurgia",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "gabarito B (só retirar sonda e observar) discutível: febre com urocultura positiva após instrumentação é ITU associada a cateter, com indicação de tratar (A defensável)"
+  ],
+  "arquivo": "nefrologia.json",
+  "questao": {
+   "id": "q33663",
+   "codigo": "HIAE-SP|2024|R+CM|027",
+   "instituicao": "HIAE-SP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 27,
+   "origem": "MedCof",
+   "enunciado": "Um homem de 56 anos, previamente hígido, realiza cistoscopia com biópsia de mucosa vesical. Permanece no hospital com sonda vesical de demora e irrigação local. Cerca de 12 horas depois do procedimento, a irrigação está límpida, mas paciente apresenta febre. Urocultura é positiva para Enteroccus faecium. A conduta mais adequada neste paciente, dentre as abaixo é:",
+   "alternativas": [
+    "Iniciar vancomicina EV 1 g de 12/12 h e retirar a sonda.",
+    "Retirar sonda vesical e observar.",
+    "Gentamicina dose única e retirar a sonda.",
+    "Instilar 1 g de ampicilina intravesical e retirar a sonda."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Nefrologia",
+   "temaId": "itu-pielonefrite",
+   "tema": "Infecção do Trato Urinário e Pielonefrite no Adulto",
+   "subtema": null,
+   "palavrasChave": [
+    "retirar",
+    "sonda",
+    "vesical",
+    "irrigação",
+    "instilar"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HIAE-SP 2024 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito A (levofloxacino) contraria diretrizes para PAC ambulatorial sem comorbidade (macrolídeo/amoxicilina; D defensável)"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q33668",
+   "codigo": "HIAE-SP|2024|R+CM|033",
+   "instituicao": "HIAE-SP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 33,
+   "origem": "MedCof",
+   "enunciado": "Um homem de 34 anos, sem comorbidades significativas, procura o pronto-socorro com queixa de fadiga e mal-estar indefinido há 2 dias e febre, tosse e piora do estado geral há 1 dia. Refere ter conhecimento que várias pessoas no seu local de trabalho apresentam sintomas iguais aos seus nos últimos 5 dias. Está clinicamente estável, com estertorescrepitantes no terço inferior do hemitórax esquerdo. As radiografias mostram: O médico decide por tratamento ambulatorial. A escolha de antibiótico mais adequada é:",
+   "alternativas": [
+    "Levofloxacina.",
+    "Clindamicina.",
+    "Cefuroxima.",
+    "Claritromicina."
+   ],
+   "gabarito": "A",
+   "imagens": [
+    "imagens/questoes/hiae-sp/2024/2024-6998d844-q033-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "pac",
+   "tema": "Pneumonia Adquirida na Comunidade (PAC)",
+   "subtema": null,
+   "palavrasChave": [
+    "indefinido",
+    "clinicamente estável",
+    "apresentam sintomas",
+    "comorbidades significativas",
+    "cefuroxima"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HIAE-SP 2024 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito B (vancomicina + azitromicina) errado: PAC grave sem fator de risco para MRSA = ceftriaxona + azitromicina (A)"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q33673",
+   "codigo": "HIAE-SP|2024|R+CM|038",
+   "instituicao": "HIAE-SP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 38,
+   "origem": "MedCof",
+   "enunciado": "Mulher, 65 anos de idade, hipertensa e diabética, há 2 dias está com tosse, expectoração e febre. Hoje, a família a percebeu confusa e sem conseguir levantar do leito. O SAMU foi acionado e a equipe identificou na cena que a paciente tinha PA: 80x60 mmHg, FC:109 bpm, FR:24 irpm, saturação periférica de 89% em ar ambiente, glicemia capilar, 107 mg/dL, estado geral regular, sonolenta, perfusão capilar lentificada e estertores crepitantes na base pulmonar direita. Foram administrados 2 litros de soro fisiológico endovenoso durante o transporte até o hospital. No entanto, a paciente dá entrada na emergência com os sinais vitais praticamente inalterados. Entre as opções de antibioticoterapia abaixo, a mais apropriada para esta paciente, é:",
+   "alternativas": [
+    "Ceftriaxone e azitromicina.",
+    "Vancomicina e azitromicina.",
+    "Piperacilina/tazobactam.",
+    "Meropenem."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "pac",
+   "tema": "Pneumonia Adquirida na Comunidade (PAC)",
+   "subtema": null,
+   "palavrasChave": [
+    "ceftriaxone azitromicina",
+    "inalterados",
+    "tosse expectoração",
+    "pulmonar direita",
+    "capilar"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HIAE-SP 2024 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
