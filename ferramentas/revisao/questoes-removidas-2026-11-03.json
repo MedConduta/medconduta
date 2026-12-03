@@ -47876,5 +47876,51 @@
    "fonte": "Prova de Residência Médica SUS-SP 2024 — R+ — Pediatria",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "imagem não corresponde: o ECG anexado não mostra bloqueio de ramo esquerdo"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q49685",
+   "codigo": "SUS-SP|2024|R1|006",
+   "instituicao": "SUS-SP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 6,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 57 anos de idade é hipertenso, diabético, tabagista e dislipidêmico. Dirigiuse ao pronto-socorro com náuseas, sudorese e dor precordial, que teve início há quinze minutos. O eletrocardiograma inicial evidenciou bloqueio de ramo esquerdo:\nO paciente desconhece exame eletrocardiográfico prévio. Sinais vitais: PA de 145x85 mmHg; e saturação de O2 de 98% em ar ambiente. No eletrocardiograma citado, não havia elevação concordante do seguimento ST, em mais de 1 mm, nas derivações com QRS positivo. Sem depressão do segmento ST > 1 mm em v1, v2 ou v3 e sem elevação do segmento ST ≥ a 5 mm, em derivação em que o QRS é negativo. Com base nessa situação hipotética, assinale a alternativa correta:",
+   "alternativas": [
+    "Está descartado o infarto agudo do miocárdio, pelos critérios de Sgarbossa.",
+    "A estratégia mais adequada seria a angioplastia primária.",
+    "Não se pode descartar o infarto apenas com esses dados eletrocardiográficos, dada a anamnese apresentada. O paciente deve ser mantido em observação, com solicitação seriada de enzimas e eletrocardiograma.",
+    "Pelos critérios de Sgarbossa, está confirmado o diagnóstico de infarto agudo do miocárdio. O paciente deverá receber AAS, clopidogrel e provável angioplastia em até 24 horas.",
+    "Pelos critérios de Sgarbossa, está confirmado o diagnóstico de infarto agudo do miocárdio. O paciente deverá receber AAS, clopidogrel e provável angioplastia em até doze horas."
+   ],
+   "gabarito": "C",
+   "imagens": [
+    "imagens/questoes/sus-sp/2024/2024-49a47ae8-q006-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "iam",
+   "tema": "Infarto Agudo do Miocárdio (IAM)",
+   "subtema": null,
+   "palavrasChave": [
+    "sgarbossa",
+    "pelos critérios",
+    "confirmado diagnóstico",
+    "angioplastia",
+    "deverá receber"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2024 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
