@@ -53259,5 +53259,137 @@
    "fonte": "Prova de Residência Médica UEPA 2024 — R+ — Clínica Médica",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "duas verdadeiras: E (onda P < 0,25 s) também é tecnicamente correta (normal < 0,12 s)"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q88105",
+   "codigo": "UEPA|2024|R+CM|044",
+   "instituicao": "UEPA",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 44,
+   "origem": "MedCof",
+   "enunciado": "Em relação à eletrocardiografia é correto afirmar que:",
+   "alternativas": [
+    "a onda P representa a repolarização muscular atrial.",
+    "o complexo QRS representa a despolarização muscular ventricular.",
+    "o intervalo PR, que é o segmento desde o início da onda P até o início do complexo QRS, representa o atraso entre a repolarização atrial e ventricular.",
+    "o segmento ST e a onda T (e ocasionalmente a onda U) refletem a despolarização ventricular.",
+    "a duração da onda P, do início ao fim, é usualmente menor que 0,25 segundos."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "eletrocardiograma-interpretacao",
+   "tema": "Eletrocardiograma: Interpretação Sistemática",
+   "subtema": null,
+   "palavrasChave": [
+    "despolarização",
+    "repolarização",
+    "representa",
+    "ventricular",
+    "complexo"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2024 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duas verdadeiras: D (RX sem infiltrado não exclui pneumonia) também é correta; C usa a categoria HCAP abandonada"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q88110",
+   "codigo": "UEPA|2024|R+CM|049",
+   "instituicao": "UEPA",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 49,
+   "origem": "MedCof",
+   "enunciado": "A pneumonia, que tem constituído uma das maiores causas de mortalidade durante toda a história, afeta pessoas de todas as idades independentemente da classe social ou do status econômico. Sobre a pneumonia é correto afirmar que:",
+   "alternativas": [
+    "a pneumonia nosocomial surge, pelo menos, 24 horas depois da admissão hospitalar ou desenvolve-se pouco tempo após a alta hospitalar.",
+    "a pneumonia fúngica tem a tendência para apresentar sintomas respiratórios superiores tais como rinorreia ou odinofagia e tosse seca.",
+    "as pneumonias são comumente classificadas como adquiridas na comunidade, associadas aos cuidados de saúde e nosocomiais.",
+    "a ausência de um inflitrado na radiografia de tórax não excluí o diagnóstico de pneumonia.",
+    "na radiografia de tórax, a pneumonia aspirativa é comumente vista como um processo broncopneumônico parenquimatoso nos segmentos inferiores do lobo inferior esquerdo e nos segmentos anteriores dos lobos superiores."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "pac",
+   "tema": "Pneumonia Adquirida na Comunidade (PAC)",
+   "subtema": null,
+   "palavrasChave": [
+    "pneumonia",
+    "segmentos",
+    "maiores causas",
+    "classe social",
+    "nosocomiais"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2024 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "nenhuma correta: no microprolactinoma a cabergolina é suspensa ao confirmar a gestação porque o risco de crescimento é baixo"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q88423",
+   "codigo": "UEPA|2024|R+MAST|040",
+   "instituicao": "UEPA",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Mastologia",
+   "numero": 40,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 28 anos de idade, está em acompanhamento devido a microprolactinoma em uso de cabergolina. Estava em tentativa de engravidar e vem a consulta referindo exame de beta Hcg positivo. Diante da informação a conduta para o caso é:",
+   "alternativas": [
+    "suspender o uso da cabergolina, pois o risco de crescimento dos microadenomas é alto durante a gravidez.",
+    "associar de forma intercalada cabergolina e bromocriptina devido ao maior risco de proliferação tumoral dos prolactinomas na gestação.",
+    "manter o uso da cabergolina, pois o risco de crescimento dos microadenomas é baixo durante a gravidez.",
+    "manter a cabergolina, apesar do alto risco de crescimento do microadenoma e contraindicar amamentação.",
+    "a paciente tem risco aumentado de necessitar de cirurgia para remoção do adenoma pelo risco de crescimento tumoral na gestação."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "hipofise-hiperprolactinemia",
+   "tema": "Hipófise: Hiperprolactinemia e Prolactinoma",
+   "subtema": null,
+   "palavrasChave": [
+    "cabergolina",
+    "crescimento",
+    "tumoral",
+    "gestação manter",
+    "microprolactinoma"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2024 — R+ — Mastologia",
+   "classificacao": "automática"
+  }
  }
 ]
