@@ -54559,5 +54559,134 @@
    "fonte": "Prova de Residência Médica HIAE-SP 2024 — R+ — Pediatria",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "gabarito D (bicarbonato) contraria ISPAD: bicarbonato não é indicado na CAD pediátrica; prioridade é expansão volêmica"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q34004",
+   "codigo": "HIAE-SP|2024|R+PED|027",
+   "instituicao": "HIAE-SP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 27,
+   "origem": "MedCof",
+   "enunciado": "Adolescente, sexo masculino, 13 anos de idade, dá entrada no pronto-socorro com queixa de dor abdominal intensa e vômitos. Pais referem que a dor abdominal começou há cerca de 2 dias e piorou progressivamente. Ele também apresentou vômitos frequentes e perda de apetite. Ao exame físico, o paciente estava com Glasgow 13, desidratado e com hálito cetônico. A pressão arterial era normal e a FC: 128 bpm. Os exames laboratoriais iniciais revelaram glicemia: 470 mg/dL, gasometria venosa com pH: 7, 13; PaCO2: 15,8 mmHg; Bicarbonato: 5 mEq/L, pH: 6,96; Na+: 133 mEq/L, K+: 3,69 mEq/L. Entre as opções abaixo, neste momento está indicado para este paciente:",
+   "alternativas": [
+    "Insulina regular IV em bomba de infusão 0,1 UI/Kg/h.",
+    "10 mEq KCl 19,1% para cada 1 L de NaCl.",
+    "NaCl 0,45% 500 mL/h até glicemia de 250 mg/dL.",
+    "Correção da acidose com bicarbonato de sódio."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "diabetes-complicacoes-cronicas",
+   "tema": "Diabetes Mellitus: Complicações Crônicas",
+   "subtema": null,
+   "palavrasChave": [
+    "iniciais revelaram",
+    "piorou progressivamente",
+    "revelaram glicemia",
+    "bicarbonato",
+    "intensa vômitos"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HIAE-SP 2024 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito D (USG de abdome) não segue as diretrizes do MS para síndrome de Down neonatal (hemograma, TSH, ecocardiograma, cariótipo)"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q34023",
+   "codigo": "HIAE-SP|2024|R+PED|046",
+   "instituicao": "HIAE-SP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 46,
+   "origem": "MedCof",
+   "enunciado": "Parturiente de 25 anos dá à luz um recém-nascido de parto normal com 39 semanas de idade gestacional, peso de 2.960 g e Apgar de 5/7/7. A RN é diagnosticada com Síndrome de Down ainda na sala de parto por apresentar o seguinte exame físico: hipoativa, reativa ao manuseio, com hipotonia muscular global, presença de dobra epicentral, pálpebras com fissura oblíqua, ponte nasal baixa, orelhas baixo implantadas e pequenas, presença de protusão de língua, região cervical curta, larga e com excesso de pele. Aparelhos cardiorrespiratórios sem alterações. Abdome, flácido, sem visceromegalias ou massas palpáveis. Entre as opções abaixo, o exame que deve ser solicitado para a recém-nascida na maternidade é:",
+   "alternativas": [
+    "Hemograma.",
+    "Avaliação genética completa.",
+    "Radiografia de tórax em AP e perfil.",
+    "Ultrassonografia de abdome total."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "sindromes-geneticas-erros-inatos",
+   "tema": "Síndromes Genéticas e Erros Inatos do Metabolismo",
+   "subtema": null,
+   "palavrasChave": [
+    "fissura oblíqua",
+    "implantadas",
+    "ponte nasal",
+    "dobra",
+    "recém nascida"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HIAE-SP 2024 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duas defensáveis: B (apneias) e C (SatO2 82% com FiO2 0,6) são ambas indicações de ventilação invasiva"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q34025",
+   "codigo": "HIAE-SP|2024|R+PED|048",
+   "instituicao": "HIAE-SP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 48,
+   "origem": "MedCof",
+   "enunciado": "Multípara, 29 anos, sem pré-natal, é admitida em uma maternidade referindo cólicas e perda de líquido há dois dias. Levada ao centro obstétrico, deu à luz um recém-nascido de parto normal, prematuro, pesando 985 g, Apgar 7/8. Durante a reanimação evoluiu com retração supra e subesternal, gemência e batimento das aletas nasais. Iniciado CPAP e encaminhado à UTI. Há indicação de ventilação invasiva para este RN se apresentar:",
+   "alternativas": [
+    "Sepse.",
+    "Dois ou mais episódios de apneia por hora.",
+    "SaO2 pré-ductal de 82% em FiO2 de 0,60.",
+    "PaCO2 de 45 mmHg."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "disturbios-respiratorios-periodo-neonatal",
+   "tema": "Distúrbios Respiratórios do Período Neonatal",
+   "subtema": null,
+   "palavrasChave": [
+    "aletas",
+    "gemência batimento",
+    "ventilação invasiva",
+    "subesternal",
+    "maternidade referindo"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HIAE-SP 2024 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
  }
 ]
