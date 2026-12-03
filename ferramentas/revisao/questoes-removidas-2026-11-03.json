@@ -49142,5 +49142,95 @@
    "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Clínica Médica",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "alternativas (corticoide, encefalite disseminada) não correspondem ao enunciado de apneia nem à polissonografia"
+  ],
+  "arquivo": "neurologia.json",
+  "questao": {
+   "id": "q80191",
+   "codigo": "FAMERP|2024|R+NEUROPEDIATRIA|022",
+   "instituicao": "FAMERP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Neuro Pediatria",
+   "numero": 22,
+   "origem": "MedCof",
+   "enunciado": "Um homem obeso de 75 anos com história de hipertensão arterial e insuficiência cardíaca congestiva apresenta sonolência diurna excessiva. Tem despertares frequentes durante a noite e sua esposa relata que ele para de respirar. Uma polissonografia demonstrou índice de apneia-hipopneia igual a 18 por hora associada a dessaturações. Sua polissonografia é apresentada abaixo. Sua polissonografia é apresentada abaixo. Acerca do caso clínico, assinale a alternativa correta:",
+   "alternativas": [
+    "A condição deve melhorar dentro de 7 dias;",
+    "Esteroides orais são o tratamento de escolha;",
+    "Essa condição pode anteceder o surgimento de encefalite disseminada aguda em meses.",
+    "Os esteroides endovenosos em doses altas são o tratamento de escolha para essa condição;"
+   ],
+   "gabarito": "D",
+   "imagens": [
+    "imagens/questoes/famerp/2024/2024-b2dc3a72-q022-1.webp",
+    "imagens/questoes/famerp/2024/2024-b2dc3a72-q022-2.webp"
+   ],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Neurologia",
+   "temaId": "disturbios-sono",
+   "tema": "Distúrbios do Sono",
+   "subtema": null,
+   "palavrasChave": [
+    "polissonografia",
+    "esteroides",
+    "apresentada",
+    "condição",
+    "despertares frequentes"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Neuro Pediatria",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "depende de 'caso anterior' com soluços que não existe no banco (enunciado anterior é de apneia do sono)"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q80192",
+   "codigo": "FAMERP|2024|R+NEUROPEDIATRIA|034",
+   "instituicao": "FAMERP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Neuro Pediatria",
+   "numero": 34,
+   "origem": "MedCof",
+   "enunciado": "De acordo com o caso anterior, qual a estrutura lesada que justifica a presença dos soluços?",
+   "alternativas": [
+    "Núcleo ambíguo;",
+    "Trato simpático central;",
+    "Núcleo do tracto solitário.",
+    "Centro respiratório da formação reticular;"
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "uroginecologia-incontinencia-prolapso",
+   "tema": "Uroginecologia: Incontinência Urinária e Prolapsos Genitais",
+   "subtema": null,
+   "palavrasChave": [
+    "núcleo",
+    "centro respiratório",
+    "soluços",
+    "lesada",
+    "solitário"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Neuro Pediatria",
+   "classificacao": "automática",
+   "soNaProva": true
+  }
  }
 ]
