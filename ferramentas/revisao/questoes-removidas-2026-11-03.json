@@ -48830,5 +48830,271 @@
    "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Cirurgia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "enunciado corrompido e imagens ilegíveis; sequência do gabarito discutível (FAST+ instável → laparotomia primeiro)"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q43697",
+   "codigo": "FAMERP|2024|R+CIR|080",
+   "instituicao": "FAMERP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 80,
+   "origem": "MedCof",
+   "enunciado": "Um homem de 46 anos foi vítima de colisão de moto contra um carro em rodovia. Foi encontrado à dois metros do local e apresentava hipotensão arterial no pré-hospitalar, sendo realizado reposição de dois litros de Ringer Lactato. Chega à emergência do hospital de referência com vias aéreas pérvias, colar cervical e prancha rígida. A ausculta respiratória é simétrica bilateral e levemente diminuída em base esquerda, com frequência respiratória de 21 ipm e saturação de O2 de 96%. Mantém um Glasgow de 14 e sua Pressão arterial é de 80 / 40 mmHg, com Pulso de 109 bpm. Não há sangramento externo evidente, porém existe uma deformidade e crepitação em ombro esquerdo. O FAST (ultrassom focado no trauma abdominal) é positivo. O médico atendente, neste momento, ativa o Protocolo de Transfusão Maciça e solicita radiografia de tórax, quadril: Diante destes exames e, com estas condições hemodinâmicas, a melhor sequ6encia de conduta neste momento seria:",
+   "alternativas": [
+    "Fixação externa do quadril; Laparotomia exploradora; Arteriografia Torácica.",
+    "Laparotomia exploradora; Fixação externa de quadril; Arteriografia Torácica e Pélvica.",
+    "Fixação externa do quadril; Arteriografia Torácica e Pélvica; Laparotomia exploradora.",
+    "Fixação externa do quadril; Arteriografia Pélvica; Laparotomia exploradora;\nArteriografia Torácica."
+   ],
+   "gabarito": "A",
+   "imagens": [
+    "imagens/questoes/famerp/2024/2024-c2dedc39-q080-1.webp",
+    "imagens/questoes/famerp/2024/2024-c2dedc39-q080-2.webp",
+    "imagens/questoes/famerp/2024/2024-c2dedc39-q080-3.webp",
+    "imagens/questoes/famerp/2024/2024-c2dedc39-q080-4.webp"
+   ],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-choque",
+   "tema": "Trauma-Choque: Reconhecimento e Manejo Inicial",
+   "subtema": null,
+   "palavrasChave": [
+    "fixação externa",
+    "arteriografia",
+    "laparotomia exploradora",
+    "quadril",
+    "torácica"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: pontos de corte usuais são BISAP ≥3 e APACHE II ≥8; nenhuma alternativa corresponde"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q43682",
+   "codigo": "FAMERP|2024|R+CIR|065",
+   "instituicao": "FAMERP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 65,
+   "origem": "MedCof",
+   "enunciado": "Os índices BISAP (Bedside index of severity of acute pancreatitis), e APACHE II (Acute Physiology and Chronic Health Evaluation) são utilizados nas primeiras 48 horas para prever gravidade e risco de mortalidade em pacientes com pancreatite aguda. Com relação ao valor destes escores que indica maior gravidade e maior risco de mortalidade qual a alternativa correta:",
+   "alternativas": [
+    "BISAP ≥ 1 e APACHE II ≥ 10",
+    "BISAP ≥ 2 e APACHE II ≥ 8",
+    "BISAP ≥ 3 e APACHE II ≥ 12",
+    "BISAP ≥ 4 e APACHE II ≥ 20"
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "pancreatite-aguda",
+   "tema": "Pancreatite Aguda",
+   "subtema": null,
+   "palavrasChave": [
+    "acute",
+    "severity",
+    "chronic",
+    "gravidade risco",
+    "index"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "mais de uma defensável/desatualizada: EAST recomenda colostomia nas lesões extraperitoneais; rafia sem desvio é controversa"
+  ],
+  "arquivo": "ortopedia-e-traumatologia.json",
+  "questao": {
+   "id": "q43683",
+   "codigo": "FAMERP|2024|R+CIR|066",
+   "instituicao": "FAMERP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 66,
+   "origem": "MedCof",
+   "enunciado": "Um jovem de 17 anos, vítima de acidente de moto, chega à emergência com sinais de sangramento ativo em região perineal. Pálido, com sudorese fria, taquicardico e hipotenso. Após reposição inicial de sangue e hemoderivados, é levado ao centro cirúrgico para reparo cirúrgico da região perineal. Durante a inspeção, observa se uma área de lesão no reto extraperitoneal. Com relação a lesão, podemos afirmar que:",
+   "alternativas": [
+    "As lesões de reto baixo extraperitoneal, onde é possível alcançar com o dedo, a rafia primária sem colostomia está indicada;",
+    "As lesões de reto baixo extraperitoneal devem ser tratadas com rafia primária, colostomia protetora e lavagem do coto distal.",
+    "A rafia primária das lesões de reto baixo está associada a uma menor incidência de complicações quando associada a realização de colostomia terminal.",
+    "Nas lesões extensas do períneo, a drenagem pré-sacral mostrou benefício na redução de infecção pélvica."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Ortopedia e Traumatologia",
+   "temaId": "trauma-raquimedular-politrauma-ortopedico",
+   "tema": "Politrauma Ortopédico e Trauma Raquimedular",
+   "subtema": null,
+   "palavrasChave": [
+    "rafia primária",
+    "extraperitoneal",
+    "colostomia",
+    "região perineal",
+    "infecção pélvica"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito discutível: no TCE com choque não há indicação clara de vasopressor periférico antes de volume; A/D também defensáveis"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q43693",
+   "codigo": "FAMERP|2024|R+CIR|076",
+   "instituicao": "FAMERP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 76,
+   "origem": "MedCof",
+   "enunciado": "Você está de plantão em uma Unidade de Pronto Atendimento (UPA) e é o único médico responsável pelo atendimento primário. Não há exames de imagem e laboratoriais nesta unidade de saúde. O centro de trauma fica a vinte minutos. Acaba de chegar um paciente jovem, vítima de colisão automobilística em rodovia. Apresenta claramente sinais de trauma craniano, com hematomas e sangramentos na face. O Glasgow é de 7, reagindo apenas a estímulos dolorosos. Encontra se hipotenso e taquicardico. Não há sinais de fratura de quadril ou ossos longos. A ausculta pulmonar e presente e simétrica bilateralmente. Após a intubação orotraqueal e antes de iniciar a transferência para o centro de trauma, a melhor conduta seria:",
+   "alternativas": [
+    "Indicar o uso de solução salina hipertônica a 7,5%.",
+    "Indicar o uso de droga vasoativa (noradrenalina) em veia periférica.",
+    "Indicar o uso restrito de solução cristalóide com o intuito de fazer hipotensão permissível.",
+    "Indicar reposição de dois litros de cristalóides por não ter sangue disponível no local."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-choque",
+   "tema": "Trauma-Choque: Reconhecimento e Manejo Inicial",
+   "subtema": null,
+   "palavrasChave": [
+    "indicar",
+    "trauma",
+    "imagem laboratoriais",
+    "nesta unidade",
+    "pulmonar presente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "ambígua: B (baciloscopia + esquema básico) e D (TRM com resistência) ambas descrevem condutas plausíveis"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q44157",
+   "codigo": "FAMERP|2024|R+CM|007",
+   "instituicao": "FAMERP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 7,
+   "origem": "MedCof",
+   "enunciado": "RADB, masculino, 35 anos, usuário de drogas ilícitas por via inalatória e vivendo em situação de rua há quatro anos, foi atendido em Unidade de Pronto Atendimento por apresentação de quadro de febre, tosse com expectoração de aspecto purulento em grande quantidade em evolução há duas semanas e consumpção acentuada. O paciente referiu diagnóstico de infecção pelo HIV há cinco anos com realizações do tratamento de forma irregular até dois anos antes em Minas Gerais. Após avaliação clínica e radiológica, a possibilidade de tuberculose pulmonar foi levantada e a equipe assistente iniciou a condução do caso. Assinale a alternativa que descreve conduta CORRETA para o caso.",
+   "alternativas": [
+    "O diagnóstico de tuberculose foi descartado após obtenção de teste rápido molecular para Mycobacterium tuberculosis (TRM-TB) com resultado \"\"detectado\"\", assim como gene de resistência à Rifampicina; o paciente foi encaminhado para serviço ambulatorial especializados para pacientes com HIV-AIDS e Tuberculose, onde teve nova amostra de escarro coletada para realização de cultura para micobactérias e teste de sensibilidade e o tratamento iniciado com esquema básico (Rifampicina / Isoniazida / Pirazinamida / Etambutol).",
+    "O diagnóstico de tuberculose foi confirmado pela obtenção de baciloscopia positiva (+) em amostra de escarro coletada; o tratamento com esquema básico (Rifampicina / Isoniazida / Pirazinamida / Etambutol) foi iniciado e o paciente foi encaminhado para serviço ambulatorial especializados para pacientes com HIV-AIDS para seguimento das duas doenças.",
+    "A pesquisa direta do Mycobacterium tuberculosis resultou negativa em amostra de escarro coletada no momento da consulta, bem como o teste rápido molecular específico (TRM-TB); a possibilidade de tuberculose foi, então, considerada menos provável e decidiu-se pela realização de tratamento de Pneumonia Adquirida na Comunidade com Amoxicilina/Clavulanato e encaminhamento para serviço ambulatorial especializados para pacientes com HIV-AIDS.",
+    "O diagnóstico de tuberculose foi confirmado com a obtenção de baciloscopia positiva (+++) e do teste rápido molecular para Mycobacterium tuberculosis (TRM-TB) com detecção de resistência à Rifampicina; o paciente foi encaminhado a Unidade Hospitalar para internação, confirmação dos achado e início do tratamento específico após resultados de novos exames e estadiamento da doença pelo HIV."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "tuberculose",
+   "tema": "Tuberculose",
+   "subtema": null,
+   "palavrasChave": [
+    "serviço ambulatorial",
+    "rápido molecular",
+    "coletada",
+    "especializados",
+    "mycobacterium tuberculosis"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "mais de uma defensável: fixação precoce quando indicada (A) e não é tórax instável (B)"
+  ],
+  "arquivo": "ortopedia-e-traumatologia.json",
+  "questao": {
+   "id": "q43685",
+   "codigo": "FAMERP|2024|R+CIR|068",
+   "instituicao": "FAMERP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 68,
+   "origem": "MedCof",
+   "enunciado": "Um senhor de 54 anos, vítima de acidente de carro em rodovia, com colisão frontal e sem cinto de segurança, foi arremessado contra o volante. Encaminhado ao serviço de trauma de um hospital terciário, queixa se de dor intensa em arcos costais esquerdo. Hemodinamicamente normal, na radiografia de tórax, evidencia se um pneumotórax a esquerda, com fraturas alinhadas, em um único ponto de cada arco costal, do quarto ao décimo arcos costais esquerdo (vide foto): Com relação ao caso, podemos dizer que:",
+   "alternativas": [
+    "A fixação de arcos costais, uma vez indicada, deve ser realizada o mais precoce possível.",
+    "A fixação de arcos costais não está indicada por não se tratar de tórax instável.",
+    "A fixação de arcos costais está indicada para controle da dor no paciente, mesmo que hemodinamicamente instável.",
+    "Os melhores resultados da fixação de arcos costais, podem ser encontrados em pacientes com fraturas do primeiro ao terceiro arco costal."
+   ],
+   "gabarito": "A",
+   "imagens": [
+    "imagens/questoes/famerp/2024/2024-c2dedc39-q068-1.webp",
+    "imagens/questoes/famerp/2024/2024-c2dedc39-q068-2.webp"
+   ],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Ortopedia e Traumatologia",
+   "temaId": "trauma-raquimedular-politrauma-ortopedico",
+   "tema": "Politrauma Ortopédico e Trauma Raquimedular",
+   "subtema": null,
+   "palavrasChave": [
+    "arcos costais",
+    "fixação",
+    "instável",
+    "costal",
+    "hemodinamicamente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2024 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
  }
 ]
