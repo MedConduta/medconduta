@@ -53039,5 +53039,93 @@
    "fonte": "Prova de Residência Médica SUS-BA 2024 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "sem gabarito sustentável: contraindicações relativas listadas são controversas (ferropenia e Crohn pesam mais contra o bypass)"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q87710",
+   "codigo": "UEPA|2024|R+CIR|023",
+   "instituicao": "UEPA",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 23,
+   "origem": "MedCof",
+   "enunciado": "Assinale a alternativa correta em relação à cirurgia bariátrica.",
+   "alternativas": [
+    "A anemia por deficiência de ferro é uma contraindicação relativa para a realização do Sleeve gástrico.",
+    "A doença de Crohn no intestino delgado é uma contraindicação relativa para a realização do Sleeve gástrico.",
+    "Pacientes transplantados fazendo uso de medicação imunossupressora são uma contraindicação relativa para a realização do Sleeve gástrico.",
+    "Pacientes com insuficiência cardíaca têm contraindicação relativa para a realização do Bypass em Y de Roux.",
+    "Desordens autoimunes do tecido conectivo são contraindicações relativas para a realização do By-pass em Y de Roux."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "obesidade",
+   "tema": "Obesidade: Diagnóstico e Tratamento",
+   "subtema": null,
+   "palavrasChave": [
+    "sleeve gástrico",
+    "contraindicação relativa",
+    "realização",
+    "contraindicações relativas",
+    "desordens"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2024 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "ambígua: T3N0 de esôfago é IIA ou IIB conforme histologia, grau e localização (AJCC 8), dados ausentes"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q87713",
+   "codigo": "UEPA|2024|R+CIR|026",
+   "instituicao": "UEPA",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 26,
+   "origem": "MedCof",
+   "enunciado": "Você operou um paciente portador de uma neoplasia de esôfago cujo estadiamento demonstrou que seu tumor ultrapassava a camada adventícia sem atingir órgãos vizinhos e não possuía linfonodos acometidos nem metástases a distância. Assinale a alternativa que contém o estadio da neoplasia de acordo com os dados acima.",
+   "alternativas": [
+    "Estadio IV",
+    "Estadio III",
+    "Estadio IIB",
+    "Estadio IIA",
+    "Estadio I"
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "cancer-esofago",
+   "tema": "Câncer de Esôfago e da Junção Esofagogástrica",
+   "subtema": null,
+   "palavrasChave": [
+    "estadio",
+    "operou",
+    "linfonodos acometidos",
+    "dados acima",
+    "vizinhos"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2024 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
  }
 ]
