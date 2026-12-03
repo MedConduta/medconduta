@@ -46996,5 +46996,93 @@
    "fonte": "Prova de Residência Médica USP-RP 2024 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "enunciado ambíguo: todos os trechos citados se referem à apendicite complicada"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q50218",
+   "codigo": "SUS-SP|2024|R+CIRURGIACABECAEPESCOCO|005",
+   "instituicao": "SUS-SP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia de Cabeça e Pescoço",
+   "numero": 5,
+   "origem": "MedCof",
+   "enunciado": "A apendicite complicada deve ser tratada com maior urgência, todavia, em poucos casos, necessita-se de apendicectomia de emergência, com exceção dos pacientes que apresentem peritonite difusa. O seu manejo dependerá da condição do paciente. De modo geral, os pacientes com perfuração livre estão relacionados à peritonite difusa, então é indicada a apendicectomia de emergência, obrigatoriamente por laparotomia, para drenagem e lavagem da cavidade peritoneal. Em contrapartida, os pacientes estáveis, geralmente, não apresentam flegmão e, na maior parte dos casos, o tratamento conservador é indicado, associado à antibioticoterapia oral e ao repouso intestinal. É obrigatória a monitorização intrahospitalar e, após a resolução do processo infeccioso, pode-se acompanhar ambulatorialmente o paciente. Assinale a alternativa que apresenta o trecho do texto que se refere à apendicite complicada.",
+   "alternativas": [
+    "“A apendicite complicada deve ser tratada com maior urgência, todavia, em poucos casos, necessita-se de apendicectomia de emergência.”",
+    "“De modo geral, os pacientes com perfuração livre estão relacionados à peritonite difusa, então é indicada apendicectomia de emergência, obrigatoriamente por laparotomia, para drenagem e lavagem da cavidade peritoneal.”",
+    "“Em contrapartida, os pacientes estáveis, geralmente, não apresentam flegmão e, na maior parte dos casos, o tratamento conservador é indicado.”",
+    "“o tratamento conservador é indicado, associado à antibioticoterapia oral e ao repouso intestinal.”",
+    "“após a resolução do processo infeccioso, pode-se acompanhar ambulatorialmente o paciente.”"
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "abdome-agudo",
+   "tema": "Abdome Agudo Inflamatório — Apendicite Aguda",
+   "subtema": null,
+   "palavrasChave": [
+    "repouso intestinal",
+    "peritonite difusa",
+    "apendicectomia",
+    "acompanhar ambulatorialmente",
+    "contrapartida"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2024 — R+ — Cirurgia de Cabeça e Pescoço",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado inconsistente: perda das 4 proteínas de reparo; pesquisa de BRAF só se aplica à perda de MLH1/PMS2"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q50285",
+   "codigo": "SUS-SP|2024|R+CIR|047",
+   "instituicao": "SUS-SP",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 47,
+   "origem": "MedCof",
+   "enunciado": "Uma paciente, de 35 anos de idade, sem antecedentes familiares de câncer, foi submetida à colectomia esquerda por adenocarcinoma moderadamente diferenciado pT2N0 e submetida a imuno-histoquímica. Revelou perda da expressão de MLH1, MSH2, MSH6 e PMS2. Com base nessa situação hipotética, assinale a alternativa correta.",
+   "alternativas": [
+    "Avaliar mutação de BRAF e, se positivo, a síndrome de Lynch é improvável.",
+    "Esses achados confirmam o diagnóstico de síndrome de Lynch.",
+    "Avaliar a instabilidade de microssatélite e, se houver mutação de uma sequência, a síndrome de Lynch está confirmada.",
+    "Avaliar hipermetilação do promotor do MLH1 e, se positivo, a síndrome de Lynch está confirmada.",
+    "A presença de mutação do BRAF não é utilizada para descartar a necessidade de rastreamento adicional para o diagnóstico de síndrome de Lynchs."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "cancer-colorretal",
+   "tema": "Câncer Colorretal: Diagnóstico e Estadiamento",
+   "subtema": null,
+   "palavrasChave": [
+    "lynch",
+    "mutação",
+    "promotor",
+    "avaliar",
+    "hipermetilação"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2024 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
  }
 ]
