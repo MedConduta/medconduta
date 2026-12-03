@@ -55643,5 +55643,91 @@
    "fonte": "Prova de Residência Médica CERMAM 2024 — R+ — Cirurgia",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "enunciado corrompido: mistura dois casos (estenose de piloro e doença hemolítica) e cita imagens que não existem"
+  ],
+  "arquivo": "hematologia.json",
+  "questao": {
+   "id": "q91370",
+   "codigo": "CERMAM|2024|R+PED|013",
+   "instituicao": "CERMAM",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 13,
+   "origem": "MedCof",
+   "enunciado": "Neonato masculino, com 28 dias de vida, em aleitamento materno exclusivo, apresenta há uma semana, vômitos com aspecto de \"leite coalhado\", com volume aumentando progressivamente nos últimos dias, após todas as mamadas. Ao exame físico, encontra-se em bom estado geral, porém desidratado e emagrecido (peso atual menor que o peso ao nascimento), com distensão abdominal localizada em região epigástrica. Imagens do exame físico podem ser visualizadas a seguir: Recém-nascido a termo apresentou icterícia com seis horas de vida. O tipo sanguíneo da sua mãe: grupo O - Rh negativo, com teste de Coombs indireto negativo com 28 semanas de gestação e no momento do parto. Recém-nascido: tipagem: A Rh positivo e teste direto de Coombs no sangue de cordão umbilical positivo. Exame de sangue periférico: reticulocitose intensa e alguns esferócitos. O diagnóstico mais provável para o caso é:",
+   "alternativas": [
+    "Doença hemolítica por incompatibilidade de subgrupo sanguíneo.",
+    "Doença hemolítica por incompatibilidade ABO.",
+    "Doença hemolítica por incompatibilidade Rh.",
+    "Esferocitose congênita."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Hematologia",
+   "temaId": "anemias-hemoliticas",
+   "tema": "Anemias Hemolíticas",
+   "subtema": null,
+   "palavrasChave": [
+    "doença hemolítica",
+    "incompatibilidade",
+    "coombs",
+    "sanguíneo",
+    "aumentando progressivamente"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica CERMAM 2024 — R+ — Pediatria",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito discutível: sibilância com despertares noturnos, gatilhos (clima, odores) e corticoide frequente apontam asma tanto quanto DPOC; obstrução fixa não exclui asma"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q91232",
+   "codigo": "CERMAM|2024|R+CM|013",
+   "instituicao": "CERMAM",
+   "ano": 2024,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 13,
+   "origem": "MedCof",
+   "enunciado": "Paciente Jose com 45 anos com dispnéia (MRC= 2) com chiado torácico 2x por semana com despertares, com piora a mudanças climáticas, a exposição de cheiro fortes, com ortopnéia. Teve uma exacerbação com internação há 01 ano. Faz uso de prednisona 20mg /dia por 7 dias quase todo mês. É tabagista desde os 15 anos e nega asma na infância. Tem Radiografia de tórax com hiperinsuflação pulmonar e espirometria demonstrando distúrbio ventilatório obstrutivo moderado sem variação ao broncodilatador. Qual a melhor resposta?",
+   "alternativas": [
+    "Neoplasia de pulmão.",
+    "Enfisema em exacerbação.",
+    "Asma Brônquica exacerbada.",
+    "Doença pulmonar intersticial."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "dpoc-exacerbado",
+   "tema": "DPOC Exacerbado",
+   "subtema": null,
+   "palavrasChave": [
+    "exacerbação",
+    "obstrutivo moderado",
+    "mudanças climáticas",
+    "pulmonar espirometria",
+    "ventilatório obstrutivo"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica CERMAM 2024 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
