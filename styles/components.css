@@ -2421,7 +2421,13 @@ button.stat-tile:hover {
   color: var(--color-text);
   line-height: 1.6;
   outline: none;
-  overflow-wrap: anywhere;
+  /* Justificado por padrão (preferência do Guilherme); a última linha de cada
+     parágrafo fica à esquerda e a hifenização quebra palavras longas para não
+     abrir buracos entre as palavras. */
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 .editor-anotacao__area:empty::before {
   content: attr(data-placeholder);

@@ -1,7 +1,7 @@
 /**
  * Editor de anotações com formatação básica: negrito, itálico, sublinhado,
- * marca-texto, listas, alinhamento (esquerda/justificado), imagem e limpar
- * formatação. contenteditable + execCommand (suportado em todos os
+ * marca-texto, listas, alinhamento (justificado por padrão/esquerda), imagem e
+ * limpar formatação. contenteditable + execCommand (suportado em todos os
  * navegadores atuais) — sem biblioteca externa.
  *
  * O HTML é sempre higienizado por lista de permissões (higienizarHtml) antes
@@ -57,7 +57,10 @@ export function higienizarHtml(html) {
 
   function limpar(no) {
     for (const filho of [...no.childNodes]) {
-      if (filho.nodeType === Node.TEXT_NODE) continue;
+      if (filho.nodeType === Node.TEXT_NODE) {
+        filho.data = normalizarEspacos(filho.data);
+        continue;
+      }
       if (filho.nodeType !== Node.ELEMENT_NODE || !TAGS_PERMITIDAS.has(filho.tagName)) {
         // Elemento desconhecido: mantém só o texto (ou some, se for script/style).
         if (filho.nodeType === Node.ELEMENT_NODE && !["SCRIPT", "STYLE", "IFRAME", "OBJECT"].includes(filho.tagName)) {
@@ -89,6 +92,11 @@ export function higienizarHtml(html) {
 
   limpar(modelo.content);
   return modelo.innerHTML;
+}
+
+/** Vários espaços (o editor grava como &nbsp;) viram um só espaço comum. */
+function normalizarEspacos(texto) {
+  return texto.replace(/[ \u00a0]{2,}/g, " ").replace(/\u00a0/g, " ");
 }
 
 function lerArquivo(arquivo) {
@@ -304,6 +312,15 @@ export function montarEditorAnotacao(alvo, { html, placeholder, onSalvar, onStat
       e.preventDefault();
       await inserirImagens(e.dataTransfer.files);
     }
+  });
+
+  // Espaço repetido não entra: cada &nbsp; extra abria um buraco no texto.
+  area.addEventListener("keydown", (e) => {
+    if (e.key !== " " || e.ctrlKey || e.metaKey || e.altKey) return;
+    const sel = document.getSelection();
+    if (!sel.rangeCount || !sel.isCollapsed) return;
+    const { startContainer: no, startOffset: pos } = sel.getRangeAt(0);
+    if (no.nodeType === Node.TEXT_NODE && pos > 0 && /[ \u00a0]/.test(no.data[pos - 1])) e.preventDefault();
   });
 
   area.addEventListener("input", agendarSalvamento);
