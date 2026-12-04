@@ -438,7 +438,7 @@ export async function renderDetalhe(container, { id }, query = {}) {
 
       ${
         respostasDoTema.length
-          ? `<p class="page-header__desc">Seu desempenho neste tema: <strong>${Math.round((respostasDoTema.filter((r) => r.acertou).length / respostasDoTema.length) * 100)}% de acerto</strong> (${respostasDoTema.length} questão${respostasDoTema.length > 1 ? "ões" : ""}).</p>`
+          ? `<p class="page-header__desc">Seu desempenho neste tema: <strong>${Math.round((respostasDoTema.filter((r) => r.acertou).length / respostasDoTema.length) * 100)}% de acerto</strong> (${respostasDoTema.length} ${respostasDoTema.length > 1 ? "questões" : "questão"}).</p>`
           : ""
       }
 
