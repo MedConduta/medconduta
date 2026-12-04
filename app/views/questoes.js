@@ -1,5 +1,6 @@
 import { escapeHtml, escapeHtmlInline, renderMarkdown, renderImagemEstudo, renderImagensQuestao } from "../utils.js";
 import { setItem, getAll, removeItem } from "../db.js";
+import { renderPainelOffline } from "../offline.js";
 import { registrarResultadoQuestao } from "../erros.js";
 import { comentarioIAQuestao } from "../ai.js";
 import {
@@ -121,6 +122,7 @@ export async function renderLista(container, _params, query = {}) {
       </div>
       <div id="questoes-acervo"></div>
       <div id="questoes-decks"></div>
+      <div id="questoes-offline"></div>
       <div id="questoes-stats" class="stat-row"></div>
       <button type="button" id="questoes-filtros-toggle" class="btn btn--secondary filtros-toggle">Filtros</button>
       <div id="questoes-filtros-overlay" class="filtros-overlay"></div>
@@ -1044,4 +1046,11 @@ export async function renderLista(container, _params, query = {}) {
 
   renderHierarquia();
   refazerFiltro(false);
+
+  renderPainelOffline(container.querySelector("#questoes-offline"), {
+    especialidadesSemana: focoCurso ? [...new Set(focoCurso.temasSemana.map((t) => t.categoria).filter(Boolean))] : [],
+    semana: focoCurso?.semana ?? null,
+    especialidadeAtual: filtroEspecialidade || null,
+    todasEspecialidades: especialidadesDe(indice),
+  });
 }

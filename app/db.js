@@ -236,7 +236,11 @@ export async function getItem(store, id) {
   const pendente = lerFila()[chaveRegistro(store, id)];
   if (pendente) return pendente.op === "delete" ? null : pendente.value;
   const { ok, dados } = await chamarApi("GET", `/data/${store}/${encodeURIComponent(id)}`);
-  if (ok) return dados ?? null;
+  if (ok) {
+    // guarda também leituras avulsas (ex.: prefs), para abrirem sem internet
+    salvarCache(store, aplicarSobre(lerCache(store) || [], [[id, dados ?? null]]));
+    return dados ?? null;
+  }
   return lerCache(store)?.find((r) => r?.id === id) ?? null;
 }
 

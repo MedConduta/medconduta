@@ -4,7 +4,7 @@
  * pré-cacheadas são armazenadas em runtime na primeira visita.
  */
 
-const CACHE_VERSION = "medconduta-v244";
+const CACHE_VERSION = "medconduta-v245";
 
 const PRECACHE_URLS = [
   "./",
@@ -62,6 +62,34 @@ const PRECACHE_URLS = [
   "./app/revisarHoje.js",
   "./app/focoCurso.js",
   "./app/ultimaAtividade.js",
+  // demais módulos: o main.js importa todos de uma vez, então o app só abre
+  // sem internet se todos estiverem no cache
+  "./app/auth.js",
+  "./app/constancia.js",
+  "./app/cronograma.js",
+  "./app/erros.js",
+  "./app/evolucao.js",
+  "./app/foco.js",
+  "./app/iaCache.js",
+  "./app/metaDiaria.js",
+  "./app/modo.js",
+  "./app/offline.js",
+  "./app/planejamentoSemanal.js",
+  "./app/prontidao.js",
+  "./app/relatorioSemanal.js",
+  "./app/reportarQuestao.js",
+  "./app/revisaoAltoRendimento.js",
+  "./app/simulados.js",
+  "./app/views/analiseDesempenho.js",
+  "./app/views/cronograma.js",
+  "./app/views/erros.js",
+  "./app/views/foco.js",
+  "./app/views/login.js",
+  "./app/views/planejamentoSemanal.js",
+  "./app/views/prontidao.js",
+  "./app/views/relatorioSemanal.js",
+  "./app/views/revisaoAltoRendimento.js",
+  "./app/views/simulados.js",
 
   "./data/temas.json",
   "./data/fluxogramas.json",
@@ -98,11 +126,15 @@ self.addEventListener("install", (event) => {
   );
 });
 
+// Cache das questões baixadas para estudar offline (ver app/offline.js). Tem
+// nome fixo e sobrevive às trocas de versão do app.
+const CACHE_OFFLINE = "medconduta-offline";
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION && k !== CACHE_OFFLINE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -114,22 +146,34 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // 1) cache da versão atual; 2) rede (e guarda); 3) sem rede: o que foi
+  // baixado para offline. O cache offline só entra sem rede, para nunca
+  // servir questão desatualizada quando há internet.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
+    caches
+      .open(CACHE_VERSION)
+      .then((cache) => cache.match(request))
+      .then((cached) => {
+        if (cached) return cached;
 
-      return fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(() => {
-          if (request.mode === "navigate") return caches.match("./index.html");
-          return new Response("", { status: 504, statusText: "Offline" });
-        });
-    })
+        return fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              const clone = response.clone();
+              caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
+            }
+            return response;
+          })
+          .catch(() =>
+            caches
+              .open(CACHE_OFFLINE)
+              .then((cache) => cache.match(request, { ignoreSearch: true }))
+              .then((offline) => {
+                if (offline) return offline;
+                if (request.mode === "navigate") return caches.match("./index.html");
+                return new Response("", { status: 504, statusText: "Offline" });
+              })
+          );
+      })
   );
 });
