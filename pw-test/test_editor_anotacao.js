@@ -42,7 +42,12 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR
   await page.click('[data-acao="bold"]');
   ok(await page.$eval('[data-acao="bold"]', (b) => b.classList.contains("is-ativo")), "botão negrito fica ativo");
   await page.click('[data-acao="marca"]');
-  await page.click('[data-acao="justifyFull"]');
+  ok(!(await page.$('[data-acao="justifyFull"]')), "sem botão de justificar");
+  // espaço repetido não entra no texto
+  await page.click(area);
+  await page.keyboard.press("End");
+  await page.keyboard.type("  x");
+  ok(!/[ \u00a0]{2}/.test(await page.$eval(area, (e) => e.textContent)), "espaço duplo bloqueado");
   await page.setInputFiles(".editor-anotacao__arquivo", { name: "img.png", mimeType: "image/png", buffer: PNG });
   await page.waitForSelector(`${area} img`, { timeout: 10000 });
   await page.waitForFunction(() => document.querySelector("#anotacao-status").textContent.includes("Salvo"), null, { timeout: 15000 });
@@ -53,7 +58,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR
   const html = await page.$eval(area, (e) => e.innerHTML);
   ok(/<b>Troponina<\/b>|<mark>.*Troponina/.test(html) && /<b>/.test(html), "negrito salvo e recarregado");
   ok(/<mark>/.test(html), "marca-texto salvo");
-  ok(/text-align: justify/.test(html), "justificado salvo");
+  ok(!/justify/.test(html), "nada justificado");
   ok(/<img src="data:image\/png;base64/.test(html), "imagem salva");
 
   const limpo = await page.evaluate(async () => {
@@ -61,6 +66,11 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR
     return higienizarHtml('<p onclick="x()">oi<script>alert(1)</script><img src="https://x/y.png"><img src="x" onerror="alert(1)"><a href="javascript:1">link</a></p>');
   });
   ok(!/script|onclick|onerror|https:|<a/.test(limpo), `HTML higienizado: ${limpo}`);
+  const antigo = await page.evaluate(async () => {
+    const { higienizarHtml } = await import("./app/components/editorAnotacao.js");
+    return higienizarHtml('<div style="text-align: justify">GIBAS&nbsp; &nbsp; - &nbsp;CORCOVAS</div>');
+  });
+  ok(antigo === "<div>GIBAS - CORCOVAS</div>", `anotação antiga normalizada: ${antigo}`);
 
   ok(!erros.length, `erros de JS: ${erros.join(" | ") || "nenhum"}`);
   await browser.close();
