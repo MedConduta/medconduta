@@ -36,6 +36,7 @@ import * as revisar from "./views/revisar.js";
 import * as admin from "./views/admin.js";
 import * as conta from "./views/conta.js";
 import { rodarBackupDiarioSeNecessario } from "./backup.js";
+import { iniciarSincronizacao, estadoSync, sincronizarPendentes } from "./db.js";
 import { instalarZoomImagens } from "./utils.js";
 
 const mainEl = document.getElementById("main-content");
@@ -169,6 +170,37 @@ async function atualizarContadorRevisar() {
 // ---------- Boot ----------
 let appIniciado = false;
 
+// Aviso fixo quando há respostas guardadas só no aparelho (sem internet ou
+// sessão expirada). Elas não se perdem: são reenviadas sozinhas (ver db.js).
+function instalarAvisoSync() {
+  const aviso = document.createElement("div");
+  aviso.className = "aviso-sync";
+  aviso.setAttribute("role", "status");
+  aviso.hidden = true;
+  document.body.appendChild(aviso);
+
+  function render({ pendentes, sessaoExpirada, semConexao }) {
+    if (sessaoExpirada) {
+      aviso.innerHTML = `<span>Sua sessão expirou. ${pendentes ? "Seu progresso está guardado neste aparelho e será enviado" : "Seu progresso volta a ser salvo"} assim que você entrar de novo.</span>
+        <button type="button" class="btn btn--primary" data-aviso-entrar>Entrar de novo</button>`;
+      aviso.querySelector("[data-aviso-entrar]").addEventListener("click", async () => {
+        await sair();
+        window.location.reload();
+      });
+      aviso.hidden = false;
+    } else if (pendentes && semConexao) {
+      aviso.innerHTML = `<span>Sem conexão. Seu progresso está guardado neste aparelho e será enviado quando a internet voltar.</span>
+        <button type="button" class="btn btn--secondary" data-aviso-reenviar>Tentar agora</button>`;
+      aviso.querySelector("[data-aviso-reenviar]").addEventListener("click", () => sincronizarPendentes());
+      aviso.hidden = false;
+    } else {
+      aviso.hidden = true;
+    }
+  }
+  window.addEventListener("medconduta:sync", (e) => render(e.detail));
+  render(estadoSync());
+}
+
 function iniciarApp() {
   paintNav(caminhoAtual());
   if (!appIniciado) {
@@ -182,6 +214,8 @@ function iniciarApp() {
     initBusca(document.getElementById("topbar-busca"));
     initTheme([document.getElementById("theme-toggle")]);
     instalarZoomImagens();
+    instalarAvisoSync();
+    iniciarSincronizacao();
   }
   initRouter(mainEl);
 
