@@ -42,7 +42,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR
   await page.click('[data-acao="bold"]');
   ok(await page.$eval('[data-acao="bold"]', (b) => b.classList.contains("is-ativo")), "botão negrito fica ativo");
   await page.click('[data-acao="marca"]');
-  ok(!(await page.$('[data-acao="justifyFull"]')), "sem botão de justificar");
+  await page.click('[data-acao="justifyFull"]');
   // espaço repetido não entra no texto
   await page.click(area);
   await page.keyboard.press("End");
@@ -58,7 +58,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR
   const html = await page.$eval(area, (e) => e.innerHTML);
   ok(/<b>Troponina<\/b>|<mark>.*Troponina/.test(html) && /<b>/.test(html), "negrito salvo e recarregado");
   ok(/<mark>/.test(html), "marca-texto salvo");
-  ok(!/justify/.test(html), "nada justificado");
+  ok(/text-align: justify/.test(html), "justificado salvo");
   ok(/<img src="data:image\/png;base64/.test(html), "imagem salva");
 
   const limpo = await page.evaluate(async () => {
@@ -70,7 +70,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR
     const { higienizarHtml } = await import("./app/components/editorAnotacao.js");
     return higienizarHtml('<div style="text-align: justify">GIBAS&nbsp; &nbsp; - &nbsp;CORCOVAS</div>');
   });
-  ok(antigo === "<div>GIBAS - CORCOVAS</div>", `anotação antiga normalizada: ${antigo}`);
+  ok(antigo === '<div style="text-align: justify;">GIBAS - CORCOVAS</div>', `anotação antiga normalizada: ${antigo}`);
 
   ok(!erros.length, `erros de JS: ${erros.join(" | ") || "nenhum"}`);
   await browser.close();

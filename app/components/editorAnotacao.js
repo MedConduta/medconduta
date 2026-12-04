@@ -1,6 +1,7 @@
 /**
  * Editor de anotações com formatação básica: negrito, itálico, sublinhado,
- * marca-texto, listas, imagem e limpar formatação. contenteditable + execCommand (suportado em todos os
+ * marca-texto, listas, alinhamento (justificado por padrão/esquerda), imagem e
+ * limpar formatação. contenteditable + execCommand (suportado em todos os
  * navegadores atuais) — sem biblioteca externa.
  *
  * O HTML é sempre higienizado por lista de permissões (higienizarHtml) antes
@@ -8,9 +9,7 @@
  */
 
 const TAGS_PERMITIDAS = new Set(["B", "STRONG", "I", "EM", "U", "MARK", "P", "DIV", "BR", "UL", "OL", "LI", "IMG", "SPAN"]);
-// Sem "justify": texto justificado abria buracos entre as palavras a cada
-// edição. Anotações antigas justificadas voltam para a esquerda ao carregar.
-const ALINHAMENTOS = new Set(["left", "center", "right"]);
+const ALINHAMENTOS = new Set(["left", "justify", "center", "right"]);
 
 // Fotos de celular têm 3000–4000px; reduzir mantém a anotação leve para salvar
 // e sincronizar (cada anotação vai inteira num único registro do banco).
@@ -25,6 +24,8 @@ const ICONES = {
   marca: '<path d="m9 11-5 5v3h3l5-5"/><path d="m14 6 4 4-6 6-4-4z"/><path d="M4 22h16" stroke="var(--color-mark, #f5d90a)" stroke-width="3"/>',
   lista: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
   numerada: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4h1v4M4 8h2M4 14.5a1 1 0 0 1 2 0c0 1-2 1.5-2 3.5h2"/>',
+  esquerda: '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',
+  justificar: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
   imagem: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
   limpar: '<path d="M6 5h12M10 5l-3 14"/><path d="m15 14 5 5M20 14l-5 5"/>',
 };
@@ -37,6 +38,9 @@ const BOTOES = [
   { separador: true },
   { acao: "insertUnorderedList", titulo: "Lista com marcadores", icone: "lista" },
   { acao: "insertOrderedList", titulo: "Lista numerada", icone: "numerada" },
+  { separador: true },
+  { acao: "justifyLeft", titulo: "Alinhar à esquerda", icone: "esquerda" },
+  { acao: "justifyFull", titulo: "Justificar", icone: "justificar" },
   { separador: true },
   { acao: "imagem", titulo: "Inserir imagem", icone: "imagem" },
   { acao: "removeFormat", titulo: "Limpar formatação", icone: "limpar" },
