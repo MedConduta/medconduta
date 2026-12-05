@@ -84,7 +84,7 @@ function gerarNarrativa({ semanaAtual, semanaAnterior, constancia, maioresGargal
   const frases = [];
 
   frases.push(
-    `Nos últimos 7 dias você respondeu ${semanaAtual.totalQuestoes} questão${semanaAtual.totalQuestoes === 1 ? "" : "ões"}${
+    `Nos últimos 7 dias você respondeu ${semanaAtual.totalQuestoes} ${semanaAtual.totalQuestoes === 1 ? "questão" : "questões"}${
       semanaAtual.percentualAcerto !== null ? ` (${semanaAtual.percentualAcerto}% de acerto)` : ""
     }, concluiu ${semanaAtual.temasConcluidos} tema${semanaAtual.temasConcluidos === 1 ? "" : "s"} novo${semanaAtual.temasConcluidos === 1 ? "" : "s"} e ficou ${semanaAtual.horasFoco}h em Modo Foco.`
   );

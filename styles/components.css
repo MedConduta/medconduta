@@ -1245,6 +1245,38 @@ button.stat-tile:hover {
 }
 .copy-toast.is-visible { opacity: 1; }
 
+/* ---------- Aviso de sincronização (respostas guardadas no aparelho) ---------- */
+
+.aviso-sync {
+  position: fixed;
+  top: var(--space-2);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 32px));
+  background: var(--color-warning-soft);
+  color: var(--color-text);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md, 10px);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  box-shadow: var(--shadow-lg);
+  z-index: 300;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+.aviso-sync[hidden] { display: none; }
+.aviso-sync .btn { white-space: nowrap; min-height: auto; padding: 4px 12px; }
+
+/* ---------- Estudar offline (Questões) ---------- */
+
+.offline-painel { margin: var(--space-4) 0; }
+.offline-painel__acoes { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.offline-painel__outra { display: inline-flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+
+.offline-painel .btn { white-space: normal; text-align: left; }
+
 /* ---------- Login / cadastro ---------- */
 
 .login-page {
@@ -2421,7 +2453,13 @@ button.stat-tile:hover {
   color: var(--color-text);
   line-height: 1.6;
   outline: none;
-  overflow-wrap: anywhere;
+  /* Justificado por padrão (preferência do Guilherme); a última linha de cada
+     parágrafo fica à esquerda e a hifenização quebra palavras longas para não
+     abrir buracos entre as palavras. */
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 .editor-anotacao__area:empty::before {
   content: attr(data-placeholder);
