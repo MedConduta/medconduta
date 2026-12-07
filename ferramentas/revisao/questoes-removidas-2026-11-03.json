@@ -66394,5 +66394,93 @@
    "fonte": "Prova de Residência Médica AMRIGS 2023 — R+ — Cirurgia",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "Duas alternativas incorretas (C antibiótico inalatório é efetivo; D filtro do ramo inspiratório não precisa ser retirado)"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q58929",
+   "codigo": "AMRIGS|2023|R+CM|007",
+   "instituicao": "AMRIGS",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 7,
+   "origem": "MedCof",
+   "enunciado": "Quanto à administração de drogas inalatórias em um paciente em ventilação mecânica invasiva, assinale a alternativa INCORRETA.",
+   "alternativas": [
+    "Broncodilatadores podem ser oferecidos através de nebulímetros ou através de jatos dosemetrados (MDI).",
+    "Ajustes nos parâmetros ventilatórios são frequentemente necessários, visando maior disponibilidade pulmonar dos broncodilatadores.",
+    "Antibióticos não são efetivos quando administrados por via inalatória.",
+    "O filtro bacteriano presente na traqueia inspiratória do ventilador necessita ser retirado durante a oferta de drogas inalatórias, pois a maioria dos fármacos é retida no filtro."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "introducao-pneumologia",
+   "tema": "Introdução à Pneumologia: Anatomia e Semiologia Respiratória",
+   "subtema": null,
+   "palavrasChave": [
+    "filtro",
+    "broncodilatadores",
+    "parâmetros ventilatórios",
+    "inspiratória",
+    "efetivos"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica AMRIGS 2023 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Alternativas com nomenclatura errada: o traçado é torsades (taquicardia ventricular polimórfica), não atrial"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q58930",
+   "codigo": "AMRIGS|2023|R+CM|008",
+   "instituicao": "AMRIGS",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 8,
+   "origem": "MedCof",
+   "enunciado": "Paciente estava internado na UTI devido à intoxicação alcoólica quando apresenta parada cardiorrespiratória (PCR) no ritmo demonstrado pela Figura 2 abaixo. Qual o nome do ritmo cardíaco e qual a provável causa do evento?",
+   "alternativas": [
+    "Fibrilação ventricular - hipoventilação por encefalopatia hepática.",
+    "Taquicardia atrial monomórfica - hipomagnesemia.",
+    "Taquicardia atrial polimórfica - hipomagnesemia.",
+    "Taquicardia atrial multifocal - hipomagnesemia."
+   ],
+   "gabarito": "C",
+   "imagens": [
+    "imagens/questoes/amrigs/2023/2023-8034985a-q008-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "emergencias-pediatricas-geral",
+   "tema": "Emergências Pediátricas: Abordagem Geral",
+   "subtema": null,
+   "palavrasChave": [
+    "taquicardia atrial",
+    "hipomagnesemia",
+    "estava internado",
+    "devido intoxicação",
+    "monomórfica"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica AMRIGS 2023 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
