@@ -58526,5 +58526,134 @@
    "fonte": "Prova de Residência Médica ENARE 2023 — R+ — Pediatria",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "USP-SP 2023: duas defensáveis; C (enfisema orbitário ao assoar o nariz pela comunicação órbita-seio maxilar) é correta, e o gabarito B ignora que náusea ao olhar para cima em criança sugere encarceramento muscular (trapdoor), que é urgência cirúrgica"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q74141",
+   "codigo": "USP-SP|2023|R+CIR|052",
+   "instituicao": "USP-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 52,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 10 anos é admitido na unidade de emergência e refere ter sido vítima de trauma direto em região da órbita há cerca de 6 horas. Refere epistaxe logo após o trauma e notou aumento abrupto de volume da região de pálpebra inferior após assoar o nariz com força. Além disso, refere diplopia e náuseas ao olhar para cima e se queixa de parestesia na região gengival superior do mesmo lado do trauma. Qual a interpretação dos achados que o paciente apresenta na história clínica e no exame clínico?",
+   "alternativas": [
+    "O sintoma de náuseas se deve à compressão do globo ocular pelo hematoma agudo que se desenvolveu na pálpebra inferior.",
+    "A diplopia pode ser decorrente do trauma e não caracteriza uma emergência cirúrgica.",
+    "Ao assoar o nariz, o paciente provocou um enfisema de subcutâneo pela comunicação entre a órbita e o seio maxilar causada pelo trauma.",
+    "A parestesia é comumente secundária à compressão por edema do nervo infraorbital na sua entrada na fissura orbital inferior."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-face-cervical",
+   "tema": "Trauma de Face e Cervical",
+   "subtema": null,
+   "palavrasChave": [
+    "pálpebra inferior",
+    "órbita",
+    "trauma",
+    "diplopia",
+    "nariz"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "USP-SP 2023: gabarito C contraria a literatura (a fissura labiopalatina completa é a forma mais comum, não a palatina isolada) e D (infecções virais e teratógenos como causas ambientais) também é defensável"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q74142",
+   "codigo": "USP-SP|2023|R+CIR|053",
+   "instituicao": "USP-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 53,
+   "origem": "MedCof",
+   "enunciado": "Fissuras labiopalatais apresentam etiologia multifatorial e expressividade variável. Assinale a alternativa correta acerca deste diagnóstico:",
+   "alternativas": [
+    "Variações na incidência conforme a etnia dos pacientes não são observadas na atualidade.",
+    "O tratamento cirúrgico precoce neonatal (até a primeira semana de vida) é considerado o melhor para permitir o crescimento adequado da face.",
+    "As fissuras palatinas isoladas são as mais comuns.",
+    "Causas ambientais incluem infecções virais e uso de agentes teratogênicos."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "cirurgia-pediatrica-malformacoes",
+   "tema": "Cirurgia Pediátrica: Malformações e Afecções Cirúrgicas Comuns",
+   "subtema": null,
+   "palavrasChave": [
+    "fissuras",
+    "expressividade",
+    "incluem infecções",
+    "teratogênicos",
+    "deste diagnóstico"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "USP-SP 2023: gabarito A (corticoide e alta com antibiótico oral) contraria a literatura; celulite cervicofacial odontogênica progressiva em diabético exige internação, TC e antibiótico venoso (alternativa B)"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q74140",
+   "codigo": "USP-SP|2023|R+CIR|051",
+   "instituicao": "USP-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 51,
+   "origem": "MedCof",
+   "enunciado": "Paciente diabético dá entrada em serviço de emergência com relato de ter sido submetido à manipulação dentária há cerca de 3 dias para tratamento endodôntico (tratamento de canal) de molar inferior direito. O paciente não fez uso de antibioticoterapia após a manipulação. Refere que há 12 horas apresenta edema facial predominantemente mandibular e pouco doloroso, mas que progrediu para toda a hemiface e a região cervical. Realizou ultrassonografia que não mostrou coleção na área manipulada. Os exames laboratoriais mostram proteína C-reativa 54,00, leucograma com 14500 leucócitos com desvio à esquerda. Qual a abordagem terapêutica recomendada?",
+   "alternativas": [
+    "Prescrever corticosteroide endovenoso e liberar o paciente com receita de antibiótico com cobertura para Gram negativos e anaeróbios.",
+    "Internar o paciente, solicitar tomografia computadorizada de face e pescoço e iniciar antibioticoterapia de amplo espectro com cobertura para Gram positivos, Gram negativos e anaeróbios.",
+    "Internar o paciente, solicitar tomografia computadorizada de face e pescoço. Se não houver coleções líquidas, liberar o paciente com receita de antibiótico com cobertura para Gram negativos e anaeróbios.",
+    "Prescrever antibiótico oral com cobertura para Gram negativos e anaeróbios. Se não houver melhora em 48 horas, retornar para reavaliação."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "piodermites-infeccoes-bacterianas-pele",
+   "tema": "Piodermites e Infecções Bacterianas de Pele",
+   "subtema": null,
+   "palavrasChave": [
+    "negativos anaeróbios",
+    "cobertura",
+    "receita",
+    "liberar",
+    "solicitar tomografia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
  }
 ]
