@@ -64915,5 +64915,134 @@
    "fonte": "Prova de Residência Médica FAMERP 2023 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "caso clínico inicial ausente (questão encadeada sem o enunciado original)"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q38498",
+   "codigo": "UNESP|2023|R+CIR|048",
+   "instituicao": "UNESP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 48,
+   "origem": "MedCof",
+   "enunciado": "Após avaliação inicial, foram realizados hidratação, analgesia e antiemético intravenosos. Exames laboratoriais: leucócitos 10.000 /mm3, Cr 1,0 mg/dL, FA 440 U/L, BT 1,1 mg/dL, BD 0,5 mg/dL, amilase 7.600 U/L. A hipótese diagnóstica e o exame de imagem que deve ser solicitado são:",
+   "alternativas": [
+    "Pancreatite aguda leve; ultrassonografia.",
+    "Pancreatite aguda leve; tomografia computadorizada.",
+    "Pancreatite aguda moderadamente grave; tomografia computadorizada.",
+    "Pancreatite aguda moderadamente grave; ressonância magnética."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "pancreatite-aguda",
+   "tema": "Pancreatite Aguda",
+   "subtema": null,
+   "palavrasChave": [
+    "aguda moderadamente",
+    "moderadamente grave",
+    "pancreatite aguda",
+    "antiemético",
+    "laboratoriais leucócitos"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNESP 2023 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "depende do caso clínico anterior, ausente no banco"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q38499",
+   "codigo": "UNESP|2023|R+CIR|049",
+   "instituicao": "UNESP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 49,
+   "origem": "MedCof",
+   "enunciado": "A hipótese diagnóstica foi confirmada. Exame de imagem realizado: vesícula biliar de paredes finas e lisas, contendo cálculos no seu interior; colédoco dilatado, medindo 9 mm de diâmetro, com cálculo de 5 mm na sua porção distal; esteatose hepática moderada; pâncreas de dimensões difusamente aumentadas às custas de edema, sem coleções peripancreáticas ou sinais de necrose. Assinale a alternativa correta em relação ao tratamento.",
+   "alternativas": [
+    "Está indicada CPRE neste momento, devido ao achado de coledocolitíase, fator etiológico da pancreatite.",
+    "Está indicada colecistectomia videolaparoscópica com exploração da via biliar neste momento.",
+    "A CPRE poderia ser uma terapêutica bem indicada para esta paciente, mas não neste momento.",
+    "Está indicada colecistectomia videolaparoscópica ou laparotômica neste momento, ficando a CPRE para um segundo momento."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "colelitiase-coledocolitiase",
+   "tema": "Colelitíase e Coledocolitíase",
+   "subtema": null,
+   "palavrasChave": [
+    "colecistectomia videolaparoscópica",
+    "neste momento",
+    "difusamente aumentadas",
+    "biliar",
+    "hepática moderada"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNESP 2023 — R+ — Cirurgia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "pede classificação do choque sem os dados vitais do caso anterior, ausente"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q38505",
+   "codigo": "UNESP|2023|R+CIR|055",
+   "instituicao": "UNESP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 55,
+   "origem": "MedCof",
+   "enunciado": "A classificação do choque, a perda sanguínea estimada e a reposição volêmica são:",
+   "alternativas": [
+    "Choque classe III; perda sanguínea de 30% a 40%; reposição com cristaloides e sangue.",
+    "Choque classe IV; perda sanguínea de 30% a 40%; reposição com cristaloides e sangue.",
+    "Choque classe III; perda sanguínea de 15% a 30%; reposição com coloides e sangue.",
+    "Choque classe IV; perda sanguínea maior que 40%; reposição com coloides e sangue."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-choque",
+   "tema": "Trauma-Choque: Reconhecimento e Manejo Inicial",
+   "subtema": null,
+   "palavrasChave": [
+    "choque classe",
+    "perda sanguínea",
+    "coloides",
+    "reposição",
+    "cristaloides"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNESP 2023 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
  }
 ]
