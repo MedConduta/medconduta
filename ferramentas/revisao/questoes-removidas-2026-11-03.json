@@ -59345,5 +59345,134 @@
    "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Medicina Paliativa",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "gabarito B duvidoso: lítio tem efeito antissuicida de longo prazo, não redução rápida; risperidona não tem esse efeito estabelecido"
+  ],
+  "arquivo": "psiquiatria.json",
+  "questao": {
+   "id": "q75819",
+   "codigo": "USP-SP|2023|R+MEDICINAPALIATIVAPROVAOB|034",
+   "instituicao": "USP-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 34,
+   "origem": "MedCof",
+   "enunciado": "Homem de 42 anos, comerciante, casado, pai de menino de 11 anos, filho de pais evangélicos. Hígido até há 3 meses quando iniciou com perda ponderal importante e icterícia. Encaminhado a hospital de referência onde foi feito diagnóstico tomográfico e por ressonância magnética de síndrome colestática devido a neoplasia de vias biliares avançada. Realizada drenagem transparietohepática e biópsia (inconclusiva), recebendo alta hospitalar com orientação de acompanhamento ambulatorial. Após 1 semana evoluiu com dor abdominal, vômitos e febre e foi reinternado com diagnóstico de sepse abdominal por colangite. Recebeu antibioticoterapia e aguardava nova biópsia quando abriu quadro de Insuficiência Renal Aguda Dialítica. Durante toda internação o paciente mostrou-se introspectivo, depressivo, não aceitava aproximação e negava sintomas. Diz que já sabia sobre a gravidade da doença, pois o oncologista já disse que está muito difícil o tratamento, mas não gostaria de conversar sobre o assunto. Em relação ao manejo da depressão na doença avançada, assinale a resposta correta:",
+   "alternativas": [
+    "Recomenda-se que a dose do antidepressivo nas fases de continuação e de manutenção do tratamento de pacientes com depressão unipolar seja menor que a foi necessária para se atingir a remissão, pois a manutenção da mesma leva a maior índice de efeitos colaterais.",
+    "Em pacientes depressivos e com comportamento suicida, o uso de risperidona em doses baixas ou de carbonato de lítio em doses convencionais, proporcionam redução rápida e significativa da ideação e do comportamento suicida.",
+    "A presença de sintomas residuais de depressão, não representa uma forma ativa e clinicamente importante do transtorno e não está associada à recorrência da síndrome completa.",
+    "Quanto mais longo é o período sintomático, menor é a possibilidade de recuperação, que nos primeiros seis meses de sintomas é de 80%, caindo vagarosamente com o passar dos meses."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Saúde Mental",
+   "especialidade": "Psiquiatria",
+   "temaId": "depressao-maior",
+   "tema": "Depressão Maior (Transtorno Depressivo Maior)",
+   "subtema": null,
+   "palavrasChave": [
+    "comportamento suicida",
+    "depressão",
+    "devido neoplasia",
+    "reinternado",
+    "comerciante"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Medicina Paliativa",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "alternativas (controle glicêmico na sepse) não correspondem ao caso (edema cerebral na cetoacidose)"
+  ],
+  "arquivo": "medicina-intensiva.json",
+  "questao": {
+   "id": "q75822",
+   "codigo": "USP-SP|2023|R+MEDICINAPALIATIVAPROVAOB|037",
+   "instituicao": "USP-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 37,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 18 anos, portadora de diabetes mellitus do tipo I há 8 anos, apresentou quadro de cetoacidose diabética por diminuição voluntária da dose de insulina nas suas aplicações diárias. Durante a quarta hora de tratamento, em uma unidade de emergência, a paciente apresentou piora importante do seu nível de consciência. Ela evoluiu para coma profundo, apresentando resposta extensora dos dedos bilateralmente, bradicardia, pressão arterial 140/90 mmHg e bradipneia. O débito urinário na última hora foi de 300 ml. Os últimos controles laboratoriais mostravam:\n• Glicemia = 220 mg/dL;\n• Na = 142;\n• K = 4,6;\n• Cl = 101 mEq/L;\n• Ureia = 20 mg/dL;\n• Gasometria arterial: o pH=7,29; o pCO2 = 30 mmHg; o pO2 = 90 mmHg.",
+   "alternativas": [
+    "É recomendável a insulinoterapia venosa intensiva para manutenção de faixas glicêmicas entre 80 e 110 mg/dl, em pacientes com sepse grave ou choque séptico.",
+    "Para os pacientes sépticos em uso de insulinoterapia venosa para controle glicêmico, as amostras devem ser de sangue capilar ou venoso.",
+    "Para controle glicêmico na sepse, quando não houver hemogasometria, o glucometer pode ser utilizado, desde que se conheçam suas imprecisões.",
+    "Os pacientes que forem admitidos na UTI, com choque séptico e hiperglicemia, devem receber insulinoterapia venosa imediata."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Medicina Intensiva",
+   "temaId": "sepse",
+   "tema": "Sepse e Choque Séptico",
+   "subtema": null,
+   "palavrasChave": [
+    "insulinoterapia",
+    "controle glicêmico",
+    "venosa",
+    "choque séptico",
+    "imprecisões"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Medicina Paliativa",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "derrame do lúpus/nefrótico pode ser transudato ou exsudato; mesma lógica da q75747 removida"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q75764",
+   "codigo": "USP-SP|2023|R+NUTROLOGIA|093",
+   "instituicao": "USP-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Nutrologia",
+   "numero": 93,
+   "origem": "MedCof",
+   "enunciado": "Mulher de 28 anos, sem doenças prévias, há dois meses apresenta artralgia de grandes e pequenas articulações, tosse seca, edema de face e de membros inferiores e cansaço aos esforços habituais. Exame clínico:\n• Descorada +/4+;\n• Ictérica +/4+;\n• PA = 138x92 mmHg;\n• FC = 96 bpm;\n• FR = 14 ipm;\n• Edema de face, sem estase jugular;\n• Pulmões com murmúrio vesicular diminuído em bases, coração e abdômen sem alterações.\nExames:\n• Hb = 10 g/dL;\n• VCM = 98 fL;\n• HCM = 30 pg;\n• Leucócitos = 5.500/mm3;\n• Plaquetas = 100.000/mm3;\n• Ur = 38 mg/dL;\n• Cr = 0,9 mg/dL;\n• Proteínas totais = 5 g/dL;\n• Albumina = 3 g/dL;\n• Bilirrubina direta = 0,3 mg/dL;\n• Bilirrubina indireta = 2 mg/dL;\n• Haptoglobina < 10 mg/dL;\n• Urina 1 com proteína ++++;\n• 2 leucócitos e 1 eritrócito por campo;\n• Proteinúria de 24 horas de 2,8 g/L (volume total = 1.500 mL);\n• FAN 1/160 (pontilhado grosso).\nDurante a investigação, foi confirmado derrame pleural bilateral, que foi puncionado, tendo sido realizada uma biópsia renal. A análise do líquido pleural tem maior probabilidade de apresentar:",
+   "alternativas": [
+    "Adenosina deaminase 80 U/L.",
+    "Proteína total 1,5 g/dL.",
+    "Pleocitose neutrofílica.",
+    "Pleocitose linfocítica."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "derrame-pleural",
+   "tema": "Derrame Pleural: Transudato x Exsudato",
+   "subtema": null,
+   "palavrasChave": [
+    "pleocitose",
+    "bilirrubina",
+    "bases coração",
+    "descorada ictérica",
+    "campo proteinúria"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Nutrologia",
+   "classificacao": "automática"
+  }
  }
 ]
