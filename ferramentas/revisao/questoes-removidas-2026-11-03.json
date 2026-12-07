@@ -65433,5 +65433,48 @@
    "fonte": "Prova de Residência Médica UNIFESP 2023 — R+ — Cirurgia",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "gabarito ambíguo: MRPA com média exatamente 130/80 atinge o limiar de hipertensão da diretriz (≥ 130/80), contradizendo normotensão"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q61655",
+   "codigo": "UNIFESP|2023|R+CM|032",
+   "instituicao": "UNIFESP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 32,
+   "origem": "MedCof",
+   "enunciado": "Mulher, 44 anos de idade, fez medidas aleatórias de PA com aparelho automático, com medidas > 140/90 mmHg. Sem queixas ou doenças prévias. Exame físico no consultório: PA = 128/82 mmHg em MSE e 132/84 mmHg em MSD. Foram solicitadas MAPA e MRPA com aparelho semiautomático. Retorna com MAPA com médias de PA = 128/78 mmHg e média da MRPA = 130/80 mmHg. De acordo com as últimas diretrizes brasileiras de MAPA e MRPA, esta paciente tem:",
+   "alternativas": [
+    "Hipertensão mascarada.",
+    "Normotensão verdadeira.",
+    "Pré-hipertensão.",
+    "Efeito do avental branco."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "has",
+   "tema": "Hipertensão Arterial Sistêmica (HAS)",
+   "subtema": null,
+   "palavrasChave": [
+    "aparelho",
+    "aleatórias",
+    "normotensão",
+    "hipertensão mascarada",
+    "avental branco"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNIFESP 2023 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
