@@ -66783,5 +66783,91 @@
    "fonte": "Prova de Residência Médica HIAE-SP 2023 — R+ — Clínica Médica",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Enunciado inconsistente (lactente de 3 meses com sintomas 'desde os 7 meses') e conduta discutível (colite grave com Hb 6,4 e albumina 2,7 tratada só com mesalazina)"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q33963",
+   "codigo": "HIAE-SP|2023|R+PED|036",
+   "instituicao": "HIAE-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 36,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 3 meses, branco, sexo masculino, natural e procedente de Vitória, apresenta dificuldade em ganhar peso e episódios de cólicas abdominais desde os 7 meses, quando iniciou leite de vaca. Mãe refere que há 2 semanas criança apresenta-se com febre intermitente e fezes diarreicas, sem restos alimentares, com muco e laivos de sangue, tendo em média cinco a seis evacuações ao dia, após ter feito uso de azitromicina para tratamento de otite média aguda. No exame físico, encontra-se em regular estado geral, descorada +++/4+, hidratada, acianótica, anictérica, afebril e eupneica. Asculta pulmonar e cardíaca sem alterações. FC: 140 bpm e FR: 35 ipm. Abdômen globoso, ruídos hidroaéreos aumentados, dor difusa a palpação, fígado a 1 cm do rebordo costal direito. Ânus com duas fissuras. Restante dos exames normais. Mãe trouxe exames que mostram anemia (Hb: 6,4 g/dL), leucocitose: 18.900 cels/mL, plaquetas normais: 120.000 cels/mL, VHS: 35 mm/1h, Proteína C Reativa: 15 mg/L, p-ANCA reagente, hipoalbunemia (Albumina: 2,7 g/dL) e coprocultura e parasitológicos de fezes negativo, mas com aumento da atividade de calprotectina. O enema opaco evidenciou encurtamento do cólon, estenoses, perda das haustrações, íleo distal dilatado com padrão granular mucoso e anormalidade valvar retal. Entre as opções abaixo, o tratamento mais indicado para este paciente é:",
+   "alternativas": [
+    "Prednisolona.",
+    "Exclusão do leite de vaca.",
+    "Metronidazol.",
+    "Mezalazina."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "alergia-alimentar",
+   "tema": "Alergia Alimentar na Infância",
+   "subtema": null,
+   "palavrasChave": [
+    "fezes diarreicas",
+    "masculino natural",
+    "globoso ruídos",
+    "laivos",
+    "padrão granular"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HIAE-SP 2023 — R+ — Pediatria",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Criança com LLA sem febre (máx. 37,8) e sem neutropenia (neutrófilos ~1.100): gabarito de tratamento domiciliar com quinolona discutível; alternativa C (investigar) igualmente defensável"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q33959",
+   "codigo": "HIAE-SP|2023|R+PED|032",
+   "instituicao": "HIAE-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 32,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 8 anos, sexo masculino, em tratamento para LLA no segundo ciclo de quimioterapia, procura serviço de referência por apresentar quadro de inapetência e dor abdominal desde ontem. Mãe refere que paciente está um pouco prostrado, inapetente e apresentou nas últimas 24 horas variação da temperatura: ontem às 15h (37,6 °C) e 23h (37,7 °C) e hoje às 8h (35 °C) e 13h (37,8 °C). Ao exame físico, paciente encontra-se com leve prostração, hidratado, descorado e sem outras alterações. Colhido hemograma que mostrou: Hemoglobina: 8,2 g/dL, Hematócrito: 27,5%, Leucócitos: 1.835 cels/mm3 (neutrófilos segmentados: 60%, linfócitos 35%, basófilos: 3%, monócitos 2%, sem blastos), Plaquetas: 120.000 mm3 e PCR: 5,7 mg/dL. A melhor conduta, dentre as seguintes, para este paciente, é:",
+   "alternativas": [
+    "Tratamento domiciliar com quinolona oral.",
+    "Tratamento em hospital dia com ceftriaxone IM.",
+    "Urina I, urocultura, radiografia de tórax, hemocultura.",
+    "Internação para administração de cefepime IV."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "neutropenia-febril",
+   "tema": "Neutropenia Febril e Febre de Origem Indeterminada",
+   "subtema": null,
+   "palavrasChave": [
+    "ontem",
+    "colhido hemograma",
+    "mostrou hemoglobina",
+    "segundo ciclo",
+    "abdominal desde"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica HIAE-SP 2023 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
  }
 ]
