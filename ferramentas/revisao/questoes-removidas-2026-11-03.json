@@ -61497,5 +61497,169 @@
    "fonte": "Prova de Residência Médica SES-DF 2023 — R+ — Cirurgia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Gabarito incorreto: o ecocardiograma transtorácico visualiza bem a valva tricúspide e as cavidades direitas (item verdadeiro marcado como errado)"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q65050",
+   "codigo": "SES-DF|2023|R+CM|004",
+   "instituicao": "SES-DF",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 4,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 30 anos, com história pregressa de uso constante de drogas intravenosas, foi à emergência por apresentar febre persistente de 38,5 oC sem sinais e sintomas de insuficiência cardíaca, e apresentando 3 hemoculturas distintas, em diferentes horários, com estafilococo aureus. Depois desse resultado, o paciente realizou um ecocardiograma transesofágico que demonstrou regurgitação importante e presença de uma massa de 2,2cm anexada à valva tricúspide. Com base no caso clínico apresentado, julgue os itens a seguir.\nEmbora o ecocardiograma transesofágico seja padrão-ouro no diagnóstico da endocardite infecciosa, o ecocardiograma transtorácico proporciona boas imagens nas cavidades direitas do coração.",
+   "alternativas": [
+    "Certo.",
+    "Errado."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "endocardite-infecciosa",
+   "tema": "Endocardite Infecciosa",
+   "subtema": null,
+   "palavrasChave": [
+    "ecocardiograma transesofágico",
+    "estafilococo aureus",
+    "drogas intravenosas",
+    "desse resultado",
+    "cavidades"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-DF 2023 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito discutível: a elastografia por ressonância detecta e quantifica fibrose hepática; item absoluto marcado como certo"
+  ],
+  "arquivo": "hepatologia.json",
+  "questao": {
+   "id": "q65052",
+   "codigo": "SES-DF|2023|R+CM|006",
+   "instituicao": "SES-DF",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 6,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 50 anos, portador de hipertensão arterial, com obesidade grau II e diabetes mellitus tipo II, vem apresentando icterícia, às custas de bilirrubina direta. Houve um aumento de transaminases hepáticas bem como da fosfatase alcalina 3x acima da normalidade. A sua ferritina é 1000mg/dl. Todas as sorologias vieram negativas. Em um exame ultrassonográfico, foi possível ver esteatose hepática e presença de ascite. O paciente não consome álcool. Com base no caso clínico apresentado, julgue os itens a seguir.\nMétodos como ressonância e tomografia detectam esteatose, mas não detectam fibrose.",
+   "alternativas": [
+    "Certo.",
+    "Errado."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Hepatologia",
+   "temaId": "hepatopatia-cronica-outras-causas",
+   "tema": "Outras Causas de Hepatopatia Crônica: Hepatite Autoimune, Hemocromatose e Doença de Wilson",
+   "subtema": null,
+   "palavrasChave": [
+    "detectam",
+    "esteatose",
+    "apresentando icterícia",
+    "ressonância tomografia",
+    "vieram"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-DF 2023 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Item mal redigido: diz que mais de 90% dos cânceres de cólon são adenomas (benignos); o correto seria adenocarcinomas"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q65066",
+   "codigo": "SES-DF|2023|R+CM|020",
+   "instituicao": "SES-DF",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 20,
+   "origem": "MedCof",
+   "enunciado": "Uma paciente de 85 anos, com uma história de insuficiência cardíaca com fração de ejeção de 30% e em tratamento convencional com seu cardiologista, foi submetida a uma tomografia de abdome por apresentar episódios de infecção do trato urinário com delirium. Na tomografia de abdome, houve um achado incidental de um espessamento no cólon ascendente, com lesão hepática hipodensa de 2,5x2,4 cm. Com base no caso clínico e nos conhecimentos médicos correlatos, julgue os itens a seguir.\nMais de 90% dos cânceres de cólon são adenomas.",
+   "alternativas": [
+    "Certo.",
+    "Errado."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "cancer-colorretal",
+   "tema": "Câncer Colorretal: Diagnóstico e Estadiamento",
+   "subtema": null,
+   "palavrasChave": [
+    "hipodensa",
+    "cólon",
+    "tratamento convencional",
+    "apresentar episódios",
+    "lesão hepática"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-DF 2023 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito discutível: ausência de linfonodo retroauricular não torna a rubéola inviável; item absoluto marcado como certo"
+  ],
+  "arquivo": "hematologia.json",
+  "questao": {
+   "id": "q65070",
+   "codigo": "SES-DF|2023|R+CM|024",
+   "instituicao": "SES-DF",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 24,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 25 anos, previamente hígido, vem à consulta médica por apresentar linfadenopatia febril há duas semanas. Ele apresenta linfonodomegalia em cadeia cervical e cadeia axilar. Não há linfonodomegalia pré-auricular e pós-auricular. Os linfonodos apresentam cerca de 3cm e são fibroelásticos com importante dor à palpação. Seu exame dermatológico é normal. Com base no caso clínico e nos conhecimentos médicos correlatos, julgue os itens a seguir.\nAusência de linfonodomegalia pós-auricular torna o diagnóstico de rubéola inviável.",
+   "alternativas": [
+    "Certo.",
+    "Errado."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Hematologia",
+   "temaId": "linfomas",
+   "tema": "Linfomas de Hodgkin e Não Hodgkin e Abordagem da Linfonodomegalia",
+   "subtema": null,
+   "palavrasChave": [
+    "auricular",
+    "linfonodomegalia",
+    "cadeia",
+    "fibroelásticos",
+    "torna diagnóstico"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-DF 2023 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
  }
 ]
