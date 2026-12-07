@@ -58786,5 +58786,91 @@
    "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Clínica Médica",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "USP-SP 2023: gabarito D (não tratar com PT de 9 mm em dialítico) desatualizado; desde o Protocolo de Vigilância da ILTB de 2022 o corte é PT ≥5 mm para todas as indicações, e o dialítico deve tratar ILTB"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q75711",
+   "codigo": "USP-SP|2023|R+CM|057",
+   "instituicao": "USP-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 57,
+   "origem": "MedCof",
+   "enunciado": "Homem de 62 anos, com doença renal crônica dialítica, com resultado de teste tuberculínico realizado com resultado de 9 mm. A conduta adequada é:",
+   "alternativas": [
+    "repetir o teste em oito semanas.",
+    "iniciar rifampicina.",
+    "iniciar esquema RIPE.",
+    "não tratar."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "tuberculose",
+   "tema": "Tuberculose",
+   "subtema": null,
+   "palavrasChave": [
+    "iniciar rifampicina",
+    "adequada repetir",
+    "crônica dialítica",
+    "repetir teste",
+    "iniciar esquema"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "USP-SP 2023: duas defensáveis; A (TC de tórax, abdome e pelve e CEA) é o estadiamento padrão e foi o gabarito da própria banca em questão semelhante (q74067), enquanto o gabarito C troca o CEA pela colonoscopia pós-operatória"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q75726",
+   "codigo": "USP-SP|2023|R+CM|072",
+   "instituicao": "USP-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 72,
+   "origem": "MedCof",
+   "enunciado": "Homem de 67 anos foi submetido à colonoscopia com achado de lesão vegetante, subestenosante, ocupando cerca de 70% da luz da região do retossigmoide e intrasponível ao aparelho. Anátomo-patológico confirma adenocarcinoma. Foi indicada retossigmoidectomia. Os exames a serem realizados para estadiamento são:",
+   "alternativas": [
+    "tomografia de tórax, abdômen e pelve; dosagem de CEA.",
+    "tomografia por emissão de pósitrons; dosagem de CEA.",
+    "tomografia de tórax, abdômen e pelve; colonoscopia após cirurgia.",
+    "tomografia por emissão de pósitrons; ressonância de crânio."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "polipos-colonicos-rastreamento",
+   "tema": "Pólipos Colônicos e Rastreamento do Câncer Colorretal",
+   "subtema": null,
+   "palavrasChave": [
+    "tórax abdômen",
+    "abdômen pelve",
+    "pósitrons",
+    "emissão",
+    "confirma adenocarcinoma"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2023 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
