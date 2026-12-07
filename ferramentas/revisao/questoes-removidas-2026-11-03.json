@@ -63032,5 +63032,93 @@
    "fonte": "Prova de Residência Médica SUS-SP 2023 — R+ — Cirurgia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "gabarito errado: ceco de 10 cm com estenose e pneumoperitônio é obstrução complicada, não perfuração por AINE"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q50200",
+   "codigo": "SUS-SP|2023|R+CIR-2|036",
+   "instituicao": "SUS-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia (caderno 2)",
+   "numero": 36,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 70 anos de idade compareceu ao pronto-socorro com queixa de dor abdominal em cólica, há 9 dias, com piora progressiva de sua intensidade, tendo feito uso de anti-inflamatórios não esteroidais (AINE), sem melhora. A dor apresentou piora significativa e se tornou contínua há 1 dia. Refere associação de vômitos tardios e parada da eliminação de gases e fezes ao quadro clínico no período. Foi submetido a tomografia computadorizada de abdome que evidenciou grande distensão de alças colônicas, com ceco de diâmetro aproximado de 10 cm, região de aparente estenose em transição retossigmoide, que pode corresponder a processo neoplásico e pneumoperitônio. Com base nesse caso clínico, assinale a alternativa correta, em relação ao provável diagnóstico do paciente em questão.",
+   "alternativas": [
+    "Trata-se de abdome agudo perfurativo, com provável perfuração de ceco relacionada ao uso de AINE; a conduta indicada é a laparotomia exploradora.",
+    "Trata-se de abdome agudo obstrutivo complicado, com provável perfuração da área da neoplasia; a conduta indicada é a laparotomia exploradora.",
+    "Trata-se de abdome agudo perfurativo, com provável perfuração da área da neoplasia; a conduta indicada é a laparotomia exploradora.",
+    "Trata-se de abdome agudo obstrutivo complicado em alça fechada, com provável perfuração de ceco; a conduta indicada é a laparotomia exploradora.",
+    "Trata-se de abdome agudo obstrutivo não complicado; a conduta indicada é a laparotomia exploradora."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "obstrucao-intestinal",
+   "tema": "Obstrução Intestinal",
+   "subtema": null,
+   "palavrasChave": [
+    "provável perfuração",
+    "laparotomia exploradora",
+    "agudo obstrutivo",
+    "abdome agudo",
+    "complicado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2023 — R+ — Cirurgia (caderno 2)",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "mais de uma alternativa defensável: história de quedas, tabagismo e etilismo também são fatores de risco clínicos"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q50677",
+   "codigo": "SUS-SP|2023|R+CM|013",
+   "instituicao": "SUS-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 13,
+   "origem": "MedCof",
+   "enunciado": "Com relação à prevalência da osteoporose e à incidência de quedas e fraturas, um fator de risco clínico para mulheres e homens de todas as idades é:",
+   "alternativas": [
+    "Glicocorticoides orais ou sistêmicos.",
+    "História de quedas.",
+    "Osteoporose secundária.",
+    "Tabagismo.",
+    "Etilismo."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "osteoporose-doenca-paget",
+   "tema": "Osteoporose e Doença Óssea de Paget",
+   "subtema": null,
+   "palavrasChave": [
+    "quedas",
+    "osteoporose",
+    "risco clínico",
+    "idades",
+    "glicocorticoides"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2023 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
  }
 ]
