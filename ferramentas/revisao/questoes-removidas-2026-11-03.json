@@ -57998,5 +57998,93 @@
    "fonte": "Prova de Residência Médica ENARE 2023 — R+ — Cirurgia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "esquema de monorresistência à rifampicina mudou entre manuais (estreptomicina x capreomicina, injetáveis abandonados); duas alternativas defensáveis"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q81556",
+   "codigo": "ENARE|2023|R+CM|027",
+   "instituicao": "ENARE",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 27,
+   "origem": "MedCof",
+   "enunciado": "Diego Alves, um jovem de 20 anos, compareceu na unidade básica de saúde com relato de tosse há dois meses. Sua médica solicitou teste rápido molecular para tuberculose, radiografia de tórax e exames de sangue. Seu TRM veio positivo para Mycobacterium tuberculosis e com resistência à rifampicina. O teste de sensibilidade apontou monorresistência. Assinale a alternativa que apresenta o tratamento para casos como o de Diego.",
+   "alternativas": [
+    "Estreptomicina + Levofloxacino + Isoniazida + Etambutol + Pirazinamida.",
+    "Terizidona+ Levofloxacino + Isoniazida + Etambutol + Pirazinamida.",
+    "Gentamicina + Estreptomicina + Isoniazida + Etambutol + Pirazinamida.",
+    "Gentamicina + Levofloxacino + Isoniazida + Etambutol + Pirazinamida.",
+    "Capreomicina + Levofloxacino + Isoniazida + Etambutol + Pirazinamida."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "tuberculose",
+   "tema": "Tuberculose",
+   "subtema": null,
+   "palavrasChave": [
+    "etambutol pirazinamida",
+    "isoniazida etambutol",
+    "levofloxacino",
+    "estreptomicina",
+    "gentamicina"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ENARE 2023 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito errado: o escore de Child-Pugh dos dados é 9 (B), não 7; nenhuma alternativa correta"
+  ],
+  "arquivo": "hepatologia.json",
+  "questao": {
+   "id": "q81558",
+   "codigo": "ENARE|2023|R+CM|029",
+   "instituicao": "ENARE",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 29,
+   "origem": "MedCof",
+   "enunciado": "Em um paciente portador de cirrose hepática, com ascite leve, RNI de 1,5, Bilirrubina total de 4.3, Albumina total de 2.9 e sem encefalopatia hepática, é correto afirmar que sua pontuação pelo score de Child-Pugh é de",
+   "alternativas": [
+    "6-A.",
+    "7-A.",
+    "7-B.",
+    "6-B.",
+    "8-A."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Hepatologia",
+   "temaId": "hepatopatia-cronica-outras-causas",
+   "tema": "Outras Causas de Hepatopatia Crônica: Hepatite Autoimune, Hemocromatose e Doença de Wilson",
+   "subtema": null,
+   "palavrasChave": [
+    "hepática",
+    "child",
+    "total",
+    "pontuação",
+    "score"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ENARE 2023 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
