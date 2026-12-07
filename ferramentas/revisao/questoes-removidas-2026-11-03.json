@@ -62073,5 +62073,137 @@
    "fonte": "Prova de Residência Médica SES-DF 2023 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "duas alternativas incorretas defensáveis (A pelo ATLS 10 e B, quatro acessos)"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q41133",
+   "codigo": "ABC-SP|2023|R+CIR|018",
+   "instituicao": "ABC-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 18,
+   "origem": "MedCof",
+   "enunciado": "Jovem vítima de acidente de moto foi atendido em unidade de emergência, apresentando-se com taquicardia, PA: 90 x 70 mmHg, e as seguintes lesões: lacerações na face, fratura fechada da clavícula esquerda, fratura exposta do úmero esquerdo e fratura fechada de perna esquerda. O exame clínico do tórax (exceto a referida fratura da clavícula) e do abdome foi considerado normal. Com relação ao choque, assinale a alternativa incorreta:",
+   "alternativas": [
+    "Devem ser obtidos um acesso venoso periférico calibroso em cada membro superior (2 acessos) para infusão rápida de 1L de Ringer lactato aquecido, seguido de um segundo litro, se necessário.",
+    "Devem ser obtidos pelo menos 1 acesso venoso em cada membro superior e inferior (4 acessos) em pacientes com sinais de choque, como o doente em questão.",
+    "Provavelmente o paciente está em choque hipovolêmico classe 3, uma vez que apresenta hipotensão.",
+    "A dissecção da veia aberta safena direita, na altura do maléolo interno, seria potencialmente útil.",
+    "A despeito do exame clínico obtido para o tórax e abdome, deve ser investigado o sangramento oculto nas cavidades torácica e abdominal."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-choque",
+   "tema": "Trauma-Choque: Reconhecimento e Manejo Inicial",
+   "subtema": null,
+   "palavrasChave": [
+    "fratura fechada",
+    "clavícula",
+    "acessos",
+    "obtidos",
+    "acesso venoso"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ABC-SP 2023 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado contraditório: paraplegia com paralisia de todos os membros e gabarito de fratura de C1"
+  ],
+  "arquivo": "ortopedia-e-traumatologia.json",
+  "questao": {
+   "id": "q41137",
+   "codigo": "ABC-SP|2023|R+CIR|022",
+   "instituicao": "ABC-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 22,
+   "origem": "MedCof",
+   "enunciado": "Mulher, 33 anos, sofreu queda do cavalo durante uma cavalgada, sendo atendida por equipe de SAMU e transportada à sala de emergência de um centro de trauma. Consciente, apresentando paraplegia flácida, abolição dos reflexos profundos dos membros inferiores. PA = 115/75 mmHg; P = 88 bpm; perfusão < 2 seg.; Sat. O2= 96%; FR = 10 irpm; pele sem alterações; constata-se paralisia completa dos membros e perda de todas as modalidades de sensibilidade. O diagnóstico da paciente é choque:",
+   "alternativas": [
+    "Hipovolêmico com hemorragia subaracnóidea.",
+    "Neurogênico com lesão da coluna lombossacral.",
+    "Hipovolêmico e neurogênico associados.",
+    "Restritivo por brain swelling.",
+    "Medular com provável fratura vértebra C1."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Ortopedia e Traumatologia",
+   "temaId": "trauma-raquimedular-politrauma-ortopedico",
+   "tema": "Politrauma Ortopédico e Trauma Raquimedular",
+   "subtema": null,
+   "palavrasChave": [
+    "neurogênico",
+    "hipovolêmico",
+    "brain",
+    "lombossacral",
+    "provável fratura"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ABC-SP 2023 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duas alternativas defensáveis: EDA para afastar fonte alta antes da colectomia total"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q41144",
+   "codigo": "ABC-SP|2023|R+CIR|030",
+   "instituicao": "ABC-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 30,
+   "origem": "MedCof",
+   "enunciado": "Homem, 73 anos, é internado por enterorragia franca. Foi submetido à colonoscopia que não detectou o sítio de sangramento. O paciente, contrariando as estatísticas, permanece com sangramento digestivo, hipotensão e taquicardia, apesar da reanimação volêmica e transfusão de hemocomponentes. Nesse caso, indica-se:",
+   "alternativas": [
+    "Colectomia esquerda + sigmoidectomia.",
+    "Vasopressina.",
+    "Colectomia total.",
+    "Endoscopia digestiva alta.",
+    "Nova colonoscopia."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "hemorragia-digestiva-baixa",
+   "tema": "Hemorragia Digestiva Baixa",
+   "subtema": null,
+   "palavrasChave": [
+    "colectomia",
+    "enterorragia franca",
+    "contrariando",
+    "colonoscopia",
+    "sigmoidectomia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ABC-SP 2023 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
  }
 ]
