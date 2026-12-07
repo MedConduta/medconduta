@@ -63208,5 +63208,182 @@
    "fonte": "Prova de Residência Médica SUS-SP 2023 — R+ — Mastologia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Duplicata de q50696 (mesmo caso de tamponamento), com gabarito importado errado"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q50633",
+   "codigo": "SUS-SP|2023|R+MEDICINAPALIATIVA|013",
+   "instituicao": "SUS-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 13,
+   "origem": "MedCof",
+   "enunciado": "Acerca dessa situação hipotética, assinale a alternativa que apresenta os achados clínicos mais esperados para o caso da paciente.",
+   "alternativas": [
+    "Turgência jugular, hipotensão, bulhas hipofonéticas.",
+    "Hipertensão, déficit focal, confusão mental.",
+    "Turgência jugular, hipertensão, bulhas hipofonéticas.",
+    "Derrame pleural, hipotensão, fenômenos vasculares.",
+    "Febre, taquicardia, hipotensão."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "pericardite-tamponamento",
+   "tema": "Pericardite Aguda e Tamponamento Cardíaco",
+   "subtema": null,
+   "palavrasChave": [
+    "bulhas hipofonéticas",
+    "turgência jugular",
+    "hipotensão",
+    "jugular hipertensão",
+    "fenômenos vasculares"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2023 — R+ — Medicina Paliativa",
+   "classificacao": "manual",
+   "soNaProva": true
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito importado errado (prova R+ Paliativa 2023 com gabaritos trocados) e duas alternativas discutíveis (B e C)"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q50636",
+   "codigo": "SUS-SP|2023|R+MEDICINAPALIATIVA|017",
+   "instituicao": "SUS-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 17,
+   "origem": "MedCof",
+   "enunciado": "Em relação à vasculite por IgA, assinale a alternativa correta.",
+   "alternativas": [
+    "Ela também é conhecida como púrpura trombótica.",
+    "Os sinais e sintomas mais frequentemente observados, além da púrpura, são dor abdominal periumbilical em cólica, náuseas, vômitos e diarreia sanguinolenta.",
+    "O envolvimento poliarticular (cinco ou mais articulações) é mais comum, com acometimento de coxofemural e tornozelos.",
+    "Antes chamada de Púrpura de Henoch-Schönlein, ela se apresenta com plaquetopenia e nefrite.",
+    "A presença de púrpura e(ou) petéquias não é um critério mandatório para o diagnóstico."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "henoch-schonlein-vasculite-iga",
+   "tema": "Púrpura de Henoch-Schönlein (Vasculite por IgA)",
+   "subtema": null,
+   "palavrasChave": [
+    "púrpura",
+    "coxofemural",
+    "frequentemente observados",
+    "cólica náuseas",
+    "abdominal periumbilical"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2023 — R+ — Medicina Paliativa",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito importado errado (vasoativa periférica é aceita) e nenhuma alternativa claramente correta"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q50640",
+   "codigo": "SUS-SP|2023|R+MEDICINAPALIATIVA|021",
+   "instituicao": "SUS-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 21,
+   "origem": "MedCof",
+   "enunciado": "Assinale a alternativa correta.",
+   "alternativas": [
+    "Na pediatria, de uma forma geral, a principal escolha para droga vasoativa é a dopamina.",
+    "Não se deve usar medicações vasoativas por veia periférica.",
+    "O uso de vasopressina é recomendado para crianças que precisam de doses altas de catecolaminas.",
+    "O uso de hidrocortisona apresenta uma forte evidência para seu uso nos casos de choque refratário a volume e a medicações vasoativas.",
+    "Deve-se usar dopamina em vez de norepinefrina em choque hipotensivo."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "choque-pediatria",
+   "tema": "Choque em Pediatria: Reconhecimento e Manejo Inicial",
+   "subtema": null,
+   "palavrasChave": [
+    "vasoativas",
+    "dopamina",
+    "forte evidência",
+    "hipotensivo",
+    "choque refratário"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2023 — R+ — Medicina Paliativa",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Duas alternativas corretas (B e D) e gabarito da prova R+ Paliativa 2023 não confiável"
+  ],
+  "arquivo": "anestesiologia.json",
+  "questao": {
+   "id": "q50648",
+   "codigo": "SUS-SP|2023|R+MEDICINAPALIATIVA|029",
+   "instituicao": "SUS-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Medicina Paliativa",
+   "numero": 29,
+   "origem": "MedCof",
+   "enunciado": "A dor é um fenômeno complexo que possui componentes sensoriais-discriminativos e afetivosmotivacionais, cuja natureza é composta por condições físicas, emocionais e psicológicas, não havendo relação direta com o grau de lesão tecidual. Em relação a esse assunto, assinale a alternativa correta.",
+   "alternativas": [
+    "Mecanismos de modulação da transmissão do impulso doloroso ocorrem por meio da ativação do córtex cerebral frontal.",
+    "Experiências psicológicas negativas durante quadro de dor aguda estão envolvidas na indução e na manutenção de dor crônica.",
+    "O aumento da responsividade aos estímulos químicos, mecânicos, de calor ou frio, é caracterizado como alodínia.",
+    "As vias descendentes que ligam regiões cerebrais à medula espinhal são importantes para integração e percepção da informação nociceptiva.",
+    "É através do mecanismo de transdução que há o reconhecimento e localização da dor."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Anestesiologia",
+   "temaId": "manejo-dor-aguda-cronica",
+   "tema": "Manejo da Dor Aguda e Crônica",
+   "subtema": null,
+   "palavrasChave": [
+    "psicológicas",
+    "crônica aumento",
+    "nociceptiva",
+    "ligam",
+    "córtex cerebral"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2023 — R+ — Medicina Paliativa",
+   "classificacao": "manual"
+  }
  }
 ]
