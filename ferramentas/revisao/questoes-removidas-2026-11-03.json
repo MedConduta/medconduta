@@ -62600,5 +62600,92 @@
    "fonte": "Prova de Residência Médica ABC-SP 2023 — R+ — Pediatria",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "alternativas embaralhadas (A e B fundidas na mesma letra)"
+  ],
+  "arquivo": "neurologia.json",
+  "questao": {
+   "id": "q40298",
+   "codigo": "ABC-SP|2023|R1|001",
+   "instituicao": "ABC-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 1,
+   "origem": "MedCof",
+   "enunciado": "Considerando os casos atuais de meningite meningocócica na cidade de São Paulo, assinale a alternativa que contém o líquor mais característico:",
+   "alternativas": [
+    "Pressão de abertura normal, celularidade acima de 1000 células, com predomínio neutrofílico, glicose menor que 40 mg/dL, proteína maior que 100 mg/dL, procalcitonina maior 1 ng/dL, proteína C reativa maior que 90 mg/dL, bacteroscópico negativo. B) Pressão de abertura aumentada, celularidade acima de 500 células, com predomínio neutrofílico, glicose normal, proteína maior que 100 mg/dL, procalcitonina menor 0,25 ng/dL, proteína C reativa maior que 90 mg/dL, bacteroscópico negativo.",
+    "Pressão de abertura aumentada, celularidade acima de 1000 células, com predomínio linfocítico, glicose normal, proteína menor que 100 mg/dL, procalcitonina maior 1 ng/dL, proteína C reativa menor que 08 mg/dL, bacteroscópico negativo.",
+    "Pressão de abertura normal, celularidade acima de 1000 células, com predomínio neutrofílico, glicose normal, proteína maior que 100 mg/dL, procalcitonina maior 1 ng/dL, proteína C reativa menor que 08 mg/dL, bacteroscópico positivo.",
+    "Pressão de abertura normal, celularidade acima de 5 células, com predomínio linfocítico, glicose menor que 40 mg/dL, proteína menor que 100 mg/dL, procalcitonina maior 1 ng/dL, proteína C reativa maior que 90 mg/dL, bacteroscópico positivo."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Neurologia",
+   "temaId": "meningite",
+   "tema": "Meningite Bacteriana Aguda",
+   "subtema": null,
+   "palavrasChave": [
+    "procalcitonina",
+    "normal proteína",
+    "predomínio neutrofílico",
+    "celularidade",
+    "glicose normal"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ABC-SP 2023 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito discutível: dentro do alvo familiar, idade óssea e exames normais sugerem baixa estatura familiar"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q42542",
+   "codigo": "ABC-SP|2023|R+PED|045",
+   "instituicao": "ABC-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 45,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 12 anos, sexo masculino, foi levado em consulta na unidade básica de saúde, após 5 anos sem seguimento, com queixa de estatura inferior aos colegas de classe. Em todas as consultas realizadas até os 7 anos, a altura estava no score Z-3 e dentro do alvo familiar. Ao exame clínico, o menor apresenta pelos na região escrotal e axilar e estatura ainda no score Z-3. Foram solicitados os seguintes exames, cujos resultados foram checados na consulta de retorno e estão descritos a seguir: Hormônio crescimento (GH): dentro da normalidade; Hormônios tireoideanos: dentro da normalidade; Idade óssea: adequada para a idade. Assinale a alternativa que apresenta o diagnóstico e a orientação a ser dada na consulta de retorno:",
+   "alternativas": [
+    "Baixa estatura familiar, que deve alcançar a média para a idade após puberdade.",
+    "Baixa estatura familiar, sem previsão de alcançar a média para a idade.",
+    "Baixa estatura constitucional, com indicação de postergar a puberdade.",
+    "Baixa estatura constitucional, com elevada resposta à suplementação de GH.",
+    "Baixa estatura patológica, ampliar investigação de causas orgânicas."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "desenvolvimento-neuropsicomotor-crescimento",
+   "tema": "Desenvolvimento Neuropsicomotor e Curvas de Crescimento",
+   "subtema": null,
+   "palavrasChave": [
+    "baixa estatura",
+    "estatura constitucional",
+    "estatura familiar",
+    "alcançar",
+    "score"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ABC-SP 2023 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
  }
 ]
