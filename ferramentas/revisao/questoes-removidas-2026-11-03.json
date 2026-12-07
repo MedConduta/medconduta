@@ -58086,5 +58086,137 @@
    "fonte": "Prova de Residência Médica ENARE 2023 — R+ — Clínica Médica",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "gabarito errado: cintura 104, TG 160, HDL 38 e PAS 130 somam 4 critérios de síndrome metabólica, não 3"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q82640",
+   "codigo": "ENARE|2023|R+ENDOCRINOLOGIAPEDIATRICA|028",
+   "instituicao": "ENARE",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Endocrinologia Pediátrica",
+   "numero": 28,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 45 anos, 115 kg, circunferência abdominal = 104 cm, glicemia de jejum = 99, triglicérides = 160, HDL = 38, HbA1c = 5,6%, insulina = 16, PA = 130x75. Nesse caso, o paciente em questão:",
+   "alternativas": [
+    "Preenche os critérios de síndrome metabólica, pois tem 3 itens alterados.",
+    "Preenche os critérios de síndrome metabólica, pois tem 4 itens alterados.",
+    "Não preenche os critérios de síndrome metabólica, pois só tem 2 itens alterados.",
+    "Preenche os critérios de síndrome metabólica, pois tem 5 itens alterados.",
+    "Preenche os critérios de síndrome metabólica, pois tem 6 itens alterados."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "sindrome-metabolica",
+   "tema": "Síndrome Metabólica",
+   "subtema": null,
+   "palavrasChave": [
+    "alterados",
+    "preenche",
+    "síndrome metabólica",
+    "itens",
+    "critérios"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ENARE 2023 — R+ — Endocrinologia Pediátrica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duas alternativas defensáveis: homem acima de 55 anos também é fator de risco (idade ≥45 no homem)"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q82641",
+   "codigo": "ENARE|2023|R+ENDOCRINOLOGIAPEDIATRICA|029",
+   "instituicao": "ENARE",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Endocrinologia Pediátrica",
+   "numero": 29,
+   "origem": "MedCof",
+   "enunciado": "É um fator de risco para aterosclerose:",
+   "alternativas": [
+    "Etilismo.",
+    "Homens acima de 55 anos.",
+    "Mulheres com ou acima de 40 anos.",
+    "História familiar de tabagismo.",
+    "Obesidade."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa E.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "dislipidemias",
+   "tema": "Dislipidemias: Diagnóstico e Tratamento",
+   "subtema": null,
+   "palavrasChave": [
+    "tabagismo obesidade",
+    "homens acima",
+    "aterosclerose",
+    "etilismo",
+    "história familiar"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ENARE 2023 — R+ — Endocrinologia Pediátrica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "duplicada de q80700 (mesma questão de Johnson)"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q81899",
+   "codigo": "ENARE|2023|R+ENDOSCOPIATIPO1|071",
+   "instituicao": "ENARE",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 71,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 55 anos, internado devido à hemorragia digestiva alta, fez endoscopia para elucidação do quadro, a qual relata úlcera gástrica pré-pilórica coberta de fibrina. De acordo com a Classificação de Johnson, em qual tipo a lesão descrita se encaixa?",
+   "alternativas": [
+    "Tipo I.",
+    "Tipo II.",
+    "Tipo III.",
+    "Tipo IV.",
+    "Tipo V."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "doenca-ulcerosa-peptica",
+   "tema": "Doença Ulcerosa Péptica",
+   "subtema": null,
+   "palavrasChave": [
+    "devido hemorragia",
+    "lesão descrita",
+    "coberta",
+    "encaixa",
+    "internado devido"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica ENARE 2023 — R+ — Endoscopia",
+   "classificacao": "automática"
+  }
  }
 ]
