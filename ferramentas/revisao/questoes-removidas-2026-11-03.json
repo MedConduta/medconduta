@@ -64045,5 +64045,137 @@
    "fonte": "Prova de Residência Médica SCM-SP 2023 — R+ — Cirurgia de Cabeça e Pescoço",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "Gabarito discutível: tosse crônica sem outros dados tem várias causas (rinossinusite, asma, DRGE); pHmetria não é o exame mais provável de dar o diagnóstico"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q47699",
+   "codigo": "SCM-SP|2023|R+CM|005",
+   "instituicao": "SCM-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 5,
+   "origem": "MedCof",
+   "enunciado": "Um homem de 58 anos de idade, obeso, dislipidêmico, sem outros antecedentes ou fatores de risco, compareceu a um ambulatório com queixa isolada de tosse seca havia 13 semanas. O paciente encontrava-se sem dispneia, sem hemoptise, afebril e sem qualquer outro sinal ou sintoma associado. Entre as alternativas a seguir, assinale aquela que apresenta o exame a partir do qual, na investigação etiológica, é mais provável de se estabelecer o diagnóstico do paciente nesse caso clínico hipotético.",
+   "alternativas": [
+    "Endoscopia digestiva alta para diagnosticar doença do refluxo gastroesofágico (DRGE) como causa da tosse.",
+    "Radiografia de tórax e baciloscopia, visto que a causa mais provável é a tuberculose pulmonar.",
+    "PHmetria esofágica.",
+    "Broncoscopia e análise do lavado broncoalveolar.",
+    "Espirometria."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "doenca-refluxo-gastroesofagico",
+   "tema": "Doença do Refluxo Gastroesofágico (DRGE)",
+   "subtema": null,
+   "palavrasChave": [
+    "obeso dislipidêmico",
+    "queixa isolada",
+    "diagnosticar doença",
+    "provável tuberculose",
+    "outro sinal"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-SP 2023 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito discutível: no mundo a tuberculose é causa líder de hemoptise; bronquite/bronquiectasia só em países desenvolvidos"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q47703",
+   "codigo": "SCM-SP|2023|R+CM|009",
+   "instituicao": "SCM-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 9,
+   "origem": "MedCof",
+   "enunciado": "Assinale a alternativa que apresenta a(s) causa(s) mais comum(ns) de hemoptise no mundo.",
+   "alternativas": [
+    "Bronquite e bronquiectasias.",
+    "Tuberculose.",
+    "Vasculites.",
+    "Fístulas artério-brônquicas.",
+    "Aspergilose pulmonar."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "micoses-invasivas",
+   "tema": "Micoses Invasivas Sistêmicas",
+   "subtema": null,
+   "palavrasChave": [
+    "artério",
+    "brônquicas",
+    "aspergilose pulmonar",
+    "bronquite",
+    "bronquiectasias"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-SP 2023 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito desatualizado: profilaxia de endocardite não é indicada para cirurgia ginecológica/geniturinária (AHA 2007)"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q47707",
+   "codigo": "SCM-SP|2023|R+CM|013",
+   "instituicao": "SCM-SP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 13,
+   "origem": "MedCof",
+   "enunciado": "Uma paciente de 49 anos de idade, com antecedente de endocardite bacteriana, compareceu a um consultório com relato de programação cirúrgica para a retirada de mioma uterino. Na realização do exame físico, constatou-se o seguinte: ictus cordis desviado para a esquerda e para baixo; B1 hipofonética; sopro sistólico regurgitativo ++/6+. A partir desse caso clínico hipotético, assinale a alternativa correta.",
+   "alternativas": [
+    "Para todos os pacientes, independentemente de condições prévias, a profilaxia deve ser feita por via parenteral com ampicilina associada a gentamicina.",
+    "O uso de profilaxia antimicrobiana para prevenção de endocardite bacteriana nunca é indicado.",
+    "Em casos de ausência de alergia a penicilina, a profilaxia é feita por via parenteral com ampicilina associada a gentamicina.",
+    "O uso de profilaxia antimicrobiana para prevenção de endocardite bacteriana baseia-se em dados de ensaios clínicos, e não em vantagens teóricas.",
+    "No caso da paciente em questão, a profilaxia deve ser feita por via oral com amoxicilina associada a clindamicina."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "endocardite-infecciosa",
+   "tema": "Endocardite Infecciosa",
+   "subtema": null,
+   "palavrasChave": [
+    "endocardite bacteriana",
+    "ampicilina associada",
+    "associada gentamicina",
+    "profilaxia antimicrobiana",
+    "feita"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-SP 2023 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
