@@ -61116,5 +61116,134 @@
    "fonte": "Prova de Residência Médica USP-RP 2023 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Duplicata de q56538 (mesma questão USP-RP 2023)"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q54372",
+   "codigo": "USP-RP|2023|R1|035",
+   "instituicao": "USP-RP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 35,
+   "origem": "MedCof",
+   "enunciado": "Nuligesta, 21 anos, procura atendimento ginecológico referindo que não menstrua há seis meses. Histórico de ciclos menstruais regulares com intervalos de 28 a 30 dias. Refere cefaleia frequente, que melhora com analgésicos. Em uso de amitriptilina há um ano para tratamento de depressão. Nega alterações ponderais. Faz atividade física regularmente. Sem atividade sexual há dois anos. Exame físico: PA = 90 x 60 mmHg; IMC = 17Kg/m2. Mamas M5, sem nódulos e expressão negativa. Exame ginecológico: sem alterações. Exames complementares: prolactina = 112 ng/ml (VN < 25 ng/ml); FSH = 4,0 mlU/ml (VN = 2,5 a 10,2 mlU/ml); TSH = 2,1 mlU/ml (VN = 0,4 a 4,0 mlU/ml). Qual a conduta mais adequada para o caso neste momento?",
+   "alternativas": [
+    "Solicitar ressonância magnética de crânio e sela túrcica.",
+    "Dosagem de prolactina 1 semana após troca do antidepressivo.",
+    "Iniciar cabergolina 0,5 mg 2 vezes por semana.",
+    "Iniciar terapia hormonal com estrogênio e progesterona."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "hipofise-hiperprolactinemia",
+   "tema": "Hipófise: Hiperprolactinemia e Prolactinoma",
+   "subtema": null,
+   "palavrasChave": [
+    "prolactina",
+    "semana iniciar",
+    "física regularmente",
+    "ginecológico",
+    "refere cefaleia"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-RP 2023 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Duplicata de q56502 com gabarito diferente (metotrexato x observação): conduta na ectópica com hCG 1.720 é discutível"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q54373",
+   "codigo": "USP-RP|2023|R1|036",
+   "instituicao": "USP-RP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 36,
+   "origem": "MedCof",
+   "enunciado": "Mulher, 28 anos, procura atendimento ginecológico com queixa de dor pélvica à direita há 2 dias de fraca intensidade, mas que impede de desenvolver suas atividades laborais. Ao exame físico: PA: 120 x 70 mmHg, FC: 84 bpm, abdome plano, normotenso com discreta dor em fossa ilíaca direita à palpação profunda, descompressão brusca negativa. Exames complementares solicitados: Hb: 12,3 g/dl; Ht: 33%, B HCG: 1720,0 mUl/ml, progesterona: 5,2 ng/ml (VR: 11 a 90 ng/ml). Ultrassonografia pélvica: útero AVF, centrado, vol: 110 cm3, ovário esquerdo: 5 cm3, ovário direito: 6,5 cm3, em região anexial direita presença de lesão ovalada, amorfa com 2,2 x 1,9 x 1,7 cm com vascularização aumentada ao redor da lesão, sem líquido livre na cavidade abdominal. Considerando se a possibilidade diagnóstica mais provável, qual a conduta mais apropriada neste momento após internação da paciente?",
+   "alternativas": [
+    "Laparotomia exploradora",
+    "Cetoprofeno 100 mg EV",
+    "Observação clínica",
+    "Metotrexate IM 50 mg/m2."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "abdome-agudo-ginecologico",
+   "tema": "Abdome Agudo Ginecológico: Torção Anexial e Cisto Ovariano Roto",
+   "subtema": null,
+   "palavrasChave": [
+    "profunda descompressão",
+    "ovário",
+    "abdominal considerando",
+    "direita palpação",
+    "pélvica útero"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-RP 2023 — R1 — Acesso Direto",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Duplicata de q54373 com gabarito diferente (observação x metotrexato): conduta na ectópica com hCG 1.720 é discutível"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q56502",
+   "codigo": "USP-RP|2023|R+GO|019",
+   "instituicao": "USP-RP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Ginecologia e Obstetrícia",
+   "numero": 19,
+   "origem": "MedCof",
+   "enunciado": "Mulher, 28 anos, procura atendimento ginecológico com queixa de dor pélvica à direita há 2 dias de fraca intensidade, mas que impede de desenvolver suas atividades laborais. Ao exame físico: PA: 120 x 70 mmHg, FC: 84 bpm, abdome plano, normotenso com discreta dor em fossa ilíaca direita à palpação profunda, descompressão brusca negativa. Exames complementares solicitados: Hb: 12,3 g/dl; Ht: 33%, B HCG: 1720,0 mUI/ml, Progesterona: 5,2 ng/ml (VR: 11 a 90 ng/ml). Ultrassonografia pélvica: útero AVF, centrado, vol: 110 cm3, ovário esquerdo: 5 cm3, ovário direito: 6,5 cm3, em região anexial direita presença de lesão ovalada, amorfa com 2,2 x 1,9 x 1,7 cm com vascularização aumentada ao redor da lesão, sem líquido livre na cavidade abdominal. Considerando-se a possibilidade diagnóstica mais provável, qual a conduta mais apropriada neste momento após internação da paciente?",
+   "alternativas": [
+    "Laparotomia exploradora.",
+    "Metotrexate IM 50 mg/m2.",
+    "Observação clínica.",
+    "Cetoprofeno 100 mg EV."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Certa pela banca (C): gravidez ectópica íntegra, pequena, estável, sem líquido livre, com beta-hCG baixo (~1.700) e progesterona baixa (gestação inviável): conduta expectante com beta-hCG seriado.\nErradas para a banca: A, laparotomia em paciente estável é excessiva; B, metotrexato é opção quando o hCG está mais alto ou subindo; D, analgésico isolado não é conduta para a ectópica.\nAtenção: com hCG entre 1.500 e 2.000 muitos serviços preferem metotrexato; a expectante exige hCG em queda.\nDica: ectópica: expectante se hCG baixo e caindo; MTX se <5.000 e massa <3,5 cm; cirurgia se instável ou rota.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "abdome-agudo-ginecologico",
+   "tema": "Abdome Agudo Ginecológico: Torção Anexial e Cisto Ovariano Roto",
+   "subtema": null,
+   "palavrasChave": [
+    "profunda descompressão",
+    "ovário",
+    "abdominal considerando",
+    "direita palpação",
+    "pélvica útero"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-RP 2023 — R+ — Ginecologia e Obstetrícia",
+   "classificacao": "manual"
+  }
  }
 ]
