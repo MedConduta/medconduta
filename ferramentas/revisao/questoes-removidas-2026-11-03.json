@@ -65087,5 +65087,136 @@
    "fonte": "Prova de Residência Médica UNESP 2023 — R+ — Clínica Médica",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "duplicata de q39214 (mesma questão UNESP 2023)"
+  ],
+  "arquivo": "medicina-intensiva.json",
+  "questao": {
+   "id": "q37767",
+   "codigo": "UNESP|2023|R1|052",
+   "instituicao": "UNESP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 52,
+   "origem": "MedCof",
+   "enunciado": "Mulher de 42 anos iniciou disúria há 4 dias, apresenta febre com dor lombar há um dia e hoje prostração intensa, sendo levada ao PS. EF: regular estado geral; sonolenta (Glasgow 11); PA 75/50 mmHg; FC 135 bpm; SatO2 93%; FR 26 ipm; tempo de enchimento capilar de 5 segundos. Sobre a abordagem desse caso na emergência, além da ressuscitação volêmica e noradrenalina, assinale a CORRETA.",
+   "alternativas": [
+    "Deve-se iniciar a dobutamina na dose intermediária, visando o efeito alfa e beta adrenérgico concomitante.",
+    "Recomenda-se que a administração de antibiótico empírico deve ser idealmente realizada dentro de 1 hora do reconhecimento clínico.",
+    "O escore q-SOFA (quick Sequential Organ Failure Assesment) é a melhor ferramenta diagnóstica para essa situação devido à sua praticidade e especificidade.",
+    "Caso disponível, recomenda-se fortemente a dosagem de procalcitonina para decidir quanto ao início de antibiótico."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Medicina Intensiva",
+   "temaId": "sepse",
+   "tema": "Sepse e Choque Séptico",
+   "subtema": null,
+   "palavrasChave": [
+    "praticidade",
+    "quick sequential",
+    "recomenda",
+    "clínico escore",
+    "volêmica noradrenalina"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNESP 2023 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duplicata de q39241 (mesma questão UNESP 2023)"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q37770",
+   "codigo": "UNESP|2023|R1|056",
+   "instituicao": "UNESP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 56,
+   "origem": "MedCof",
+   "enunciado": "Considere um paciente com diagnóstico prévio de Insuficiência Cardíaca com Fração de Ejeção Reduzida (ICFER) por cardiomiopatia dilatada. O paciente está em uso de medicações modificadoras da doença ICFER (bisoprolol, valsartana e espironolactona), em doses máximas com boa tolerância e, atualmente, encontra-se sem edema e na classe funcional NYHA 1. Realizou um ecocardiograma recente que demonstrou recuperação da fração de ejeção do ventrículo esquerdo (prévio 32% e atual 52%), com hipocinesia anterior, sem demais alterações marcantes. Não apresenta diabetes ou hipertensão arterial sistêmica. Para esse caso, assinale a conduta correta.",
+   "alternativas": [
+    "Mesmo com a recuperação da função sistólica e ausência de sintomas, recomenda-se a manutenção das medicações em uso.",
+    "Devem ser reduzidas progressivamente a valsartana e a espironolactona até a suspensão, mas mantido o betabloqueador.",
+    "A valsartana deve ser substituída por sacubitril/valsartana respeitando o intervalo de washout de 36h e mantendo-se as demais drogas.",
+    "Como houve recuperação da disfunção sistólica, recomenda-se redução pela metade da valsartana e espironolactona, e introdução de inibidor de SGLT-2."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "ic",
+   "tema": "Insuficiência Cardíaca (IC)",
+   "subtema": null,
+   "palavrasChave": [
+    "valsartana",
+    "icfer",
+    "espironolactona",
+    "recuperação",
+    "ejeção"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNESP 2023 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito discutível: a fase 1 do gráfico é o momento do contágio (profilaxia pós-exposição), não início de TARV; ambígua"
+  ],
+  "arquivo": "infectologia.json",
+  "questao": {
+   "id": "q37772",
+   "codigo": "UNESP|2023|R1|059",
+   "instituicao": "UNESP",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 59,
+   "origem": "MedCof",
+   "enunciado": "O gráfico a seguir mostra a história natural da infecção pelo HIV. Fase 1: contágio (infecção); fase 2: infecção aguda; fase 3: latência clínica; fase 4: aids — doença avançada. O melhor momento para introdução do tratamento antirretroviral é na fase:",
+   "alternativas": [
+    "1.",
+    "2.",
+    "3.",
+    "4."
+   ],
+   "gabarito": "A",
+   "imagens": [
+    "imagens/questoes/unesp/2023/2023-83e70536-q059-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Infectologia",
+   "temaId": "hiv-aids",
+   "tema": "Infecção pelo HIV e AIDS",
+   "subtema": null,
+   "palavrasChave": [
+    "seguir mostra",
+    "gráfico seguir",
+    "tratamento antirretroviral",
+    "contágio",
+    "infecção"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNESP 2023 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
