@@ -71509,5 +71509,91 @@
    "fonte": "Prova de Residência Médica FAMERP 2022 — R+ — Clínica Médica",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "gabarito (adrenalina sem volume) contraria as diretrizes de choque séptico pediátrico, que indicam bolus de 10-20 mL/kg"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q44538",
+   "codigo": "FAMERP|2022|R+PED|002",
+   "instituicao": "FAMERP",
+   "ano": 2022,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 2,
+   "origem": "MedCof",
+   "enunciado": "Você é chamado para atender uma criança do sexo feminino de 3 anos, 15 Kg, que dá entrada pela Sala de Emergência da Unidade de Pronto Atendimento da cidade. A mãe relata que a menina apresenta febre alta há 24 horas e evoluiu com manchas escurecidas pelo corpo e pintinhas vermelhas. A criança está muito toxemiada. Você coloca monitorização cardíaca e oximetria de pulso, adquire acesso venoso periférico e inicia sua avaliação sistematizada. Os sinais vitais são: FC 190 bpm, FR: 50 irpm SatO2: 89% em ar ambiente PA: 90 x 50 mmHg. Após realizar oxigenioterapia, você deve:",
+   "alternativas": [
+    "Realizar Ressuscitação Volêmica em alíquotas de 20 ml/Kg até 40 — 60 ml/Kg com reavaliações frequentes.",
+    "Considerar iniciar Epinefrina Contínua em dose inotrópica em acesso venoso periférico sem realizar reposição volêmica.",
+    "Realizar Ressuscitação Volêmica em alíquotas de 5 a 10 ml/kg em 30 minutos e iniciar após fluidos de manutenção.",
+    "Iniciar Norepinefrina Contínua somente após aquisição de acesso venoso central por contraindicação de seu uso em acesso periférico."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "choque-pediatria",
+   "tema": "Choque em Pediatria: Reconhecimento e Manejo Inicial",
+   "subtema": null,
+   "palavrasChave": [
+    "alíquotas",
+    "acesso venoso",
+    "venoso periférico",
+    "ressuscitação volêmica",
+    "adquire"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2022 — R+ — Pediatria",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito (investigar sem tratar) não corresponde a nenhum protocolo de sífilis congênita: pelo PCDT a mãe foi tratada adequadamente e o RN exposto só seria acompanhado"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q44554",
+   "codigo": "FAMERP|2022|R+PED|018",
+   "instituicao": "FAMERP",
+   "ano": 2022,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 18,
+   "origem": "MedCof",
+   "enunciado": "Recém-nascido termo (40 semanas) nascido de parto normal, sem intercorrências. Mãe com 29 anos, G1P0A0, durante o pré-natal, fez tratamento para Sífilis pois apresentou teste não treponêmico (VDRL) reagente em 1/64 (no primeiro trimestre). Após 3 doses de penicilina, o VDRL no 3o trimestre ainda era reagente (1/4). Nega tratamento do parceiro. Recém-nascido está assintomático e com VDRL reagente (1/8). Qual deve ser a conduta frente a esse paciente:",
+   "alternativas": [
+    "Realizar radiografia de ossos longos, hemograma e líquor.",
+    "Manter observação clínica e acompanhamento ambulatorial.",
+    "Realizar radiografia de ossos longos, líquor, hemograma e ultrassom transfontanelar.",
+    "Realizar radiografia de ossos longos, líquor, hemograma e iniciar tratamento para Sífilis Congênita Provável."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "infeccoes-congenitas-torch",
+   "tema": "Infecções Congênitas (Síndrome TORCH)",
+   "subtema": null,
+   "palavrasChave": [
+    "líquor hemograma",
+    "longos líquor",
+    "ossos longos",
+    "reagente",
+    "líquor manter"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica FAMERP 2022 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
  }
 ]
