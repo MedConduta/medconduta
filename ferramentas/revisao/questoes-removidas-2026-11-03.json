@@ -68030,5 +68030,129 @@
    "fonte": "Prova de Residência Médica SURCE 2023 — R1 — Acesso Direto",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Gabarito A (TB ativa não tratada contraindica amamentar) contraria o MS (amamenta com máscara) e D também é defensável"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q31753",
+   "codigo": "SURCE|2023|R1|086",
+   "instituicao": "SURCE",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 86,
+   "origem": "MedCof",
+   "enunciado": "CVA, 25 anos, G1P1A0, primeiro pós-operatório de cesárea, realizada com 39 semanas de gestação, por conta de herpes genital em atividade. Encontra-se em uso de aciclovir, e questiona seu obstetra sobre riscos na amamentação. Sobre amamentação, marque a alternativa correta.",
+   "alternativas": [
+    "São condições relacionadas à mãe que contraindicam a amamentação: ser portadora do vírus HIV, ter tuberculose ativa não tratada e estar na vigência de infecção perinatal por varicela.",
+    "A prática do desmame bilateral intermitente em mamas túrgidas, a hidratação materna vigorosa e o uso de corticoterapia tópica são medidas que previnem a ocorrência de mastite puerperal.",
+    "No caso da paciente acima, a amamentação não deve ser descontinuada devido ao uso de aciclovir. Outras drogas que não contraindicam a amamentação são: sertralina, losartana e metotrexato.",
+    "Podemos considerar a diminuição do risco de estenose hipertrófica do piloro, um melhor aporte nutricional e o fortalecimento da imunidade, como sendo benefícios da amamentação para o recémnascido."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "aleitamento-materno-alimentacao-complementar",
+   "tema": "Aleitamento Materno e Alimentação Complementar",
+   "subtema": null,
+   "palavrasChave": [
+    "amamentação",
+    "contraindicam",
+    "aciclovir",
+    "mamas túrgidas",
+    "hidratação materna"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SURCE 2023 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Peso < p3 é RCF pelo consenso Delphi mesmo com Doppler normal; gabarito 'PIG, aguardar até 40 semanas' está desatualizado e nenhuma opção fecha"
+  ],
+  "arquivo": "obstetricia.json",
+  "questao": {
+   "id": "q20643",
+   "codigo": "SURCE|2023|R1|090",
+   "instituicao": "SURCE",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 90,
+   "origem": "Estratégia MED",
+   "enunciado": "M.S.S.S., 37 anos, G4P3A0, 3 partos vaginais prévios à termo, idade gestacional de 37 semanas (calculada por ultrassom de 10 semanas), altura de fundo uterino de 31 cm, feto em apresentação cefálica. USG Obstétrica revela peso fetal no percentil 3 para a idade gestacional, e maior bolsão de líquido amniótico 21mm. Doppler das artérias Uterinas, cerebral média e umbilical normal. Indique o diagnóstico e conduta corretos.",
+   "alternativas": [
+    "Trata-se de um feto pequeno para a idade gestacional. Permite-se aguardar a resolução da gestação com até 40 semanas e não está contraindicado o parto vaginal.",
+    "Trata-se de um feto com restrição de crescimento intra-uterino estágio 1. Permite-se aguardar a resolução da gestação com até 38 semanas, realizando doppler semanalmente e não está contraindicado o parto vaginal.",
+    "Trata-se de um feto com restrição de crescimento intra-uterino estágio 2. Deve-se indicar a resolução da gestação de forma imediata e não está contraindicado o parto vaginal.",
+    "Trata-se de um feto com restrição de crescimento intra-uterino estágio 3. Deve-se indicar a resolução da gestação de forma imediata por meio de uma cesárea."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa A.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Obstetrícia",
+   "temaId": "pre-natal-baixo-alto-risco",
+   "tema": "Pré-Natal de Baixo e Alto Risco",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [
+    "q21225"
+   ],
+   "revisado": true,
+   "fonte": "Diretrizes e Manuais Oficiais de Obstetricia"
+  }
+ },
+ {
+  "motivos": [
+   "Constipação por opioide: diretrizes indicam laxante (osmótico/estimulante) desde o início; gabarito 'só hidratação e decúbito' contraria a literatura"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q31746",
+   "codigo": "SURCE|2023|R1|072",
+   "instituicao": "SURCE",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 72,
+   "origem": "MedCof",
+   "enunciado": "Dois dias após a primeira visita domiciliar à Dona Benzarina, você retorna para fazer uma reavaliação. Ela está consciente, aceita a oferta de dieta via oral e está sem dor, mas se queixa de distensão abdominal e de constipação desde a introdução da Morfina. O exame físico abdominal confirma a distensão do abdomen e não há fecaloma ao toque retal. Assinale a alternativa que corresponde à conduta inicial no manejo da constipação por opioide.",
+   "alternativas": [
+    "Iniciar laxativo osmótico.",
+    "Iniciar laxativo emoliente.",
+    "Iniciar agente formador de massa.",
+    "Orientar aumento de ingesta hídrica e mudança de decúbito."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "constipacao-intestinal-infantil",
+   "tema": "Constipação Intestinal na Infância",
+   "subtema": null,
+   "palavrasChave": [
+    "laxativo",
+    "formador",
+    "iniciar agente",
+    "orientar aumento",
+    "constipação"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SURCE 2023 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
  }
 ]
