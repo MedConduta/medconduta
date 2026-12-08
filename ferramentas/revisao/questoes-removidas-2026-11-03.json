@@ -71079,5 +71079,91 @@
    "fonte": "Prova de Residência Médica UNIFESP 2022 — R+ — Clínica Médica",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "duplicata de q61621 com gabarito diferente (propofol × cetamina); não há sedativo único de escolha na gestante"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q61865",
+   "codigo": "UNIFESP|2022|R+ENDO|015",
+   "instituicao": "UNIFESP",
+   "ano": 2022,
+   "edicao": null,
+   "prova": "R+ — Endoscopia",
+   "numero": 15,
+   "origem": "MedCof",
+   "enunciado": "Gestante, 32 anos de idade, chega ao PS com quadro de insuficiência respiratória. Qual é o sedativo de escolha para intubar essa paciente?",
+   "alternativas": [
+    "Etomidato.",
+    "Quetamina.",
+    "Midazolan.",
+    "Propofol."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "introducao-pneumologia",
+   "tema": "Introdução à Pneumologia: Anatomia e Semiologia Respiratória",
+   "subtema": null,
+   "palavrasChave": [
+    "midazolan",
+    "quetamina",
+    "sedativo",
+    "etomidato",
+    "propofol"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNIFESP 2022 — R+ — Endoscopia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duplicata de q61865 com gabarito diferente (cetamina × propofol); não há sedativo único de escolha na gestante"
+  ],
+  "arquivo": "pneumologia.json",
+  "questao": {
+   "id": "q61621",
+   "codigo": "UNIFESP|2022|R+CM|057",
+   "instituicao": "UNIFESP",
+   "ano": 2022,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 57,
+   "origem": "MedCof",
+   "enunciado": "Gestante, 32 anos de idade, chega no PS com quadro de insuficiência respiratória. Qual é o sedativo de escolha para intubar essa paciente?",
+   "alternativas": [
+    "Quetamina.",
+    "Etomidato.",
+    "Propofol.",
+    "Midazolan."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Certa pela banca (A): a cetamina mantém a pressão arterial e é broncodilatadora, sendo segura na gestante instável.\nErradas para a banca: B, C e D, etomidato e propofol também são usados na gestante; midazolam é mais lento.\nAtenção: não há um único sedativo de escolha na gestante; a banca destacou a cetamina pela estabilidade hemodinâmica.\nDica: Gestante: via aérea difícil e aspiração; sequência rápida com pré-oxigenação.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Pneumologia",
+   "temaId": "introducao-pneumologia",
+   "tema": "Introdução à Pneumologia: Anatomia e Semiologia Respiratória",
+   "subtema": null,
+   "palavrasChave": [
+    "midazolan",
+    "quetamina",
+    "sedativo",
+    "etomidato",
+    "propofol"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNIFESP 2022 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
  }
 ]
