@@ -68198,5 +68198,136 @@
    "fonte": "Prova de Residência Médica UEPA 2023 — R+ — Cirurgia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Duplicata de q87676 (hérnia de Grynfelt) com alternativas fundidas"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q88379",
+   "codigo": "UEPA|2023|R+MAST|020",
+   "instituicao": "UEPA",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Mastologia",
+   "numero": 20,
+   "origem": "MedCof",
+   "enunciado": "Mulher, 76 anos, com dor e abaulamento em região lombar superior a direita, logo abaixo da 12o costela. Feito USG que identificou saco herniário. O tipo de hérnia, neste caso, é:",
+   "alternativas": [
+    "Hérnia de Grynfelt.",
+    "Hérnia de AmiandC) Hérnia de Petit",
+    "Hérnia de Spiguel",
+    "Hérnia de Garengeot"
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "hernias-parede-abdominal",
+   "tema": "Hérnias de Parede Abdominal",
+   "subtema": null,
+   "palavrasChave": [
+    "hérnia",
+    "petit",
+    "herniário",
+    "superior direita",
+    "costela"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2023 — R+ — Mastologia",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "Alternativas quebradas na importação (texto de A e B misturados)"
+  ],
+  "arquivo": "obstetricia.json",
+  "questao": {
+   "id": "q88393",
+   "codigo": "UEPA|2023|R+MAST|036",
+   "instituicao": "UEPA",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Mastologia",
+   "numero": 36,
+   "origem": "MedCof",
+   "enunciado": "Feminino, 28 anos, primigesta, gestante de 7 semanas e 4 dias, procura o Pronto Socorro às 23 horas, queixando-se de dor difusa em abdome há 10 minutos, com dor em ombro direito em posição supina. Traz exame de Beta HCG positivo e refere não ter iniciado o pré-natal. Ao exame físico: regular estado geral, eupneica, palidez cutâneo mucosa ++/4, PA = 80x60 mmHg, FC = 130 bpm. Abdome doloroso, com defesa abdominal à palpação superficial e profunda. Exame especular: Colo epitelizado, sangue coletado em fundo de saco em pequena quantidade. Toque vaginal: Colo impérvio, útero móvel, doloroso à movimentação. Dificuldade de avaliação dos anexos devido a dor. Não há ultrassonografia disponível à noite no Pronto Socorro. Baseado no quadro descrito, a conduta a ser adotada é:",
+   "alternativas": [
+    "internação, hidratação, colher",
+    "HCG quantitativo e, após o resultado, realizar laparoscopia de urgência. B) internação, monitorização dos sinais vitais, aplicação de misoprostol vaginal, paraposterior curetagem uterina.",
+    "manter observação com monitorização dos sinais vitais no pronto Socorro, aguardar ultrassom para definir qual a abordagem da paciente.",
+    "internação, hidratação endovenosa e indicar abordagem cirúrgica por laparotomiaexploradora imediata.",
+    "internação, hidratação endovenosa, aguardar ultrassom e solicitar b-hCG quantitativopara definir tratamento."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Obstetrícia",
+   "temaId": "hemorragia-1a-metade",
+   "tema": "Hemorragias da 1ª Metade da Gestação",
+   "subtema": null,
+   "palavrasChave": [
+    "internação hidratação",
+    "hidratação endovenosa",
+    "doloroso movimentação",
+    "impérvio útero",
+    "laparotomiaexploradora"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2023 — R+ — Mastologia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Candidíase com DIU: gabarito manda retirar o DIU, mas a conduta correta (E) mantém o DIU e trata com azólico"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q88395",
+   "codigo": "UEPA|2023|R+MAST|038",
+   "instituicao": "UEPA",
+   "ano": 2023,
+   "edicao": null,
+   "prova": "R+ — Mastologia",
+   "numero": 38,
+   "origem": "MedCof",
+   "enunciado": "Paciente de 20 anos de idade, nuligesta, vem a consulta com queixa de fissuras, ardor e hiperemia em região vulvar. Ao exame especular foi evidenciado corrimento branco, grumoso sem odor, aderido às paredes vaginais. Refere que faz contracepção com dispositivo intrauterino de cobre e prata (Cu 380 Ag), inserido há 6 anos. A melhor conduta para a paciente em questão é:",
+   "alternativas": [
+    "manter o dispositivo intrauterino de cobre com prata e prescrever metronidazol250mg, 2 comprimidos VO, 2x/dia, por 7 dias.",
+    "retirar o dispositivo intrauterino de cobre com prata e prescrever nistatina 100.000 UI,uma aplicação, via vaginal, à noite por 14 dias.",
+    "retirar o dispositivo intrauterino de cobre com prata e prescrever aciclovir 200mg, 2comprimidos, VO, 3x/dia, por 7 dias.",
+    "não há necessidade de retirar o dispositivo intrauterino de cobre com prata e deveseprescrever Clindamicina 300mg, VO, 2x/dia, por 7 dias.",
+    "manter o dispositivo intrauterino de cobre com prata e prescrever miconazol creme a2%, via vaginal, um aplicador cheio, à noite por 7 dias."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "planejamento-familiar",
+   "tema": "Planejamento Familiar e Métodos Contraceptivos",
+   "subtema": null,
+   "palavrasChave": [
+    "prata",
+    "dispositivo intrauterino",
+    "cobre",
+    "retirar",
+    "prescrever"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UEPA 2023 — R+ — Mastologia",
+   "classificacao": "automática"
+  }
  }
 ]
