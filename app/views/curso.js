@@ -334,7 +334,7 @@ function renderAgendaBloco(titulo, bloco) {
           <div class="plan-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <a href="#/residencia/conteudo/${r.temaId}?de=curso" style="text-decoration:none;color:inherit;flex:1;">
               <span class="plan-item__duration">🔄 ${r.tipo}</span>
-              <span><strong>${escapeHtml(r.tema.titulo)}</strong><br /><span style="color:var(--color-text-secondary);font-size:var(--fs-sm);">Revisão — estudado em ${formatarData(r.dataEstudo)}${r.questoesMeta ? ` · questões ${r.questoesFeitas}/${r.questoesMeta}` : ""}</span></span>
+              <span><strong>${escapeHtml(r.tema.titulo)}</strong><br /><span style="color:var(--color-text-secondary);font-size:var(--fs-sm);">Revisão — estudado em ${formatarData(r.dataEstudo)}${r.questoesMeta ? ` · questões ${r.questoesFeitas}/${r.questoesMeta} (conclui sozinha ao completar)` : ""}</span></span>
             </a>
             ${r.questoesMeta ? `<a class="btn btn--secondary" href="#/residencia/questoes?temaId=${encodeURIComponent(r.temaId)}&qtd=10&status=nao-respondidas" style="white-space:nowrap;">${r.questoesMeta} questões</a>` : ""}
             <button class="btn btn--secondary" data-concluir-revisao="${r.id}" style="white-space:nowrap;">✓ Concluir</button>

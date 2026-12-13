@@ -313,15 +313,12 @@ export async function getAgendaHoje() {
   const conteudoHoje = conteudoPendente.filter((i) => somarDias(i.dataProgramada, 6) >= hoje);
 
   const temaPorId = new Map(grade.todosOsItens.map((i) => [i.temaId, i]));
-  // Cada revisão pede 10 questões do tema: contam as questões diferentes
-  // respondidas a partir do dia em que a revisão venceu.
+  // Cada revisão pede 10 questões do tema; a contagem (e a conclusão
+  // automática ao bater a meta) vem de getAgendaRevisoes — ver
+  // revisaoCurso.js:contarQuestoesRevisoes.
   const enriquecerRevisao = (r) => {
     const tema = temaPorId.get(r.temaId) ?? null;
-    const feitas = new Set(
-      grade.respostas.filter((x) => x.temaId === r.temaId && (x.respondidoEm || "").slice(0, 10) >= r.dataAgendada).map((x) => x.questaoId || x.id)
-    ).size;
-    const meta = tema?.carga?.questoesRevisao ?? 0;
-    return { ...r, tema, questoesMeta: meta, questoesFeitas: Math.min(feitas, meta) };
+    return { ...r, tema, questoesMeta: r.questoesMeta ?? 0, questoesFeitas: r.questoesFeitas ?? 0 };
   };
 
   return {

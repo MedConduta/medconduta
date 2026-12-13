@@ -17,7 +17,8 @@
 
 import { getAll, setItem } from "./db.js";
 import { fetchJsonCached } from "./utils.js";
-import { metasDoTema } from "./cargaCurso.js";
+import { metasDoTema, QUESTOES_POR_REVISAO } from "./cargaCurso.js";
+import { carregarIndiceBanco } from "./bancoQuestoes.js";
 
 const STORE_REVISOES = "revisoes_curso";
 
@@ -89,14 +90,116 @@ export async function marcarRevisaoConcluida(revisaoId) {
   await setItem(STORE_REVISOES, { ...revisao, status: "concluida", concluidaEm: new Date().toISOString() });
 }
 
+/** Data local (YYYY-MM-DD) de um instante ISO — `respondidoEm` é gravado em UTC. */
+function diaLocal(iso) {
+  return iso ? hojeIso(new Date(iso)) : "";
+}
+
+/**
+ * Quantas questões contam para cada revisão pendente que já venceu. Cada
+ * revisão pede 10 questões DIFERENTES do tema, respondidas a partir do dia em
+ * que ela venceu. Uma resposta só vale para uma revisão: o que foi respondido
+ * antes de uma revisão do tema ser concluída fica com ela, e quando várias do
+ * mesmo tema estão atrasadas as respostas preenchem a mais antiga primeiro.
+ * `metaPorTema(temaId)` diz a meta de cada tema (10, ou menos se o banco
+ * tiver menos). Devolve Map id → { feitas, meta, ultimaEm } (ultimaEm = hora da
+ * última resposta que contou).
+ */
+export function contarQuestoesRevisoes(revisoes, respostas, metaPorTema, referencia = new Date()) {
+  const hoje = hojeIso(referencia);
+  const resultado = new Map();
+  const porTema = new Map();
+  for (const r of revisoes) {
+    if (!porTema.has(r.temaId)) porTema.set(r.temaId, []);
+    porTema.get(r.temaId).push(r);
+  }
+  const respostasPorTema = new Map();
+  for (const x of respostas) {
+    if (!x.temaId || !x.respondidoEm || !porTema.has(x.temaId)) continue;
+    if (!respostasPorTema.has(x.temaId)) respostasPorTema.set(x.temaId, []);
+    respostasPorTema.get(x.temaId).push(x);
+  }
+
+  for (const [temaId, lista] of porTema) {
+    const meta = metaPorTema(temaId);
+    const ultimaConclusao = lista
+      .filter((r) => r.status === "concluida" && r.concluidaEm)
+      .reduce((max, r) => (r.concluidaEm > max ? r.concluidaEm : max), "");
+    const candidatas = (respostasPorTema.get(temaId) || [])
+      .filter((x) => x.respondidoEm > ultimaConclusao)
+      .sort((a, b) => a.respondidoEm.localeCompare(b.respondidoEm));
+    const usadas = new Set();
+    const pendentes = lista.filter((r) => r.status === "pendente" && r.dataAgendada <= hoje).sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
+    for (const r of pendentes) {
+      const desta = new Set();
+      let ultimaEm = null;
+      for (const x of candidatas) {
+        if (desta.size >= meta) break;
+        const qid = x.questaoId || x.id;
+        if (usadas.has(qid) || desta.has(qid) || diaLocal(x.respondidoEm) < r.dataAgendada) continue;
+        desta.add(qid);
+        ultimaEm = x.respondidoEm;
+      }
+      resultado.set(r.id, { feitas: desta.size, meta, ultimaEm });
+      // Só "gasta" as respostas quando a revisão fecha; senão a seguinte
+      // (mais nova) não teria como fechar antes desta, então para aqui.
+      if (meta > 0 && desta.size >= meta) desta.forEach((q) => usadas.add(q));
+      else {
+        pendentes.slice(pendentes.indexOf(r) + 1).forEach((seguinte) => resultado.set(seguinte.id, { feitas: 0, meta, ultimaEm: null }));
+        break;
+      }
+    }
+  }
+  return resultado;
+}
+
+/**
+ * Conclui sozinhas as revisões vencidas cujo tema já teve as questões da meta
+ * respondidas (ver contarQuestoesRevisoes) — o aluno não precisa clicar em
+ * "Concluir". Tema sem questões no banco continua manual. Devolve a contagem
+ * de questões de cada revisão vencida (ver contarQuestoesRevisoes).
+ */
+export async function concluirRevisoesCumpridas(referencia = new Date()) {
+  const hoje = hojeIso(referencia);
+  const todas = await getAll(STORE_REVISOES);
+  if (!todas.some((r) => r.status === "pendente" && r.dataAgendada <= hoje)) return new Map();
+
+  const [respostas, banco] = await Promise.all([getAll("respostas"), carregarIndiceBanco().catch(() => ({ registros: [] }))]);
+  const disponiveis = new Map();
+  for (const q of banco.registros || []) {
+    if (q.anulada || q.repetida) continue;
+    disponiveis.set(q.temaId, (disponiveis.get(q.temaId) || 0) + 1);
+  }
+  const metaPorTema = (temaId) => Math.min(QUESTOES_POR_REVISAO, disponiveis.get(temaId) || 0);
+
+  const contagem = contarQuestoesRevisoes(todas, respostas, metaPorTema, referencia);
+  const cumpridas = todas.filter((r) => {
+    const c = contagem.get(r.id);
+    return c && c.meta > 0 && c.feitas >= c.meta;
+  });
+  // concluidaEm = hora da 10ª questão (não a hora em que o app percebeu):
+  // assim o que foi respondido depois fica para a próxima revisão do tema, e
+  // gravar de novo dá o mesmo registro.
+  await Promise.all(
+    cumpridas.map((r) => setItem(STORE_REVISOES, { ...r, status: "concluida", concluidaEm: contagem.get(r.id).ultimaEm, concluidaAutomatica: true }))
+  );
+  return contagem;
+}
+
 /**
  * Agenda de revisões pendentes, já separada por status. `vencidas`/`hoje`
  * comparam `dataAgendada` com a data local de hoje — nunca UTC puro.
  */
 export async function getAgendaRevisoes(referencia = new Date()) {
   const hoje = hojeIso(referencia);
+  const contagem = await concluirRevisoesCumpridas(referencia).catch((e) => {
+    console.warn("[revisaoCurso] conclusão automática falhou", e);
+    return new Map();
+  });
   const todas = await getAll(STORE_REVISOES);
-  const pendentes = todas.filter((r) => r.status === "pendente");
+  const pendentes = todas
+    .filter((r) => r.status === "pendente")
+    .map((r) => (contagem.has(r.id) ? { ...r, questoesFeitas: contagem.get(r.id).feitas, questoesMeta: contagem.get(r.id).meta } : r));
 
   const vencidas = pendentes.filter((r) => r.dataAgendada < hoje).sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
   const hojeLista = pendentes.filter((r) => r.dataAgendada === hoje);
