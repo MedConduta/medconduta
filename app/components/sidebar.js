@@ -64,12 +64,8 @@ export const ABAS = {
 
 export const BOTTOM_NAV_ITEMS = [
   { path: "/residencia/minha-preparacao", label: "Início", icon: "home", match: NAV_ITEMS[0].match },
-  {
-    path: "/residencia/curso",
-    label: "Estudar",
-    icon: "book",
-    match: [...NAV_ITEMS[1].match, "/residencia/conteudo"],
-  },
+  { path: "/residencia/curso", label: "Curso", icon: "panel", match: NAV_ITEMS[1].match },
+  { path: "/residencia/conteudo", label: "Estudar", icon: "book", match: ["/residencia/conteudo"] },
   { path: "/residencia/questoes", label: "Questões", icon: "checklist", match: ["/residencia/questoes", "/residencia/simulados"] },
   { path: "/residencia/revisar", label: "Revisar", icon: "layers", contador: "revisar", match: [...NAV_ITEMS[5].match, "/residencia/flashcards"] },
 ];
