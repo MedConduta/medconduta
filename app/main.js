@@ -12,6 +12,7 @@ import { initBusca } from "./components/busca.js";
 import { initTheme } from "./theme.js";
 import { isAuthenticated, sair, buscarPerfil } from "./auth.js";
 import { renderLogin } from "./views/login.js";
+import { exigirLoginSeVersaoNova, marcarLoginFeito, avisoDeVersaoNova } from "./versao.js";
 import { registrarAtividade } from "./ultimaAtividade.js";
 import { getRevisarHoje } from "./revisarHoje.js";
 import { getConstancia } from "./constancia.js";
@@ -244,43 +245,68 @@ function iniciarApp() {
       /* best-effort — falha de rede aqui não deve afetar o restante do app */
     });
   }, 5000);
-
-  if ("serviceWorker" in navigator) {
-    // Quando uma versão nova do service worker assume a página, recarrega uma
-    // vez para trocar o código antigo em cache pelo novo — sem isso, quem
-    // estava com o app aberto continuava vendo a versão anterior.
-    const tinhaControlador = Boolean(navigator.serviceWorker.controller);
-    let recarregando = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!tinhaControlador || recarregando) return;
-      recarregando = true;
-      window.location.reload();
-    });
-
-    window.addEventListener("load", () => {
-      navigator.serviceWorker
-        .register("sw.js")
-        .then((registro) => {
-          // App instalado no celular costuma ficar dias aberto em segundo
-          // plano: procura atualização sempre que volta para a tela.
-          document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible") registro.update().catch(() => {});
-          });
-        })
-        .catch(() => {
-          /* offline-first é best-effort; app continua funcional sem SW */
-        });
-    });
-  }
 }
 
-function boot() {
+const INTERVALO_CHECAR_VERSAO_MS = 5 * 60_000;
+
+function registrarServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  // Quando uma versão nova do service worker assume a página, recarrega uma
+  // vez para trocar o código antigo em cache pelo novo. Na recarga, o
+  // app/versao.js vê a versão diferente e pede novo login.
+  const tinhaControlador = Boolean(navigator.serviceWorker.controller);
+  let recarregando = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!tinhaControlador || recarregando) return;
+    recarregando = true;
+    window.location.reload();
+  });
+
+  const registrar = () =>
+    navigator.serviceWorker
+      .register("sw.js")
+      .then((registro) => {
+        const checar = () => registro.update().catch(() => {});
+        // App instalado no celular costuma ficar dias aberto em segundo
+        // plano: procura atualização sempre que volta para a tela e, com a
+        // aba aberta, a cada 5 minutos.
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") checar();
+        });
+        setInterval(() => {
+          if (document.visibilityState === "visible") checar();
+        }, INTERVALO_CHECAR_VERSAO_MS);
+      })
+      .catch(() => {
+        /* offline-first é best-effort; app continua funcional sem SW */
+      });
+
+  if (document.readyState === "complete") registrar();
+  else window.addEventListener("load", registrar);
+}
+
+function mostrarLogin() {
+  appShell.classList.add("is-logged-out");
+  renderLogin(mainEl, {
+    aviso: avisoDeVersaoNova(),
+    onAutenticado: () => {
+      marcarLoginFeito();
+      window.location.reload();
+    },
+  });
+}
+
+async function boot() {
+  registrarServiceWorker();
   if (isAuthenticated()) {
+    if (await exigirLoginSeVersaoNova()) {
+      mostrarLogin();
+      return;
+    }
     appShell.classList.remove("is-logged-out");
     iniciarApp();
   } else {
-    appShell.classList.add("is-logged-out");
-    renderLogin(mainEl, { onAutenticado: () => window.location.reload() });
+    mostrarLogin();
   }
 }
 

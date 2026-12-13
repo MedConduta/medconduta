@@ -18,7 +18,7 @@ const TITULOS = {
  * Sem envio de e-mail, a redefinição de senha passa pelo administrador:
  * "esqueci" registra o pedido; com o código recebido, "codigo" cria a senha nova.
  */
-export function renderLogin(container, { onAutenticado }) {
+export function renderLogin(container, { onAutenticado, aviso = "" }) {
   // Link de convite gerado na tela de admin: ?convite=XXXX-XXXX abre direto no
   // modo "Criar conta" com o código preenchido.
   const conviteDaUrl = new URLSearchParams(window.location.search).get("convite") || "";
@@ -127,6 +127,7 @@ export function renderLogin(container, { onAutenticado }) {
           </div>
 
           <form id="login-form">
+            ${aviso && modo === "entrar" ? `<p class="login-hint login-hint--ok" id="login-aviso-versao">${escapeHtml(aviso)}</p>` : ""}
             ${camposDoModo()}
             <p class="explanation-box" id="login-erro" hidden style="border-color:var(--color-danger-border);background:var(--color-danger-soft);color:var(--color-danger);"></p>
             ${
