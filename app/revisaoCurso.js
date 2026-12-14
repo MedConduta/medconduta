@@ -201,9 +201,20 @@ export async function getAgendaRevisoes(referencia = new Date()) {
     .filter((r) => r.status === "pendente")
     .map((r) => (contagem.has(r.id) ? { ...r, questoesFeitas: contagem.get(r.id).feitas, questoesMeta: contagem.get(r.id).meta } : r));
 
-  const vencidas = pendentes.filter((r) => r.dataAgendada < hoje).sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
-  const hojeLista = pendentes.filter((r) => r.dataAgendada === hoje);
-  const futuras = pendentes.filter((r) => r.dataAgendada > hoje).sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
+  // Uma revisão por tema de cada vez: a seguinte só aparece depois que a
+  // anterior for concluída, mesmo que a data dela já tenha chegado (pedido
+  // 2026-12-14). Se a anterior foi feita com atraso, a seguinte espera.
+  const maisAntigaPorTema = new Map();
+  for (const r of pendentes) {
+    const atual = maisAntigaPorTema.get(r.temaId);
+    if (!atual || r.dataAgendada < atual.dataAgendada) maisAntigaPorTema.set(r.temaId, r);
+  }
+  const liberada = (r) => maisAntigaPorTema.get(r.temaId)?.id === r.id;
 
-  return { vencidas, hoje: hojeLista, futuras, total: pendentes.length };
+  const vencidas = pendentes.filter((r) => r.dataAgendada < hoje && liberada(r)).sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
+  const hojeLista = pendentes.filter((r) => r.dataAgendada === hoje && liberada(r));
+  const futuras = pendentes.filter((r) => r.dataAgendada > hoje).sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
+  const aguardando = pendentes.filter((r) => r.dataAgendada <= hoje && !liberada(r));
+
+  return { vencidas, hoje: hojeLista, futuras, aguardando, total: pendentes.length };
 }

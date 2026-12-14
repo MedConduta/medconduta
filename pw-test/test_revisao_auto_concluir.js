@@ -1,5 +1,7 @@
 // Revisão do Curso conclui sozinha quando o aluno responde as questões da meta
 // (10 questões diferentes do tema desde que a revisão venceu), sem clicar em "Concluir".
+// Uma revisão por tema de cada vez: a seguinte só aparece quando a anterior fecha,
+// e 10 questões nunca contam para duas revisões.
 // Requer o Worker local (wrangler dev --local --var ADMIN_EMAILS:<email>) e o site em :8744.
 const { chromium } = require("playwright");
 const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
@@ -72,22 +74,20 @@ const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
     const s0 = await status();
     await responder(0, 9);
     const s1 = await status();
-    await responder(9, 10);
+    for (let i = 0; i < 5; i++) await responder(0, 1); // repetir a mesma questão não soma
     const s2 = await status();
-    // A mesma questão respondida várias vezes conta uma vez só.
-    for (let i = 0; i < 10; i++) await responder(10, 11);
+    await responder(9, 10);
     const s3 = await status();
-    await responder(11, 20);
+    await responder(10, 20);
     const s4 = await status();
     return { tema: tema.id, s0, s1, s2, s3, s4 };
   });
   console.log(JSON.stringify(r, null, 1));
-  ok("antes de responder: 3d e 5d pendentes com 0/10", r.s0.pendentes.join() === "3d 0/10,5d 0/10" && !r.s0.concluidas.length);
-  ok("9 questões: ainda pendente (9/10)", r.s1.pendentes[0] === "3d 9/10" && !r.s1.concluidas.length);
-  ok("10ª questão: revisão de 3d concluída sozinha", r.s2.concluidas.join() === "3d" && r.s2.auto === 1);
-  ok("5d continua pendente e começa do zero", r.s2.pendentes.join() === "5d 0/10");
-  ok("repetir a mesma questão conta uma vez (5d 1/10)", r.s3.pendentes.join() === "5d 1/10");
-  ok("mais 9 questões diferentes fecham a de 5d", r.s4.concluidas.join() === "3d,5d" && !r.s4.pendentes.length);
+  ok("antes de responder: só a 3d aparece (5d espera), 0/10", r.s0.pendentes.join() === "3d 0/10" && !r.s0.concluidas.length);
+  ok("9 questões: 3d em 9/10", r.s1.pendentes.join() === "3d 9/10");
+  ok("repetir a mesma questão não soma", r.s2.pendentes.join() === "3d 9/10");
+  ok("10ª questão: 3d conclui sozinha e a 5d aparece em 0/10", r.s3.concluidas.join() === "3d" && r.s3.auto === 1 && r.s3.pendentes.join() === "5d 0/10");
+  ok("mais 10 questões novas fecham a 5d", r.s4.concluidas.join() === "3d,5d" && !r.s4.pendentes.length);
 
   // A agenda do Curso não mostra mais as revisões concluídas.
   await page.goto("http://localhost:8744/#/residencia/curso");
