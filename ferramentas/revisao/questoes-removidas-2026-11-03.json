@@ -73018,5 +73018,96 @@
    "fonte": "Prova de Residência Médica IAMSPE-SP 2021 — R+ — Clínica Médica",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "Imagem não corresponde ao caso (mesma TC da questão seguinte, sem opacificação do seio maxilar)"
+  ],
+  "arquivo": "otorrinolaringologia.json",
+  "questao": {
+   "id": "q50068",
+   "codigo": "SUS-SP|2021|R+CIR-2|047",
+   "instituicao": "SUS-SP",
+   "ano": 2021,
+   "edicao": null,
+   "prova": "R+ — Cirurgia (caderno 2)",
+   "numero": 47,
+   "origem": "MedCof",
+   "enunciado": "Observe a tomografia computadorizada a seguir de um paciente com rinorreia espessa constante à esquerda nos últimos 6 meses. A conduta é:",
+   "alternativas": [
+    "solicitar ressonância magnética de seios paranasais e indicar cirurgia.",
+    "introduzir antibioticoterapia por 14 dias e corticoide tópico por 30 dias.",
+    "indicar cirurgia e introduzir antifúngico sistêmico por 14 dias no pós-operatório.",
+    "indicar cirurgia e orientar lavagem nasal com solução fisiológica no pós-operatório.",
+    "indicar biópsia de conteúdo de seio maxilar para definir tratamento definitivo."
+   ],
+   "gabarito": "D",
+   "imagens": [
+    "imagens/questoes/sus-sp/2021/2021-ad9279a2-q047-1.webp",
+    "imagens/questoes/sus-sp/2021/2021-ad9279a2-q047-2.webp"
+   ],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Otorrinolaringologia",
+   "temaId": "rinossinusite-faringite",
+   "tema": "Rinossinusite Aguda e Faringite",
+   "subtema": null,
+   "palavrasChave": [
+    "indicar cirurgia",
+    "introduzir",
+    "paranasais",
+    "cirurgia orientar",
+    "operatório"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2021 — R+ — Cirurgia (caderno 2)",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "Gabarito duvidoso: reflexo estapediano elevado com audiometria normal sugere lesão retrococlear, não coclear"
+  ],
+  "arquivo": "otorrinolaringologia.json",
+  "questao": {
+   "id": "q50065",
+   "codigo": "SUS-SP|2021|R+CIR-2|043",
+   "instituicao": "SUS-SP",
+   "ano": 2021,
+   "edicao": null,
+   "prova": "R+ — Cirurgia (caderno 2)",
+   "numero": 43,
+   "origem": "MedCof",
+   "enunciado": "Limiares do reflexo do músculo do estapédio aumentados, com timpanograma tipo A e limiares tonais normais sugerem comprometimento da via auditiva em nível",
+   "alternativas": [
+    "coclear.",
+    "de tronco encefálico.",
+    "cortical.",
+    "coclear e de tronco encefálico.",
+    "de tronco encefálico e cortical."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Otorrinolaringologia",
+   "temaId": "perda-auditiva",
+   "tema": "Perdas Auditivas: Condutiva x Neurossensorial",
+   "subtema": null,
+   "palavrasChave": [
+    "tronco encefálico",
+    "coclear",
+    "limiares",
+    "cortical",
+    "auditiva"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2021 — R+ — Cirurgia (caderno 2)",
+   "classificacao": "manual"
+  }
  }
 ]
