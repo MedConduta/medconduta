@@ -128,7 +128,7 @@ const ok = (cond, msg) => console.log(`${cond ? "✓" : "✗ FALHOU:"} ${msg}`);
   await m.waitForSelector(".primeiros-passos", { timeout: 25000 });
   ok(true, "usuário novo vê Primeiros passos");
   const abas = await m.$$eval(".bottom-nav__link > span:last-child", (els) => els.map((e) => e.textContent));
-  ok(abas.join(",") === "Início,Estudar,Questões,Revisar,Mais", `barra inferior: ${abas.join(", ")}`);
+  ok(abas.join(",") === "Início,Curso,Estudar,Questões,Revisar,Mais", `barra inferior: ${abas.join(", ")}`);
   ok(!(await m.isVisible("#topbar-busca .topbar-busca__texto")), "busca vira só ícone no celular");
   await m.screenshot({ path: `${SHOTS}/layout_inicio_mobile.png` });
   await m.screenshot({ path: `${SHOTS}/layout_inicio_mobile_full.png`, fullPage: true });

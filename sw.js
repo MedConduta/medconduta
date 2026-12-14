@@ -4,7 +4,7 @@
  * pré-cacheadas são armazenadas em runtime na primeira visita.
  */
 
-const CACHE_VERSION = "medconduta-v248";
+const CACHE_VERSION = "medconduta-v250";
 
 const PRECACHE_URLS = [
   "./",
@@ -62,6 +62,7 @@ const PRECACHE_URLS = [
   "./app/revisarHoje.js",
   "./app/focoCurso.js",
   "./app/ultimaAtividade.js",
+  "./app/versao.js",
   // demais módulos: o main.js importa todos de uma vez, então o app só abre
   // sem internet se todos estiverem no cache
   "./app/auth.js",
@@ -137,6 +138,14 @@ self.addEventListener("activate", (event) => {
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION && k !== CACHE_OFFLINE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
+});
+
+// A página pergunta qual versão está em uso para exigir novo login a cada
+// versão nova (ver app/versao.js).
+self.addEventListener("message", (event) => {
+  if (event.data?.tipo === "versao" && event.ports[0]) {
+    event.ports[0].postMessage({ versao: CACHE_VERSION });
+  }
 });
 
 self.addEventListener("fetch", (event) => {
