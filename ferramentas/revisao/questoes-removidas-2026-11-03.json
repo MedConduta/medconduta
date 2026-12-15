@@ -75976,5 +75976,123 @@
    "fonte": "Prova de Residência Médica AMP-PR 2020 — R+ — Pediatria",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "assertiva III (AINE não alivia) é falsa e nenhuma alternativa traz só a IV"
+  ],
+  "arquivo": "otorrinolaringologia.json",
+  "questao": {
+   "id": "q85315",
+   "codigo": "AMP-PR|2020|R1|014",
+   "instituicao": "AMP-PR",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 14,
+   "origem": "MedCof",
+   "enunciado": "Escolar de 7 anos iniciou subitamente com quadro de febre alta e odinofagia. Nega outras alterações como diarreia ou tosse. Ao exame físico apresenta petéquias em palato, exsudato purulento abundante em ambas as tonsilas. Ausculta pulmonar e cardíaca sem alterações, ausência de conjuntivite. Analise as alternativas abaixo sobre este caso:\nI. O antibiótico de escolha para o principal agente deste caso é a penicilina, apesar de ocorrer resistência em até 10% dos casos.\nII. Em pacientes com alergia à penicilina uma boa alternativa é o sulfametoxazol-trimetroprim.\nIII. A utilização de anti-inflamatórios não auxilia no desconforto e melhora clínica mais rápida.\nIV. Adiar o início do tratamento até 9 dias do início do quadro não aumenta o risco de complicações não supurativas.\nEstão corretas apenas as alternativas:",
+   "alternativas": [
+    "I e II.",
+    "I e III.",
+    "II e IV.",
+    "III e IV.",
+    "II, III e IV."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Otorrinolaringologia",
+   "temaId": "rinossinusite-faringite",
+   "tema": "Rinossinusite Aguda e Faringite",
+   "subtema": null,
+   "palavrasChave": [
+    "iniciou subitamente",
+    "palato exsudato",
+    "exsudato purulento",
+    "alergia penicilina",
+    "supurativas"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica AMP-PR 2020 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "degeneração hialina é a mais comum do mioma (I verdadeira); gabarito D incoerente"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q13698",
+   "codigo": "AMP-PR|2020|R1|024",
+   "instituicao": "AMP-PR",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 24,
+   "origem": "Estratégia MED",
+   "enunciado": "Senhora com 37 anos de idade, queixa-se que há cerca de 2 anos menstrua na data prevista, porém em grande quantidade (III) e durante muitos dias (7 – 8) e com muitos coágulos. Há um ano tem cólicas de forte intensidade em região hipogástrica durante todo período menstrual e que interferem em seus afazeres. A paciente é gesta III, para III (último há 5 anos). Ao exame ginecológico nenhuma anormalidade foi detectada em genitais externos, vagina e colo uterino. Ao toque combinado percebe-se útero medindo cerca de 11 cm de comprimento, endurecido e com superfície lisa. Anexos impalpáveis. Apresenta ultrassom pélvico ginecológico que mostra miométrio heterogêneo e com a presença de cinco nódulos intramurais, o menor com 28x37 mm e o maior com 63x57 mm. Volume uterino de 851 cm3. Endométrio 16mm de espessura. Anexos normais. Sobre o caso em questão analise as considerações abaixo:\nI. A principal degeneração da doença uterina que a paciente apresenta é a hialina.\nII. Um dos fatores que contribuem para o aumento da quantidade e duração do sangramento menstrual é a expressão elevada da aromatase endometrial.\nIII. A algia menstrual é dismenorreia primária e pode ser tratada com anti-inflamatório inibidor da Cox2.\nIV. A presença de coágulos deve-se ao aumento da plasmina e com isto ocorrendo neutralização da fibrina e a formação de coágulos.\nV. A diminuição do volume uterino pode ser obtida com a prescrição de, por exemplo, acetato de leuprolida ou de ulipristal.\nEstão corretas apenas as alternativas:",
+   "alternativas": [
+    "I.",
+    "II.",
+    "I e III.",
+    "II e V.",
+    "II, III e V."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa D.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "miomatose-uterina",
+   "tema": "Miomatose Uterina e Adenomiose",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Diretrizes e Manuais Oficiais de Ginecologia"
+  }
+ },
+ {
+  "motivos": [
+   "mãe adequadamente tratada e VDRL do RN ≤ materno: conduta é seguimento; benzatina só se não houver seguimento"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q25348",
+   "codigo": "AMP-PR|2020|R1|010",
+   "instituicao": "AMP-PR",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 10,
+   "origem": "Estratégia MED",
+   "enunciado": "Recém-nato de mãe com sífilis diagnosticada na gestação, adequadamente tratada, VDRL materno 1:4. Bebê nasceu assintomático com VDRL de 1:4, colhidos hemograma e líquor que se mostraram normais. Raio-X de ossos longos sem alterações. Qual a conduta a ser tomada?",
+   "alternativas": [
+    "Liberar com orientações.",
+    "Iniciar penicilina cristalina por 7 dias.",
+    "Iniciar penicilina cristalina por 10 dias.",
+    "Liberar após dose única de penicilina benzatina.",
+    "Manter em observação hospitalar e tratar se desenvolver clínica."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa D.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "infeccoes-congenitas-torch",
+   "tema": "Infecções Congênitas (Síndrome TORCH)",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Diretrizes e Manuais Oficiais de Pediatria"
+  }
  }
 ]
