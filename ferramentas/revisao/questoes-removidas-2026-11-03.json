@@ -74673,5 +74673,97 @@
    "fonte": "Prova de Residência Médica SUS-SP 2020 — R+ — Mastologia",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "imagem errada (ECG no lugar do hemograma); sem os valores não dá para responder"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q51213",
+   "codigo": "SUS-SP|2020|R+PED|006",
+   "instituicao": "SUS-SP",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 6,
+   "origem": "MedCof",
+   "enunciado": "Lactente com 3 meses de idade, do sexo masculino, com peso de 4.090 g, foi um recémnascido (RN) de termo, peso de nascimento de 3.400 g, adequado à idade gestacional, sem intercorrências durante o pré-natal e o nascimento. Em aleitamento materno misto (fórmula láctea duas vezes ao dia), tem confirmado diagnóstico de anemia ferropriva:\nNesse caso:",
+   "alternativas": [
+    "Apesar de o valor da Hb estar dentro do intervalo esperado para a faixa etária, os baixos níveis de ferro devem ser repostos pela via oral, sob o risco de não haver a esperada recuperação.",
+    "A baixa quantidade de ferro do leite materno pode explicar a anemia nas crianças com acelerado crescimento, devendo-se tratar com ferro via oral.",
+    "A dieta materna explica essas deficiências devendo-se oferecer quantidades terapêuticas de ferro à mãe e repetir o exame em dois meses.",
+    "A investigação para a existência de perdas é importante, pois os estoques de ferro garantem a produção de quantidades adequadas de Hb até além dessa idade.",
+    "O valor da hemoglobina está normal para a idade, correspondendo à anemia fisiológica, devendo-se aguardar a recuperação no próximo mês."
+   ],
+   "gabarito": "D",
+   "imagens": [
+    "imagens/questoes/sus-sp/2020/2020-9cd14caf-q006-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "aleitamento-materno-alimentacao-complementar",
+   "tema": "Aleitamento Materno e Alimentação Complementar",
+   "subtema": null,
+   "palavrasChave": [
+    "ferro",
+    "quantidades",
+    "devendo",
+    "recuperação",
+    "recémnascido"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2020 — R+ — Pediatria",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "depende de gráfico ausente"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q51216",
+   "codigo": "SUS-SP|2020|R+PED|009",
+   "instituicao": "SUS-SP",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 9,
+   "origem": "MedCof",
+   "enunciado": "A mortalidade em menores de 5 anos (ou mortalidade na infância) constitui um indicador chave na avaliação da situação de saúde da população:\nSua inclusão entre os Objetivos de Desenvolvimento do Milênio (ODM), para o período de 1990 a 2015, e entre os Objetivos de Desenvolvimento Sustentável (ODS), para o período posterior até 2030, atestam sua relevância. De acordo com o gráfico, a área 2 corresponde ao indicador mortalidade:",
+   "alternativas": [
+    "Neonatal total.",
+    "De 1 a 4 anos.",
+    "Infantil.",
+    "Neonatal precoce.",
+    "Neonatal tardia."
+   ],
+   "gabarito": "B",
+   "imagens": [
+    "imagens/questoes/sus-sp/2020/2020-9cd14caf-q009-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "indicadores-saude",
+   "tema": "Indicadores de Saúde e Epidemiologia Descritiva",
+   "subtema": null,
+   "palavrasChave": [
+    "neonatal",
+    "objetivos",
+    "indicador",
+    "milênio",
+    "mortalidade"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SUS-SP 2020 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
  }
 ]
