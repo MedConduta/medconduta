@@ -73671,5 +73671,963 @@
    "fonte": "Prova de Residência Médica SES-GO 2021 — R+ — Pediatria",
    "classificacao": "manual"
   }
+ },
+ {
+  "motivos": [
+   "sem a lista de medicamentos do caso; gabarito (só betabloqueador) incoerente com as diretrizes (indapamida também interfere)"
+  ],
+  "arquivo": "endocrinologia.json",
+  "questao": {
+   "id": "q91152",
+   "codigo": "CERMAM|2021|R+CM|005",
+   "instituicao": "CERMAM",
+   "ano": 2021,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 5,
+   "origem": "MedCof",
+   "enunciado": "Ao realizar a dosagem de aldosterona sérica e atividade de renina plasmática, suspende-se:",
+   "alternativas": [
+    "somente beta-bloqueador",
+    "somente indapamida",
+    "beta-bloqueador e ramipril",
+    "todas, exceto a nitrendipina"
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Endocrinologia",
+   "temaId": "disturbios-adrenais",
+   "tema": "Distúrbios da Glândula Adrenal: Insuficiência Adrenal e Síndrome de Cushing",
+   "subtema": null,
+   "palavrasChave": [
+    "bloqueador",
+    "suspende",
+    "indapamida",
+    "renina plasmática",
+    "ramipril"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica CERMAM 2021 — R+ — Clínica Médica",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "razão CH:PFC ideal na transfusão maciça é 1:1; nenhuma alternativa correta (gabarito 6:1)"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q34892",
+   "codigo": "UERJ|2021|R+CIR|031",
+   "instituicao": "UERJ",
+   "ano": 2021,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 31,
+   "origem": "MedCof",
+   "enunciado": "Paciente com choque hemorrágico, após trauma por projétil de arma de fogo em região cervical, recebeu transfusão maciça de concentrados de hemácias. Nesse caso, a razão ideal de concentrados de hemácias para plasma fresco congelado consiste em:",
+   "alternativas": [
+    "3:1.",
+    "6:1.",
+    "9:1.",
+    "12:1."
+   ],
+   "gabarito": "B",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-choque",
+   "tema": "Trauma-Choque: Reconhecimento e Manejo Inicial",
+   "subtema": null,
+   "palavrasChave": [
+    "concentrados",
+    "recebeu transfusão",
+    "hemácias",
+    "projétil",
+    "transfusão maciça"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UERJ 2021 — R+ — Cirurgia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "questão encadeada: depende do caso anterior, ausente"
+  ],
+  "arquivo": "nefrologia.json",
+  "questao": {
+   "id": "q72481",
+   "codigo": "UNITAU|2021|R+CIR|027",
+   "instituicao": "UNITAU",
+   "ano": 2021,
+   "edicao": null,
+   "prova": "R+ — Cirurgia",
+   "numero": 27,
+   "origem": "MedCof",
+   "enunciado": "A gasometria arterial da paciente do caso anterior mostrou: pH= 7,2, pCO2= 35mmHg, pO2= 82mmHg, HCO3= 15mEq/L, BE=-8, SatO2= 94%, lactato= 60mg/dL (normal até 14). Qual a conduta mais adequada neste momento?",
+   "alternativas": [
+    "Iniciar ringer lactato 1000mL IV em 30 minutos e mudar o esquema antibiótico.",
+    "Repor o bicarbonato de sódio 50 mEq e coletar hemoculturas.",
+    "Iniciar SF0,9% 500mL em 2 horas e trocar a quinolona por ceftriaxona.",
+    "Fazer expansão com albumina e iniciar meropenem e vancomicina.",
+    "Iniciar SF0,9% 1000mL em 30 minutos, sem mudança do esquema antibiótico."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Nefrologia",
+   "temaId": "disturbios-acido-basicos",
+   "tema": "Distúrbios Ácido-Básicos: Interpretação da Gasometria",
+   "subtema": null,
+   "palavrasChave": [
+    "esquema antibiótico",
+    "repor bicarbonato",
+    "lactato",
+    "coletar hemoculturas",
+    "fazer expansão"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica UNITAU 2021 — R+ — Cirurgia",
+   "classificacao": "automática",
+   "soNaProva": true
+  }
+ },
+ {
+  "motivos": [
+   "três alternativas corretas: omecamtiv, alisquireno e vericiguat não reduziram mortalidade"
+  ],
+  "arquivo": "cardiologia.json",
+  "questao": {
+   "id": "q92590",
+   "codigo": "PUC-PR|2021|R+CM|001",
+   "instituicao": "PUC-PR",
+   "ano": 2021,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 1,
+   "origem": "MedCof",
+   "enunciado": "Qual das medicações abaixo NÃO reduz mortalidade em pacientes portadores de Insuficiência Cardíaca com Fração de Ejeção Reduzida?",
+   "alternativas": [
+    "Sacubitril-Valsartana.",
+    "Omecamtiv Mecarbil.",
+    "Alisquireno.",
+    "Vericiguat.",
+    "Dapagliflozina."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Cardiologia",
+   "temaId": "ic",
+   "tema": "Insuficiência Cardíaca (IC)",
+   "subtema": null,
+   "palavrasChave": [
+    "alisquireno",
+    "sacubitril valsartana",
+    "dapagliflozina",
+    "reduz mortalidade",
+    "ejeção reduzida"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica PUC-PR 2021 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito incoerente: Hb 11,5 não é anemia e jejum 92 já define DMG"
+  ],
+  "arquivo": "obstetricia.json",
+  "questao": {
+   "id": "q91895",
+   "codigo": "PUC-PR|2021|R1|022",
+   "instituicao": "PUC-PR",
+   "ano": 2021,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 22,
+   "origem": "MedCof",
+   "enunciado": "A paciente faz retorno de rotina, agora com 29 semanas e traz exames realizados na semana anterior. Ao exame: PA: 100x70 mmHg, Peso: 75,9 kg. Altura uterina de 29 cm. Hb: 11,5 g/dl Parcial de urina normal. Urocultura negativa. Rastreamento para sífilis negativo, Teste oral de tolerância à glicose: em jejum: 92mg/dl; após 1 hora: 160mg/dl, após 2 horas: 152mg/dl. É CORRETO afirmar, de acordo com o protocolo Mãe Curitibana 2020, que:",
+   "alternativas": [
+    "O teste oral de tolerância à glicose mostrou que a paciente tem diabetes gestacional, devendo ser encaminhada para alto risco.",
+    "O ganho de peso da paciente foi adequado, estando dentro da faixa de peso adequado para a idade gestacional.",
+    "O crescimento da altura uterina está adequado para a idade gestacional de 29 semanas.",
+    "A paciente está com anemia, devendo receber e prescrição de sulfato ferroso 240 mg de ferro elementar por dia.",
+    "Está indicado o uso de insulina para esta paciente, com início imediato, para controle dos níveis glicêmicos."
+   ],
+   "gabarito": "D",
+   "imagens": [
+    "imagens/questoes/puc-pr/2021/2021-75ec55f2-q022-1.webp",
+    "imagens/questoes/puc-pr/2021/2021-75ec55f2-q022-2.webp"
+   ],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Obstetrícia",
+   "temaId": "diabetes-gestacional",
+   "tema": "Diabetes Mellitus Gestacional (DMG)",
+   "subtema": null,
+   "palavrasChave": [
+    "tolerância glicose",
+    "altura uterina",
+    "normal urocultura",
+    "receber prescrição",
+    "adequado"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica PUC-PR 2021 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "questão encadeada: caso anterior e exames ausentes"
+  ],
+  "arquivo": "obstetricia.json",
+  "questao": {
+   "id": "q91897",
+   "codigo": "PUC-PR|2021|R1|024",
+   "instituicao": "PUC-PR",
+   "ano": 2021,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 24,
+   "origem": "MedCof",
+   "enunciado": "Gestante de 32 anos, GIV, PIII (partos hospitalares, pré-natais e partos sem intercorrências) apresenta-se referindo que apresentou sangramento via vaginal, estando com 12 semanas de gestação pela cronologia. Seus exames laboratoriais do primeiro trimestre são normais. Ao exame: Normocorada, PA: 110x66 mmHg, Pulso 84, FC: 84. Altura uterina: 8 cm. Batimento cardíaco fetal não detectado ao doptone. Exame especular mostra pequena quantidade de sangue escuro, sem sangramento ativo. Colo e vagina sem lesões. Colo longo, grosso, posterior e impérvio. É solicitado ultrassonografia para avaliação que mostra gestação compatível com 12 semanas, batimentos cardíacos fetais presentes e normais para a idade gestacional, assim como a morfologia, saco gestacional regular, mas com descolamento subcoriônico que corresponde a 10% do saco gestacional. Colo uterino fechado medindo 35 mm de comprimento. A paciente retorna com 32 semanas com queixa de dor tipo cólica em baixo ventre acompanhada de sensação de endurecimento abdominal intermitente. Estava assintomática até há 2 dias, negando queixas urinárias, perda de sangue ou líquido via vaginal ou corrimento. Ela traz exames de rotina do segundo trimestre feitos com 28 semanas que não foram ainda vistos pelo médico: TOTG: normal. Quimioluminescência positiva para sífilis, RPR 1:1. Hemograma normal. Parcial de urina com esterase leucocitária aumentada e bacteriúria moderada. Urocultura: Streptococcus agalactiae acima de 100.000 UFC/ml. Citopatológico: Ao exame: PA: 112x76 mmHg, FC: 88, temperatura: 36,3°C, manobra de Giordano negativa dinâmica uterina de 2 contrações de 40 segundos em 10 minutos, como colo amolecido, médio, médio, posterior, pérvio para 3 cm, bolsa íntegra. Assinale a alternativa CORRETA para essa paciente.",
+   "alternativas": [
+    "Está indicado internamento para tocólise, monitorização da vitalidade fetal e das contrações uterinas, corticoterapia e tratamento de infeção urinária.",
+    "Deve-se aguardar o antibiograma para direcionar o tratamento da infeção urinária.",
+    "A paciente deveria ter sido tratada da vaginose bacteriana diagnosticada pelo exame citopatológico, o que evitaria o parto prematuro.",
+    "Os exames laboratoriais indicam um resultado falso positivo para sífilis pois o RPR foi de somente 1:1, não havendo necessidade de tratamento.",
+    "O exame citopatológico não apresenta representatividade da zona de transformação pois na gestação é contraindicada a coleta com escova endocervical."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Obstetrícia",
+   "temaId": "tpp-rpm",
+   "tema": "Trabalho de Parto Prematuro e Rotura Prematura de Membranas",
+   "subtema": null,
+   "palavrasChave": [
+    "citopatológico",
+    "infeção",
+    "partos",
+    "médio posterior",
+    "especular mostra"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica PUC-PR 2021 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado truncado: caso e afirmativas I/II ausentes"
+  ],
+  "arquivo": "gastroenterologia.json",
+  "questao": {
+   "id": "q91905",
+   "codigo": "PUC-PR|2021|R1|036",
+   "instituicao": "PUC-PR",
+   "ano": 2021,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 36,
+   "origem": "MedCof",
+   "enunciado": "Homem de 52 anos procurou pronto-socorro do Hospital Universitário Cajuru por dor abdominal em epigástrio irradiada para dorso, tipo aperto, nota 9 em 10, iniciada há 8 horas após refeição gordurosa e consumo de 1 dose de bebida destilada, sem fatores de melhora e associada a vômitos alimentares. Seus dados vitais eram normais e seu exame físico revelava abdome globoso devido à obesidade centrípeta, ruídos hidroaéreos reduzidos, flácido, sem visceromegalias, mas doloroso a palpação superficial e profunda de epigástrio e mesogástrio. O médico residente que o atendeu suspeitou de Pancreatite Aguda, a qual foi confirmada (lipase sérica 8 vezes o limite superior da normalidade). Ele seguiu com a internação do paciente e escreveu em seu plano terapêutico. O paciente evoluiu em 72 horas com disfunção orgânica e piora da dor abdominal. A equipe médica assistente solicitou tomografia de abdome contrastada a qual revelou pâncreas edemaciado, com coleção peripancreática única, sem sinais de necrose pancreática, mas presença de trombose aguda de veia porta e veia esplênica. O restante dos órgãos abdominais era normal e não havia ascite. Com base nessas informações, é CORRETO afirmar:\nI. A pancreatite aguda pode estar relacionada à gênese da trombose de veia porta e veia esplênica.\nII. Pacientes com trombose de veia porta associada à pancreatite aguda com coleção não podem ser tratados com heparina de baixo peso molecular em doses anticoagulantes devido ao maior risco de sangramento intra-abdominal.\nIII. A anticoagulação da trombose de veia porta é realizada por pelo menos 6 meses.\nIV. A trombólise, quando necessária, é realizada via veia femoral comum.",
+   "alternativas": [
+    "Apenas I e III estão corretas.",
+    "Apenas II e IV estão corretas.",
+    "Apenas I e II estão corretas.",
+    "I, II, III e IV estão corretas.",
+    "Apenas a III está correta."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Gastroenterologia",
+   "temaId": "pancreatite-aguda",
+   "tema": "Pancreatite Aguda",
+   "subtema": null,
+   "palavrasChave": [
+    "porta",
+    "pancreatite aguda",
+    "trombose",
+    "corretas apenas",
+    "coleção"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica PUC-PR 2021 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "duas alternativas certas (A: incidência de dizigóticos varia com a etnia; D: morbimortalidade maior nos monozigóticos)"
+  ],
+  "arquivo": "obstetricia.json",
+  "questao": {
+   "id": "q79269",
+   "codigo": "SES-PE|2020|R+GO|007",
+   "instituicao": "SES-PE",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R+ — Ginecologia e Obstetrícia",
+   "numero": 7,
+   "origem": "MedCof",
+   "enunciado": "Em relação a gravidez gemelar, é CORRETO afirmar que:",
+   "alternativas": [
+    "A incidência de gêmeos dizigóticos apresenta diferenças de acordo com a etnia da gestante.",
+    "Os gêmeos monozigóticos são mais frequentes que os monozigóticos.",
+    "Os sexos dos gêmeos dizigóticos são sempre diferentes.",
+    "A mortalidade e a morbidade são maiores nos monozigóticos que nos dizigóticos.",
+    "A maioria dos gêmeos monozigóticos apresenta placentação monocoriônica e monoamniótica."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Obstetrícia",
+   "temaId": "pre-natal-baixo-alto-risco",
+   "tema": "Pré-Natal de Baixo e Alto Risco",
+   "subtema": null,
+   "palavrasChave": [
+    "monozigóticos",
+    "dizigóticos",
+    "gêmeos",
+    "placentação",
+    "monocoriônica monoamniótica"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SES-PE 2020 — R+ — Ginecologia e Obstetrícia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado truncado na importação (faltam as afirmativas/colunas/dados)"
+  ],
+  "arquivo": "geriatria.json",
+  "questao": {
+   "id": "q28662",
+   "codigo": "h:824dad959582ee03",
+   "instituicao": "SES-PE",
+   "ano": 2020,
+   "edicao": "2020.2",
+   "prova": "R1 — Acesso Direto",
+   "numero": null,
+   "origem": "Prova oficial",
+   "enunciado": "As quedas são as principais causas de hospitalização nessa faixa etária.\nEstá CORRETO o que se afirma em",
+   "alternativas": [
+    "1, 3 e 4, apenas.",
+    "2 e 4, apenas.",
+    "3, apenas.",
+    "1, 2 e 3, apenas.",
+    "1, 2, 3 e 4."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa E.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Geriatria",
+   "temaId": "avaliacao-geriatrica-ampla",
+   "tema": "Avaliação Geriátrica Ampla, Quedas e Polifarmácia",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Processo Seletivo de Residência Médica SES-PE 2020.2"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado truncado na importação (faltam as afirmativas/colunas/dados)"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q28663",
+   "codigo": "h:92b60702fbc1b46f",
+   "instituicao": "SES-PE",
+   "ano": 2020,
+   "edicao": "2020.2",
+   "prova": "R1 — Acesso Direto",
+   "numero": null,
+   "origem": "Prova oficial",
+   "enunciado": "RN pré-termo com peso entre 1500-2500g",
+   "alternativas": [
+    "1 A – 2 B – 3 C – 4 D",
+    "1 A – 2 B – 3 C – 4 C",
+    "1 B – 2 B – 3 C – 4 C",
+    "1 B – 2 B – 3 C – 4 D",
+    "1 A – 2 A – 3 B – 4 C"
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa E.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "prematuridade-rn-baixo-peso",
+   "tema": "Prematuridade e Recém-Nascido de Baixo Peso",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Processo Seletivo de Residência Médica SES-PE 2020.2"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado truncado na importação (faltam as afirmativas/colunas/dados)"
+  ],
+  "arquivo": "otorrinolaringologia.json",
+  "questao": {
+   "id": "q28772",
+   "codigo": "h:fb859fa6e15f4b38",
+   "instituicao": "SES-PE",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": null,
+   "origem": "Prova oficial",
+   "enunciado": "Rinite Persistente Moderada / Grave",
+   "alternativas": [
+    "1B – 2D – 3A – 4C",
+    "1A – 2B – 3C – 4C",
+    "1D – 2C – 3B – 4A",
+    "1C – 2D – 3C – 4B",
+    "1B – 2A – 3D – 4B"
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa C.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Otorrinolaringologia",
+   "temaId": "rinossinusite-faringite",
+   "tema": "Rinossinusite Aguda e Faringite",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Processo Seletivo de Residência Médica SES-PE 2020"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado truncado na importação (faltam as afirmativas/colunas/dados)"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q28794",
+   "codigo": "h:61acbc8ca3ddffc7",
+   "instituicao": "SES-PE",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": null,
+   "origem": "Prova oficial",
+   "enunciado": "Qual o valor da medida de associação?",
+   "alternativas": [
+    "0,8",
+    "3,0",
+    "9,3",
+    "3,3",
+    "1,6"
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa E.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "estudos-epidemiologicos",
+   "tema": "Desenho de Estudos Epidemiológicos e Medidas de Associação",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Processo Seletivo de Residência Médica SES-PE 2020"
+  }
+ },
+ {
+  "motivos": [
+   "questão encadeada: o caso anterior está ausente (enunciado começa no meio)"
+  ],
+  "arquivo": "medicina-intensiva.json",
+  "questao": {
+   "id": "q28713",
+   "codigo": "SES-PE|2020.1|R1|017",
+   "instituicao": "SES-PE",
+   "ano": 2020,
+   "edicao": "2020.1",
+   "prova": "R1 — Acesso Direto",
+   "numero": 17,
+   "origem": "Prova oficial",
+   "enunciado": "Um paciente foi trazido para a emergência após ter sido vítima do desabamento do edifício onde morava. Ficou retido nos escombros por oito horas, antes de ser resgatado pelos bombeiros. Queixava-se de dor abdominal, mas a tomografia foi normal. À admissão, foi diagnosticada uma fratura no fêmur direito e várias escoriações pelo corpo. Como a urina era muito escura, foi solicitado um sumário de urina que demonstrou presença de sangue, mas com sedimentoscopia normal. O paciente descrito no caso acima evoluiu com melhora clínica após as medidas iniciais, mas 48 horas depois passou a apresentar dispneia e confusão mental. Ao ser reavaliado pelo plantonista da UTI, foram observadas hipoxemia e rash petequial em pescoço e face anterior do tórax. Qual o diagnóstico mais provável para o quadro atual?",
+   "alternativas": [
+    "Embolia gordurosa.",
+    "Sepse.",
+    "Hemorragia intracraniana.",
+    "Lesão pulmonar por inalação de fumaça.",
+    "Pneumotórax hipertensivo."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Medicina Intensiva",
+   "temaId": "sdra",
+   "tema": "Síndrome do Desconforto Respiratório Agudo (SDRA)",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Processo Seletivo de Residência Médica SES-PE 2020"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado truncado no início e alternativas deslocadas na importação (a alternativa A original foi fundida ao enunciado)"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q28780",
+   "codigo": "SES-PE|2020.1|R1|085",
+   "instituicao": "SES-PE",
+   "ano": 2020,
+   "edicao": "2020.1",
+   "prova": "R1 — Acesso Direto",
+   "numero": 85,
+   "origem": "Prova oficial",
+   "enunciado": "Assistência à Saúde (Projeto Mais Médicos para o Brasil) e do eixo de ações de Melhoria da Infraestrutura da Atenção Básica, o programa atua no eixo da Educação Médica.\nSobre esse eixo, leia as sentenças abaixo relativas a objetivos e normas estabelecidas pelo PMM.\nI. Ampliar a inserção do médico em formação nas unidades de atendimento do SUS, desenvolvendo seu conhecimento sobre a realidade da saúde da população brasileira.\nII. Fortalecer a política de educação permanente com a integração ensino-serviço por meio da atuação das instituições de educação superior na supervisão acadêmica das atividades desempenhadas pelos médicos.\nIII. Promover a troca de conhecimentos e experiências entre profissionais da saúde brasileiros e médicos formados em instituições estrangeiras.\nIV. A autorização para o funcionamento de curso de graduação em Medicina, por instituição de educação superior privada, será precedida de chamamento público pelo Ministro de Estado da Educação, com pré-seleção dos Municípios para a autorização de funcionamento de cursos ouvindo o Ministério da Saúde.\nV. Ao menos 30% (trinta por cento) da carga horária do internato médico na graduação serão desenvolvidos na Atenção Básica e em Serviço de Urgência e Emergência do SUS, respeitando-se o tempo mínimo de 2 (dois) anos de internato, a ser disciplinado nas diretrizes curriculares nacionais.\nAssinale a alternativa CORRETA.\nA I, II, III, IV e V estão corretas.",
+   "alternativas": [
+    "Apenas I, II, III e IV estão corretas.",
+    "Existem, apenas, duas incorretas.",
+    "Existem três incorretas.",
+    "Apenas IV está incorreta."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa A.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "aps-esf",
+   "tema": "Atenção Primária à Saúde e Estratégia Saúde da Família (ESF)",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Processo Seletivo de Residência Médica SES-PE 2020"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito incoerente com a tabela: a faixa 30+ tem 6 casos na 3ª semana (média 1,875; limite 3,75), o que muda as respostas"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q28788",
+   "codigo": "SES-PE|2020.1|R1|093",
+   "instituicao": "SES-PE",
+   "ano": 2020,
+   "edicao": "2020.1",
+   "prova": "R1 — Acesso Direto",
+   "numero": 93,
+   "origem": "Prova oficial",
+   "enunciado": "No quadro a seguir, está indicado o número de casos de Salmonelose por Faixa Etária (FE) em anos e as semanas (Sem) de ocorrência da doença:\nUm valor semanal superior duas vezes à média aritmética é considerado critério de alarme e necessita de investigação. Com base nas informações contidas no quadro, responda à questão. Quais foram as semanas que necessitaram de investigação?",
+   "alternativas": [
+    "4a, 5a e 8a, apenas.",
+    "3a, 4a, 5a e 8a.",
+    "5a e 8a, apenas.",
+    "3a e 5a, apenas.",
+    "3a, 4a e 5a, apenas."
+   ],
+   "gabarito": "A",
+   "imagens": [
+    "imagens/questoes/sespe/2020-q093-1.webp"
+   ],
+   "comentario": "Gabarito oficial: Alternativa A.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "epidemiologia-doencas-infecciosas",
+   "tema": "Epidemiologia das Doenças Infecciosas e Investigação de Epidemias",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Processo Seletivo de Residência Médica SES-PE 2020"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito incoerente com a tabela: a faixa 30+ tem 6 casos na 3ª semana (média 1,875; limite 3,75), o que muda as respostas"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q28789",
+   "codigo": "SES-PE|2020.1|R1|094",
+   "instituicao": "SES-PE",
+   "ano": 2020,
+   "edicao": "2020.1",
+   "prova": "R1 — Acesso Direto",
+   "numero": 94,
+   "origem": "Prova oficial",
+   "enunciado": "No quadro a seguir, está indicado o número de casos de Salmonelose por Faixa Etária (FE) em anos e as semanas (Sem) de ocorrência da doença:\nUm valor semanal superior duas vezes à média aritmética é considerado critério de alarme e necessita de investigação. Com base nas informações contidas no quadro, responda a questão. Assinale a alternativa que contém a(as) faixa(s) etária(s) (FE) que ultrapassa(m) o critério de alarme:",
+   "alternativas": [
+    "Todas as FE.",
+    "0-14 e 15 - 29.",
+    "Apenas 15 - 29.",
+    "Apenas 0 - 14.",
+    "0-14 e 30 e +."
+   ],
+   "gabarito": "B",
+   "imagens": [
+    "imagens/questoes/sespe/2020-q094-1.webp"
+   ],
+   "comentario": "Gabarito oficial: Alternativa B.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "epidemiologia-doencas-infecciosas",
+   "tema": "Epidemiologia das Doenças Infecciosas e Investigação de Epidemias",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [
+    "q17000"
+   ],
+   "revisado": true,
+   "fonte": "Processo Seletivo de Residência Médica SES-PE 2020"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito incoerente: carcinoma inflamatório costuma ter p53 mutado; A, B, C e E descrevem achados verdadeiros (provável EXCETO perdido)"
+  ],
+  "arquivo": "ginecologia.json",
+  "questao": {
+   "id": "q53685",
+   "codigo": "IAMSPE-SP|2020|R+GO|050",
+   "instituicao": "IAMSPE-SP",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R+ — Ginecologia e Obstetrícia",
+   "numero": 50,
+   "origem": "MedCof",
+   "enunciado": "O carcinoma inflamatório é caracterizado por uma agressividade maior. Em relação aos aspectos moleculares e biológicos, é correto afirmar que:",
+   "alternativas": [
+    "Frequentemente apresenta receptores hormonais negativos.",
+    "Apresentam e-caderina aumentada.",
+    "Frequentemente apresenta HER-2 positivo.",
+    "Não apresenta mutação do p53.",
+    "É frequente a superexpressão de MUC-1."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Ginecologia e Obstetrícia",
+   "especialidade": "Ginecologia",
+   "temaId": "nodulo-mama-ca-mama",
+   "tema": "Nódulo de Mama e Câncer de Mama",
+   "subtema": null,
+   "palavrasChave": [
+    "superexpressão",
+    "carcinoma inflamatório",
+    "receptores hormonais",
+    "moleculares",
+    "agressividade"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica IAMSPE-SP 2020 — R+ — Ginecologia e Obstetrícia",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "mais de uma certa: B (benzodiazepínico de longa ação aumenta quedas) e C (doenças ortopédicas contribuem para quedas) também são corretas"
+  ],
+  "arquivo": "otorrinolaringologia.json",
+  "questao": {
+   "id": "q22958",
+   "codigo": "IAMSPE-SP|2020|R1|028",
+   "instituicao": "IAMSPE-SP",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 28,
+   "origem": "Estratégia MED",
+   "enunciado": "Com relação à saúde e prevenção de agravos em pacientes idosos, é CORRETO afirmar:",
+   "alternativas": [
+    "Antidepressivos tricíclicos têm menor chance de causar distúrbios cognitivos em idosos, se comparados aos antidepressivos serotoninérgicos.",
+    "Benzodiazepínicos de ação prolongada são de maior risco para quedas em idosos, se comparados aos de curta ação.",
+    "Doenças ortopédicas, como espondilose lombar e osteoartrose de quadril, frequentemente, contribuem para a gênese de quedas em idosos.",
+    "Os β-bloqueadores são as drogas mais seguras para o tratamento da hipertensão arterial no paciente idoso.",
+    "Perda auditiva contribui para o aumento da morbidade e diminuição da qualidade devida de pessoas idosas."
+   ],
+   "gabarito": "E",
+   "imagens": [],
+   "comentario": "Gabarito oficial: Alternativa E.",
+   "grandeArea": "Especialidades",
+   "especialidade": "Otorrinolaringologia",
+   "temaId": "perda-auditiva",
+   "tema": "Perdas Auditivas: Condutiva x Neurossensorial",
+   "subtema": null,
+   "palavrasChave": [],
+   "anulada": false,
+   "aliases": [],
+   "revisado": true,
+   "fonte": "Diretrizes e Manuais Oficiais de Otorrinologia"
+  }
+ },
+ {
+  "motivos": [
+   "alternativas quebradas na importação (achados do ABCDE viraram alternativas A-E e as condutas reais ficaram fundidas)"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q54907",
+   "codigo": "USP-RP|2020|R+CIRURGIAPROVAII|020",
+   "instituicao": "USP-RP",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R+ — Cirurgia (prova II)",
+   "numero": 20,
+   "origem": "MedCof",
+   "enunciado": "L.M.J., 36 anos, vítima de atropelamento por carro em via de alta velocidade deu entrada no pronto-socorro trazida pelo resgate aéreo. Recebeu 2 litros de cristaloides na cena. Na avaliação primária destaca-se:",
+   "alternativas": [
+    "Intubação orotraqueal realizada na cena, colar cervical e prancha rígida.",
+    "Murmúrio vesicular presente bilateralmente, SatO2 de 96%.",
+    "FC 140 bpm, PA 70x40 mmHg, pelve estável, esfíncter normotônico, diurese escura após sondagem vesical, FAST positivo.",
+    "Sonolento, abre os olhos ao comando verbal, responde ordens simples, impossibilidade de verbalizar devido a intubação. Pupilas isocóricas e fotorreagentes.",
+    "Ferimento cortocontuso em membro inferior direito.\nAssinale a alternativa com as condutas mais adequadas para esse paciente:\nA) Administração de 2 concentrados de hemácias, realizar tomografia de corpo inteiro após transfusão e encaminhar ao centro cirúrgico após a tomografia. B) Tomografia de corpo inteiro de urgência, administração de ácido tranexâmico e iniciar protocolo de transfusão maciça. C) Administração imediata 2 litros de soro fisiológico, passagem de acesso venoso central e iniciar noradrenalina e encaminhar ao centro cirúrgico. D) Administração de ácido tranexâmico, iniciar protocolo de transfusão maciça e encaminhar ao centro cirúrgico imediatamente."
+   ],
+   "gabarito": "D",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa D.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "trauma-choque",
+   "tema": "Trauma-Choque: Reconhecimento e Manejo Inicial",
+   "subtema": null,
+   "palavrasChave": [
+    "centro cirúrgico",
+    "iniciar protocolo",
+    "corpo inteiro",
+    "transfusão maciça",
+    "litros"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-RP 2020 — R+ — Cirurgia Prova II",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "teste de rastreamento 'deve ter' baixo VPP: gabarito sem sustentação (rastreio exige alta sensibilidade, opção ausente)"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q46505",
+   "codigo": "SCM-SP|2020|R1|085",
+   "instituicao": "SCM-SP",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 85,
+   "origem": "MedCof",
+   "enunciado": "O governo de um país está desenvolvendo sua política de rastreamento populacional de acordo com as doenças mais prevalentes em sua população. Com base nesse caso hipotético, assinale a alternativa que apresenta a característica que deverá ter o teste para a escolha do melhor diagnóstico.",
+   "alternativas": [
+    "Baixa sensibilidade.",
+    "Alta probabilidade pré‐teste.",
+    "Baixo valor preditivo positivo.",
+    "Alta especificidade.",
+    "Alto índice de discriminação."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "testes-diagnosticos-acuracia",
+   "tema": "Testes Diagnósticos: Sensibilidade, Especificidade e Valores Preditivos",
+   "subtema": null,
+   "palavrasChave": [
+    "baixo valor",
+    "desenvolvendo",
+    "rastreamento populacional",
+    "discriminação",
+    "baixa sensibilidade"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-SP 2020 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "enunciado incompleto: não traz os quatro elementos que a sequência de prevenções/atributos pede"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q46514",
+   "codigo": "SCM-SP|2020|R1|097",
+   "instituicao": "SCM-SP",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R1 — Acesso Direto",
+   "numero": 97,
+   "origem": "MedCof",
+   "enunciado": "Um paciente de 66 anos de idade foi à primeira consulta de enfermagem. Até então, só havia feito acompanhamento no sistema privado. Está em uso de insulina NPH e metformina para o controle do diabetes há mais de quinze anos, sem novas queixas. Durante a consulta, foi realizado o teste do pé diabético (sem alterações), porém o paciente ficou intrigado acerca do motivo de ele ter realizado aquele exame. A enfermeira contou que se o exame viesse alterado, daria algumas orientações específicas, mas que, no caso dele, não seria necessário. Com base nesse caso hipotético, assinale a alternativa que apresenta a sequência correta de prevenções e atributos da atenção primária.",
+   "alternativas": [
+    "Acesso, prevenção terciária, prevenção secundária e prevenção quaternária.",
+    "Longitudinalidade, prevenção terciária, prevenção terciária e promoção de saúde.",
+    "Acesso, prevenção terciária, integralidade e prevenção quaternária.",
+    "Acesso, prevenção terciária, prevenção secundária e integralidade.",
+    "Longitudinalidade, prevenção secundária, prevenção secundária e prevenção quaternária."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "processo-saude-doenca",
+   "tema": "Processo Saúde-Doença: Modelos Explicativos e Determinantes Sociais",
+   "subtema": null,
+   "palavrasChave": [
+    "prevenção terciária",
+    "secundária prevenção",
+    "terciária prevenção",
+    "prevenção secundária",
+    "prevenção quaternária"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica SCM-SP 2020 — R1 — Acesso Direto",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "alternativas corrompidas na importação (associações A–E embaralhadas, tabela ausente)"
+  ],
+  "arquivo": "cirurgia-geral.json",
+  "questao": {
+   "id": "q75406",
+   "codigo": "USP-SP|2020|R+CM-2|058",
+   "instituicao": "USP-SP",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica (caderno 2)",
+   "numero": 58,
+   "origem": "MedCof",
+   "enunciado": "Homem de 70 anos é trazido ao pronto-socorro com acidente vascular encefálico isquêmico. Em 48 horas, o paciente evoluiu com rebaixamento do nível de consciência (escala de coma de Glasgow = 8) e vômitos, mantendo pupilas isocóricas, sendo indicada intubação orotraqueal. Considere a tabela abaixo e assinale a alternativa mais CORRETA que contenha os riscos e as estratégias de otimização recomendadas neste caso.",
+   "alternativas": [
+    "A - 2;",
+    "A - 3; B - 5; D - 4; E - 1. C) A - 4; B - 6; C - 5; E - 3. D) B - 6; C - 4; D - 5; E - 2.",
+    "5;",
+    "4;",
+    "2."
+   ],
+   "gabarito": "B",
+   "imagens": [
+    "imagens/questoes/usp-sp/2020/2020-83a523dd-q058-1.webp",
+    "imagens/questoes/usp-sp/2020/2020-83a523dd-q058-2.webp"
+   ],
+   "comentario": "Gabarito: alternativa B.",
+   "grandeArea": "Cirurgia Geral",
+   "especialidade": "Cirurgia Geral",
+   "temaId": "pre-pos-operatorio",
+   "tema": "Cuidados Pré e Pós-operatórios",
+   "subtema": null,
+   "palavrasChave": [
+    "consciência escala",
+    "encefálico isquêmico",
+    "contenha",
+    "pupilas isocóricas",
+    "otimização"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2020 — R+ — Clínica Médica (caderno 2)",
+   "classificacao": "manual"
+  }
+ },
+ {
+  "motivos": [
+   "gabarito C (cefalo-hematoma como NÃO fator de risco) contraria a literatura: cefalo-hematoma é fator de risco clássico de hiperbilirrubinemia"
+  ],
+  "arquivo": "pediatria.json",
+  "questao": {
+   "id": "q77197",
+   "codigo": "USP-SP|2020|R+PED|039",
+   "instituicao": "USP-SP",
+   "ano": 2020,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 39,
+   "origem": "MedCof",
+   "enunciado": "São fatores de risco para hiperbilirrubinemia neonatal patológica, EXCETO:",
+   "alternativas": [
+    "Etnia asiática.",
+    "Grande para idade gestacional.",
+    "Cefalohematoma.",
+    "Prematuridade."
+   ],
+   "gabarito": "C",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa C.",
+   "grandeArea": "Pediatria",
+   "especialidade": "Pediatria",
+   "temaId": "ictericia-neonatal",
+   "tema": "Icterícia Neonatal",
+   "subtema": null,
+   "palavrasChave": [
+    "etnia",
+    "hiperbilirrubinemia",
+    "prematuridade",
+    "patológica",
+    "neonatal"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2020 — R+ — Pediatria",
+   "classificacao": "manual"
+  }
  }
 ]
