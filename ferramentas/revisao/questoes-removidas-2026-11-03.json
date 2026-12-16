@@ -77161,5 +77161,93 @@
    "fonte": "Prova de Residência Médica ABC-SP 2019 — R+ — Pediatria",
    "classificacao": "automática"
   }
+ },
+ {
+  "motivos": [
+   "enunciado incompleto: a 'mudança' (figura 2) não foi importada"
+  ],
+  "arquivo": "medicina-preventiva.json",
+  "questao": {
+   "id": "q75351",
+   "codigo": "USP-SP|2019|R+CM|099",
+   "instituicao": "USP-SP",
+   "ano": 2019,
+   "edicao": null,
+   "prova": "R+ — Clínica Médica",
+   "numero": 99,
+   "origem": "MedCof",
+   "enunciado": "Considere que foi obtida uma amostra de indivíduos, representativade uma população na qual a glicemia segue uma distribuição normal com média = 90mg/dL e desvio padrão = 10 mg/dL. O gráfico de densidade de frequência nessa amostra está demonstrado na figura 1. Qual das seguintes medidas é mais influenciada por essa mudança?",
+   "alternativas": [
+    "Média.",
+    "Mediana.",
+    "Moda.",
+    "3o quartil."
+   ],
+   "gabarito": "A",
+   "imagens": [
+    "imagens/questoes/usp-sp/2019/2019-fee4e67c-q099-1.webp"
+   ],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Medicina Preventiva",
+   "especialidade": "Medicina Preventiva",
+   "temaId": "bioestatistica-testes-hipotese",
+   "tema": "Bioestatística: Testes de Hipóteses, Erro Tipo I/II e Intervalo de Confiança",
+   "subtema": null,
+   "palavrasChave": [
+    "amostra",
+    "quartil",
+    "distribuição normal",
+    "média mediana",
+    "influenciada"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2019 — R+ — Clínica Médica",
+   "classificacao": "automática"
+  }
+ },
+ {
+  "motivos": [
+   "pede a INCORRETA, mas todas as alternativas estão corretas no texto importado (adrenalina IM é a via preferida)"
+  ],
+  "arquivo": "emergencia.json",
+  "questao": {
+   "id": "q77090",
+   "codigo": "USP-SP|2019|R+PED|023",
+   "instituicao": "USP-SP",
+   "ano": 2019,
+   "edicao": null,
+   "prova": "R+ — Pediatria",
+   "numero": 23,
+   "origem": "MedCof",
+   "enunciado": "Sobre anafilaxia, assinale a alternativa INCORRETA:",
+   "alternativas": [
+    "Para reverter os sintomas, a adrenalina deve ser administrada pela via de rápido acesso, de preferência intramuscular.",
+    "Comprometimento súbito de quaisquer dois ou mais sistema(cutâneo/respiratório/gastrointestinal/cardiovascular) após exposição a um alérgeno provável demanda administração de adrenalina.",
+    "Hipotensão súbita ocorrida após contato com alérgeno conhecido do paciente é critério isolado para definir anafilaxia.",
+    "O atraso na administração de adrenalina pode piorar o prognóstico."
+   ],
+   "gabarito": "A",
+   "imagens": [],
+   "comentario": "Gabarito: alternativa A.",
+   "grandeArea": "Clínica Médica",
+   "especialidade": "Emergência",
+   "temaId": "emergencias-toxicologicas-anafilaxia",
+   "tema": "Emergências Toxicológicas e Anafilaxia",
+   "subtema": null,
+   "palavrasChave": [
+    "alérgeno",
+    "adrenalina",
+    "anafilaxia",
+    "critério isolado",
+    "administração"
+   ],
+   "anulada": false,
+   "aliases": [],
+   "revisado": false,
+   "fonte": "Prova de Residência Médica USP-SP 2019 — R+ — Pediatria",
+   "classificacao": "automática"
+  }
  }
 ]
