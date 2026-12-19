@@ -19,6 +19,7 @@ import { getAll, setItem } from "./db.js";
 import { fetchJsonCached } from "./utils.js";
 import { metasDoTema, QUESTOES_POR_REVISAO } from "./cargaCurso.js";
 import { carregarIndiceBanco } from "./bancoQuestoes.js";
+import { getPausaCurso } from "./pausaCurso.js";
 
 const STORE_REVISOES = "revisoes_curso";
 
@@ -192,6 +193,15 @@ export async function concluirRevisoesCumpridas(referencia = new Date()) {
  */
 export async function getAgendaRevisoes(referencia = new Date()) {
   const hoje = hojeIso(referencia);
+  // "Pausar tudo" (ver pausaCurso.js): nada vence nem conclui sozinho até
+  // retomar; ao retomar, as datas são empurradas pelos dias parados.
+  const pausa = await getPausaCurso().catch(() => null);
+  if (pausa?.tipo === "tudo") {
+    const pendentes = (await getAll(STORE_REVISOES))
+      .filter((r) => r.status === "pendente")
+      .sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
+    return { vencidas: [], hoje: [], futuras: pendentes, aguardando: [], total: pendentes.length, pausada: true };
+  }
   const contagem = await concluirRevisoesCumpridas(referencia).catch((e) => {
     console.warn("[revisaoCurso] conclusão automática falhou", e);
     return new Map();

@@ -2509,6 +2509,9 @@ button.stat-tile:hover {
   line-height: 1.45;
   color: var(--color-text-secondary);
 }
+.curso-pausa__desc { margin: 8px 0 0; font-size: var(--fs-sm); color: var(--color-text-secondary); }
+.curso-pausa__acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.curso-pausa__nota { margin: 10px 0 0; font-size: var(--fs-xs); color: var(--color-text-secondary); line-height: 1.45; }
 .curso-plano__form { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
 .curso-plano__form .field { flex: 1 1 150px; min-width: 0; }
 .curso-plano__aviso, .curso-plano__ok {
