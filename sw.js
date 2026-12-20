@@ -4,7 +4,7 @@
  * pré-cacheadas são armazenadas em runtime na primeira visita.
  */
 
-const CACHE_VERSION = "medconduta-v254";
+const CACHE_VERSION = "medconduta-v256";
 
 const PRECACHE_URLS = [
   "./",
@@ -23,6 +23,7 @@ const PRECACHE_URLS = [
   "./app/planner.js",
   "./app/curriculo.js",
   "./app/revisaoCurso.js",
+  "./app/pausaCurso.js",
   "./app/cargaCurso.js",
   "./app/prioridadeProva.js",
   "./app/flashcards.js",
