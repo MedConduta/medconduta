@@ -83971,5 +83971,93 @@
       "fonte": "Prova de Residência Médica PUC-PR 2013 — R1 — Acesso Direto",
       "classificacao": "manual"
     }
+  },
+  {
+    "motivos": [
+      "gabarito ambíguo/desatualizado (vacina HB em qualquer trimestre; 4 doses com penta)"
+    ],
+    "arquivo": "gastroenterologia.json",
+    "questao": {
+      "id": "q32428",
+      "codigo": "HIAE-SP|2013|R1|086",
+      "instituicao": "HIAE-SP",
+      "ano": 2013,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 86,
+      "origem": "MedCof",
+      "enunciado": "Em relação à hepatite B, é CORRETO afirmar que:",
+      "alternativas": [
+        "Os recém-nascidos de mães com hepatite B crônica devem receber imunoprofilaxia passiva (imunoglobulina anti-hepatite B-HBIG) no 1o dia de nascimento, e a 1a dose de vacina deve ser dada no 2o mês de vida.",
+        "Pacientes com HBsAG positivo há 4 meses, terão o diagnóstico de hepatite crônica e deverão ser encaminhados para os Centros de Referência para Hepatites.",
+        "A grande maioria dos pacientes com doença crônica conhece seu estado de portador são da doença.",
+        "O calendário oficial de vacinação infantil para hepatite B recomenda 4 doses (0, 1, 2 e 6 meses).",
+        "As gestantes com sorologia negativa para hepatite B, sem comprovação vacinal, devem ser vacinadas após o 1o trimestre de gestação."
+      ],
+      "gabarito": "E",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa E.",
+      "grandeArea": "Clínica Médica",
+      "especialidade": "Gastroenterologia",
+      "temaId": "hepatites-virais",
+      "tema": "Hepatites Virais (A, B e C)",
+      "subtema": null,
+      "palavrasChave": [
+        "hepatite",
+        "imunoprofilaxia",
+        "encaminhados",
+        "sorologia negativa",
+        "conhece"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica HIAE-SP 2013 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
+  },
+  {
+    "motivos": [
+      "desatualizada: dTpa em toda gestação"
+    ],
+    "arquivo": "obstetricia.json",
+    "questao": {
+      "id": "q32431",
+      "codigo": "HIAE-SP|2013|R1|089",
+      "instituicao": "HIAE-SP",
+      "ano": 2013,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 89,
+      "origem": "MedCof",
+      "enunciado": "Quanto à proteção de doenças do período neonatal, é correto afirmar:",
+      "alternativas": [
+        "A aplicação de vacinas contendo bactérias ou vírus vivos nos contatos domiciliares de uma gestante acarreta sérios riscos para ela.",
+        "Vacinar mulheres puérperas suscetíveis à rubéola com vírus vivo atenuado não causa impacto em Saúde Pública.",
+        "Gestantes que receberam a última dose de vacina dupla-adulto (difteria e tétano) há mais de 5 anos devem receber reforço no mínimo 20 dias antes da data provável do parto.",
+        "A proteção pela imunização passiva com soro antitetânico (SAT) dura cerca de 4 semanas, e com a imunoglobulina humana antitetânica, 6 semanas.",
+        "Mesmo se a gestante tiver esquema vacinal completo (3 doses) para hepatite B, ela deverá tomar 1 dose de reforço no 9o mês de gravidez."
+      ],
+      "gabarito": "C",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa C.",
+      "grandeArea": "Ginecologia e Obstetrícia",
+      "especialidade": "Obstetrícia",
+      "temaId": "pre-natal-baixo-alto-risco",
+      "tema": "Pré-Natal de Baixo e Alto Risco",
+      "subtema": null,
+      "palavrasChave": [
+        "reforço",
+        "adulto difteria",
+        "sérios",
+        "proteção",
+        "contatos domiciliares"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica HIAE-SP 2013 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
   }
 ]
