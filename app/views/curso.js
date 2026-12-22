@@ -1,5 +1,5 @@
 import { escapeHtml } from "../utils.js";
-import { gerarGradeCurso, getAgendaHoje, getDashboardCurso, recomecarCurso } from "../curriculo.js";
+import { gerarGradeCurso, getAgendaHoje, getDashboardCurso, recomecarCurso, pausarCurso, retomarCurso } from "../curriculo.js";
 import { marcarRevisaoConcluida } from "../revisaoCurso.js";
 import { infoPrioridade, badgePrioridade } from "../prioridadeProva.js";
 import { statTile } from "../components/statTile.js";
@@ -44,6 +44,7 @@ export async function renderCurso(container, _params = {}, query = {}) {
       </div>
 
       ${renderDashboard(dashboard)}
+      ${renderPausa(dashboard.pausa)}
       ${renderPlano(dashboard.inicioReal, grade)}
       ${renderHoje(agenda)}
 
@@ -149,6 +150,17 @@ export async function renderCurso(container, _params = {}, query = {}) {
     });
   });
 
+  // ---------- Pausar / retomar o cronograma ----------
+  container.querySelectorAll("[data-pausa-acao]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      container.querySelectorAll("[data-pausa-acao]").forEach((b) => (b.disabled = true));
+      const acao = btn.dataset.pausaAcao;
+      if (acao === "retomar") await retomarCurso();
+      else await pausarCurso(acao);
+      renderCurso(container);
+    });
+  });
+
   // ---------- Ajustar o plano (horas, dias, velocidade) e a data de início ----------
   const formInicio = container.querySelector("#form-curso-inicio");
   if (formInicio) {
@@ -193,6 +205,41 @@ function renderDashboard(d) {
         ${statTile({ value: d.revisoesAtrasadas, label: "Revisões atrasadas", icone: "alert-circle", tom: "danger" })}
         ${statTile({ value: d.totalQuestoesRespondidas, label: "Questões feitas", icone: "checklist", tom: "accent" })}
         ${statTile({ value: `${d.percentualAcerto ?? "—"}${d.percentualAcerto !== null ? "%" : ""}`, label: "Taxa de acerto", icone: "chart-bar", tom: "success" })}
+      </div>
+    </div>
+  `;
+}
+
+function renderPausa(pausa) {
+  if (!pausa) {
+    return `
+      <div class="card curso-pausa" style="margin-bottom:24px;">
+        <div class="list-card__top"><strong>⏸ Pausar o cronograma</strong></div>
+        <p class="curso-pausa__desc">Precisa dar um tempo? As semanas que faltam esperam você voltar, e o fim do curso anda os mesmos dias.</p>
+        <div class="curso-pausa__acoes">
+          <button class="btn btn--secondary" data-pausa-acao="novas">Pausar novas semanas</button>
+          <button class="btn btn--secondary" data-pausa-acao="tudo">Pausar tudo</button>
+        </div>
+        <p class="curso-pausa__nota"><strong>Pausar novas semanas:</strong> nenhuma semana nova chega, mas as revisões já programadas continuam aparecendo nas datas delas. <strong>Pausar tudo:</strong> semanas e revisões param; ao retomar, as revisões são empurradas pelos dias parados.</p>
+      </div>
+    `;
+  }
+  const dias = pausa.dias === 1 ? "1 dia" : `${pausa.dias} dias`;
+  const descricao =
+    pausa.tipo === "tudo"
+      ? "Semanas novas e revisões estão paradas. Nada fica atrasado enquanto isso."
+      : "Nenhuma semana nova chega. As revisões programadas continuam aparecendo normalmente.";
+  const trocar = pausa.tipo === "tudo" ? ["novas", "Liberar só as revisões"] : ["tudo", "Pausar tudo"];
+  return `
+    <div class="card curso-pausa curso-pausa--ativa" style="margin-bottom:24px;border-left:4px solid var(--color-warning);">
+      <div class="list-card__top">
+        <strong>⏸ ${pausa.tipo === "tudo" ? "Cronograma todo pausado" : "Novas semanas pausadas"}</strong>
+        <span class="badge badge--warning">desde ${formatarData(pausa.desde)} · ${dias}</span>
+      </div>
+      <p class="curso-pausa__desc">${descricao} Ao retomar, o curso continua de onde parou e o fim anda os dias parados.</p>
+      <div class="curso-pausa__acoes">
+        <button class="btn btn--primary" data-pausa-acao="retomar">▶ Retomar cronograma</button>
+        <button class="btn btn--secondary" data-pausa-acao="${trocar[0]}">${trocar[1]}</button>
       </div>
     </div>
   `;
@@ -286,6 +333,15 @@ function renderHoje(agenda) {
     agenda.hoje.revisoes[0]?.tema?.temaId ||
     agenda.hoje.conteudo[0]?.temaId ||
     null;
+
+  if (!agenda.totalPendenteHoje && agenda.pausa?.tipo === "tudo") {
+    return `
+      <div class="card" style="margin-bottom:24px;border-left:4px solid var(--color-border);">
+        <div class="list-card__top"><span class="badge">📅 Hoje, ${hoje}</span></div>
+        <p style="color:var(--color-text-secondary);font-size:var(--fs-sm);margin-top:8px;">Cronograma pausado: nenhum conteúdo novo ou revisão do Curso para hoje.</p>
+      </div>
+    `;
+  }
 
   if (!agenda.totalPendenteHoje) {
     return `
