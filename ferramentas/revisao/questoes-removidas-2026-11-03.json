@@ -80188,5 +80188,86 @@
       "fonte": "Prova de Residência Médica SES-RJ 2018 — R1 — Acesso Direto",
       "classificacao": "automática"
     }
+  },
+  {
+    "motivos": [
+      "mal formulada: ferro e ácido ascórbico também não fazem parte da molécula de colágeno"
+    ],
+    "arquivo": "cirurgia-geral.json",
+    "questao": {
+      "id": "q86966",
+      "codigo": "UEPA|2018|R1|042",
+      "instituicao": "UEPA",
+      "ano": 2018,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 42,
+      "origem": "MedCof",
+      "enunciado": "No processo de cicatrizarão, nossa principal proteína estrutural, o colágeno, é a mais atuante para que não haja complicação nesta fase da cirurgia. Dos elementos abaixo, o que NÃO faz parte da molécula do colágeno, é:",
+      "alternativas": [
+        "Ferro",
+        "Ácido Ascórbico",
+        "Glicina",
+        "Prolina",
+        "Cálcio"
+      ],
+      "gabarito": "E",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa E.",
+      "grandeArea": "Cirurgia Geral",
+      "especialidade": "Cirurgia Geral",
+      "temaId": "cicatrizacao-feridas",
+      "tema": "Cicatrização de Feridas",
+      "subtema": null,
+      "palavrasChave": [
+        "colágeno",
+        "prolina",
+        "atuante",
+        "ferro ácido",
+        "nossa"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica UEPA 2018 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
+  },
+  {
+    "motivos": [
+      "gabarito desatualizado/incorreto: Barrett com displasia de baixo grau não indica Nissen"
+    ],
+    "arquivo": "gastroenterologia.json",
+    "questao": {
+      "id": "q5723",
+      "codigo": "UEPA|2018|R1|054",
+      "instituicao": "UEPA",
+      "ano": 2018,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 54,
+      "origem": "Estratégia MED",
+      "enunciado": "Paciente de 35 anos, chega ao seu consultório com queixa de “azia, queimação e empachamento”, diz que realiza endoscopia todo ano pois tem gastrite crônica e refluxo, assim como diz já ter tido H. pylori 2 vezes e tratou. Ao coletar a história, ele refere uso de omeprazol há mais de 10 anos. A última endoscopia realizada há 15 dias demonstra Esofagite de Refluxo, pangastrite e o histopatológico da biópsia esofágica revela células caliciformes com metaplasia intestinal com displasia de baixo grau, sem atipias, biópsia gástrica com gastrite crônica ativa e H. pylori negativo. Sobre este caso, é correto afirmar que:",
+      "alternativas": [
+        "trata-se de acalasia e o paciente necessita realizar cardiomiotomia a Heller.",
+        "o paciente deve manter o uso de inibidor de bomba de prótons e associar um procinético por 8 semanas.",
+        "o diagnóstico é esôfago de Barret e está indicado cirurgia de Nissen.",
+        "não se usa mais phmetria ou manometria para auxilio diagnóstico nesses casos.",
+        "trata-se de refluxo ácido e o paciente deve evitar frituras, frutas ácidas, café, álcool e tabaco por um ano e então repetir a endoscopia."
+      ],
+      "gabarito": "C",
+      "imagens": [],
+      "comentario": "Gabarito oficial: Alternativa C.",
+      "grandeArea": "Clínica Médica",
+      "especialidade": "Gastroenterologia",
+      "temaId": "doenca-refluxo-gastroesofagico",
+      "tema": "Doença do Refluxo Gastroesofágico (DRGE)",
+      "subtema": null,
+      "palavrasChave": [],
+      "anulada": false,
+      "aliases": [],
+      "revisado": true,
+      "fonte": "Diretrizes e Manuais da Federação Brasileira de Gastroenterologia (FBG)"
+    }
   }
 ]
