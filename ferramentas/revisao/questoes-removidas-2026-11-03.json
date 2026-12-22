@@ -81777,5 +81777,220 @@
       "revisado": true,
       "fonte": "Diretrizes e Manuais Oficiais de Otorrinologia"
     }
+  },
+  {
+    "motivos": [
+      "SES-PE 2016: colunas do enunciado truncadas"
+    ],
+    "arquivo": "medicina-preventiva.json",
+    "questao": {
+      "id": "q28178",
+      "codigo": "h:f36415908e4a1a13",
+      "instituicao": "SES-PE",
+      "ano": 2016,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": null,
+      "origem": "Prova oficial",
+      "enunciado": "Sobre as três interpretações da Atenção Primária à Saúde (Coluna 1) e suas características (Coluna 2), relacione os itens das duas colunas, respectivamente.\nColuna 1 Coluna 2\nI. Atenção Primária Seletiva",
+      "alternativas": [
+        "I→A; II→B; III→C",
+        "I→B; II→A; III→C",
+        "I→C; II→A; III→B",
+        "I→C; II→B; III→A",
+        "I→B; II→C; III→A"
+      ],
+      "gabarito": "E",
+      "imagens": [],
+      "comentario": "Gabarito oficial: Alternativa E.",
+      "grandeArea": "Medicina Preventiva",
+      "especialidade": "Medicina Preventiva",
+      "temaId": "aps-esf",
+      "tema": "Atenção Primária à Saúde e Estratégia Saúde da Família (ESF)",
+      "subtema": null,
+      "palavrasChave": [],
+      "anulada": false,
+      "aliases": [],
+      "revisado": true,
+      "fonte": "Processo Seletivo de Residência Médica SES-PE 2016"
+    }
+  },
+  {
+    "motivos": [
+      "AMRIGS 2016: questão encadeada sem o caso"
+    ],
+    "arquivo": "gastroenterologia.json",
+    "questao": {
+      "id": "q58456",
+      "codigo": "AMRIGS|2016|R+CIR|004",
+      "instituicao": "AMRIGS",
+      "ano": 2016,
+      "edicao": null,
+      "prova": "R+ — Cirurgia",
+      "numero": 4,
+      "origem": "MedCof",
+      "enunciado": "Diante desse quadro, qual a hipótese diagnóstica provável?",
+      "alternativas": [
+        "Diverticulite Aguda.",
+        "Pancreatite Aguda Leve.",
+        "Apendicite Aguda Perfurada.",
+        "Pancreatite Aguda Grave.",
+        "Colecistite Aguda."
+      ],
+      "gabarito": "D",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa D.",
+      "grandeArea": "Clínica Médica",
+      "especialidade": "Gastroenterologia",
+      "temaId": "pancreatite-aguda",
+      "tema": "Pancreatite Aguda",
+      "subtema": null,
+      "palavrasChave": [
+        "pancreatite aguda",
+        "provável diverticulite",
+        "aguda perfurada",
+        "aguda pancreatite",
+        "perfurada pancreatite"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica AMRIGS 2016 — R+ — Cirurgia",
+      "classificacao": "automática",
+      "soNaProva": true
+    }
+  },
+  {
+    "motivos": [
+      "AMRIGS 2016: questão encadeada sem o caso"
+    ],
+    "arquivo": "cirurgia-geral.json",
+    "questao": {
+      "id": "q58457",
+      "codigo": "AMRIGS|2016|R+CIR|005",
+      "instituicao": "AMRIGS",
+      "ano": 2016,
+      "edicao": null,
+      "prova": "R+ — Cirurgia",
+      "numero": 5,
+      "origem": "MedCof",
+      "enunciado": "Em relação ao quadro clínico, qual a conduta a ser seguida?",
+      "alternativas": [
+        "Internação hospitalar, hidratação e analgesia.",
+        "Analgesia e observação.",
+        "Analgesia com opiáceo e liberação com retorno se o quadro piorar.",
+        "Internação hospitalar e antibioticoterapia.",
+        "Analgesia e antibioticoterapia."
+      ],
+      "gabarito": "A",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa A.",
+      "grandeArea": "Cirurgia Geral",
+      "especialidade": "Cirurgia Geral",
+      "temaId": "abdome-agudo",
+      "tema": "Abdome Agudo Inflamatório — Apendicite Aguda",
+      "subtema": null,
+      "palavrasChave": [
+        "analgesia",
+        "internação hospitalar",
+        "hospitalar antibioticoterapia",
+        "hospitalar hidratação",
+        "piorar"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica AMRIGS 2016 — R+ — Cirurgia",
+      "classificacao": "manual",
+      "soNaProva": true
+    }
+  },
+  {
+    "motivos": [
+      "AMRIGS 2016: gabarito incoerente (pancreatite biliar leve tem indicação de colecistectomia; a grave com colangite pede CPRE)"
+    ],
+    "arquivo": "gastroenterologia.json",
+    "questao": {
+      "id": "q58455",
+      "codigo": "AMRIGS|2016|R+CIR|003",
+      "instituicao": "AMRIGS",
+      "ano": 2016,
+      "edicao": null,
+      "prova": "R+ — Cirurgia",
+      "numero": 3,
+      "origem": "MedCof",
+      "enunciado": "Em relação à Pancreatite Aguda, analise as assertivas abaixo:\nI. Pancreatite Aguda Leve por álcool, com 72h de evolução.\nII. Pancreatite Aguda Leve, de etiologia biliar, com menos de 48h de evolução, em paciente de 30 anos.\nIII. Pancreatite Aguda Grave, com sinais de sepse, associada à litíase de colédoco, com menos de 48h de evolução, em paciente de 65 anos.\nEm qual desses casos há indicação de cirurgia?",
+      "alternativas": [
+        "Apenas I.",
+        "Apenas II.",
+        "Apenas III.",
+        "Apenas II e III.",
+        "I, II e III."
+      ],
+      "gabarito": "C",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa C.",
+      "grandeArea": "Clínica Médica",
+      "especialidade": "Gastroenterologia",
+      "temaId": "pancreatite-aguda",
+      "tema": "Pancreatite Aguda",
+      "subtema": null,
+      "palavrasChave": [
+        "pancreatite aguda",
+        "evolução",
+        "cirurgia apenas",
+        "sepse associada",
+        "etiologia biliar"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica AMRIGS 2016 — R+ — Cirurgia",
+      "classificacao": "automática"
+    }
+  },
+  {
+    "motivos": [
+      "AMRIGS 2016: gabarito incoerente (prioridade no trauma abdominal é o estado hemodinâmico)"
+    ],
+    "arquivo": "cirurgia-geral.json",
+    "questao": {
+      "id": "q58466",
+      "codigo": "AMRIGS|2016|R+CIR|016",
+      "instituicao": "AMRIGS",
+      "ano": 2016,
+      "edicao": null,
+      "prova": "R+ — Cirurgia",
+      "numero": 16,
+      "origem": "MedCof",
+      "enunciado": "Nos traumatismos abdominais, a especial atenção que deve balizar o atendimento do médico na sala de emergência é:",
+      "alternativas": [
+        "A frequência respiratória.",
+        "A escala de coma de Glasgow.",
+        "O estado hemodinâmico.",
+        "As lesões musculoesqueléticas.",
+        "As lesões térmicas."
+      ],
+      "gabarito": "A",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa A.",
+      "grandeArea": "Cirurgia Geral",
+      "especialidade": "Cirurgia Geral",
+      "temaId": "trauma-abdominal",
+      "tema": "Trauma Abdominal: Avaliação e Conduta",
+      "subtema": null,
+      "palavrasChave": [
+        "especial atenção",
+        "estado hemodinâmico",
+        "musculoesqueléticas",
+        "traumatismos",
+        "lesões"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica AMRIGS 2016 — R+ — Cirurgia",
+      "classificacao": "manual"
+    }
   }
 ]
