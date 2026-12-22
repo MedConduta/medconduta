@@ -82124,5 +82124,88 @@
       "fonte": "Prova de Residência Médica UNIFESP 2016 — R+ — Clínica Médica",
       "classificacao": "automática"
     }
+  },
+  {
+    "motivos": [
+      "UNIFESP 2016: desatualizada (dTpa hoje a partir de 20 semanas)"
+    ],
+    "arquivo": "obstetricia.json",
+    "questao": {
+      "id": "q59771",
+      "codigo": "UNIFESP|2016|R1|068",
+      "instituicao": "UNIFESP",
+      "ano": 2016,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 68,
+      "origem": "MedCof",
+      "enunciado": "Em gestantes brasileiras, a vacina dTpa (difteria, tétano e pertussis acelular) deve ser administrada:",
+      "alternativas": [
+        "A cada puerpério ou no próximo pós aborto.",
+        "A cada 10 anos, como reforço automático.",
+        "A partir da 12a. semana da primeira gravidez.",
+        "Da 27a à 36a semana de cada gravidez.",
+        "Se a mulher não recebeu três doses de DTP."
+      ],
+      "gabarito": "D",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa D.",
+      "grandeArea": "Ginecologia e Obstetrícia",
+      "especialidade": "Obstetrícia",
+      "temaId": "pre-natal-baixo-alto-risco",
+      "tema": "Pré-Natal de Baixo e Alto Risco",
+      "subtema": null,
+      "palavrasChave": [
+        "primeira gravidez",
+        "acelular",
+        "pertussis",
+        "difteria tétano",
+        "automático"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica UNIFESP 2016 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
+  },
+  {
+    "motivos": [
+      "UNIFESP 2016: gabarito duvidoso (parto prematuro rápido prévio não indica cerclagem)"
+    ],
+    "arquivo": "obstetricia.json",
+    "questao": {
+      "id": "q19344",
+      "codigo": "UNIFESP|2016|R1|055",
+      "instituicao": "UNIFESP",
+      "ano": 2016,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 55,
+      "origem": "Estratégia MED",
+      "enunciado": "Secundigesta, com útero bicorno, encontra-se com 12 semanas de gestação e apresenta sangramento vaginal há 4 dias. O parto anterior teve duração de 3 horas e ocorreu na 32a semana. Qual a conduta a ser estabelecida no momento?",
+      "alternativas": [
+        "Pessário e progesterona natural.",
+        "Cerclagem por via vaginal imediata.",
+        "Cerclagem por via abdominal imediata.",
+        "Pessário se comprimento cervical < 2,5 cm.",
+        "Cerclagem quando sangramento cessar."
+      ],
+      "gabarito": "E",
+      "imagens": [],
+      "comentario": "Gabarito oficial: Alternativa E.",
+      "grandeArea": "Ginecologia e Obstetrícia",
+      "especialidade": "Obstetrícia",
+      "temaId": "abortamento-repeticao",
+      "tema": "Abortamento de Repetição",
+      "subtema": null,
+      "palavrasChave": [],
+      "anulada": false,
+      "aliases": [
+        "q19388"
+      ],
+      "revisado": true,
+      "fonte": "Diretrizes e Manuais Oficiais de Obstetricia"
+    }
   }
 ]
