@@ -12,7 +12,6 @@
  */
 
 import { getPref, setPref, getAll } from "./db.js";
-import { fetchJsonCached } from "./utils.js";
 
 export const PREF_PROVA_DATA = "prova_data";
 export const PREF_PROVA_ALVO = "prova_alvo";
@@ -119,18 +118,20 @@ export async function getFaseAtual() {
 
 /** Resumo completo para a tela de Cronograma: config da prova + fase + progresso agregado. */
 export async function gerarResumoCronograma() {
-  const [{ dataProva, provaAlvo }, temas, progresso, respostas] = await Promise.all([
+  // Mesma contagem da Trilha (curriculo.js): só os temas que têm semana no
+  // Curso, e "concluído" = resumo lido + meta de questões batida. Antes contava
+  // todos os resumos de temas.json e dava ~80 temas a mais que a Trilha.
+  // Import dinâmico: curriculo.js importa PREF_PROVA_DATA daqui.
+  const [{ dataProva, provaAlvo }, grade, respostas] = await Promise.all([
     getConfiguracaoProva(),
-    fetchJsonCached("data/temas.json"),
-    getAll("progresso"),
+    import("./curriculo.js").then((m) => m.gerarGradeCurso({ ancorar: false })),
     getAll("respostas"),
   ]);
 
   const diasRestantes = calcularDiasRestantes(dataProva);
   const fase = calcularFase(diasRestantes);
-  const concluidosSet = new Set(progresso.filter((p) => p.concluido).map((p) => p.id));
-  const totalTemas = temas.length;
-  const temasConcluidos = temas.filter((t) => concluidosSet.has(t.id)).length;
+  const totalTemas = grade.totalTemas;
+  const temasConcluidos = grade.totalConcluidos;
   const totalQuestoesRespondidas = respostas.length;
   const acertos = respostas.filter((r) => r.acertou).length;
 

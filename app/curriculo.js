@@ -12,8 +12,9 @@
  */
 
 import { fetchJsonCached } from "./utils.js";
-import { getAll, getPref, setPref, removeItem } from "./db.js";
+import { getAll, getPref, setPref, setItem, removeItem } from "./db.js";
 import { getAgendaRevisoes, hojeIso, somarDias, diffDias } from "./revisaoCurso.js";
+import { getPausaCurso, PREF_CURSO_PAUSA, PREF_CURSO_PAUSAS_HISTORICO, TIPOS_PAUSA } from "./pausaCurso.js";
 
 
 import { carregarIndiceBanco } from "./bancoQuestoes.js";
@@ -84,7 +85,60 @@ export async function recomecarCurso(novaDataIso) {
       await Promise.all(ids.slice(i, i + 10).map((id) => removeItem(store, id)));
     }
   }
+  await setPref(PREF_CURSO_PAUSA, null);
   await setCursoInicio(novaDataIso);
+}
+
+/** Dias parados da pausa em andamento até hoje (0 se não há pausa). */
+function diasDaPausa(pausa, hoje = hojeIso()) {
+  return pausa ? Math.max(0, diffDias(pausa.desde, hoje)) : 0;
+}
+
+/**
+ * Pausa o cronograma a partir de hoje (ver pausaCurso.js). Trocar de um tipo
+ * para o outro fecha a pausa atual (empurrando o que já parou) e abre a nova.
+ */
+export async function pausarCurso(tipo) {
+  if (!TIPOS_PAUSA.includes(tipo)) throw new Error(`Tipo de pausa inválido: ${tipo}`);
+  const atual = await getPausaCurso();
+  if (atual?.tipo === tipo) return;
+  if (atual) await retomarCurso();
+  await garantirInicioCurso();
+  await setPref(PREF_CURSO_PAUSA, { tipo, desde: hojeIso() });
+}
+
+/**
+ * Retoma o cronograma: a data de início anda os dias parados (as semanas
+ * continuam de onde pararam) e, se a pausa era de tudo, as revisões
+ * pendentes também. Revisão que já estava atrasada antes da pausa fica com a
+ * data dela (continua atrasada); revisão de tema estudado durante a pausa
+ * conta o ciclo a partir de hoje.
+ */
+export async function retomarCurso() {
+  const pausa = await getPausaCurso();
+  if (!pausa) return;
+  const hoje = hojeIso();
+  const dias = diasDaPausa(pausa, hoje);
+  if (dias > 0) {
+    const inicio = await getPref(PREF_CURSO_INICIO, null);
+    if (inicio) await setCursoInicio(somarDias(inicio, dias));
+    if (pausa.tipo === "tudo") {
+      const empurrar = (await getAll("revisoes_curso"))
+        .filter((r) => r.status === "pendente" && r.dataAgendada >= pausa.desde)
+        .map((r) => {
+          const desde = r.dataEstudo && r.dataEstudo > pausa.desde ? r.dataEstudo : pausa.desde;
+          const atraso = Math.max(0, diffDias(desde, hoje));
+          return atraso ? { ...r, dataAgendada: somarDias(r.dataAgendada, atraso) } : null;
+        })
+        .filter(Boolean);
+      for (let i = 0; i < empurrar.length; i += 10) {
+        await Promise.all(empurrar.slice(i, i + 10).map((r) => setItem("revisoes_curso", r)));
+      }
+    }
+  }
+  const historico = await getPref(PREF_CURSO_PAUSAS_HISTORICO, []);
+  await setPref(PREF_CURSO_PAUSAS_HISTORICO, [...(Array.isArray(historico) ? historico : []), { tipo: pausa.tipo, desde: pausa.desde, ate: hoje, dias }]);
+  await setPref(PREF_CURSO_PAUSA, null);
 }
 
 /**
@@ -94,7 +148,7 @@ export async function recomecarCurso(novaDataIso) {
  * (ver focoCurso.js) mudava sem o usuário ter começado o Curso de fato.
  */
 async function carregarDados({ ancorar = true } = {}) {
-  const [curriculoBruto, temas, questoes, progresso, respostas, inicioReal, videoaulas, plano, dataProva] = await Promise.all([
+  const [curriculoBruto, temas, questoes, progresso, respostas, inicioSalvo, videoaulas, plano, dataProva, pausa] = await Promise.all([
     fetchJsonCached("data/curriculo.json"),
     fetchJsonCached("data/temas.json"),
     carregarIndiceBanco().then((banco) => banco.registros), // índice leve: aqui só importa o temaId
@@ -104,10 +158,14 @@ async function carregarDados({ ancorar = true } = {}) {
     fetchJsonCached("data/videoaulas.json").catch(() => ({ aulas: {} })),
     getPlanoEstudo(),
     getPref(PREF_PROVA_DATA, null),
+    getPausaCurso().catch(() => null),
   ]);
 
+  // Com o cronograma pausado, a grade anda junto com o calendário: nenhuma
+  // semana nova chega e o que estava em andamento não vira atraso.
+  const inicioReal = somarDias(inicioSalvo, diasDaPausa(pausa));
   const { curriculo, distribuicao } = distribuirCurriculo({ curriculoBruto, temas, questoes, inicioReal, videoaulas, plano, dataProva });
-  return { curriculo, distribuicao, temas, questoes, progresso, respostas, inicioReal, plano, dataProva };
+  return { curriculo, distribuicao, temas, questoes, progresso, respostas, inicioReal, inicioSalvo, plano, dataProva, pausa };
 }
 
 /**
@@ -254,6 +312,7 @@ function construirContexto({ temas, progresso, respostas }) {
 /** Grade completa do curso: semanas na ordem fixa do cronograma, cada uma com seus temas e progresso. */
 export async function gerarGradeCurso(opcoes) {
   const dados = await carregarDados(opcoes);
+  const pausa = dados.pausa;
   const contexto = construirContexto(dados);
 
   const porSemana = new Map();
@@ -288,6 +347,7 @@ export async function gerarGradeCurso(opcoes) {
     semanas,
     distribuicao: dados.distribuicao,
     plano: dados.plano,
+    pausa,
     respostas: dados.respostas,
     todosOsItens,
     totalTemas: todosOsItens.length,
@@ -305,7 +365,9 @@ export async function getAgendaHoje() {
   const [grade, agendaRevisoes] = await Promise.all([gerarGradeCurso(), getAgendaRevisoes()]);
   const hoje = hojeIso();
 
-  const conteudoPendente = grade.todosOsItens.filter((i) => i.dataProgramada && i.dataProgramada <= hoje && i.percentual < 100);
+  // "Pausar tudo": nem conteúdo nem revisão na agenda até retomar.
+  const conteudoPendente =
+    grade.pausa?.tipo === "tudo" ? [] : grade.todosOsItens.filter((i) => i.dataProgramada && i.dataProgramada <= hoje && i.percentual < 100);
   // Toda a semana do cronograma tem a mesma `dataProgramada` (a segunda da
   // semana) — o conteúdo vale pra semana inteira e só fica atrasado depois que
   // ela termina; antes disso aparece como "para hoje".
@@ -325,6 +387,7 @@ export async function getAgendaHoje() {
     atrasadas: { conteudo: conteudoAtrasado, revisoes: agendaRevisoes.vencidas.map(enriquecerRevisao) },
     hoje: { conteudo: conteudoHoje, revisoes: agendaRevisoes.hoje.map(enriquecerRevisao) },
     totalPendenteHoje: conteudoAtrasado.length + conteudoHoje.length + agendaRevisoes.vencidas.length + agendaRevisoes.hoje.length,
+    pausa: grade.pausa,
   };
 }
 
@@ -342,7 +405,7 @@ export function encontrarSemanaAtual(semanas, hoje) {
 
 /** Agregados pro topo da página (seção 19 do pedido original). */
 export async function getDashboardCurso() {
-  const [grade, agendaRevisoes, { respostas, inicioReal }] = await Promise.all([gerarGradeCurso(), getAgendaRevisoes(), carregarDados()]);
+  const [grade, agendaRevisoes, { respostas, inicioSalvo, pausa }] = await Promise.all([gerarGradeCurso(), getAgendaRevisoes(), carregarDados()]);
   const acertos = respostas.filter((r) => r.acertou).length;
 
   return {
@@ -353,6 +416,7 @@ export async function getDashboardCurso() {
     revisoesAtrasadas: agendaRevisoes.vencidas.length,
     totalQuestoesRespondidas: respostas.length,
     percentualAcerto: respostas.length ? Math.round((acertos / respostas.length) * 100) : null,
-    inicioReal,
+    inicioReal: inicioSalvo,
+    pausa: pausa ? { ...pausa, dias: diasDaPausa(pausa) } : null,
   };
 }
