@@ -79637,5 +79637,43 @@
       "fonte": "Prova de Residência Médica UNICAMP 2018 — R+ — Clínica Médica",
       "classificacao": "automática"
     }
+  },
+  {
+    "motivos": [
+      "curva ROC: alternativa dada como certa é conceitualmente errada (ponto de corte não depende da AUC)"
+    ],
+    "arquivo": "medicina-preventiva.json",
+    "questao": {
+      "id": "q17476",
+      "codigo": "UNICAMP|2018|R1|073",
+      "instituicao": "UNICAMP",
+      "ano": 2018,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 73,
+      "origem": "Estratégia MED",
+      "enunciado": "Um estudo comparou biomarcadores de processos inflamatórios (PCT procalcitonina e PCR proteína C-reativa) e sua capacidade de predição de má evolução clínica de crianças internadas em UTI. Considerando a figura:\nAssinale a CORRETA:",
+      "alternativas": [
+        "O ponto de corte para separar o exame positivo do negativo depende da área sob a curva do teste. e da especificidade dos testes.",
+        "O desempenho dos biomarcadores é semelhante no decorrer da evolução clínica pois a sensibilidade é contrabalançada pela especificidade.",
+        "A área sob a curva pode não expressar a performance do teste pois a especificidade varia conforme os pontos de corte.",
+        "Os valores preditivos dos biomarcadores independem da sensibilidade e da especificidade dos testes."
+      ],
+      "gabarito": "A",
+      "imagens": [
+        "imagens/questoes/unicamp/2018/2018-15887e8a-q073-1.webp"
+      ],
+      "comentario": "Gabarito oficial: Alternativa A.",
+      "grandeArea": "Medicina Preventiva",
+      "especialidade": "Medicina Preventiva",
+      "temaId": "testes-diagnosticos-acuracia",
+      "tema": "Testes Diagnósticos: Sensibilidade, Especificidade e Valores Preditivos",
+      "subtema": null,
+      "palavrasChave": [],
+      "anulada": false,
+      "aliases": [],
+      "revisado": true,
+      "fonte": "Diretrizes e Manuais Oficiais de Medicina Preventiva"
+    }
   }
 ]
