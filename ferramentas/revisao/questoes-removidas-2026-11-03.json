@@ -81567,5 +81567,91 @@
       "fonte": "Prova de Residência Médica UNESP 2017 — R1 — Acesso Direto",
       "classificacao": "automática"
     }
+  },
+  {
+    "motivos": [
+      "UERJ 2017: gabarito duvidoso (Child C tem mortalidade cirúrgica ~76-82%, não 60-70%)"
+    ],
+    "arquivo": "gastroenterologia.json",
+    "questao": {
+      "id": "q34152",
+      "codigo": "UERJ|2017|R1|024",
+      "instituicao": "UERJ",
+      "ano": 2017,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 24,
+      "origem": "MedCof",
+      "enunciado": "Um paciente cirrótico devido a consumo excessivo de álcool deu entrada no ambulatório de cirurgia apresentando colelitíase associada a crises de cólica biliar. Ao exame, apresentava-se emagrecido, ictérico (++/4) e sem evidência clínica de ascite. Trouxe exames laboratoriais recentes que demonstraram albumina sérica = 2,6 g/I; INR = 2,8 e bilirrubina total = 3,4 mg/dl. Diante desse quadro, espera-se mortalidade cirúrgica com percentual em torno de:",
+      "alternativas": [
+        "40 a 50.",
+        "50 a 60.",
+        "60 a 70.",
+        "70 a 80."
+      ],
+      "gabarito": "C",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa C.",
+      "grandeArea": "Clínica Médica",
+      "especialidade": "Gastroenterologia",
+      "temaId": "cirrose-complicacoes",
+      "tema": "Cirrose Hepática e suas Complicações",
+      "subtema": null,
+      "palavrasChave": [
+        "evidência clínica",
+        "consumo excessivo",
+        "laboratoriais recentes",
+        "cólica biliar",
+        "percentual"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica UERJ 2017 — R1 — Acesso Direto",
+      "classificacao": "manual"
+    }
+  },
+  {
+    "motivos": [
+      "UERJ 2017: duas corretas (dependência de álcool/drogas também contraindica bariátrica)"
+    ],
+    "arquivo": "endocrinologia.json",
+    "questao": {
+      "id": "q34156",
+      "codigo": "UERJ|2017|R1|028",
+      "instituicao": "UERJ",
+      "ano": 2017,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 28,
+      "origem": "MedCof",
+      "enunciado": "A CONTRAINDICAÇÃO ABSOLUTA para a cirurgia bariátrica ocorre quando o paciente apresenta:",
+      "alternativas": [
+        "Dependência de álcool e drogas.",
+        "Incapacidade para deambular.",
+        "Idade superior a 70 anos.",
+        "Síndrome de Prader-Willi"
+      ],
+      "gabarito": "D",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa D.",
+      "grandeArea": "Clínica Médica",
+      "especialidade": "Endocrinologia",
+      "temaId": "obesidade",
+      "tema": "Obesidade: Diagnóstico e Tratamento",
+      "subtema": null,
+      "palavrasChave": [
+        "álcool drogas",
+        "prader willi",
+        "contraindicação absoluta",
+        "ocorre quando",
+        "dependência"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica UERJ 2017 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
   }
 ]
