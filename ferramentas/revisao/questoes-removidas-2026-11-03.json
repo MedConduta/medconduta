@@ -79844,5 +79844,95 @@
       "fonte": "Prova de Residência Médica SCM-SP 2018 — R1 — Acesso Direto",
       "classificacao": "automática"
     }
+  },
+  {
+    "motivos": [
+      "gabarito incoerente: odds ratio é medida de associação, não de probabilidade do evento"
+    ],
+    "arquivo": "medicina-preventiva.json",
+    "questao": {
+      "id": "q46417",
+      "codigo": "SCM-SP|2018|R1|093",
+      "instituicao": "SCM-SP",
+      "ano": 2018,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 93,
+      "origem": "MedCof",
+      "enunciado": "O odds ratio é uma medida de",
+      "alternativas": [
+        "Efeito, pois quantifica adequadamente um fenômeno na população.",
+        "Efeito, já que apresenta a probabilidade de o evento ocorrer.",
+        "Ocorrência, pois é uma razão (ratio) entre duas variáveis.",
+        "Ocorrência, pois mostra o número de eventos e a população exposta.",
+        "Associação, visto que mostra uma inferência do risco atribuível à exposição para a população estudada."
+      ],
+      "gabarito": "B",
+      "imagens": [
+        "imagens/questoes/scm-sp/2018/2018-0b60c579-q093-1.webp"
+      ],
+      "comentario": "Gabarito: alternativa B.",
+      "grandeArea": "Medicina Preventiva",
+      "especialidade": "Medicina Preventiva",
+      "temaId": "estudos-epidemiologicos",
+      "tema": "Desenho de Estudos Epidemiológicos e Medidas de Associação",
+      "subtema": null,
+      "palavrasChave": [
+        "ratio",
+        "população exposta",
+        "inferência",
+        "população estudada",
+        "ocorrência"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica SCM-SP 2018 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
+  },
+  {
+    "motivos": [
+      "enunciado incompleto: não informa qual rastreamento"
+    ],
+    "arquivo": "medicina-preventiva.json",
+    "questao": {
+      "id": "q46420",
+      "codigo": "SCM-SP|2018|R1|096",
+      "instituicao": "SCM-SP",
+      "ano": 2018,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 96,
+      "origem": "MedCof",
+      "enunciado": "Apesar de a recomendação do USPTF ser de nível B, o Ministério da Saúde brasileiro e o Instituto Nacional do Câncer (INCA) não estendem a recomendação à população brasileira. Isso se deve:",
+      "alternativas": [
+        "Ao custo do exame de screening.",
+        "À inépcia do governo brasileiro.",
+        "À diferença entre as populações.",
+        "Ausência dessa tecnologia no País.",
+        "À falta de uma melhor rede de assistência e prevenção na atenção básica à saúde brasileira."
+      ],
+      "gabarito": "A",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa A.",
+      "grandeArea": "Medicina Preventiva",
+      "especialidade": "Medicina Preventiva",
+      "temaId": "rastreio-cancer",
+      "tema": "Rastreamento de Câncer (Colo, Mama e Colorretal)",
+      "subtema": null,
+      "palavrasChave": [
+        "brasileiro",
+        "recomendação",
+        "brasileira",
+        "básica saúde",
+        "screening"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica SCM-SP 2018 — R1 — Acesso Direto",
+      "classificacao": "manual"
+    }
   }
 ]
