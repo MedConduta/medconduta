@@ -82289,5 +82289,85 @@
       "fonte": "Prova de Residência Médica SES-DF 2016 — R1 — Acesso Direto",
       "classificacao": "manual"
     }
+  },
+  {
+    "motivos": [
+      "ABC-SP 2016: alternativas fundidas na importação"
+    ],
+    "arquivo": "infectologia.json",
+    "questao": {
+      "id": "q39861",
+      "codigo": "ABC-SP|2016|R1|034",
+      "instituicao": "ABC-SP",
+      "ano": 2016,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 34,
+      "origem": "MedCof",
+      "enunciado": "Paciente com 55 anos, feminino, branca, natural da Bahia, faxineira. Queixa-se de aumento de volume abdominal há 6 meses. Refere que começou a notar aumento de volume abdominal gradual, sem edema de membros inferiores. Acompanha o quadro um episódio de hemorragia digestiva alta há 2 meses. Nega etilismo e tabagismo. Transfusão de sangue há 20 anos. Exame físico: descorada 2/4+, anictérica, spiders em tórax, eritema palmar, ascite 2/4+, sem edema de MMII. Qual sua hipótese diagnóstica e conduta inicial?",
+      "alternativas": [
+        "Insuficiência cardíaca descompensada e ECG.",
+        "Hepatopatia crônica (provável pelo vírus",
+        "e provas de função hepática. C) Cirrose por esquistossomose e ultra-som abdominal.",
+        "Trombose da supra-hepática (Budd-Chiari) e arteriografia."
+      ],
+      "gabarito": "B",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa B.",
+      "grandeArea": "Clínica Médica",
+      "especialidade": "Infectologia",
+      "temaId": "esquistossomose",
+      "tema": "Esquistossomose",
+      "subtema": null,
+      "palavrasChave": [
+        "volume abdominal",
+        "inicial insuficiência",
+        "faxineira",
+        "hepática cirrose",
+        "feminino branca"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica ABC-SP 2016 — R1 — Acesso Direto",
+      "classificacao": "manual"
+    }
+  },
+  {
+    "motivos": [
+      "ABC-SP 2016: gabarito duvidoso (DIU de cobre é opção sem hormônio melhor que barreira)"
+    ],
+    "arquivo": "ginecologia.json",
+    "questao": {
+      "id": "q13510",
+      "codigo": "ABC-SP|2016|R1|053",
+      "instituicao": "ABC-SP",
+      "ano": 2016,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 53,
+      "origem": "Estratégia MED",
+      "enunciado": "Paciente 30 anos vai ao mastologista apresentando exame clínico das mamas normal, com mamografia BI-RADS 2, por microcalcificações esparsas e alterações sequelares por mamoplastia realizada há 1 ano e ultrassonografia sem achados de outro serviço (BI RADS 1). Relata achado de anatomopatológico da cirurgia plástica, adenose esclerosante associado a múltiplos focos de hiperplasia lobular atípica, bilateralmente. Paciente deseja orientação contraceptiva. Qual seria a conduta?",
+      "alternativas": [
+        "Endoceptivo intrauterino ou DIU de cobre.",
+        "Métodos de barreira ou definitivo, caso prole constituída.",
+        "Contraceptivo oral combinado ou anel vaginal.",
+        "Contraceptivo oral monofásico."
+      ],
+      "gabarito": "B",
+      "imagens": [],
+      "comentario": "Gabarito oficial: Alternativa B.",
+      "grandeArea": "Ginecologia e Obstetrícia",
+      "especialidade": "Ginecologia",
+      "temaId": "nodulo-mama-ca-mama",
+      "tema": "Nódulo de Mama e Câncer de Mama",
+      "subtema": null,
+      "palavrasChave": [],
+      "anulada": false,
+      "aliases": [],
+      "revisado": true,
+      "fonte": "Diretrizes e Manuais Oficiais de Ginecologia",
+      "classificacao": "manual"
+    }
   }
 ]
