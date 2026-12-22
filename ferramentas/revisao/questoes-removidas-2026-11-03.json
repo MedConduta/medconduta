@@ -80767,5 +80767,91 @@
       "fonte": "Prova de Residência Médica ABC-SP 2017 — R+ — Pediatria",
       "classificacao": "automática"
     }
+  },
+  {
+    "motivos": [
+      "gabarito incoerente: IgG de alta avidez no 1º trimestre = infecção antiga, sem indicação de espiramicina"
+    ],
+    "arquivo": "obstetricia.json",
+    "questao": {
+      "id": "q39972",
+      "codigo": "ABC-SP|2017|R1|065",
+      "instituicao": "ABC-SP",
+      "ano": 2017,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 65,
+      "origem": "MedCof",
+      "enunciado": "Paciente com 27 anos, primigesta, 12 semanas de gestação. Traz seus exames de pré-natal e dentre os resultados observa-se sorologia para toxoplasmose IgM positiva em título baixo, IgG positiva com alta avidez. Qual o diagnóstico e a conduta recomendada?",
+      "alternativas": [
+        "Toxoplasmose materna aguda. Conduta expectante até a realização de amniocentese para afastar infecção fetal.",
+        "Toxoplasmose materna antiga. Iniciar tratamento materno com espiramicina.",
+        "Toxoplasmose fetal aguda. Iniciar tratamento materno e repetir o teste de avidez após 12 semanas de tratamento.",
+        "Toxoplasmose fetal aguda. Iniciar tratamento intercalado com espiramicina para a mãe e sulfadiazina + pirimetamina para o feto."
+      ],
+      "gabarito": "B",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa B.",
+      "grandeArea": "Ginecologia e Obstetrícia",
+      "especialidade": "Obstetrícia",
+      "temaId": "infeccoes-congenitas-gestacao-torch",
+      "tema": "Infecções Congênitas na Gestação (Síndrome TORCH)",
+      "subtema": null,
+      "palavrasChave": [
+        "toxoplasmose fetal",
+        "aguda iniciar",
+        "tratamento materno",
+        "espiramicina",
+        "avidez"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica ABC-SP 2017 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
+  },
+  {
+    "motivos": [
+      "desatualizada: AZT EV no parto não é mais para todas (dispensado com CV <1000 após 34 semanas)"
+    ],
+    "arquivo": "infectologia.json",
+    "questao": {
+      "id": "q39973",
+      "codigo": "ABC-SP|2017|R1|066",
+      "instituicao": "ABC-SP",
+      "ano": 2017,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 66,
+      "origem": "MedCof",
+      "enunciado": "Com o advento da profilaxia da transmissão vertical do HIV (vírus da imunodeficiência humana), a incidência de infecção congênita por este vírus caiu drasticamente. Sobre a profilaxia da transmissão vertical do vírus HIV, assinale a alternativa correta.",
+      "alternativas": [
+        "Apenas as gestantes com carga viral elevada ou imunodeprimidas devem receber a Zidoudina endovenosa.",
+        "Todas as gestantes devem receber Zidovudina endovenosa, desde o início do trabalho de parto até o clampeamento do cordão, em todos os tipos de parto, inclusive cesariana eletiva.",
+        "As gestantes devem receber Zidovudina endovenosa, desde o início do trabalho de parto até o clampeamento do cordão, quando forem submetidas a parto vaginal. A cesariana eletiva dispensa o uso de medicação.",
+        "As gestantes devem receber Zidovudina endovenosa apenas no caso de ocorrer ruptura das membranas, seja a evolução para parto vaginal ou cesariana."
+      ],
+      "gabarito": "B",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa B.",
+      "grandeArea": "Clínica Médica",
+      "especialidade": "Infectologia",
+      "temaId": "hiv-aids",
+      "tema": "Infecção pelo HIV e AIDS",
+      "subtema": null,
+      "palavrasChave": [
+        "receber zidovudina",
+        "gestantes",
+        "cesariana eletiva",
+        "clampeamento",
+        "endovenosa"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica ABC-SP 2017 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
   }
 ]
