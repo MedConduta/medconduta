@@ -83001,5 +83001,91 @@
       "fonte": "Prova de Residência Médica AMRIGS 2015 — R1 — Acesso Direto",
       "classificacao": "manual"
     }
+  },
+  {
+    "motivos": [
+      "calendário de 2015 incoerente (dTpa e Hib aos 15 meses), desatualizado"
+    ],
+    "arquivo": "pediatria.json",
+    "questao": {
+      "id": "q31487",
+      "codigo": "SURCE|2015|R1|041",
+      "instituicao": "SURCE",
+      "ano": 2015,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 41,
+      "origem": "MedCof",
+      "enunciado": "A mãe de uma criança de 17 meses de idade apresenta o cartão de vacinas totalmente adequado para a idade de seu filho. Qual a alternativa que contém as vacinas aplicadas nos últimos três meses?",
+      "alternativas": [
+        "dTpa + Hib + Pólio + Vacina contra Hepatite A + Tetra viral.",
+        "dTpa + Hib + Pólio + Vacina contra Hepatite A + Tetra viral + Influenza.",
+        "dTpa + Pólio + Anti-pneumocóccica + Vacina contra Hepatite A + Tetra viral.",
+        "dTpa + Hib + Pólio + Anti-pneumocóccica + Vacina contra Hepatite A + Tetra viral."
+      ],
+      "gabarito": "D",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa D.",
+      "grandeArea": "Pediatria",
+      "especialidade": "Pediatria",
+      "temaId": "imunizacoes",
+      "tema": "Imunizações: Calendário Nacional de Vacinação e Regras Gerais",
+      "subtema": null,
+      "palavrasChave": [
+        "pólio",
+        "tetra",
+        "contra hepatite",
+        "vacina contra",
+        "viral"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica SURCE 2015 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
+  },
+  {
+    "motivos": [
+      "gabarito incoerente: tratamento terminado <30 dias antes do parto é inadequado; sem resultados dos exames do RN"
+    ],
+    "arquivo": "obstetricia.json",
+    "questao": {
+      "id": "q31496",
+      "codigo": "SURCE|2015|R1|050",
+      "instituicao": "SURCE",
+      "ano": 2015,
+      "edicao": null,
+      "prova": "R1 — Acesso Direto",
+      "numero": 50,
+      "origem": "MedCof",
+      "enunciado": "Gestante comparece à consulta de pré-natal, com 32 semanas de idade gestacional, tendo o diagnóstico de sífilis confirmado. Inicia tratamento com penicilina benzatina, 2.400.000 UI em três doses (1 dose/semana), juntamente com o parceiro, com comprovação. Com 35 semanas, dá a luz a um recém-nascido que se encontra assintomático. São solicitados exames para o bebê. Com esses dados, dentre as abaixo citadas, qual a melhor conduta para este recém-nascido?",
+      "alternativas": [
+        "Penicilina procaína por 10 dias.",
+        "Penicilina benzatina dose única.",
+        "Penicilina cristalina por 10 dias.",
+        "Observação e seguimento ambulatorial."
+      ],
+      "gabarito": "D",
+      "imagens": [],
+      "comentario": "Gabarito: alternativa D.",
+      "grandeArea": "Ginecologia e Obstetrícia",
+      "especialidade": "Obstetrícia",
+      "temaId": "infeccoes-ciclo-gravidico-puerperal",
+      "tema": "Infecções no Ciclo Gravídico-Puerperal",
+      "subtema": null,
+      "palavrasChave": [
+        "penicilina",
+        "observação seguimento",
+        "benzatina",
+        "inicia tratamento",
+        "recém nascido"
+      ],
+      "anulada": false,
+      "aliases": [],
+      "revisado": false,
+      "fonte": "Prova de Residência Médica SURCE 2015 — R1 — Acesso Direto",
+      "classificacao": "automática"
+    }
   }
 ]
