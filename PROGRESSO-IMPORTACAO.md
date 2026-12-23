@@ -187,3 +187,10 @@ Pendências técnicas antes desses lotes: suportar os formatos que falharam (UNI
 - **42 entraram** (27 com o id antigo restaurado), com texto da prova oficial, gabarito definitivo, caso da questão anterior embutido nas encadeadas e comentário no formato de três linhas. 9 ficaram de fora na revisão (gabarito discutível, desatualizadas ou já no banco com outro texto).
 - Imagens: 69 questões têm figura no PDF original; 64 já usavam a imagem original. Trocadas pela original: q77923 (2018 Q26), q77933 (2020 Q23), q77945 (2022 Q95); q29011 (2023 Q21) ganhou a TC que faltava.
 - Observação: as questões da 2025.2 estão com `edicao` vazia e código `SES-PE|2025|R1|NNN`; as novas da 2025 (1ª edição) usam `2025.1`.
+
+### MedCof lote 2024-A, 19 instituições, já comentadas (23/12/2026)
+- Instituições: FAMEMA, GHC-RS, HAC-PR, HAOC-SP, HECI-ES, HEJSN-ES, HEVV-ES, HMMG-SP, HNMD-RJ, HPP-PR, HSL-SP, HU-UEL, IDOR, IPSEMG, PSU-GO, SCM-BH, SCM-RP, UFES, UNOESTE (provas de 2024; o banco só tinha 2025–2026 delas).
+- Scripts e decisões em `ferramentas/importacao_medcof/` (ver LEIAME.md). Cada questão nova tem tema escolhido à mão e comentário no formato Certa / Erradas / Dica (+ Atenção quando o gabarito é discutível).
+- Resultado: 3.759 questões gravadas (q110502 em diante), 3.142 originais + 617 cópias R1/R+ com `repetidaDe`; 309 com imagem; 19 excluídas na revisão; 0 sem comentário.
+- IDOR: alternativas embaralhadas de forma determinística (a prova traz sempre a A como certa).
+- Gabaritos corrigidos ou discutíveis: `ferramentas/importacao_medcof/suspeitos.md`. HU-UEL R1: o gabarito do arquivo MedCof não confere com várias questões; corrigido pelo conteúdo, com "Atenção".
