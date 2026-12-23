@@ -180,3 +180,10 @@ Pendências técnicas antes desses lotes: suportar os formatos que falharam (UNI
 3. Certo/Errado: manter como 2 alternativas.
 4. Conflitos ENARE: fica o gabarito do banco nos dois.
 5. Sem número da questão no banco; incluir R+; sem título de especialista; atenção a erros de digitação/formatação.
+
+### SES-PE: conferência com as provas oficiais (23/12/2026)
+- Provas R1 2010–2026 (22 cadernos, incluindo as 2ªs edições) e gabaritos definitivos baixados pelo usuário; 2.100 questões extraídas e cruzadas com o banco. Scripts em `ferramentas/importacao_sespe/`.
+- Faltavam 138: 64 anuladas (não entram), 23 removidas antes por gabarito discutível/desatualizadas (continuam fora), 35 removidas por texto truncado na importação e 16 que nunca entraram.
+- **42 entraram** (27 com o id antigo restaurado), com texto da prova oficial, gabarito definitivo, caso da questão anterior embutido nas encadeadas e comentário no formato de três linhas. 9 ficaram de fora na revisão (gabarito discutível, desatualizadas ou já no banco com outro texto).
+- Imagens: 69 questões têm figura no PDF original; 64 já usavam a imagem original. Trocadas pela original: q77923 (2018 Q26), q77933 (2020 Q23), q77945 (2022 Q95); q29011 (2023 Q21) ganhou a TC que faltava.
+- Observação: as questões da 2025.2 estão com `edicao` vazia e código `SES-PE|2025|R1|NNN`; as novas da 2025 (1ª edição) usam `2025.1`.
