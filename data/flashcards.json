@@ -294,6 +294,34 @@
     "verso": "Ampicilina associada a um aminoglicosídeo (geralmente gentamicina)."
   },
   {
+    "id": "fc-sepse-neonatal-4",
+    "temaId": "sepse-neonatal",
+    "frente": "Indicações de profilaxia intraparto para estreptococo do grupo B.",
+    "verso": "Cultura positiva com 35–37 semanas, bacteriúria por GBS na gestação atual (mesmo tratada), filho anterior com doença por GBS, ou cultura desconhecida com parto < 37 semanas, bolsa rota ≥ 18 h ou febre ≥ 38 °C. Não faz se cesárea eletiva com bolsa íntegra.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sepse-neonatal-5",
+    "temaId": "sepse-neonatal",
+    "frente": "Profilaxia para GBS: droga e quando é adequada.",
+    "verso": "Penicilina cristalina (ou ampicilina; cefazolina se alergia leve), iniciada ≥ 4 h antes do parto. RN ≥ 35 semanas assintomático de mãe com profilaxia inadequada: observar 48 h.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sepse-neonatal-6",
+    "temaId": "sepse-neonatal",
+    "frente": "Esquema empírico na sepse neonatal tardia.",
+    "verso": "Cobrir germes hospitalares (estafilococos e Gram-negativos): oxacilina ou vancomicina + aminoglicosídeo (amicacina) ou cefepime, conforme a flora da unidade.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-fa-1",
     "temaId": "fa",
     "frente": "Quais os achados clássicos de fibrilação atrial no ECG?",
@@ -681,7 +709,7 @@
     "id": "fc-trauma-toracico-2",
     "temaId": "trauma-toracico",
     "frente": "Qual a conduta imediata no pneumotórax hipertensivo?",
-    "verso": "Descompressão torácica por agulha, seguida de drenagem torácica definitiva."
+    "verso": "Descompressão por agulha (adulto: 4º–5º espaço intercostal entre as linhas axilares anterior e média; criança: 2º espaço na linha hemiclavicular), seguida de drenagem torácica. É diagnóstico clínico: não esperar raio X."
   },
   {
     "id": "fc-trauma-toracico-3",
@@ -759,7 +787,7 @@
     "id": "fc-pre-natal-baixo-alto-risco-2",
     "temaId": "pre-natal-baixo-alto-risco",
     "frente": "Quais suplementações de rotina são recomendadas no pré-natal?",
-    "verso": "Ácido fólico (idealmente antes/início da gestação) e sulfato ferroso (a partir de 20 semanas)."
+    "verso": "Ácido fólico 0,4 mg/dia (pré-concepção até 12 semanas) e sulfato ferroso com 40 mg de ferro elementar/dia do início do pré-natal até 3 meses pós-parto (Programa Nacional de Suplementação de Ferro). Cálcio se baixa ingesta ou risco de pré-eclâmpsia."
   },
   {
     "id": "fc-pre-natal-baixo-alto-risco-3",
@@ -1067,6 +1095,61 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-estudos-epidemiologicos-21",
+    "temaId": "estudos-epidemiologicos",
+    "frente": "Critérios de causalidade de Bradford Hill.",
+    "verso": "Força da associação (a única expressa em número), consistência, especificidade, temporalidade (indispensável: a causa precede o efeito), gradiente dose-resposta, plausibilidade, coerência, evidência experimental e analogia. \"Sensibilidade\" não é critério.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-estudos-epidemiologicos-22",
+    "temaId": "estudos-epidemiologicos",
+    "frente": "Quais são medidas de associação e qual não é?",
+    "verso": "São: risco relativo, odds ratio, razão de prevalências e risco atribuível. Razão de verossimilhança não é: ela avalia teste diagnóstico.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-estudos-epidemiologicos-23",
+    "temaId": "estudos-epidemiologicos",
+    "frente": "Em que desenho a causalidade reversa é mais frequente?",
+    "verso": "Estudo transversal (seccional): exposição e desfecho medidos ao mesmo tempo, sem saber o que veio antes.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-estudos-epidemiologicos-24",
+    "temaId": "estudos-epidemiologicos",
+    "frente": "Como calcular RRR, RAR e NNT num ensaio clínico?",
+    "verso": "RAR = risco no controle − risco no tratado. RRR = RAR ÷ risco no controle (= 1 − RR). NNT = 1 ÷ RAR. Ex.: 2% × 1,6% → RAR 0,4% → NNT 250.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-estudos-epidemiologicos-25",
+    "temaId": "estudos-epidemiologicos",
+    "frente": "Desenho usado para investigar um surto (ex.: intoxicação alimentar).",
+    "verso": "Caso-controle: compara doentes e não doentes quanto às exposições (alimentos, água). Também é o mais rápido e barato para desfechos raros.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-estudos-epidemiologicos-26",
+    "temaId": "estudos-epidemiologicos",
+    "frente": "Modelo causal de Rothman (\"pizzas\").",
+    "verso": "Cada pizza é uma causa suficiente; cada fatia é uma causa componente. Causa necessária é a fatia presente em todas as pizzas.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-epidemiologia-doencas-infecciosas-1",
     "temaId": "epidemiologia-doencas-infecciosas",
     "frente": "Diferencie endemia, epidemia, surto e pandemia.",
@@ -1193,6 +1276,33 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-epidemiologia-doencas-infecciosas-19",
+    "temaId": "epidemiologia-doencas-infecciosas",
+    "frente": "Que medida epidemiológica expressa infectividade, patogenicidade e virulência?",
+    "verso": "Infectividade: taxa de ataque (infectados ÷ expostos). Patogenicidade: doentes ÷ infectados. Virulência: casos graves ou óbitos ÷ doentes (letalidade).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-epidemiologia-doencas-infecciosas-20",
+    "temaId": "epidemiologia-doencas-infecciosas",
+    "frente": "Imunidade de rebanho.",
+    "verso": "Proteção indireta dos não imunes quando uma proporção alta da população está imune, interrompendo a cadeia de transmissão.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-epidemiologia-doencas-infecciosas-21",
+    "temaId": "epidemiologia-doencas-infecciosas",
+    "frente": "Filariose linfática no Brasil: agente, vetor e situação.",
+    "verso": "Wuchereria bancrofti, transmitida pelo Culex quinquefasciatus. O último foco foi a Região Metropolitana do Recife; a OMS validou a eliminação como problema de saúde pública no Brasil em 2024.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-indicadores-saude-4",
     "temaId": "indicadores-saude",
     "frente": "Qual a relação matemática entre prevalência, incidência e duração?",
@@ -1265,8 +1375,8 @@
   {
     "id": "fc-indicadores-saude-14",
     "temaId": "indicadores-saude",
-    "frente": "Quais são o critério de gravidez na adolescência e de baixo peso ao nascer?",
-    "verso": "Adolescência: 10 a 19 anos (OMS). Baixo peso: < 2.500 g.",
+    "frente": "Quais são o critério de gravidez na adolescência, de baixo peso ao nascer e a taxa ideal de cesárea?",
+    "verso": "Adolescência: 10 a 19 anos (OMS). Baixo peso: < 2.500 g. Taxa de cesárea considerada ideal pela OMS: 10–15%.",
     "banca": "IAUPE/SES-PE"
   },
   {
@@ -1296,6 +1406,61 @@
     "frente": "Quais componentes compõem o IDH?",
     "verso": "Longevidade (esperança de vida ao nascer), educação (escolaridade) e renda (RNB per capita).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-indicadores-saude-19",
+    "temaId": "indicadores-saude",
+    "frente": "Morte materna direta × indireta × tardia.",
+    "verso": "Direta: complicação obstétrica (hemorragia, pré-eclâmpsia, infecção puerperal, aborto). Indireta: doença prévia ou que surge na gestação e é agravada por ela (cardiopatia, influenza, covid). Tardia: 43 dias a 1 ano após o parto. Causa acidental não é morte materna.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-indicadores-saude-20",
+    "temaId": "indicadores-saude",
+    "frente": "Indicador de Swaroop-Uemura.",
+    "verso": "Percentual de óbitos em pessoas com 50 anos ou mais sobre o total de óbitos. Quanto maior, melhor o nível de saúde.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-indicadores-saude-21",
+    "temaId": "indicadores-saude",
+    "frente": "Coeficiente de mortalidade perinatal.",
+    "verso": "(Óbitos fetais ≥ 22 semanas ou ≥ 500 g + óbitos neonatais precoces de 0–6 dias) ÷ (nascidos vivos + óbitos fetais) × 1.000.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-indicadores-saude-22",
+    "temaId": "indicadores-saude",
+    "frente": "Variações temporais na epidemiologia descritiva.",
+    "verso": "Tendência secular (longo prazo), variação cíclica (picos periódicos de anos), sazonal (épocas do ano) e atípica/irregular (epidemias).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-indicadores-saude-23",
+    "temaId": "indicadores-saude",
+    "frente": "Incidência acumulada × densidade de incidência.",
+    "verso": "Acumulada: casos novos ÷ população em risco no início (proporção, num período). Densidade: casos novos ÷ pessoas-tempo em risco (taxa), usada quando o seguimento varia.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-indicadores-saude-24",
+    "temaId": "indicadores-saude",
+    "frente": "Internações por condições sensíveis à atenção primária (ICSAP).",
+    "verso": "Indicador indireto da efetividade da APS: caem quando a cobertura e a qualidade da Estratégia Saúde da Família aumentam.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-pre-pos-operatorio-5",
@@ -1515,6 +1680,81 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-pre-natal-baixo-alto-risco-12",
+    "temaId": "pre-natal-baixo-alto-risco",
+    "frente": "Quando a idade gestacional do ultrassom de 1º trimestre substitui a da DUM?",
+    "verso": "Quando a diferença for > 7 dias (> 5 dias antes de 9 semanas). O CCN do 1º trimestre é a melhor datação; depois disso, a IG do US é projetada somando o tempo decorrido.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-pre-natal-baixo-alto-risco-13",
+    "temaId": "pre-natal-baixo-alto-risco",
+    "frente": "A partir de quando se ouvem os batimentos fetais no sonar Doppler e no Pinard?",
+    "verso": "Sonar Doppler: a partir de 10–12 semanas. Estetoscópio de Pinard: a partir de ~20 semanas.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-pre-natal-baixo-alto-risco-14",
+    "temaId": "pre-natal-baixo-alto-risco",
+    "frente": "Exames que se repetem no 3º trimestre e o rastreio de diabetes.",
+    "verso": "Repetir hemograma, glicemia, sorologias/testes rápidos (sífilis, HIV, hepatites) e urocultura. TOTG 75 g entre 24 e 28 semanas se glicemia de jejum inicial < 92.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-pre-natal-baixo-alto-risco-15",
+    "temaId": "pre-natal-baixo-alto-risco",
+    "frente": "Exames incluídos mais recentemente na rotina pré-natal do Ministério da Saúde.",
+    "verso": "Eletroforese de hemoglobina e sorologia para HTLV 1/2 (além de hepatite C).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-pre-natal-baixo-alto-risco-16",
+    "temaId": "pre-natal-baixo-alto-risco",
+    "frente": "Vacinas recomendadas na gestação.",
+    "verso": "dTpa em toda gestação (a partir de 20 semanas), influenza, hepatite B (se não vacinada) e covid-19 (em qualquer idade gestacional). HPV: adiar para o pós-parto.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-pre-natal-baixo-alto-risco-17",
+    "temaId": "pre-natal-baixo-alto-risco",
+    "frente": "Gestante vegana: deficiência mais provável.",
+    "verso": "Vitamina B12 (só vem de alimentos de origem animal) — suplementar.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-natal-baixo-alto-risco-18",
+    "temaId": "pre-natal-baixo-alto-risco",
+    "frente": "Efeitos fetais do álcool na gestação.",
+    "verso": "Síndrome alcoólica fetal: microcefalia, disgenesia do corpo caloso, filtro labial liso, lábio superior fino, fendas palpebrais curtas, déficit de crescimento e intelectual. Não há dose segura.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-natal-baixo-alto-risco-19",
+    "temaId": "pre-natal-baixo-alto-risco",
+    "frente": "Rubéola na gestação: até quando há risco de síndrome congênita?",
+    "verso": "Maior risco no 1º trimestre; após ~20 semanas o risco é praticamente nulo.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-cancer-gastrico-esofago-1",
     "temaId": "cancer-esofago",
     "frente": "Classificação de Siewert para tumores da junção esofagogástrica e conduta cirúrgica.",
@@ -1681,6 +1921,33 @@
     "frente": "Hipótese nula × hipótese alternativa.",
     "verso": "H0: não há diferença/associação entre os grupos. H1: existe diferença/associação. O teste estatístico avalia se há evidência para rejeitar H0.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-bioestatistica-testes-hipotese-10",
+    "temaId": "bioestatistica-testes-hipotese",
+    "frente": "Amostragem não probabilística: tipos.",
+    "verso": "Conveniência (quem estiver disponível), por cotas, intencional e bola de neve. Não permite inferência estatística segura. Conglomerados é probabilística.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-bioestatistica-testes-hipotese-11",
+    "temaId": "bioestatistica-testes-hipotese",
+    "frente": "Medidas de dispersão e qual combina com a mediana.",
+    "verso": "Amplitude, variância, desvio-padrão (com a média) e intervalo interquartil (com a mediana).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-bioestatistica-testes-hipotese-12",
+    "temaId": "bioestatistica-testes-hipotese",
+    "frente": "Poder do teste estatístico.",
+    "verso": "Poder = 1 − β: chance de detectar uma diferença que existe. Aumenta com amostra maior, efeito maior e menor variabilidade.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-marcos-legais-sus-4",
@@ -1851,6 +2118,79 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-etica-medica-bioetica-9",
+    "temaId": "etica-medica-bioetica",
+    "frente": "Sigilo na consulta do adolescente: regra e exceções.",
+    "verso": "Adolescente com discernimento tem direito a sigilo (inclusive sobre vida sexual e anticoncepção). Quebra só com risco à vida ou à saúde (ideação suicida, abuso/violência, drogas com risco, recusa de tratamento grave), comunicando o adolescente antes.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-etica-medica-bioetica-10",
+    "temaId": "etica-medica-bioetica",
+    "frente": "Prontuário: de quem é e quem pode ter cópia?",
+    "verso": "Pertence ao paciente (a instituição guarda). Cópia ao paciente ou representante legal; a terceiros e familiares só com autorização do paciente (ou por ordem judicial/após óbito, aos familiares legitimados). Todo atendimento deve ser registrado.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-etica-medica-bioetica-11",
+    "temaId": "etica-medica-bioetica",
+    "frente": "Quando o médico pode agir sem consentimento do paciente?",
+    "verso": "Só em risco iminente de morte (ex.: cirurgia de urgência em paciente inconsciente). Fora disso, recusa de paciente capaz e informado deve ser respeitada e documentada.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-etica-medica-bioetica-12",
+    "temaId": "etica-medica-bioetica",
+    "frente": "Pesquisa ou procedimento em menor de idade: termos necessários.",
+    "verso": "TCLE assinado pelo responsável legal + termo de assentimento do menor, em linguagem adequada à idade.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-etica-medica-bioetica-13",
+    "temaId": "etica-medica-bioetica",
+    "frente": "Diretivas antecipadas de vontade (Resolução CFM 1.995/2012).",
+    "verso": "Desejos manifestados pelo paciente sobre cuidados que quer ou não receber quando não puder decidir. Prevalecem sobre a vontade dos familiares; devem ser registradas no prontuário.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-etica-medica-bioetica-14",
+    "temaId": "etica-medica-bioetica",
+    "frente": "Médico de plantão e o substituto não chegou: pode sair?",
+    "verso": "Não. É vedado abandonar o plantão sem a presença de substituto; deve comunicar a direção técnica.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-etica-medica-bioetica-15",
+    "temaId": "etica-medica-bioetica",
+    "frente": "Protocolo SPIKES para comunicar más notícias.",
+    "verso": "Setting (ambiente), Perception (o que o paciente sabe), Invitation (quanto quer saber), Knowledge (informar em linguagem clara), Emotions (acolher e validar), Strategy and Summary (plano e resumo).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-etica-medica-bioetica-16",
+    "temaId": "etica-medica-bioetica",
+    "frente": "Doação de órgãos após morte encefálica: quem autoriza?",
+    "verso": "A família: cônjuge ou parente maior de idade até o 2º grau, por escrito. A família deve ser informada sobre o diagnóstico de morte encefálica antes da abordagem.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-hernias-parede-abdominal-4",
     "temaId": "hernias-parede-abdominal",
     "frente": "Qual a diferença entre as técnicas laparoscópicas TAPP e TEP?",
@@ -1956,6 +2296,82 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-tpp-rpm-1",
+    "temaId": "tpp-rpm",
+    "frente": "Diagnóstico de trabalho de parto prematuro.",
+    "verso": "Contrações regulares (≥ 4 em 20 min ou 8 em 60 min) + modificação cervical (dilatação ≥ 2–3 cm ou apagamento) entre 22 e 37 semanas. Sem modificação do colo: falso trabalho de parto → observar e orientar.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tpp-rpm-2",
+    "temaId": "tpp-rpm",
+    "frente": "Tocólise: para quê, quando e com quê?",
+    "verso": "Ganhar 48 h para corticoide (e transferência) entre 24 e 34 semanas. Nifedipino (1ª escolha), atosibana, indometacina (< 32 semanas). Progesterona não é tocolítico. Nifedipino + sulfato de magnésio: risco de edema pulmonar e hipotensão.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tpp-rpm-3",
+    "temaId": "tpp-rpm",
+    "frente": "Contraindicações à tocólise.",
+    "verso": "Corioamnionite, sofrimento fetal, descolamento de placenta, pré-eclâmpsia grave, malformação letal ou óbito fetal, dilatação avançada, idade gestacional ≥ 34 semanas.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tpp-rpm-4",
+    "temaId": "tpp-rpm",
+    "frente": "Corticoide antenatal: janela e esquema.",
+    "verso": "24 a 34 semanas (considerar 23 semanas e até 36s6d em casos selecionados): betametasona 12 mg IM 2 doses com 24 h, ou dexametasona 6 mg IM 12/12 h por 4 doses.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tpp-rpm-5",
+    "temaId": "tpp-rpm",
+    "frente": "Testes bioquímicos quando o exame não confirma a rotura de membranas.",
+    "verso": "PAMG-1 (alfa-microglobulina-1 placentária) e IGFBP-1. Testes clássicos: nitrazina (pH alcalino), cristalização em folha de samambaia e manobra de Tarnier.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tpp-rpm-6",
+    "temaId": "tpp-rpm",
+    "frente": "Rotura prematura de membranas com ≥ 34 semanas: conduta.",
+    "verso": "Resolver a gestação (indução, se não houver contraindicação), com profilaxia para estreptococo do grupo B se indicada.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tpp-rpm-7",
+    "temaId": "tpp-rpm",
+    "frente": "Corioamnionite: quadro e conduta.",
+    "verso": "Febre com taquicardia materna ou fetal, útero doloroso, líquido fétido, leucocitose. Antibiótico (ampicilina + gentamicina) e interrupção da gestação por via obstétrica, sem esperar corticoide nem tocolisar.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tpp-rpm-8",
+    "temaId": "tpp-rpm",
+    "frente": "Principal fator de risco para parto prematuro.",
+    "verso": "Parto prematuro espontâneo anterior. Outros: colo curto, gemelar, infecções (ITU, vaginose), tabagismo, baixo nível socioeconômico, polidrâmnio, sangramento.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-tpp-rpm-gestacao-multipla-6",
     "temaId": "gestacao-multipla",
     "frente": "Quais sinais ultrassonográficos diferenciam corionicidade em gemelares?",
@@ -2026,6 +2442,33 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-testes-diagnosticos-acuracia-8",
+    "temaId": "testes-diagnosticos-acuracia",
+    "frente": "Na tabela 2×2 de teste diagnóstico, como calcular a prevalência da doença?",
+    "verso": "(a + c) ÷ total: todos os doentes pelo padrão-ouro sobre todos os avaliados.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-testes-diagnosticos-acuracia-9",
+    "temaId": "testes-diagnosticos-acuracia",
+    "frente": "\"O médico disse que tinha a doença porque o sinal estava presente\" (ou ausente): em quantos ele acertou?",
+    "verso": "Sinal presente → valor preditivo positivo = a/(a+b). Sinal ausente → valor preditivo negativo = d/(c+d).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-testes-diagnosticos-acuracia-10",
+    "temaId": "testes-diagnosticos-acuracia",
+    "frente": "Vieses dos programas de rastreamento.",
+    "verso": "Tempo de antecipação (lead time: parece viver mais só por diagnosticar antes), tempo de duração (length bias: capta mais as doenças indolentes) e sobrediagnóstico.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-amenorreias-1",
     "temaId": "amenorreias",
     "frente": "Quando investigar amenorreia primária?",
@@ -2073,6 +2516,71 @@
     "frente": "Síndrome de Turner: características.",
     "verso": "45,X: baixa estatura, disgenesia gonadal (ovários em fita), amenorreia primária com FSH alto, pescoço alado, coarctação de aorta, valva aórtica bicúspide, rim em ferradura.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-amenorreias-8",
+    "temaId": "amenorreias",
+    "frente": "Amenorreia primária com caracteres sexuais normais e ausência de útero: como diferenciar Rokitansky de insensibilidade androgênica?",
+    "verso": "Rokitansky (Mayer-Rokitansky-Küster-Hauser): 46,XX, ovários normais, pelos normais, testosterona feminina. Insensibilidade completa (Morris): 46,XY, testículos, pelos escassos, testosterona em nível masculino.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-amenorreias-9",
+    "temaId": "amenorreias",
+    "frente": "Amenorreia primária com dor pélvica cíclica e caracteres sexuais normais.",
+    "verso": "Obstrução do trato de saída (criptomenorreia): hímen imperfurado ou septo vaginal transverso, com hematocolpo.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-amenorreias-10",
+    "temaId": "amenorreias",
+    "frente": "Mecanismo da amenorreia na anorexia, bulimia, exercício intenso ou estresse.",
+    "verso": "Amenorreia hipotalâmica funcional: ↓ leptina → ↑ neuropeptídeo Y → altera a pulsatilidade do GnRH. FSH/LH baixos ou normais e hipoestrogenismo.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-amenorreias-11",
+    "temaId": "amenorreias",
+    "frente": "Sequência de investigação da amenorreia secundária.",
+    "verso": "β-hCG → TSH e prolactina → teste da progesterona (sangrou = anovulação com estrogênio adequado) → teste estrogênio + progesterona (não sangrou = causa uterina, ex.: Asherman) → FSH (alto = ovariana; baixo/normal = hipotálamo-hipófise).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-amenorreias-12",
+    "temaId": "amenorreias",
+    "frente": "Quando investigar amenorreia secundária?",
+    "verso": "Ausência de menstruação por 3 meses em quem tinha ciclos regulares (ou 6 meses se irregulares); sempre começar pelo β-hCG.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-amenorreias-13",
+    "temaId": "amenorreias",
+    "frente": "Síndrome de Sheehan: causa e quadro.",
+    "verso": "Necrose hipofisária após hemorragia pós-parto grave: agalactia, amenorreia, hipotireoidismo central e insuficiência adrenal (cortisol baixo).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-amenorreias-14",
+    "temaId": "amenorreias",
+    "frente": "Disgenesia gonadal mista: cariótipo e achados.",
+    "verso": "45,X/46,XY: testículo de um lado e gônada em fita do outro, genitália ambígua, útero presente. Risco de gonadoblastoma → gonadectomia.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-uroginecologia-incontinencia-prolapso-1",
@@ -2143,6 +2651,71 @@
     "frente": "Icterícia que persiste > 14 dias (> 21 dias no pré-termo): o que investigar?",
     "verso": "Dosar bilirrubina direta: colestase neonatal (atresia de vias biliares — urgência, cirurgia de Kasai idealmente < 60 dias), além de hipotireoidismo, infecção urinária, galactosemia; icterícia do leite materno é diagnóstico de exclusão.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-ictericia-neonatal-7",
+    "temaId": "ictericia-neonatal",
+    "frente": "Zonas de Kramer e bilirrubina estimada.",
+    "verso": "1: cabeça e pescoço (~5 mg/dL). 2: tronco até o umbigo (~9). 3: hipogástrio e coxas (~12). 4: braços e pernas (~15). 5: palmas e plantas (> 15). Sempre confirmar com dosagem.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ictericia-neonatal-8",
+    "temaId": "ictericia-neonatal",
+    "frente": "Critérios de icterícia neonatal patológica.",
+    "verso": "Início < 24 h; aumento > 5 mg/dL/dia (> 0,5 mg/dL/h); BT acima do percentil 95 do nomograma; bilirrubina direta elevada (> 1–2 mg/dL); persistência > 14 dias no termo.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ictericia-neonatal-9",
+    "temaId": "ictericia-neonatal",
+    "frente": "Icterícia do aleitamento × icterícia do leite materno.",
+    "verso": "Aleitamento: 1ª semana, por ingesta insuficiente (perda de peso, poucas mamadas) → corrigir a técnica. Leite materno: após a 1ª semana, até 2–3 meses, RN bem e ganhando peso → manter a amamentação.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ictericia-neonatal-10",
+    "temaId": "ictericia-neonatal",
+    "frente": "Fototerapia: mecanismo e irradiância.",
+    "verso": "Luz azul (460–490 nm) converte a bilirrubina indireta em isômeros hidrossolúveis (lumirrubina), eliminados sem conjugação. Intensiva: irradiância ≥ 30 µW/cm²/nm, maior superfície exposta.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ictericia-neonatal-11",
+    "temaId": "ictericia-neonatal",
+    "frente": "Causas não hemolíticas de hiperbilirrubinemia indireta no RN.",
+    "verso": "Policitemia (Ht > 65%), reabsorção de hematomas (cefalo-hematoma, equimoses), filho de mãe diabética, hipotireoidismo, jejum/aleitamento insuficiente.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ictericia-neonatal-12",
+    "temaId": "ictericia-neonatal",
+    "frente": "Bilirrubina indireta muito alta e persistente, sem hemólise, que não responde à fototerapia.",
+    "verso": "Síndrome de Crigler-Najjar (tipo I: sem glicuroniltransferase, não responde ao fenobarbital; tipo II responde). Gilbert é leve e não explica icterícia neonatal grave.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ictericia-neonatal-13",
+    "temaId": "ictericia-neonatal",
+    "frente": "Atresia de vias biliares: quadro, imagem e tratamento.",
+    "verso": "Colestase com acolia fecal, colúria e hepatomegalia em lactente bem. US: sinal do cordão triangular. Confirmação: colangiografia intraoperatória. Cirurgia de Kasai, idealmente antes de 60 dias.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-tumores-hepaticos-1",
@@ -2271,6 +2844,92 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-aleitamento-materno-alimentacao-complementar-7",
+    "temaId": "aleitamento-materno-alimentacao-complementar",
+    "frente": "Como inibir a lactação quando há contraindicação ao aleitamento?",
+    "verso": "Cabergolina 1 mg VO em dose única (2 comprimidos de 0,5 mg), iniciada logo após o parto, com enfaixamento leve das mamas. Não usar bromocriptina.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-aleitamento-materno-alimentacao-complementar-8",
+    "temaId": "aleitamento-materno-alimentacao-complementar",
+    "frente": "Ingurgitamento mamário: conduta.",
+    "verso": "Manter mamadas frequentes em livre demanda com boa pega, ordenha manual e massagem da aréola antes da mamada para amolecer, sutiã firme, compressas frias após a mamada e analgésico. Não suspender a amamentação.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-aleitamento-materno-alimentacao-complementar-9",
+    "temaId": "aleitamento-materno-alimentacao-complementar",
+    "frente": "Fissura mamilar e mamilo plano/invertido: conduta.",
+    "verso": "Fissura: corrigir a pega e a posição, começar pela mama menos dolorida, passar o próprio leite e deixar secar; não usar sabão ou pomadas. Mamilo plano/invertido não contraindica: tranquilizar, pega da aréola e paciência (melhora com a sucção).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-aleitamento-materno-alimentacao-complementar-10",
+    "temaId": "aleitamento-materno-alimentacao-complementar",
+    "frente": "Situações que exigem cuidado mas NÃO contraindicam o aleitamento.",
+    "verso": "Tuberculose materna (amamentar com máscara cirúrgica; o RN recebe profilaxia), hepatite B e C, mastite, fissura labial, tabagismo. Galactosemia clássica do bebê contraindica.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-aleitamento-materno-alimentacao-complementar-11",
+    "temaId": "aleitamento-materno-alimentacao-complementar",
+    "frente": "Leite materno maduro: nutriente mais abundante, prebiótico e fator imune clássico.",
+    "verso": "Lactose é o nutriente mais abundante. Os oligossacarídeos do leite humano são prebióticos. A IgA secretora é o principal fator de proteção imune (também lactoferrina e lisozima).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-aleitamento-materno-alimentacao-complementar-12",
+    "temaId": "aleitamento-materno-alimentacao-complementar",
+    "frente": "Por que não oferecer leite de vaca integral antes de 1 ano?",
+    "verso": "Excesso de proteína e sódio (sobrecarga renal), relação caseína/proteínas do soro inadequada, pouco ferro (e micro-hemorragias intestinais) e pobre em vitaminas C, D e E e ácidos graxos essenciais → anemia ferropriva.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-aleitamento-materno-alimentacao-complementar-13",
+    "temaId": "aleitamento-materno-alimentacao-complementar",
+    "frente": "Introdução alimentar pela SBP: pontos-chave.",
+    "verso": "Aos 6 meses, se houver sinais de prontidão (senta com apoio, sustenta a cabeça, interesse). Oferecer água desde o início. Alimentação responsiva. Sem açúcar nem ultraprocessados antes dos 2 anos; sem mel antes de 1 ano.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-aleitamento-materno-alimentacao-complementar-14",
+    "temaId": "aleitamento-materno-alimentacao-complementar",
+    "frente": "Bebê em aleitamento exclusivo com pouco ganho de peso ou choro frequente: conduta.",
+    "verso": "Manter o aleitamento exclusivo em livre demanda, observar e corrigir a pega e a técnica, e reavaliar o peso em poucos dias. Não indicar fórmula de rotina.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-aleitamento-materno-alimentacao-complementar-15",
+    "temaId": "aleitamento-materno-alimentacao-complementar",
+    "frente": "Creme dental com flúor na criança: quantidade.",
+    "verso": "Desde o primeiro dente, creme com ≥ 1.000 ppm de flúor: quantidade de um grão de arroz cru até 3 anos e de um grão de ervilha depois, escovação feita pelo adulto.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-bacia-obstetrica-pelvimetria-1",
     "temaId": "bacia-obstetrica-pelvimetria",
     "frente": "Como se obtém a conjugata vera obstétrica a partir da diagonal?",
@@ -2313,6 +2972,71 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-bacia-obstetrica-pelvimetria-7",
+    "temaId": "bacia-obstetrica-pelvimetria",
+    "frente": "Tipos de bacia de Caldwell-Moloy.",
+    "verso": "Ginecoide: arredondada, a mais comum e favorável. Androide: triangular (cordiforme), desfavorável. Antropoide: elíptica, diâmetro anteroposterior maior que o transverso. Platipeloide: achatada, transverso muito maior que o AP.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-bacia-obstetrica-pelvimetria-8",
+    "temaId": "bacia-obstetrica-pelvimetria",
+    "frente": "Planos de Hodge.",
+    "verso": "1º: borda superior da sínfise ao promontório. 2º: paralelo, pela borda inferior do púbis. 3º: espinhas ciáticas (= plano 0 de De Lee). 4º: ponta do cóccix.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-bacia-obstetrica-pelvimetria-9",
+    "temaId": "bacia-obstetrica-pelvimetria",
+    "frente": "Ao toque, o promontório não é alcançado: o que concluir?",
+    "verso": "Conjugata diagonal ampla (> 12 cm): diâmetro anteroposterior do estreito superior adequado.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-bacia-obstetrica-pelvimetria-10",
+    "temaId": "bacia-obstetrica-pelvimetria",
+    "frente": "Onde auscultar os batimentos fetais conforme a apresentação.",
+    "verso": "Do lado do dorso fetal: quadrante inferior na cefálica, quadrante superior na pélvica e perto da cicatriz umbilical na córmica.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-bacia-obstetrica-pelvimetria-11",
+    "temaId": "bacia-obstetrica-pelvimetria",
+    "frente": "Atitude, situação, apresentação e posição fetal.",
+    "verso": "Atitude: relação das partes fetais entre si (flexão). Situação: eixo fetal × eixo uterino (longitudinal, transversa). Apresentação: polo no estreito superior (cefálica, pélvica, córmica). Posição: lado do dorso (esquerda/direita).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-bacia-obstetrica-pelvimetria-12",
+    "temaId": "bacia-obstetrica-pelvimetria",
+    "frente": "Apresentação pélvica completa × modo de nádegas (agripina).",
+    "verso": "Completa: coxas e pernas fletidas. Incompleta modo de nádegas (agripina): coxas fletidas e pernas estendidas sobre o tronco.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-bacia-obstetrica-pelvimetria-13",
+    "temaId": "bacia-obstetrica-pelvimetria",
+    "frente": "Apresentação de face: quando o parto vaginal é possível?",
+    "verso": "Só com o mento anterior (mento-púbica). Mento posterior (mento-sacra) não progride: cesárea.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-sindrome-nefrotica-nefritica-1",
     "temaId": "sindrome-nefritica",
     "frente": "GNPE: complemento e tempo de normalização.",
@@ -2341,6 +3065,81 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-sindrome-nefritica-1",
+    "temaId": "sindrome-nefritica",
+    "frente": "Tríade clássica da glomerulonefrite pós-estreptocócica (GNPE).",
+    "verso": "Hematúria (urina \"cor de coca-cola\"), edema (palpebral → generalizado) e hipertensão arterial.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefritica-2",
+    "temaId": "sindrome-nefritica",
+    "frente": "Latência entre a infecção estreptocócica e a GNPE.",
+    "verso": "Faringoamigdalite: 1–3 semanas. Impetigo: 3–6 semanas. No Brasil (clima quente), o impetigo pesa tanto ou mais que a faringite.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefritica-3",
+    "temaId": "sindrome-nefritica",
+    "frente": "Achados no sedimento urinário que apontam hematúria de origem glomerular.",
+    "verso": "Hemácias dismórficas (acantócitos) e cilindros hemáticos.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefritica-4",
+    "temaId": "sindrome-nefritica",
+    "frente": "Quando biopsiar uma criança com suspeita de GNPE?",
+    "verso": "C3 baixo por > 8 semanas; azotemia/oligúria persistente (> 2–3 semanas) ou evolução rápida (GNRP); proteinúria nefrótica persistente (> 4 semanas); hematúria macroscópica > 4 semanas.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefritica-5",
+    "temaId": "sindrome-nefritica",
+    "frente": "Complicações graves da GNPE na emergência e conduta.",
+    "verso": "Congestão circulatória (dispneia, hepatomegalia, EAP), encefalopatia hipertensiva e LRA. Restrição hidrossalina + furosemida; hidralazina ou nifedipino se a PA não ceder.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefritica-6",
+    "temaId": "sindrome-nefritica",
+    "frente": "Como calcular a oferta hídrica na GNPE com hipervolemia?",
+    "verso": "Perdas insensíveis (~20 mL/kg/dia ou 400 mL/m²/dia) + diurese das últimas 24 h. Ex.: 20 kg com diurese de 600 mL → 1.000 mL/dia.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefritica-7",
+    "temaId": "sindrome-nefritica",
+    "frente": "Síndrome nefrítica com C3 e C4 baixos (via clássica): pensar em quê? E qual exame ajuda pouco?",
+    "verso": "Nefrite lúpica, crioglobulinemia (hepatite C) e GN membranoproliferativa. ANCA ajuda pouco: as vasculites ANCA são pauci-imunes, com complemento normal.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefritica-8",
+    "temaId": "sindrome-nefritica",
+    "frente": "GN rapidamente progressiva: definição e 3 padrões na imunofluorescência.",
+    "verso": "Perda de função renal em dias a semanas, com crescentes em > 50% dos glomérulos. Linear: anti-MBG (Goodpasture). Granular: imunocomplexos (LES, GNPE, IgA). Pauci-imune: vasculites ANCA.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-sindrome-nefrotica-nefritica-5",
     "temaId": "sindrome-nefrotica",
     "frente": "Quais as principais complicações da síndrome nefrótica?",
@@ -2353,6 +3152,127 @@
     "frente": "Antes de iniciar corticoide na síndrome nefrótica infantil, qual cuidado parasitário?",
     "verso": "Tratamento empírico de estrongiloidíase (ivermectina/albendazol; antes tiabendazol) para evitar hiperinfecção.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-sindrome-nefrotica-1",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Critérios de síndrome nefrótica (adulto e criança).",
+    "verso": "Proteinúria nefrótica: adulto > 3,5 g/24 h; criança > 50 mg/kg/dia ou > 40 mg/m²/h (ou proteína/creatinina > 2). Mais hipoalbuminemia, edema e dislipidemia/lipidúria.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-2",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Causa mais comum de síndrome nefrótica na criança e o achado da biópsia.",
+    "verso": "Doença por lesões mínimas: microscopia óptica normal; fusão dos pedicelos dos podócitos na microscopia eletrônica. É corticossensível.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-3",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Causas primárias mais comuns de síndrome nefrótica no adulto.",
+    "verso": "Glomerulopatia membranosa (adulto/idoso; buscar neoplasia, hepatite B, LES, drogas) e GESF (negros, obesidade, HIV, nefropatia de refluxo).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-4",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Anticorpo da glomerulopatia membranosa primária.",
+    "verso": "Anti-receptor de fosfolipase A2 tipo M (anti-PLA2R).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-5",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Tratamento inicial da síndrome nefrótica idiopática na criança.",
+    "verso": "Prednisona 60 mg/m²/dia (ou 2 mg/kg, máx. 60 mg) por 4–6 semanas, depois 40 mg/m² em dias alternados por 4–6 semanas. Não precisa de biópsia antes.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-6",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Como tratar a recaída da síndrome nefrótica na criança?",
+    "verso": "Prednisona 60 mg/m²/dia até a proteinúria negativar por 3 dias seguidos; depois 40 mg/m² em dias alternados por 4 semanas.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-7",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Defina córtico-dependente e córtico-resistente na síndrome nefrótica infantil.",
+    "verso": "Dependente: 2 recaídas seguidas durante o corticoide ou até 14 dias após suspendê-lo. Resistente: sem remissão após 4 semanas de prednisona diária → biópsia e inibidor de calcineurina (ciclosporina/tacrolimo).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-8",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Indicações de biópsia renal na síndrome nefrótica da criança.",
+    "verso": "Início < 1 ano (congênita/infantil) ou na adolescência; hematúria macroscópica, HAS ou insuficiência renal persistentes; C3 baixo; corticorresistência. Início entre 1 e 2 anos, sozinho, não indica.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-9",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Criança nefrótica com febre, dor abdominal e descompressão dolorosa: hipótese e agente.",
+    "verso": "Peritonite bacteriana espontânea, principalmente por pneumococo (perda urinária de IgG e de fator B do complemento).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-10",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Anticoagulação profilática na síndrome nefrótica é para todos?",
+    "verso": "Não. O risco trombótico vem da perda de antitrombina III; considera-se profilaxia só em alto risco (sobretudo membranosa com albumina < 2–2,5 g/dL). A trombose de veia renal é típica da membranosa.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-11",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Síndrome nefrótica com consumo de complemento: quais causas?",
+    "verso": "GN membranoproliferativa, GN crioglobulinêmica (hepatite C) e nefrite lúpica. Lesões mínimas, GESF e membranosa primária têm complemento normal.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-12",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Eletroforese de proteínas típica da síndrome nefrótica por lesões mínimas.",
+    "verso": "Albumina ↓, alfa-2-globulina ↑ e gamaglobulina ↓.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sindrome-nefrotica-13",
+    "temaId": "sindrome-nefrotica",
+    "frente": "Síndrome de Alport: defeito e quadro clínico.",
+    "verso": "Mutação do colágeno tipo IV (geralmente ligada ao X): hematúria persistente evoluindo para DRC, surdez neurossensorial e alterações oculares (lenticone anterior).",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-cirurgia-toracica-geral-1",
@@ -2481,6 +3401,46 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-anemias-carenciais-7",
+    "temaId": "anemias-carenciais",
+    "frente": "Deficiência de B12 × de folato: o que diferencia na clínica?",
+    "verso": "As duas dão anemia macrocítica com neutrófilos hipersegmentados. Só a B12 dá neuropatia e degeneração combinada subaguda (perda de vibração e propriocepção, ataxia) e eleva o ácido metilmalônico; a homocisteína sobe nas duas.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-anemias-carenciais-8",
+    "temaId": "anemias-carenciais",
+    "frente": "Anemia perniciosa: doenças associadas e tratamento.",
+    "verso": "Associa-se a outras autoimunes (hipotireoidismo de Hashimoto, vitiligo, DM1) e a câncer gástrico. Tratar com B12 IM (cianocobalamina 1.000 mcg) por toda a vida; manutenção oral em dose alta é alternativa.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-anemias-carenciais-9",
+    "temaId": "anemias-carenciais",
+    "frente": "Causas de deficiência de folato e como prevenir a toxicidade do metotrexato em dose alta.",
+    "verso": "Dieta pobre, etilismo, gestação, hemólise crônica, metotrexato, fenitoína, trimetoprima. Resgate com ácido folínico (leucovorina), que não depende da di-hidrofolato redutase.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-anemias-carenciais-10",
+    "temaId": "anemias-carenciais",
+    "frente": "Ferro na criança: profilaxia (SBP 2021) e dose de tratamento.",
+    "verso": "Profilaxia no termo de peso adequado: 1 mg/kg/dia de ferro elementar dos 3 aos 24 meses, com ou sem aleitamento exclusivo. Tratamento: 3–6 mg/kg/dia por pelo menos 3 meses após normalizar a Hb (repor estoque).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-anatomia-fisiologia-pancreas-neoplasias-1",
     "temaId": "anatomia-fisiologia-pancreas-neoplasias",
     "frente": "Tumor sólido-pseudopapilar (Frantz): perfil.",
@@ -2607,6 +3567,52 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-sop-7",
+    "temaId": "sop",
+    "frente": "Que diagnósticos excluir antes de fechar SOP e com qual exame?",
+    "verso": "Gestação (β-hCG), tireoidopatia (TSH), hiperprolactinemia (prolactina), HAC não clássica (17-OH-progesterona), Cushing (cortisol pós-dexametasona ou salivar noturno) e tumor androgênico (virilização rápida, testosterona ou SDHEA muito altos).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sop-8",
+    "temaId": "sop",
+    "frente": "O que acontece com a SHBG na SOP e por quê?",
+    "verso": "Diminui (hiperinsulinemia e androgênios inibem sua síntese hepática), aumentando a testosterona livre. A insulina também estimula a teca a produzir androgênios.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sop-9",
+    "temaId": "sop",
+    "frente": "Tratamento de primeira linha do hirsutismo na SOP sem desejo de gestar.",
+    "verso": "Anticoncepcional combinado; associar antiandrogênio (espironolactona, ciproterona) se resposta insuficiente após 6 meses, sempre com contracepção.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sop-10",
+    "temaId": "sop",
+    "frente": "SOP que não quer ou não pode usar ACO: como proteger o endométrio e regular o sangramento?",
+    "verso": "Progestagênio cíclico por 10–14 dias ao mês (ex.: do 15º ao 25º dia) ou DIU de levonorgestrel.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sop-11",
+    "temaId": "sop",
+    "frente": "Hirsutismo × hipertricose.",
+    "verso": "Hirsutismo: pelos terminais em áreas androgênio-dependentes (SOP). Hipertricose: excesso difuso de pelos, não androgênio-dependente (drogas, genética) — não faz parte da SOP.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-tireoidopatias-1",
     "temaId": "tireoidopatias",
     "frente": "Doença de Graves: tratamento inicial.",
@@ -2691,6 +3697,62 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-ciclo-menstrual-normal-7",
+    "temaId": "ciclo-menstrual-normal",
+    "frente": "Onde são produzidos o estradiol e a inibina no ovário?",
+    "verso": "Ambos nas células da granulosa (a teca produz os androgênios). Inibina B acompanha o estradiol (fase folicular); inibina A acompanha a progesterona (fase lútea).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ciclo-menstrual-normal-8",
+    "temaId": "ciclo-menstrual-normal",
+    "frente": "Até que fase a foliculogênese independe das gonadotrofinas?",
+    "verso": "Até o folículo primordial/pré-antral inicial. A partir daí o FSH é necessário: prolifera a granulosa e forma o líquido antral.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ciclo-menstrual-normal-9",
+    "temaId": "ciclo-menstrual-normal",
+    "frente": "Que hormônios rompem o folículo na ovulação?",
+    "verso": "O pico de LH e FSH e a progesterona ativam o plasminogênio em plasmina (com prostaglandinas e proteases), digerindo a parede folicular.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ciclo-menstrual-normal-10",
+    "temaId": "ciclo-menstrual-normal",
+    "frente": "Endométrio trilaminar na ultrassonografia indica qual fase?",
+    "verso": "Fase proliferativa tardia (fim da fase folicular, pré-ovulatória). Na fase secretora o endométrio fica hiperecogênico e homogêneo.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-ciclo-menstrual-normal-11",
+    "temaId": "ciclo-menstrual-normal",
+    "frente": "Marcadores histológicos das fases endometriais.",
+    "verso": "Proliferativa (estrogênio): síntese de DNA e mitoses. Secretora (progesterona): vacúolos subnucleares de glicogênio logo após a ovulação, depois edema estromal e reação pseudodecidual; efeito antiproliferativo.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ciclo-menstrual-normal-12",
+    "temaId": "ciclo-menstrual-normal",
+    "frente": "Citologia vaginal hormonal: células que predominam em cada situação.",
+    "verso": "Sem estrogênio (infância, pós-menopausa): basais/parabasais. Estrogênio: superficiais. Progesterona: intermediárias.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-planejamento-familiar-4",
     "temaId": "planejamento-familiar",
     "frente": "Método contraceptivo hormonal contraindicado em puérpera amamentando < 6 semanas.",
@@ -2703,6 +3765,110 @@
     "frente": "Como calcular o período fértil pela tabelinha (Ogino-Knaus)?",
     "verso": "Registrar 6–12 ciclos: início = menor ciclo − 18; fim = maior ciclo − 11. Ex.: ciclos de 28 a 35 dias → 10º ao 24º dia.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-planejamento-familiar-6",
+    "temaId": "planejamento-familiar",
+    "frente": "Critérios de elegibilidade da OMS: significado das categorias 3 e 4.",
+    "verso": "3: riscos teóricos ou comprovados geralmente superam os benefícios (evitar). 4: risco inaceitável (não usar).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-7",
+    "temaId": "planejamento-familiar",
+    "frente": "Tabagista com ≥ 35 anos: categoria dos métodos combinados e melhor opção.",
+    "verso": "< 15 cigarros/dia: categoria 3; ≥ 15 cigarros/dia: categoria 4 (pílula, adesivo, anel e injetável mensal). Progestagênio isolado (implante, DIU-LNG) ou DIU de cobre são seguros.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-8",
+    "temaId": "planejamento-familiar",
+    "frente": "DIU após aborto infectado.",
+    "verso": "Categoria 4 (cobre e levonorgestrel). Os métodos hormonais podem ser iniciados imediatamente.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-9",
+    "temaId": "planejamento-familiar",
+    "frente": "DIU de cobre × DIU de levonorgestrel quanto ao fluxo menstrual.",
+    "verso": "Cobre: aumenta fluxo e cólica (evitar em menorragia/dismenorreia). LNG: reduz o fluxo e a dismenorreia; muitas ficam em amenorreia, com escape irregular nos primeiros 3–6 meses.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-10",
+    "temaId": "planejamento-familiar",
+    "frente": "Contracepção na mulher com câncer de mama (atual ou tratado, ex.: em uso de tamoxifeno).",
+    "verso": "Métodos hormonais (inclusive progestagênio isolado) são categoria 4/3 → DIU de cobre.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-11",
+    "temaId": "planejamento-familiar",
+    "frente": "Hipertensão e contraceptivo combinado: categorias.",
+    "verso": "PA ≥ 160/100 ou doença vascular: categoria 4. PA 140–159/90–99 ou HAS controlada: categoria 3. PA elevada sem diagnóstico: investigar antes de prescrever.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-12",
+    "temaId": "planejamento-familiar",
+    "frente": "Fármacos que reduzem a eficácia dos contraceptivos hormonais combinados.",
+    "verso": "Indutores enzimáticos: rifampicina, carbamazepina, fenitoína, fenobarbital, topiramato. Preferir DIU ou injetável trimestral.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-13",
+    "temaId": "planejamento-familiar",
+    "frente": "Contracepção de emergência: opção hormonal e a mais eficaz.",
+    "verso": "Levonorgestrel 1,5 mg dose única, idealmente até 72 h (até 5 dias, com eficácia menor). O DIU de cobre inserido até 5 dias é o método mais eficaz.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-14",
+    "temaId": "planejamento-familiar",
+    "frente": "Anel vaginal: esquema de uso.",
+    "verso": "Um anel por ciclo: fica 3 semanas na vagina e sai por 1 semana (pausa).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-15",
+    "temaId": "planejamento-familiar",
+    "frente": "Lei 14.443/2022 (esterilização voluntária): requisitos.",
+    "verso": "≥ 21 anos ou ≥ 2 filhos vivos; prazo mínimo de 60 dias entre a manifestação (TCLE) e a cirurgia; não exige consentimento do cônjuge; laqueadura no parto é permitida se o prazo foi cumprido.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-planejamento-familiar-16",
+    "temaId": "planejamento-familiar",
+    "frente": "Adolescente pede anticoncepcional sem que os pais saibam: conduta.",
+    "verso": "Pode prescrever, respeitando o sigilo (autonomia), salvo risco à vida ou suspeita de violência.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-climaterio-1",
@@ -2810,6 +3976,65 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-desenvolvimento-neuropsicomotor-crescimento-6",
+    "temaId": "desenvolvimento-neuropsicomotor-crescimento",
+    "frente": "Marcos de 9 meses, 18 meses, 2 anos e 4 anos.",
+    "verso": "9 m: fica de pé com apoio, pinça, estranha desconhecidos. 18 m: anda sem apoio, torre de 3 cubos, 10–25 palavras, aponta. 2 a: corre, frases de 2 palavras, brincadeira paralela. 4 a: pula num pé só, usa tesoura, joga jogos com regras.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-desenvolvimento-neuropsicomotor-crescimento-7",
+    "temaId": "desenvolvimento-neuropsicomotor-crescimento",
+    "frente": "Reflexos primitivos: quando desaparecem?",
+    "verso": "Moro, preensão palmar e RTCA: até 3–6 meses. Preensão plantar: até 9–12 meses. Cutâneo-plantar em extensão (Babinski) pode ser normal até 1–2 anos. Persistência indica lesão do SNC.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-desenvolvimento-neuropsicomotor-crescimento-8",
+    "temaId": "desenvolvimento-neuropsicomotor-crescimento",
+    "frente": "Baixa estatura: definição e primeiros passos.",
+    "verso": "Estatura < p3 ou < −2 DP (escore Z) para idade e sexo. Avaliar velocidade de crescimento (o dado mais importante), estatura-alvo familiar, proporções corporais e idade óssea.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-desenvolvimento-neuropsicomotor-crescimento-9",
+    "temaId": "desenvolvimento-neuropsicomotor-crescimento",
+    "frente": "Baixa estatura familiar × atraso constitucional do crescimento.",
+    "verso": "Familiar: pais baixos, velocidade normal, idade óssea = cronológica, puberdade na época certa. Constitucional: pais de altura normal (história de puberdade tardia), idade óssea atrasada, puberdade tardia e altura final normal. Nos dois, só seguir.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-desenvolvimento-neuropsicomotor-crescimento-10",
+    "temaId": "desenvolvimento-neuropsicomotor-crescimento",
+    "frente": "Menina com baixa estatura sem causa aparente: exame obrigatório.",
+    "verso": "Cariótipo para síndrome de Turner (a principal causa genética de baixa estatura em meninas), mesmo sem estigmas. Também é uma indicação de hormônio do crescimento.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-desenvolvimento-neuropsicomotor-crescimento-11",
+    "temaId": "desenvolvimento-neuropsicomotor-crescimento",
+    "frente": "Estresse positivo, tolerável e tóxico na infância.",
+    "verso": "Positivo: breve e leve (vacina). Tolerável: grave, mas com adulto protetor (luto com apoio). Tóxico: intenso e prolongado sem apoio (negligência, violência) → altera neurodesenvolvimento e aumenta doenças crônicas no adulto.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-les-1",
     "temaId": "les",
     "frente": "Qual droga deve ser usada por praticamente todos os pacientes com LES?",
@@ -2845,6 +4070,54 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-les-6",
+    "temaId": "les",
+    "frente": "Critérios EULAR/ACR 2019 para LES.",
+    "verso": "FAN ≥ 1:80 é critério de entrada obrigatório; depois somar ≥ 10 pontos em domínios clínicos e imunológicos (ex.: proteinúria > 0,5 g/dia, nefrite na biópsia, anti-DNA/anti-Sm, complemento baixo).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-les-7",
+    "temaId": "les",
+    "frente": "Classes da nefrite lúpica e quando biopsiar.",
+    "verso": "I mesangial mínima; II proliferativa mesangial (bom prognóstico); III focal; IV difusa (a mais comum e grave); V membranosa (nefrótica); VI esclerosante. Biópsia: proteinúria ≥ 0,5 g/24 h com sedimento ativo ou piora da creatinina.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-les-8",
+    "temaId": "les",
+    "frente": "Alteração hematológica mais comum no LES.",
+    "verso": "Anemia (de doença crônica) e leucopenia/linfopenia; plaquetopenia é menos frequente. Anemia hemolítica com Coombs positivo é critério.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-les-9",
+    "temaId": "les",
+    "frente": "Quando fazer pulsoterapia com metilprednisolona no LES?",
+    "verso": "Manifestações graves: nefrite proliferativa, neurolúpus, hemólise ou plaquetopenia graves, vasculite, hemorragia alveolar. Artrite e pele não justificam.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-les-10",
+    "temaId": "les",
+    "frente": "Lúpus induzido por medicamento × LES.",
+    "verso": "Induzido: anti-histona, anti-DNA raro, complemento normal, rim e SNC raramente acometidos; melhora ao suspender a droga (hidralazina, procainamida, isoniazida, anti-TNF).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-assistencia-parto-partograma-4",
     "temaId": "assistencia-parto-partograma",
     "frente": "Quantas horas separam a linha de alerta e a linha de ação no partograma?",
@@ -2857,6 +4130,92 @@
     "frente": "Defina o segundo período do trabalho de parto.",
     "verso": "Período expulsivo: inicia com a dilatação completa e termina com a expulsão fetal; dividido em fase passiva e ativa (puxos).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-assistencia-parto-partograma-6",
+    "temaId": "assistencia-parto-partograma",
+    "frente": "Distocias da fase ativa no partograma.",
+    "verso": "Fase ativa prolongada: dilatação lenta (< 1 cm/h), cruza a linha de alerta. Parada secundária da dilatação: mesma dilatação em 2 toques com 2 h de intervalo, com boas contrações → pensar em desproporção cefalopélvica → cesárea.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-assistencia-parto-partograma-7",
+    "temaId": "assistencia-parto-partograma",
+    "frente": "Distocias do período expulsivo e parto taquitócico.",
+    "verso": "Parada secundária da descida: apresentação parada ≥ 1 h com dilatação completa. Período pélvico prolongado: descida lenta. Parto taquitócico (precipitado): dilatação e expulsão em < 4 h, com risco de lacerações e hipóxia.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-assistencia-parto-partograma-8",
+    "temaId": "assistencia-parto-partograma",
+    "frente": "Procidência × prolapso de cordão e conduta.",
+    "verso": "Procidência: cordão à frente da apresentação com bolsa íntegra. Prolapso: bolsa rota, cordão na vagina. Elevar manualmente a apresentação, posição genupeitoral/Trendelenburg e cesárea imediata (salvo parto vaginal iminente).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-assistencia-parto-partograma-9",
+    "temaId": "assistencia-parto-partograma",
+    "frente": "Tipos de fórcipe e condições de aplicabilidade.",
+    "verso": "Simpson: variedades anteriores e occipitossacra (rotação ≤ 45°). Kielland: rotações amplas, transversas e assinclitismo. Piper: cabeça derradeira na pélvica. Exige dilatação completa, bolsa rota, cabeça insinuada, proporcionalidade e variedade conhecida.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-assistencia-parto-partograma-10",
+    "temaId": "assistencia-parto-partograma",
+    "frente": "Sequência de manobras na distocia de ombro.",
+    "verso": "Pedir ajuda e parar a tração → McRoberts + pressão suprapúbica (Rubin I) → manobras rotacionais (Rubin II, Woods/saca-rolha) → retirada do braço posterior (Jacquemier) → posição de quatro apoios (Gaskin) → últimos recursos (Zavanelli, fratura de clavícula).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-assistencia-parto-partograma-11",
+    "temaId": "assistencia-parto-partograma",
+    "frente": "Manobras do parto pélvico.",
+    "verso": "Bracht (principal, desprendimento do tronco); se ombros retidos: Rojas ou Deventer-Müller; cabeça derradeira: Mauriceau ou fórcipe de Piper.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-assistencia-parto-partograma-12",
+    "temaId": "assistencia-parto-partograma",
+    "frente": "Graus de laceração perineal.",
+    "verso": "1º: pele/mucosa. 2º: músculos do períneo, sem esfíncter. 3º: esfíncter anal (3a < 50% do externo; 3b > 50%; 3c interno). 4º: atinge a mucosa retal.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-assistencia-parto-partograma-13",
+    "temaId": "assistencia-parto-partograma",
+    "frente": "Manejo ativo do 3º período (dequitação).",
+    "verso": "Ocitocina 10 UI IM logo após o nascimento + tração controlada do cordão com contrapressão no útero e massagem uterina. Expressão do fundo uterino (manobra de Credé) não é recomendada.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-assistencia-parto-partograma-14",
+    "temaId": "assistencia-parto-partograma",
+    "frente": "O que a OMS (2018) recomenda e desaconselha no 1º período de baixo risco?",
+    "verso": "Recomenda: acompanhante de livre escolha (Lei 11.108/2005: pré-parto, parto e pós-parto), métodos não farmacológicos (banho quente, deambulação, massagem). Desaconselha: limite rígido de 1 cm/h, pelvimetria clínica de rotina, enema e tricotomia.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-tuberculose-pediatrica-1",
@@ -3062,6 +4421,34 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-vigilancia-epidemiologica-6",
+    "temaId": "vigilancia-epidemiologica",
+    "frente": "Exemplos de agravos de notificação compulsória semanal.",
+    "verso": "Dengue, zika e chikungunya sem óbito/gravidade, hepatites virais (inclusive C), tuberculose, hanseníase, HIV/aids, sífilis, leishmanioses e doença de Creutzfeldt-Jakob.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-vigilancia-epidemiologica-7",
+    "temaId": "vigilancia-epidemiologica",
+    "frente": "Inquérito epidemiológico × investigação epidemiológica.",
+    "verso": "Inquérito: estudo de campo (geralmente amostral) para obter dados que a rotina não fornece. Investigação: trabalho de campo a partir de casos notificados para identificar fonte, modo de transmissão e expostos.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-vigilancia-epidemiologica-8",
+    "temaId": "vigilancia-epidemiologica",
+    "frente": "Acidente por animal peçonhento mais notificado no Brasil.",
+    "verso": "Escorpionismo (Tityus serrulatus). Entre as serpentes, Bothrops (jararaca) é o mais comum; Philodryas (cobra-verde) não é de interesse médico principal.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-nutricao-cirurgia-eras-1",
     "temaId": "nutricao-cirurgia-eras",
     "frente": "O que é síndrome de realimentação e qual o distúrbio característico?",
@@ -3214,6 +4601,70 @@
     "frente": "Quais alterações hematológicas e cardiovasculares são fisiológicas na gestação?",
     "verso": "↑ volume plasmático (~50%) > ↑ massa eritrocitária → anemia dilucional; leucocitose; estado de hipercoagulabilidade; ↑ débito cardíaco e FC; ↓ resistência vascular e PA no 2º trimestre.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-modificacoes-fisiologicas-gestacao-5",
+    "temaId": "modificacoes-fisiologicas-gestacao",
+    "frente": "Sinais de presunção de gravidez (principais epônimos).",
+    "verso": "Amenorreia, náuseas, mastalgia, polaciúria; rede de Haller (veias mamárias), tubérculos de Montgomery, aréola secundária (sinal de Hunter) e sinal de Halban (lanugem).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-modificacoes-fisiologicas-gestacao-6",
+    "temaId": "modificacoes-fisiologicas-gestacao",
+    "frente": "Sinal de Osiander e sinal de Piskacek.",
+    "verso": "Osiander: pulso da artéria vaginal palpável no fundo de saco (~8 semanas). Piskacek: assimetria uterina pela implantação. Ambos de probabilidade.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-modificacoes-fisiologicas-gestacao-7",
+    "temaId": "modificacoes-fisiologicas-gestacao",
+    "frente": "Exames que se alteram fisiologicamente na gestação.",
+    "verso": "↑ fosfatase alcalina (placentária), fibrinogênio, VHS e leucócitos; ↓ albumina, creatinina e ureia (TFG ↑ 50%); TSH pode cair no 1º trimestre (hCG).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-modificacoes-fisiologicas-gestacao-8",
+    "temaId": "modificacoes-fisiologicas-gestacao",
+    "frente": "Placenta e líquido amniótico a termo.",
+    "verso": "Placenta ≈ 1/6 do peso fetal (~500 g). Líquido amniótico ≈ 1.000 mL (pico por volta de 34 semanas).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-modificacoes-fisiologicas-gestacao-9",
+    "temaId": "modificacoes-fisiologicas-gestacao",
+    "frente": "Tratamento escalonado de náuseas e vômitos da gestação.",
+    "verso": "Medidas dietéticas/gengibre → piridoxina (B6) ± doxilamina → antieméticos (metoclopramida, prometazina, ondansetrona) → hidratação IV → corticoide nos refratários.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-modificacoes-fisiologicas-gestacao-10",
+    "temaId": "modificacoes-fisiologicas-gestacao",
+    "frente": "Complicação neurológica da hiperêmese e prevenção.",
+    "verso": "Encefalopatia de Wernicke (déficit de tiamina, B1): dar tiamina antes de soro glicosado. Hiperêmese é a causa não alcoólica mais frequente.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-modificacoes-fisiologicas-gestacao-11",
+    "temaId": "modificacoes-fisiologicas-gestacao",
+    "frente": "Risco fetal de AINE no 3º trimestre.",
+    "verso": "Fechamento precoce do ducto arterioso (hipertensão pulmonar fetal) e oligoâmnio. Evitar após ~28–30 semanas.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-choque-pediatria-1",
@@ -3440,6 +4891,65 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-puberdade-normal-disturbios-5",
+    "temaId": "puberdade-normal-disturbios",
+    "frente": "Puberdade precoce central: como confirmar, investigar e tratar.",
+    "verso": "Idade óssea avançada e LH elevado (basal ou após estímulo com GnRH/leuprolida). RM de crânio, obrigatória em meninos e em meninas < 6 anos (hamartoma hipotalâmico). Tratar com análogo de GnRH (bloqueio do eixo). Na menina costuma ser idiopática.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-puberdade-normal-disturbios-6",
+    "temaId": "puberdade-normal-disturbios",
+    "frente": "Pseudopuberdade precoce (periférica): LH e exemplos.",
+    "verso": "LH e FSH suprimidos. Exemplos: tumor ovariano de células da granulosa, tumor de células de Leydig, tumor adrenal, hiperplasia adrenal congênita (17-OH-progesterona), McCune-Albright, hipotireoidismo grave.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-puberdade-normal-disturbios-7",
+    "temaId": "puberdade-normal-disturbios",
+    "frente": "Telarca precoce isolada e adrenarca precoce: conduta.",
+    "verso": "Telarca isolada (geralmente < 2 anos), sem aceleração do crescimento nem avanço da idade óssea: seguimento clínico. Adrenarca precoce (pelos e odor sem aumento de mama ou testículo): avaliar idade óssea e seguir; associa-se a SOP e resistência insulínica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-puberdade-normal-disturbios-8",
+    "temaId": "puberdade-normal-disturbios",
+    "frente": "Atraso puberal com LH/FSH baixos e anosmia.",
+    "verso": "Síndrome de Kallmann: hipogonadismo hipogonadotrófico por falha de migração dos neurônios de GnRH. Diferencial: atraso constitucional (o mais comum, idade óssea atrasada). LH/FSH altos indicam falência gonadal (Turner, Klinefelter).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-puberdade-normal-disturbios-9",
+    "temaId": "puberdade-normal-disturbios",
+    "frente": "Estirão puberal e menarca: quando ocorrem?",
+    "verso": "Menina: estirão precoce, no M2–M3; menarca cerca de 2 anos após a telarca (M3–M4), quando o crescimento já desacelera. Menino: estirão tardio, no G3–G4. Testículo puberal: ≥ 4 mL ou ≥ 2,5 cm.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-puberdade-normal-disturbios-10",
+    "temaId": "puberdade-normal-disturbios",
+    "frente": "Ginecomastia puberal: conduta.",
+    "verso": "Comum e benigna (G2–G3), regride em 1–2 anos: tranquilizar e seguir. Remédio (tamoxifeno) só se dor ou impacto psicológico; cirurgia se persistente. Investigar se pré-puberal, > 4 cm, testículo alterado ou galactorreia.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-ivas-otite-1",
     "temaId": "otites-media-externa",
     "frente": "Antibiótico na OMA e quando usar amoxicilina-clavulanato.",
@@ -3522,6 +5032,61 @@
     "frente": "Quando NÃO usar hipotensão permissiva no trauma?",
     "verso": "Em vítimas de TCE (manter PAS ≥ 100–110 mmHg para garantir perfusão cerebral).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-trauma-choque-5",
+    "temaId": "trauma-choque",
+    "frente": "Reposição volêmica inicial no choque hemorrágico (ATLS).",
+    "verso": "Até 1 L de cristaloide aquecido no adulto (20 mL/kg na criança) e hemoderivados precoces. Transfusão maciça: concentrado de hemácias, plasma e plaquetas em proporção 1:1:1, com controle cirúrgico do sangramento.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-trauma-choque-6",
+    "temaId": "trauma-choque",
+    "frente": "Choque neurogênico: quadro e tratamento.",
+    "verso": "Lesão medular alta (acima de T6): hipotensão com bradicardia e pele quente (perda do tônus simpático, ↓ retorno venoso e débito). Volume com cautela + vasopressor.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-choque-7",
+    "temaId": "trauma-choque",
+    "frente": "O que o e-FAST avalia e o que ele não vê bem?",
+    "verso": "Avalia líquido livre no peritônio, saco pericárdico, hemotórax e pneumotórax. Não avalia bem retroperitônio nem lesão de víscera oca.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-choque-8",
+    "temaId": "trauma-choque",
+    "frente": "Distúrbio esperado após grande volume de soro fisiológico 0,9%.",
+    "verso": "Acidose metabólica hiperclorêmica (por isso preferir Ringer lactato e limitar cristaloide).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-choque-9",
+    "temaId": "trauma-choque",
+    "frente": "Hemorragia pulsátil de membro que não para com compressão: conduta.",
+    "verso": "Torniquete proximal à ferida, fora de articulação, com horário anotado.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-trauma-choque-10",
+    "temaId": "trauma-choque",
+    "frente": "REBOA: onde insuflar o balão conforme a fonte do sangramento.",
+    "verso": "Zona I (aorta torácica descendente, acima do tronco celíaco) para hemorragia abdominal; zona III (aorta infrarrenal) para hemorragia pélvica.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-ulceras-genitais-1",
@@ -3664,6 +5229,91 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-trauma-toracico-6",
+    "temaId": "trauma-toracico",
+    "frente": "Onde e como fazer a drenagem torácica no trauma?",
+    "verso": "4º–5º espaço intercostal, entre as linhas axilares anterior e média, na borda superior da costela inferior, com selo d'água.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-toracico-7",
+    "temaId": "trauma-toracico",
+    "frente": "Hemotórax retido (coagulado) apesar do dreno: conduta.",
+    "verso": "Videotoracoscopia precoce (primeiros dias) para retirar os coágulos e evitar empiema e encarceramento pulmonar.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-toracico-8",
+    "temaId": "trauma-toracico",
+    "frente": "Toracotomia de reanimação: quem se beneficia e qual incisão?",
+    "verso": "Melhor resultado no ferimento penetrante (sobretudo arma branca) com sinais de vida ou AESP recente; trauma fechado sem sinais de vida não se beneficia. Anterolateral esquerda no 5º espaço, ampliável para clamshell (bitoracotomia transversa).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-toracico-9",
+    "temaId": "trauma-toracico",
+    "frente": "Tamponamento cardíaco traumático: diagnóstico e tratamento definitivo.",
+    "verso": "FAST do saco pericárdico. Definitivo: toracotomia/esternotomia com pericardiotomia (coágulos respondem mal à agulha); pericardiocentese subxifoide é ponte se não houver cirurgião.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-toracico-10",
+    "temaId": "trauma-toracico",
+    "frente": "Tórax instável: qual o problema principal e o tratamento?",
+    "verso": "A contusão pulmonar subjacente. Analgesia eficaz, oxigênio e fisioterapia; intubação se insuficiência respiratória.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-toracico-11",
+    "temaId": "trauma-toracico",
+    "frente": "Pneumotórax que não expande e escape aéreo persistente após drenagem: suspeitar de quê?",
+    "verso": "Lesão traqueobrônquica → broncoscopia; pode exigir segundo dreno e intubação seletiva.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-toracico-12",
+    "temaId": "trauma-toracico",
+    "frente": "Pneumotórax traumático pequeno e assintomático (ATLS 11).",
+    "verso": "Pode ser observado com reavaliação e raio X seriado; drenar se aumentar, causar sintomas ou se o paciente for para ventilação com pressão positiva sem vigilância.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-toracico-13",
+    "temaId": "trauma-toracico",
+    "frente": "Lesões torácicas potencialmente fatais (exame secundário).",
+    "verso": "Pneumotórax simples, hemotórax, contusão pulmonar, trauma cardíaco fechado, ruptura traumática de aorta, lesão traqueobrônquica, hérnia diafragmática traumática e ruptura esofágica.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-toracico-14",
+    "temaId": "trauma-toracico",
+    "frente": "Suspeita de trauma cardíaco fechado: como rastrear?",
+    "verso": "ECG e troponina. Se ambos normais, lesão cardíaca relevante é praticamente excluída; arritmia ou troponina alterada → monitorização e ecocardiograma.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-sistemas-informacao-saude-1",
     "temaId": "sistemas-informacao-saude",
     "frente": "Qual o documento-base de cada sistema: SIM, SINASC, SINAN e SIH?",
@@ -3690,6 +5340,54 @@
     "frente": "Qual o mais antigo sistema nacional de informação em saúde?",
     "verso": "SIM — Sistema de Informações sobre Mortalidade, implantado em 1975/1976.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-sistemas-informacao-saude-5",
+    "temaId": "sistemas-informacao-saude",
+    "frente": "Quem preenche a declaração de óbito?",
+    "verso": "Morte natural com assistência: médico assistente (ou substituto). Natural sem assistência: SVO (onde não houver, qualquer médico da localidade). Morte violenta ou suspeita: IML (médico legista).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sistemas-informacao-saude-6",
+    "temaId": "sistemas-informacao-saude",
+    "frente": "Como preencher as partes I e II da declaração de óbito?",
+    "verso": "Parte I, de cima para baixo: causa terminal (linha a) até a causa básica na última linha preenchida (a que iniciou a cadeia). Parte II: condições que contribuíram sem fazer parte da cadeia. Evitar modos de morrer vagos (ex.: parada cardíaca).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sistemas-informacao-saude-7",
+    "temaId": "sistemas-informacao-saude",
+    "frente": "RN que nasce vivo e morre minutos depois × óbito fetal: quais documentos?",
+    "verso": "Nasceu vivo (qualquer sinal de vida): DNV + DO. Óbito fetal (≥ 20 semanas, ≥ 500 g ou ≥ 25 cm): só DO fetal.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sistemas-informacao-saude-8",
+    "temaId": "sistemas-informacao-saude",
+    "frente": "SIH, SIA e SCNES: finalidade.",
+    "verso": "SIH: internações pagas pelo SUS (AIH), feito para controle e pagamento. SIA: produção ambulatorial (BPA/APAC). SCNES: cadastro de estabelecimentos e profissionais — não é sistema de vigilância.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-sistemas-informacao-saude-9",
+    "temaId": "sistemas-informacao-saude",
+    "frente": "O que é notificação negativa?",
+    "verso": "Informe semanal ao SINAN de que não houve casos de doença de notificação compulsória no período — mostra que a vigilância está ativa.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-hemorragia-pos-parto-1",
@@ -3776,6 +5474,34 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-processo-saude-doenca-5",
+    "temaId": "processo-saude-doenca",
+    "frente": "Prevenção quaternária × quinquenária.",
+    "verso": "Quaternária: evitar iatrogenia e medicalização excessiva (ex.: demora permitida na lombalgia sem sinais de alarme). Quinquenária: cuidar de quem cuida (profissional e cuidador), prevenindo burnout e erros.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-processo-saude-doenca-6",
+    "temaId": "processo-saude-doenca",
+    "frente": "Racismo estrutural × racismo institucional.",
+    "verso": "Estrutural: desigualdade racial embutida nas relações econômicas, políticas e culturais da sociedade. Institucional: falha das instituições em oferecer serviço adequado por causa da cor ou etnia, mesmo sem intenção explícita.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-processo-saude-doenca-7",
+    "temaId": "processo-saude-doenca",
+    "frente": "Modelo de promoção da saúde (Carta de Ottawa).",
+    "verso": "Capacitar a comunidade para atuar na melhoria da sua qualidade de vida e saúde, com maior participação no controle desse processo: políticas públicas saudáveis, ambientes favoráveis, ação comunitária, habilidades pessoais e reorientação dos serviços.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-afeccoes-anorretais-benignas-1",
     "temaId": "afeccoes-anorretais-benignas",
     "frente": "Fissura anal: localização típica e critérios de cronicidade.",
@@ -3830,6 +5556,73 @@
     "frente": "LRA oligúrica × não oligúrica: qual tem pior prognóstico?",
     "verso": "A oligúrica (< 400 mL/dia) tem maior morbimortalidade.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-lra-5",
+    "temaId": "lra",
+    "frente": "Estadiamento KDIGO da lesão renal aguda.",
+    "verso": "1: Cr 1,5–1,9× o basal ou ↑ ≥ 0,3 mg/dL em 48 h; diurese < 0,5 mL/kg/h por 6–12 h. 2: Cr 2–2,9×; < 0,5 mL/kg/h por ≥ 12 h. 3: Cr ≥ 3× ou ≥ 4 mg/dL ou diálise; < 0,3 mL/kg/h por ≥ 24 h ou anúria ≥ 12 h.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-lra-6",
+    "temaId": "lra",
+    "frente": "Sedimento urinário por tipo de lesão renal aguda.",
+    "verso": "Pré-renal: inocente (no máximo cilindros hialinos). NTA: cilindros granulosos \"marrom-barrentos\" e células tubulares. Nefrite intersticial: leucocitúria estéril, cilindros leucocitários, eosinofilúria. Glomerulonefrite: hemácias dismórficas e cilindros hemáticos.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-lra-7",
+    "temaId": "lra",
+    "frente": "Relação ureia/creatinina na LRA pré-renal.",
+    "verso": "Elevada: ureia/creatinina > 40 (BUN/Cr > 20), pela reabsorção aumentada de ureia. Abaixo de ~15–20 fala contra pré-renal.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-lra-8",
+    "temaId": "lra",
+    "frente": "Nefropatia por contraste: curso típico e prevenção.",
+    "verso": "Cr sobe em 24–48 h, pico em 3–5 dias e volta ao basal em 7–10 dias. Risco maior com DRC, diabetes, hipovolemia e via arterial. Prevenção: hidratação com cristaloide isotônico e menor volume de contraste.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-lra-9",
+    "temaId": "lra",
+    "frente": "Quem tem mais risco de LRA com AINE?",
+    "verso": "Idosos, hipovolêmicos, IC, cirrose, DRC e usuários de IECA/BRA e diuréticos (\"triple whammy\"). AINE contrai a arteríola aferente; IECA/BRA dilata a eferente.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-lra-10",
+    "temaId": "lra",
+    "frente": "Nefrite intersticial aguda: causas e quadro.",
+    "verso": "Drogas (betalactâmicos, AINE, IBP, inibidores de checkpoint), infecções. Febre, rash, eosinofilia, leucocitúria estéril e LRA. Suspender a droga; corticoide se não melhorar.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-lra-11",
+    "temaId": "lra",
+    "frente": "LRA após cateterismo com livedo reticular, dedos azulados e eosinofilia.",
+    "verso": "Doença ateroembólica (cristais de colesterol); pode baixar complemento. Diagnóstico por biópsia de pele ou rim mostrando fendas de colesterol nas arteríolas.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-itu-pielonefrite-1",
@@ -3951,6 +5744,43 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-resposta-endocrino-metabolica-trauma-5",
+    "temaId": "resposta-endocrino-metabolica-trauma",
+    "frente": "Efeitos da resposta metabólica ao trauma sobre água, eletrólitos e substratos.",
+    "verso": "Retenção de sódio e água (aldosterona, ADH) com oligúria, perda urinária de potássio, hiperglicemia, catabolismo proteico (balanço nitrogenado negativo) e lipólise. Insulina é o único hormônio que não promove lipólise.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-resposta-endocrino-metabolica-trauma-6",
+    "temaId": "resposta-endocrino-metabolica-trauma",
+    "frente": "Proteínas de fase aguda positivas e negativas.",
+    "verso": "Aumentam: PCR, fibrinogênio, ferritina, haptoglobina, ceruloplasmina, α1-antitripsina. Diminuem: albumina, pré-albumina e transferrina.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-resposta-endocrino-metabolica-trauma-7",
+    "temaId": "resposta-endocrino-metabolica-trauma",
+    "frente": "Mediadores pró e anti-inflamatórios na resposta ao trauma.",
+    "verso": "Disparo: IL-1 e TNF-α, seguidos de IL-6. Anti-inflamatórios: IL-10 e TGF-β (também IL-4).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-resposta-endocrino-metabolica-trauma-8",
+    "temaId": "resposta-endocrino-metabolica-trauma",
+    "frente": "Substratos da gliconeogênese e o que não vira glicose.",
+    "verso": "Aminoácidos (alanina, glutamina), lactato e glicerol. Ácidos graxos não se convertem em glicose (viram corpos cetônicos).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-vulvovaginites-1",
     "temaId": "vulvovaginites",
     "frente": "Critérios de Amsel para vaginose bacteriana (3 de 4).",
@@ -4033,6 +5863,72 @@
     "frente": "Quando realizar o banho do RN de mãe com HIV/ISTs?",
     "verso": "Logo após o nascimento, removendo sangue e secreções o mais rápido possível (antes de procedimentos invasivos como injeções).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-cuidados-neonatais-essenciais-5",
+    "temaId": "cuidados-neonatais-essenciais",
+    "frente": "Clampeamento do cordão: quando tardio e quando imediato?",
+    "verso": "Tardio (≥ 60 s) no RN ≥ 34 semanas vigoroso; 30–60 s no < 34 semanas estável. Imediato se RN não vigoroso que precisa de reanimação ou intercorrência que comprometa a circulação placentária (descolamento de placenta, placenta prévia sangrante, nó verdadeiro, rotura de cordão).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cuidados-neonatais-essenciais-6",
+    "temaId": "cuidados-neonatais-essenciais",
+    "frente": "Hipotireoidismo congênito: importância e causa mais comum.",
+    "verso": "É o distúrbio endócrino congênito mais frequente e a principal causa evitável de deficiência intelectual. Causa principal: disgenesia tireoidiana (ectopia). Clínica tardia: icterícia prolongada, hérnia umbilical, macroglossia, atraso do DNPM.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cuidados-neonatais-essenciais-7",
+    "temaId": "cuidados-neonatais-essenciais",
+    "frente": "Triagem e tratamento do hipotireoidismo congênito.",
+    "verso": "Coleta após 48 h de vida; TSH alterado no pezinho → confirmar com TSH e T4 livre séricos. Levotiroxina 10–15 mcg/kg/dia, idealmente antes de 14 dias de vida. Dopamina e corticoide podem dar falso-negativo.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cuidados-neonatais-essenciais-8",
+    "temaId": "cuidados-neonatais-essenciais",
+    "frente": "Teste do coraçãozinho: como fazer e interpretar.",
+    "verso": "Entre 24 e 48 h, oximetria no membro superior direito e num membro inferior. Normal: ≥ 95% em ambos com diferença < 3%. 90–94% ou diferença ≥ 3%: repetir em 1 h. < 90%: ecocardiograma.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cuidados-neonatais-essenciais-9",
+    "temaId": "cuidados-neonatais-essenciais",
+    "frente": "Teste do reflexo vermelho: o que rastreia e frequência.",
+    "verso": "Opacidades dos meios oculares (catarata, retinoblastoma, glaucoma congênito). Na maternidade e depois pelo menos 2–3 vezes por ano até os 3 anos.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cuidados-neonatais-essenciais-10",
+    "temaId": "cuidados-neonatais-essenciais",
+    "frente": "Bossa serossanguínea × cefalo-hematoma.",
+    "verso": "Bossa: edema do subcutâneo, cruza suturas, some em dias, só observar. Cefalo-hematoma: sangue subperiosteal, não cruza suturas, some em semanas, pode agravar icterícia.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cuidados-neonatais-essenciais-11",
+    "temaId": "cuidados-neonatais-essenciais",
+    "frente": "Eritema tóxico × melanose pustulosa transitória.",
+    "verso": "Eritema tóxico: pápulas/pústulas com halo eritematoso a partir de 24–72 h, eosinófilos, poupa palmas e plantas. Melanose pustulosa: pústulas já ao nascer, descamação em colarete e máculas hiperpigmentadas, inclusive palmas e plantas. Ambos benignos.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-emergencias-pediatricas-geral-1",
@@ -4294,6 +6190,25 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-doenca-kawasaki-5",
+    "temaId": "doenca-kawasaki",
+    "frente": "SIM-P × doença de Kawasaki: o que favorece SIM-P?",
+    "verso": "Criança maior (escolar/adolescente), sintomas gastrointestinais intensos, hipotensão/choque e disfunção miocárdica, ferritina, D-dímero e troponina elevados, linfopenia, contato com COVID 2–6 semanas antes.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-doenca-kawasaki-6",
+    "temaId": "doenca-kawasaki",
+    "frente": "Kawasaki: esquema do AAS e critério obrigatório.",
+    "verso": "Febre ≥ 5 dias é obrigatória. AAS em dose alta (80–100 mg/kg/dia) até 48–72 h afebril, depois dose baixa (3–5 mg/kg/dia) por 6–8 semanas, até eco normal. Conjuntivite é NÃO purulenta.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-puerperio-patologico-1",
     "temaId": "puerperio-patologico",
     "frente": "Diferencie blues puerperal e depressão pós-parto.",
@@ -4392,6 +6307,90 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-leucemias-1",
+    "temaId": "leucemias",
+    "frente": "Leucemia aguda: como confirmar e qual o corte de blastos?",
+    "verso": "Mielograma (aspirado de medula) com imunofenotipagem, citogenética e biologia molecular; ≥ 20% de blastos (OMS). Suspeita na criança: encaminhar com urgência.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-leucemias-2",
+    "temaId": "leucemias",
+    "frente": "Leucemia na criança: tipos e causa de morte na indução.",
+    "verso": "LLA é o câncer mais comum da infância (pico 2–5 anos), com bom prognóstico; LMA é a segunda, mais letal. Na indução da LLA (vincristina, corticoide, asparaginase), a principal complicação e causa de morte é a infecção.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-leucemias-3",
+    "temaId": "leucemias",
+    "frente": "Suspeita de leucemia promielocítica aguda (bastonetes de Auer, sangramento, CIVD): conduta.",
+    "verso": "Iniciar ATRA (ácido transretinoico) já na suspeita, antes da confirmação genética, e corrigir a coagulopatia com plasma, crioprecipitado e plaquetas. Risco de síndrome de diferenciação.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-leucemias-4",
+    "temaId": "leucemias",
+    "frente": "Leucocitose com desvio escalonado, basofilia e esplenomegalia.",
+    "verso": "Leucemia mieloide crônica: cromossomo Philadelphia t(9;22), BCR-ABL. Tratamento com inibidor de tirosina-quinase (imatinibe); mutação T315I → ponatinibe.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-leucemias-5",
+    "temaId": "leucemias",
+    "frente": "Idoso com linfocitose madura persistente e manchas de Gumprecht (smudge cells).",
+    "verso": "Leucemia linfocítica crônica (CD5+, CD23+). Muitos só observam; pode complicar com anemia hemolítica autoimune e PTI.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-leucemias-6",
+    "temaId": "leucemias",
+    "frente": "Síndrome de lise tumoral: alterações e prevenção.",
+    "verso": "Hiperpotassemia, hiperfosfatemia, hiperuricemia e HIPOcalcemia (não hipercalcemia), com lesão renal. Prevenir com hidratação vigorosa e alopurinol antes da quimioterapia; rasburicase se alto risco ou ácido úrico já alto.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-leucemias-7",
+    "temaId": "leucemias",
+    "frente": "Neutropenia febril: definição e conduta.",
+    "verso": "Febre ≥ 38,3 °C (ou ≥ 38 °C por 1 h) com neutrófilos < 500. Colher culturas e iniciar em até 1 h antibiótico antipseudomonas (cefepime ou piperacilina-tazobactam).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-leucemias-8",
+    "temaId": "leucemias",
+    "frente": "Idoso com citopenias, displasia em várias linhagens e blastos < 20%.",
+    "verso": "Síndrome mielodisplásica (muitas vezes achado de hemograma de rotina); pode evoluir para LMA.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-leucemias-9",
+    "temaId": "leucemias",
+    "frente": "Policitemia vera: marcador e tratamento.",
+    "verso": "Mutação JAK2 V617F, EPO baixa. Flebotomias (hematócrito < 45%) + AAS em dose baixa; hidroxiureia nos de alto risco (> 60 anos ou trombose).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-neoplasias-hematologicas-leucemia-linfoma-3",
     "temaId": "linfomas",
     "frente": "Linfoma de Hodgkin: subtipo mais comum e achado histológico.",
@@ -4467,6 +6466,81 @@
     "frente": "RN de mãe com sífilis não tratada adequadamente: como confirmar sífilis congênita?",
     "verso": "VDRL do RN com título ≥ 2 diluições acima do materno (ex.: 1:4 → 1:16), alterações clínicas, liquóricas ou radiológicas. Investigar com VDRL sérico, hemograma, Rx de ossos longos e líquor (VDRL, células e proteínas).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-infeccoes-congenitas-torch-5",
+    "temaId": "infeccoes-congenitas-torch",
+    "frente": "Investigação do RN de mãe com sífilis não tratada adequadamente.",
+    "verso": "VDRL de sangue periférico, hemograma, radiografia de ossos longos, líquor (VDRL, células e proteínas) e demais exames conforme a clínica.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-infeccoes-congenitas-torch-6",
+    "temaId": "infeccoes-congenitas-torch",
+    "frente": "Sífilis congênita: tratamento conforme os achados.",
+    "verso": "Exames alterados sem neurossífilis: penicilina cristalina (ou procaína) por 10 dias. Neurossífilis: cristalina 10 dias. Mãe não tratada adequadamente, RN assintomático com VDRL não reagente e exames normais: penicilina benzatina 50.000 UI/kg dose única.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-infeccoes-congenitas-torch-7",
+    "temaId": "infeccoes-congenitas-torch",
+    "frente": "Seguimento sorológico da criança exposta ou tratada para sífilis.",
+    "verso": "Teste não treponêmico com 1, 3, 6, 12 e 18 meses; pode parar após dois resultados não reagentes seguidos.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-infeccoes-congenitas-torch-8",
+    "temaId": "infeccoes-congenitas-torch",
+    "frente": "Tratamento da toxoplasmose congênita no RN.",
+    "verso": "Sulfadiazina + pirimetamina + ácido folínico por 1 ano; corticoide se retinocoroidite ativa ou proteína alta no líquor. Espiramicina é da gestante, não trata o RN.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-infeccoes-congenitas-torch-9",
+    "temaId": "infeccoes-congenitas-torch",
+    "frente": "Citomegalovírus congênito: quadro, diagnóstico e tratamento.",
+    "verso": "CIUR, microcefalia, calcificações periventriculares, hepatoesplenomegalia, icterícia, petéquias e surdez. PCR na urina ou saliva nas primeiras 3 semanas. Sintomático: ganciclovir IV ou valganciclovir oral.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-infeccoes-congenitas-torch-10",
+    "temaId": "infeccoes-congenitas-torch",
+    "frente": "Síndrome da rubéola congênita: tríade e período de risco.",
+    "verso": "Catarata, surdez e cardiopatia (persistência do canal arterial, estenose pulmonar). Transmissão e malformação mais frequentes nas primeiras 10–12 semanas.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-infeccoes-congenitas-torch-11",
+    "temaId": "infeccoes-congenitas-torch",
+    "frente": "Síndrome congênita do zika.",
+    "verso": "Microcefalia grave (PC < −3 DP), calcificações subcorticais, ventriculomegalia, alterações oculares e artrogripose; hepatoesplenomegalia não é típica. Primeiro exame de imagem: US transfontanela.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-infeccoes-congenitas-torch-12",
+    "temaId": "infeccoes-congenitas-torch",
+    "frente": "Herpes neonatal: transmissão, formas e tratamento.",
+    "verso": "Quase sempre adquirido no parto. Formas: pele-olho-boca, SNC e disseminada (pior). Aciclovir IV. Cesárea se lesão genital ativa no trabalho de parto.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-sindrome-disfagica-1",
@@ -4551,6 +6625,72 @@
     "frente": "Qual anticorpo da miosite associa-se a doença intersticial pulmonar (síndrome antissintetase)?",
     "verso": "Anti-Jo-1: miosite + pneumopatia intersticial + artrite + fenômeno de Raynaud + mãos de mecânico.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-colagenoses-esclerodermia-miopatias-5",
+    "temaId": "colagenoses-esclerodermia-miopatias",
+    "frente": "Síndrome antifosfolípide: critérios.",
+    "verso": "Trombose (venosa ou arterial) ou morbidade gestacional + anticorpo antifosfolípide (anticoagulante lúpico, anticardiolipina ou anti-β2-glicoproteína I) positivo em 2 dosagens com ≥ 12 semanas de intervalo.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-colagenoses-esclerodermia-miopatias-6",
+    "temaId": "colagenoses-esclerodermia-miopatias",
+    "frente": "SAF na gestação: profilaxia.",
+    "verso": "SAF obstétrica: AAS em dose baixa + heparina de baixo peso molecular profilática. SAF com trombose prévia: HBPM em dose plena (varfarina é teratogênica). Corticoide não faz parte da manutenção.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-colagenoses-esclerodermia-miopatias-7",
+    "temaId": "colagenoses-esclerodermia-miopatias",
+    "frente": "Esclerose sistêmica limitada × difusa: complicações.",
+    "verso": "Limitada (CREST, anticentrômero): hipertensão arterial pulmonar. Difusa (anti-Scl-70): doença pulmonar intersticial e crise renal esclerodérmica (tratar com IECA). Doença pulmonar é a principal causa de morte.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-colagenoses-esclerodermia-miopatias-8",
+    "temaId": "colagenoses-esclerodermia-miopatias",
+    "frente": "Capilaroscopia: padrão esclerodermia.",
+    "verso": "Capilares dilatados (megacapilares), hemorragias e áreas avasculares (desvascularização). Raynaud primário tem capilaroscopia normal.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-colagenoses-esclerodermia-miopatias-9",
+    "temaId": "colagenoses-esclerodermia-miopatias",
+    "frente": "Dermatomiosite no adulto: o que rastrear?",
+    "verso": "Neoplasia oculta (ovário, pulmão, mama, trato gastrointestinal), doença pulmonar intersticial e miocardite. Diagnóstico: CK/aldolase, eletroneuromiografia, RM e biópsia muscular.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-colagenoses-esclerodermia-miopatias-10",
+    "temaId": "colagenoses-esclerodermia-miopatias",
+    "frente": "Miosite por corpos de inclusão.",
+    "verso": "Homem > 50 anos, fraqueza assimétrica e lenta dos flexores dos dedos e do quadríceps, CK pouco elevada, refratária a corticoide.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-colagenoses-esclerodermia-miopatias-11",
+    "temaId": "colagenoses-esclerodermia-miopatias",
+    "frente": "Síndrome de Sjögren: quadro, anticorpos e risco.",
+    "verso": "Olho seco e boca seca (teste de Schirmer), aumento de parótidas; anti-Ro/SSA e anti-La/SSB; risco aumentado de linfoma (MALT).",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-derrame-pleural-1",
@@ -4749,6 +6889,44 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-inducao-parto-pos-datismo-5",
+    "temaId": "inducao-parto-pos-datismo",
+    "frente": "Conduta conforme o índice de Bishop.",
+    "verso": "> 6: colo favorável, induzir com ocitocina (alta chance de parto vaginal). ≤ 6: preparar o colo (misoprostol 25 mcg vaginal ou sonda de Foley) antes da ocitocina.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-inducao-parto-pos-datismo-6",
+    "temaId": "inducao-parto-pos-datismo",
+    "frente": "Indução com cesárea anterior.",
+    "verso": "Misoprostol contraindicado. Colo desfavorável: sonda de Foley (método mecânico); colo favorável: ocitocina em bomba, com vigilância para rotura uterina.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-inducao-parto-pos-datismo-7",
+    "temaId": "inducao-parto-pos-datismo",
+    "frente": "Contraindicações absolutas à indução do parto.",
+    "verso": "As mesmas do parto vaginal: placenta prévia, vasa prévia, herpes genital ativo, situação transversa, prolapso de cordão, cicatriz uterina corporal (clássica) ou rotura prévia.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-inducao-parto-pos-datismo-8",
+    "temaId": "inducao-parto-pos-datismo",
+    "frente": "Descolamento digital das membranas: quando e para quê?",
+    "verso": "Oferecido entre 38 e 41 semanas para reduzir a gestação prolongada e a necessidade de indução formal.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-alergia-alimentar-1",
     "temaId": "alergia-alimentar",
     "frente": "Alergia à proteína do leite de vaca em lactente com fórmula: conduta.",
@@ -4833,6 +7011,24 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-transicao-demografica-epidemiologica-5",
+    "temaId": "transicao-demografica-epidemiologica",
+    "frente": "Que indicadores definem as fases da transição demográfica?",
+    "verso": "Coeficientes de natalidade e de mortalidade (ambos altos → mortalidade cai → natalidade cai → ambos baixos, com envelhecimento).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-transicao-demografica-epidemiologica-6",
+    "temaId": "transicao-demografica-epidemiologica",
+    "frente": "Expectativa de vida ao nascer no Brasil.",
+    "verso": "Cerca de 76 anos (IBGE 2023: 76,4), maior nas mulheres.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-reanimacao-neonatal-1",
     "temaId": "reanimacao-neonatal",
     "frente": "RN com líquido meconial e vigoroso: conduta.",
@@ -4859,6 +7055,63 @@
     "frente": "Quando usar adrenalina na reanimação neonatal?",
     "verso": "FC < 60 bpm apesar de VPP efetiva + massagem por 60 s: adrenalina IV (veia umbilical) 0,02 mg/kg (0,01–0,03), repetir a cada 3–5 min; via traqueal apenas uma vez enquanto se obtém acesso.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-reanimacao-neonatal-5",
+    "temaId": "reanimacao-neonatal",
+    "frente": "Concentração de O₂ para iniciar a VPP na sala de parto.",
+    "verso": "Ar ambiente (21%) no RN ≥ 34 semanas; 30% no < 34 semanas, titulando pela oximetria pré-ductal (mão direita). Frequência de 40–60 ventilações/min.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-reanimacao-neonatal-6",
+    "temaId": "reanimacao-neonatal",
+    "frente": "Melhor forma de avaliar a frequência cardíaca do RN em reanimação.",
+    "verso": "Monitor cardíaco (3 eletrodos) — a ausculta e o oxímetro subestimam a FC.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-reanimacao-neonatal-7",
+    "temaId": "reanimacao-neonatal",
+    "frente": "Minuto de ouro na reanimação neonatal.",
+    "verso": "Passos iniciais em até 30 s e, se apneia, respiração irregular ou FC < 100, VPP iniciada dentro do 1º minuto. A VPP eficaz resolve a grande maioria das reanimações.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-reanimacao-neonatal-8",
+    "temaId": "reanimacao-neonatal",
+    "frente": "Indicações de intubação traqueal na sala de parto.",
+    "verso": "VPP com máscara ineficaz ou prolongada, necessidade de massagem cardíaca, hérnia diafragmática. Apgar baixo, isoladamente, não indica.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-reanimacao-neonatal-9",
+    "temaId": "reanimacao-neonatal",
+    "frente": "Adrenalina na reanimação neonatal: diluição e dose.",
+    "verso": "1 mL de adrenalina 1 mg/mL + 9 mL de SF (0,1 mg/mL). IV pela veia umbilical: 0,1–0,3 mL/kg; endotraqueal: 0,5–1 mL/kg (uma vez, enquanto não há acesso).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-reanimacao-neonatal-10",
+    "temaId": "reanimacao-neonatal",
+    "frente": "Limite de viabilidade para reanimação.",
+    "verso": "< 22–23 semanas: em geral não se reanima. 23–24 semanas: decisão individualizada com a família. ≥ 25 semanas: reanimar.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-abdome-agudo-5",
@@ -5008,11 +7261,104 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-trauma-raquimedular-politrauma-ortopedico-5",
+    "temaId": "trauma-raquimedular-politrauma-ortopedico",
+    "frente": "Síndrome medular central.",
+    "verso": "Idoso com espondilose após hiperextensão cervical: fraqueza maior nos membros superiores que nos inferiores, sensibilidade variável. É a síndrome incompleta mais comum.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-raquimedular-politrauma-ortopedico-6",
+    "temaId": "trauma-raquimedular-politrauma-ortopedico",
+    "frente": "Síndrome de Brown-Séquard.",
+    "verso": "Hemissecção medular (ferimento penetrante): perda motora e proprioceptiva do mesmo lado; perda de dor e temperatura do lado oposto. Melhor prognóstico.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-trauma-raquimedular-politrauma-ortopedico-7",
+    "temaId": "trauma-raquimedular-politrauma-ortopedico",
+    "frente": "Síndrome medular anterior.",
+    "verso": "Paraplegia com perda de dor e temperatura, preservando propriocepção e vibração (colunas posteriores). Pior prognóstico das incompletas.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-trauma-raquimedular-politrauma-ortopedico-8",
+    "temaId": "trauma-raquimedular-politrauma-ortopedico",
+    "frente": "Choque medular: duração e como saber que terminou.",
+    "verso": "Arreflexia flácida temporária abaixo da lesão, geralmente por 24–48 h (às vezes semanas). Termina com o retorno do reflexo bulbocavernoso.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-raquimedular-politrauma-ortopedico-9",
+    "temaId": "trauma-raquimedular-politrauma-ortopedico",
+    "frente": "Onde posicionar a cinta ou o lençol pélvico?",
+    "verso": "Na altura dos trocânteres maiores do fêmur (não nas cristas ilíacas). Uso temporário até a fixação.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-politrauma-abcde-5",
     "temaId": "politrauma-abcde",
     "frente": "O que compõe o Revised Trauma Score?",
     "verso": "Escala de Glasgow, pressão arterial sistólica e frequência respiratória.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-politrauma-abcde-6",
+    "temaId": "politrauma-abcde",
+    "frente": "Principal mudança do ATLS 11ª edição (2025) no exame primário.",
+    "verso": "xABCDE: o \"x\" é a hemorragia externa exsanguinante, controlada antes da via aérea (compressão direta, torniquete, agentes hemostáticos).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-politrauma-abcde-7",
+    "temaId": "politrauma-abcde",
+    "frente": "Indicações de via aérea definitiva no trauma.",
+    "verso": "Glasgow ≤ 8, obstrução não resolvida por manobras (elevação do mento/tração da mandíbula), incapacidade de proteger a via aérea, hipóxia refratária, risco iminente (queimadura de via aérea, hematoma cervical em expansão).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-politrauma-abcde-8",
+    "temaId": "politrauma-abcde",
+    "frente": "Cricotireoidostomia por punção: por quanto tempo ventila e quando é a via cirúrgica de escolha?",
+    "verso": "30–45 minutos (retém CO₂). É a via cirúrgica de escolha em crianças < 12 anos, nas quais a cricotireoidostomia cirúrgica é evitada.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-politrauma-abcde-9",
+    "temaId": "politrauma-abcde",
+    "frente": "Trauma hipotenso sem acesso periférico: próximo passo.",
+    "verso": "Acesso intraósseo (adultos e crianças, inclusive em PCR); alternativas: dissecção venosa ou acesso central.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-politrauma-abcde-10",
+    "temaId": "politrauma-abcde",
+    "frente": "Triagem em múltiplas vítimas: quem atender primeiro?",
+    "verso": "Se os recursos bastam: os mais graves primeiro. Se o número de vítimas excede os recursos (catástrofe): quem tem maior chance de sobreviver com menor gasto de tempo e estrutura.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-convulsao-febril-1",
@@ -5097,6 +7443,16 @@
     "frente": "Sinal da dupla bolha no RN com vômitos biliosos: diagnóstico?",
     "verso": "Obstrução duodenal — atresia de duodeno (associada à síndrome de Down) ou pâncreas anular/má rotação; vômitos biliosos no RN exigem excluir volvo de intestino médio.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-invaginacao-intestinal-5",
+    "temaId": "invaginacao-intestinal",
+    "frente": "Invaginação intestinal: localização, exame de escolha e quando operar.",
+    "verso": "Ileocólica é a mais comum; é a principal causa de obstrução no lactente. US é o exame de escolha (alvo/pseudorrim). Cirurgia se peritonite, perfuração, choque ou falha da redução hidrostática/pneumática.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-transplante-hepatico-1",
@@ -5211,6 +7567,73 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-tumores-urologicos-5",
+    "temaId": "tumores-urologicos",
+    "frente": "Hematúria macroscópica indolor em tabagista > 40 anos: investigação.",
+    "verso": "Câncer de bexiga (urotelial) até prova contrária: cistoscopia + uro-TC (e citologia urinária).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tumores-urologicos-6",
+    "temaId": "tumores-urologicos",
+    "frente": "Câncer de bexiga: não músculo-invasivo × músculo-invasivo.",
+    "verso": "Não invasivo: ressecção transuretral + BCG intravesical (alto risco). Músculo-invasivo: cistectomia radical (derivação com íleo, tipo Bricker) ± quimioterapia neoadjuvante.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tumores-urologicos-7",
+    "temaId": "tumores-urologicos",
+    "frente": "Carcinoma de células renais: tipo mais comum e associações.",
+    "verso": "Células claras (rico em glicogênio, ligado ao gene VHL); cromófobo tem o melhor prognóstico. Fatores: tabagismo, obesidade, HAS, von Hippel-Lindau. Pode invadir veia renal e cava.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tumores-urologicos-8",
+    "temaId": "tumores-urologicos",
+    "frente": "Tumor de testículo: marcadores, via cirúrgica e drenagem.",
+    "verso": "AFP, β-hCG e LDH (seminoma puro não eleva AFP). Orquiectomia radical por via inguinal (nunca escrotal). Metástase primeiro para linfonodos retroperitoneais.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tumores-urologicos-9",
+    "temaId": "tumores-urologicos",
+    "frente": "Câncer de próstata localmente avançado ou de risco intermediário/alto: tratamento.",
+    "verso": "Radioterapia associada a bloqueio androgênico (4–6 meses no intermediário; mais longo no alto risco) ou prostatectomia em casos selecionados. Gleason na prática vai de 6 a 10.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tumores-urologicos-10",
+    "temaId": "tumores-urologicos",
+    "frente": "Tumor de Wilms × neuroblastoma.",
+    "verso": "Wilms: 2–5 anos, massa lisa que não cruza a linha média, HAS, pode invadir veia renal/cava; metástase pulmonar; anaplasia = pior prognóstico. Neuroblastoma: < 2 anos, cruza a linha média, calcificações, catecolaminas urinárias, metástase óssea/medula.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tumores-urologicos-11",
+    "temaId": "tumores-urologicos",
+    "frente": "Angiomiolipoma: órgãos e associação.",
+    "verso": "Rins (principal) e fígado; gordura macroscópica na TC. Associado à esclerose tuberosa; risco de sangramento se > 4 cm.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-prematuridade-rn-baixo-peso-1",
     "temaId": "prematuridade-rn-baixo-peso",
     "frente": "Classificação do RN por idade gestacional.",
@@ -5237,6 +7660,42 @@
     "frente": "Por que o termo precoce tem mais morbidade que o termo completo?",
     "verso": "Maior risco de desconforto respiratório (TTRN, SDR), hipoglicemia, icterícia e internação em UTI — relacionado ao aumento de cesáreas eletivas e induções antes de 39 semanas.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-prematuridade-rn-baixo-peso-5",
+    "temaId": "prematuridade-rn-baixo-peso",
+    "frente": "Triagem da retinopatia da prematuridade.",
+    "verso": "RN com peso ≤ 1.500 g e/ou IG ≤ 32 semanas: primeiro fundo de olho entre a 4ª e a 6ª semana de vida.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-prematuridade-rn-baixo-peso-6",
+    "temaId": "prematuridade-rn-baixo-peso",
+    "frente": "Quando o prematuro está pronto para a alta?",
+    "verso": "Quando atinge maturidade funcional, em geral entre 34 e 36 semanas corrigidas: coordenação sucção-deglutição-respiração, termorregulação, ganho de peso e sem apneia.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-prematuridade-rn-baixo-peso-7",
+    "temaId": "prematuridade-rn-baixo-peso",
+    "frente": "Apneia da prematuridade: definição e tratamento.",
+    "verso": "Pausa ≥ 20 s, ou menor com bradicardia/dessaturação, em prematuro (sobretudo < 34 semanas). Excluir sepse e outras causas; cafeína e CPAP.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-prematuridade-rn-baixo-peso-8",
+    "temaId": "prematuridade-rn-baixo-peso",
+    "frente": "Hemorragia peri-intraventricular: quem e como rastrear.",
+    "verso": "Prematuros < 32 semanas, quase sempre nos primeiros 3 dias. Rastreio com ultrassom transfontanelar.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-seguranca-prevencao-acidentes-infancia-1",
@@ -5351,6 +7810,60 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-disturbios-hidroeletroliticos-5",
+    "temaId": "disturbios-hidroeletroliticos",
+    "frente": "Hipercalemia grave que não responde a cálcio, insulina-glicose e β2: conduta.",
+    "verso": "Hemodiálise (também se LRA oligúrica, acidose grave ou K muito alto). Glucagon não faz parte do tratamento.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-hidroeletroliticos-6",
+    "temaId": "disturbios-hidroeletroliticos",
+    "frente": "Causa mais comum de hipocalemia e duas causas de \"desvio para dentro da célula\".",
+    "verso": "Perdas gastrointestinais (diarreia, vômitos) e diuréticos. Desvio: insulina e β2-agonistas (também alcalose).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-hidroeletroliticos-7",
+    "temaId": "disturbios-hidroeletroliticos",
+    "frente": "Hipocalemia refratária à reposição: o que dosar?",
+    "verso": "Magnésio: a hipomagnesemia aumenta a perda renal de K e também causa hipocalcemia refratária, tetania e convulsões. Repor o Mg primeiro.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-hidroeletroliticos-8",
+    "temaId": "disturbios-hidroeletroliticos",
+    "frente": "Sódio (mEq/L) de SF 0,9%, Ringer lactato e Plasma-Lyte.",
+    "verso": "SF 0,9%: 154 (com 154 de cloro). Plasma-Lyte: 140. Ringer lactato: 130 (é a mais hipotônica das três).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-hidroeletroliticos-9",
+    "temaId": "disturbios-hidroeletroliticos",
+    "frente": "Necessidade hídrica diária de manutenção do adulto em dieta zero.",
+    "verso": "~25–30 mL/kg/dia de água (ex.: 70 kg ≈ 2.100 mL), com Na ~1 mEq/kg/dia e K ~1 mEq/kg/dia.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-hidroeletroliticos-10",
+    "temaId": "disturbios-hidroeletroliticos",
+    "frente": "Quem tem maior percentual de água corporal?",
+    "verso": "Recém-nascido (~75–80%); entre adultos, homem jovem e magro (~60%). Mulheres, idosos e obesos têm menos (gordura tem pouca água).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-restricao-crescimento-fetal-obito-fetal-1",
     "temaId": "restricao-crescimento-fetal-obito-fetal",
     "frente": "Critérios de restrição de crescimento fetal (Delphi 2016).",
@@ -5407,6 +7920,63 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-drc-5",
+    "temaId": "drc",
+    "frente": "Definição de doença renal crônica (KDIGO).",
+    "verso": "TFG < 60 mL/min/1,73 m² e/ou marcador de lesão renal (albuminúria ≥ 30 mg/g, sedimento ou imagem alterados, biópsia) por mais de 3 meses.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-drc-6",
+    "temaId": "drc",
+    "frente": "Categorias de albuminúria na DRC.",
+    "verso": "A1 < 30 mg/g; A2 30–300 mg/g; A3 > 300 mg/g (relação albumina/creatinina urinária).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-drc-7",
+    "temaId": "drc",
+    "frente": "Pilares farmacológicos para frear a DRC com albuminúria.",
+    "verso": "IECA ou BRA na dose máxima tolerada + iSGLT2 (benefício renal e cardiovascular mesmo sem diabetes) + finerenona no DM2 com albuminúria persistente.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-drc-8",
+    "temaId": "drc",
+    "frente": "Hiperfosfatemia e hiperparatireoidismo secundário na DRC: conduta inicial.",
+    "verso": "Restringir fósforo na dieta e usar quelante (sevelamer ou carbonato de cálcio). Calcitriol eleva o fósforo e deve ser evitado enquanto ele estiver alto.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-drc-9",
+    "temaId": "drc",
+    "frente": "Sequência fisiopatológica da lesão renal pela obesidade.",
+    "verso": "Hiperfiltração → hipertensão glomerular → proteinúria → glomeruloesclerose (GESF secundária).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-drc-10",
+    "temaId": "drc",
+    "frente": "Diabético com doença renal: quando suspeitar de outra causa?",
+    "verso": "Queda rápida da TFG, hematúria/sedimento ativo, proteinúria súbita, ausência de retinopatia (no DM1) ou sinais de doença sistêmica. A doença renal do diabetes pode reduzir a TFG mesmo sem albuminúria.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-disturbios-acido-basicos-1",
     "temaId": "disturbios-acido-basicos",
     "frente": "Acidose metabólica com ânion gap elevado: causas (MUDPILES/GOLD MARK).",
@@ -5433,6 +8003,72 @@
     "frente": "Vômitos/síndrome pilórica causam qual distúrbio?",
     "verso": "Alcalose metabólica hipoclorêmica e hipocalêmica (com acidúria paradoxal).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-disturbios-acido-basicos-5",
+    "temaId": "disturbios-acido-basicos",
+    "frente": "Compensação respiratória esperada nos distúrbios metabólicos.",
+    "verso": "Acidose metabólica: PaCO₂ = 1,5 × HCO₃ + 8 ± 2 (Winter). Alcalose metabólica: PaCO₂ ≈ HCO₃ + 15 (↑ 0,7 por mEq). Fora disso = distúrbio misto.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-acido-basicos-6",
+    "temaId": "disturbios-acido-basicos",
+    "frente": "Ânion gap: fórmula, valor normal e ajuste pela albumina.",
+    "verso": "AG = Na − (Cl + HCO₃), normal 8–12. A hipoalbuminemia reduz o AG: somar ~2,5 para cada 1 g/dL de albumina abaixo de 4.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-acido-basicos-7",
+    "temaId": "disturbios-acido-basicos",
+    "frente": "Causas de acidose metabólica com ânion gap normal (hiperclorêmica).",
+    "verso": "Diarreia, acidoses tubulares renais, excesso de soro fisiológico, acetazolamida, ureterossigmoidostomia.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-acido-basicos-8",
+    "temaId": "disturbios-acido-basicos",
+    "frente": "Acidoses tubulares renais tipos 1, 2 e 4.",
+    "verso": "1 (distal): pH urinário > 5,5, hipocalemia, nefrocalcinose/litíase → citrato de potássio. 2 (proximal): perda de bicarbonato, Fanconi, acetazolamida. 4: hipoaldosteronismo com hipercalemia (diabéticos).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-acido-basicos-9",
+    "temaId": "disturbios-acido-basicos",
+    "frente": "Acidose mista: definição e exemplo.",
+    "verso": "HCO₃ baixo e PaCO₂ alta ao mesmo tempo (pH muito baixo). Ex.: PCR, choque com hipoventilação, DPOC com cetoacidose.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-acido-basicos-10",
+    "temaId": "disturbios-acido-basicos",
+    "frente": "Distúrbio ácido-básico típico da intoxicação por salicilato.",
+    "verso": "Alcalose respiratória (estímulo direto do centro respiratório) + acidose metabólica com ânion gap elevado.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-acido-basicos-11",
+    "temaId": "disturbios-acido-basicos",
+    "frente": "Intoxicação por metanol: quadro e tratamento.",
+    "verso": "Turvação visual até cegueira, acidose com AG e gap osmolar elevados. Fomepizol ou etanol + bicarbonato e hemodiálise.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-aloimunizacao-doenca-hemolitica-perinatal-1",
@@ -5545,6 +8181,52 @@
     "frente": "Sopro de Carey-Coombs.",
     "verso": "Sopro mesodiastólico apical na cardite reumática aguda, por valvulite mitral.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-febre-reumatica-5",
+    "temaId": "febre-reumatica",
+    "frente": "Diagnóstico de febre reumática pelos critérios de Jones.",
+    "verso": "Evidência de estreptococcia prévia (ASLO elevada, cultura ou teste rápido) + 2 critérios maiores, ou 1 maior + 2 menores. Coreia isolada ou cardite insidiosa dispensam o resto.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-febre-reumatica-6",
+    "temaId": "febre-reumatica",
+    "frente": "Faixa etária típica do primeiro surto de febre reumática.",
+    "verso": "Escolares e adolescentes de 5 a 15 anos; rara antes dos 3 anos.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-febre-reumatica-7",
+    "temaId": "febre-reumatica",
+    "frente": "Erradicação do estreptococo (profilaxia primária) na febre reumática: drogas.",
+    "verso": "Penicilina benzatina dose única (ou amoxicilina por 10 dias); alérgicos: azitromicina/eritromicina. Sulfadiazina não erradica — serve só para profilaxia secundária.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-febre-reumatica-8",
+    "temaId": "febre-reumatica",
+    "frente": "Cardite reumática: valva e sopros.",
+    "verso": "Valvulite mitral é a lesão mais comum: sopro sistólico de regurgitação no ápice; Carey-Coombs é mesodiastólico mitral. Insuficiência aórtica dá sopro diastólico no foco aórtico.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-febre-reumatica-9",
+    "temaId": "febre-reumatica",
+    "frente": "Tratamento sintomático na febre reumática: artrite, cardite e coreia.",
+    "verso": "Artrite: AAS ou naproxeno (resposta rápida). Cardite moderada/grave: prednisona (+ diurético se IC). Coreia: haloperidol ou valproato.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-anatomia-fisiologia-semiologia-neurologica-1",
@@ -5761,6 +8443,62 @@
     "temaId": "cirurgia-pediatrica-malformacoes",
     "frente": "Orquidopexia na criptorquidia deve ser feita entre {{6 e 18 meses}}.",
     "tipo": "lacuna"
+  },
+  {
+    "id": "fc-cirurgia-pediatrica-malformacoes-11",
+    "temaId": "cirurgia-pediatrica-malformacoes",
+    "frente": "Cisto de colédoco: quadro e tratamento conforme Todani.",
+    "verso": "Tríade: dor abdominal, icterícia e massa em hipocôndrio direito (febre não faz parte). Tipo I (fusiforme, o mais comum): ressecção do cisto + hepaticojejunostomia em Y de Roux (risco de colangiocarcinoma). Tipo III (coledococele): papilotomia endoscópica.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cirurgia-pediatrica-malformacoes-12",
+    "temaId": "cirurgia-pediatrica-malformacoes",
+    "frente": "Hidronefrose antenatal unilateral ou bilateral sem dilatação da bexiga: hipótese e investigação.",
+    "verso": "Estenose da junção ureteropélvica (a causa mais comum). US pós-natal após 48–72 h (antes pode subestimar) e cintilografia com DTPA/MAG3 para avaliar obstrução e função.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cirurgia-pediatrica-malformacoes-13",
+    "temaId": "cirurgia-pediatrica-malformacoes",
+    "frente": "Menino com hidronefrose bilateral, bexiga distendida de parede espessa e oligoâmnio.",
+    "verso": "Válvula de uretra posterior. US logo após o nascimento, sondagem vesical imediata e uretrocistografia miccional para confirmar; tratamento por ablação endoscópica da válvula.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cirurgia-pediatrica-malformacoes-14",
+    "temaId": "cirurgia-pediatrica-malformacoes",
+    "frente": "Fimose na criança: o que é fisiológico e quando operar?",
+    "verso": "Fisiológica até 3–5 anos; cistos de esmegma indicam que o prepúcio está descolando. Operar (postectomia) se balanopostites ou ITU de repetição, fimose cicatricial (patológica) ou persistência após corticoide tópico.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cirurgia-pediatrica-malformacoes-15",
+    "temaId": "cirurgia-pediatrica-malformacoes",
+    "frente": "Fissura labiopalatina: quando operar o lábio e o palato?",
+    "verso": "Lábio por volta dos 3 meses (regra dos 10: 10 semanas, 10 libras, Hb 10). Palato entre 9 e 18 meses, antes da aquisição da fala.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cirurgia-pediatrica-malformacoes-16",
+    "temaId": "cirurgia-pediatrica-malformacoes",
+    "frente": "Crânio alongado no sentido anteroposterior com crista palpável na sutura sagital.",
+    "verso": "Cranioestenose sagital (escafocefalia), a craniossinostose mais comum → encaminhar à neurocirurgia.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-hiv-aids-1",
@@ -6633,6 +9371,63 @@
     "tipo": "lacuna"
   },
   {
+    "id": "fc-disturbios-sodio-10",
+    "temaId": "disturbios-sodio",
+    "frente": "Hiponatremia hipotônica com sódio urinário baixo (< 20–30) × alto (> 30–40).",
+    "verso": "Baixo: perda extrarrenal (vômito, diarreia) ou estados edematosos (IC, cirrose, nefrótica). Alto: SIADH, diurético (tiazídico), insuficiência adrenal, hipotireoidismo, perda cerebral de sal.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-sodio-11",
+    "temaId": "disturbios-sodio",
+    "frente": "Hiponatremia leve em uso de ISRS ou tiazídico: conduta.",
+    "verso": "Suspender (ou trocar) o fármaco, restringir água livre e monitorar o sódio, sem correção rápida. Tiazídico é a causa medicamentosa mais comum, sobretudo em idosas.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-sodio-12",
+    "temaId": "disturbios-sodio",
+    "frente": "Na SIADH, por que o soro fisiológico 0,9% pode piorar o sódio?",
+    "verso": "O rim retém a água e excreta o sódio (urina mais concentrada que o soro). Tratar com restrição hídrica; se grave ou sintomática, salina 3%; casos refratários: sal oral + furosemida, ureia ou vaptana.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-sodio-13",
+    "temaId": "disturbios-sodio",
+    "frente": "Como preparar 500 mL de NaCl 3% com ampolas de NaCl 20%?",
+    "verso": "75 mL de NaCl 20% + 425 mL de água destilada (ou SG 5%).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-sodio-14",
+    "temaId": "disturbios-sodio",
+    "frente": "Fatores de risco para desmielinização osmótica.",
+    "verso": "Hiponatremia crônica (> 48 h) e muito baixa (≤ 120), alcoolismo, desnutrição, hipocalemia, hepatopatia avançada, transplante hepático.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-sodio-15",
+    "temaId": "disturbios-sodio",
+    "frente": "Diabetes insípido: laboratório típico.",
+    "verso": "Poliúria com urina diluída (osmolalidade < 300 mOsm/kg, densidade baixa) e tendência a hipernatremia/osmolalidade plasmática alta. Central: falta de ADH (pós-TCE, cirurgia hipofisária); nefrogênico: resistência renal.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-hemorragia-digestiva-baixa-1",
     "temaId": "hemorragia-digestiva-baixa",
     "frente": "Causa mais comum de HDB no adulto, segunda causa no idoso e causa na criança.",
@@ -7143,6 +9938,43 @@
     "verso": "Grandes: células gigantes e Takayasu. Médios: PAN e Kawasaki. Pequenos: vasculites ANCA e por imunocomplexos (IgA, crioglobulinemia)."
   },
   {
+    "id": "fc-vasculites-11",
+    "temaId": "vasculites",
+    "frente": "Arterite de células gigantes: idade e exame que a torna improvável.",
+    "verso": "Quase nunca antes dos 50 anos. VHS e PCR normais tornam o diagnóstico muito improvável (VHS > 100 aumenta a chance). Confirmação por biópsia ou US da artéria temporal (sinal do halo), sem atrasar o corticoide.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-vasculites-12",
+    "temaId": "vasculites",
+    "frente": "Homem jovem tabagista com isquemia distal de dedos, claudicação e tromboflebite migratória.",
+    "verso": "Tromboangeíte obliterante (doença de Buerger). O tratamento essencial é parar de fumar por completo.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-vasculites-13",
+    "temaId": "vasculites",
+    "frente": "PAN: o que NÃO é típico dela?",
+    "verso": "ANCA positivo e glomerulonefrite (a PAN é ANCA negativa e poupa capilares e glomérulos). O complemento costuma ser normal. Associação com hepatite B (pedir HBsAg); angiografia com microaneurismas.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-vasculites-14",
+    "temaId": "vasculites",
+    "frente": "Síndrome de Kasabach-Merritt.",
+    "verso": "Tumor vascular (hemangioendotelioma kaposiforme) que sequestra plaquetas: plaquetopenia grave + anemia hemolítica microangiopática + consumo de fibrinogênio.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-ultrassom-obstetrico-1",
     "temaId": "ultrassom-obstetrico",
     "frente": "Sequência ultrassonográfica do início da gestação (transvaginal).",
@@ -7201,6 +10033,61 @@
     "temaId": "ultrassom-obstetrico",
     "frente": "Oligoâmnio: maior bolsão < {{2 cm}} ou ILA ≤ {{5 cm}}. Polidrâmnio: maior bolsão ≥ {{8 cm}} ou ILA ≥ {{25 cm}}.",
     "tipo": "lacuna"
+  },
+  {
+    "id": "fc-ultrassom-obstetrico-11",
+    "temaId": "ultrassom-obstetrico",
+    "frente": "Gastrosquise × onfalocele.",
+    "verso": "Gastrosquise: defeito à direita do umbigo, alças livres sem membrana, geralmente isolada. Onfalocele: na base do cordão, coberta por membrana, associada a aneuploidias (trissomia 18) e cardiopatias.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ultrassom-obstetrico-12",
+    "temaId": "ultrassom-obstetrico",
+    "frente": "Causas fetais de polidrâmnio e de oligoâmnio.",
+    "verso": "Polidrâmnio: falha de deglutição (anencefalia, atresia de esôfago/duodeno), diabetes materno, transfusão feto-fetal. Oligoâmnio: rotura de membranas, insuficiência placentária, agenesia renal, válvula de uretra posterior (bexiga distendida).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ultrassom-obstetrico-13",
+    "temaId": "ultrassom-obstetrico",
+    "frente": "Causas de hidropisia fetal não imune.",
+    "verso": "Cardíacas (arritmias, anomalia de Ebstein), aneuploidias (Turner), parvovírus B19 e outras infecções, alfa-talassemia, transfusão feto-fetal.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-ultrassom-obstetrico-14",
+    "temaId": "ultrassom-obstetrico",
+    "frente": "Achados ultrassonográficos típicos das trissomias 13 e 18.",
+    "verso": "T13 (Patau): holoprosencefalia, taquicardia, fenda labial, polidactilia. T18 (Edwards): CIUR precoce, mãos fechadas com dedos sobrepostos, pés em mata-borrão, onfalocele, cardiopatia.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-ultrassom-obstetrico-15",
+    "temaId": "ultrassom-obstetrico",
+    "frente": "Interrupção da gestação por malformação: quando precisa de autorização judicial?",
+    "verso": "Anencefalia dispensa autorização (STF, ADPF 54). Outras malformações incompatíveis com a vida (ex.: agenesia renal bilateral) exigem autorização judicial.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ultrassom-obstetrico-16",
+    "temaId": "ultrassom-obstetrico",
+    "frente": "Composição do cordão umbilical e significado da artéria umbilical única.",
+    "verso": "Duas artérias (ramos das ilíacas internas fetais) e uma veia. Artéria única associa-se a malformações renais e cardíacas e a aneuploidias.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-manejo-dor-aguda-cronica-1",
@@ -8061,6 +10948,43 @@
     "verso": "Água corrente em temperatura ambiente por cerca de 20 min; nunca gelo. Manter o paciente aquecido."
   },
   {
+    "id": "fc-queimaduras-11",
+    "temaId": "queimaduras",
+    "frente": "Fórmula de Parkland (como cai em prova) e a mudança do ATLS.",
+    "verso": "Parkland: 4 mL × kg × %SCQ de Ringer lactato em 24 h, metade nas primeiras 8 h contadas a partir da hora da queimadura. ATLS atual: 2 mL × kg × %SCQ no adulto (3 mL na criança, 4 mL na elétrica), ajustando pela diurese.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-queimaduras-12",
+    "temaId": "queimaduras",
+    "frente": "Zonas de Jackson da queimadura.",
+    "verso": "Central: coagulação (necrose irreversível). Intermediária: estase (isquêmica, recuperável com boa reposição). Externa: hiperemia (recupera).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-queimaduras-13",
+    "temaId": "queimaduras",
+    "frente": "Principal causa de morte no queimado.",
+    "verso": "Precoce: lesão inalatória/inalação de fumaça (asfixia, CO, cianeto). Tardia: infecção e sepse.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-queimaduras-14",
+    "temaId": "queimaduras",
+    "frente": "Queimadura por água-viva: primeiros cuidados.",
+    "verso": "Lavar com água do mar e aplicar vinagre (inativa os nematocistos). Não usar água doce nem esfregar.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-parasitoses-intestinais-1",
     "temaId": "parasitoses-intestinais",
     "frente": "Associe o parasita: anemia ferropriva, prolapso retal, suboclusão intestinal, prurido anal noturno, esteatorreia.",
@@ -8595,6 +11519,53 @@
     "tipo": "lacuna"
   },
   {
+    "id": "fc-cicatrizacao-feridas-10",
+    "temaId": "cicatrizacao-feridas",
+    "frente": "Sequência das células na ferida em cicatrização.",
+    "verso": "Plaquetas → neutrófilos (pico em 24–48 h, somem por volta do 5º–6º dia) → macrófagos (48–96 h; a célula essencial) → fibroblastos (os últimos). Miofibroblastos fazem a contração.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cicatrizacao-feridas-11",
+    "temaId": "cicatrizacao-feridas",
+    "frente": "Colágeno na cicatrização.",
+    "verso": "Na fase proliferativa predomina o tipo III, trocado pelo tipo I na maturação. A síntese cai após ~4 semanas, equilibrada pela degradação; remodelação dura até 1 ano.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cicatrizacao-feridas-12",
+    "temaId": "cicatrizacao-feridas",
+    "frente": "Curativo indicado conforme a ferida.",
+    "verso": "Muito exsudato: alginato de cálcio (também hemostático) ou espuma. Pouco exsudato: hidrocoloide. Necrose seca: hidrogel (desbridamento autolítico). Infecção/odor: carvão ativado com prata.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cicatrizacao-feridas-13",
+    "temaId": "cicatrizacao-feridas",
+    "frente": "Fios de sutura: absorvíveis × inabsorvíveis e quais são trançados.",
+    "verso": "Absorvíveis: categute, poliglactina (Vicryl), poliglecaprone (Monocryl, monofilamentar), polidioxanona (PDS). Inabsorvíveis: náilon, polipropileno, seda, poliéster. Trançados: seda, poliéster e poliglactina.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cicatrizacao-feridas-14",
+    "temaId": "cicatrizacao-feridas",
+    "frente": "Imunossupressor que mais prejudica a cicatrização no pós-operatório.",
+    "verso": "Inibidores de mTOR (sirolimo, everolimo): evitar no primeiro mês após a cirurgia.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-gota-1",
     "temaId": "gota",
     "frente": "Crise de gota: articulação típica e quadro.",
@@ -8647,6 +11618,26 @@
     "temaId": "gota",
     "frente": "Pseudogota: perfil, articulações e associações.",
     "verso": "Idoso, joelho e punho, condrocalcinose. Associada a hiperparatireoidismo, hemocromatose e hipomagnesemia."
+  },
+  {
+    "id": "fc-gota-10",
+    "temaId": "gota",
+    "frente": "Colchicina: quando evitar ou reduzir a dose?",
+    "verso": "DRC avançada e uso de inibidores de CYP3A4/glicoproteína P (claritromicina, ciclosporina, cetoconazol). Na DRC, ajustar a dose ou preferir corticoide.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-gota-11",
+    "temaId": "gota",
+    "frente": "Alopurinol: dose inicial e o que fazer se a crise vier durante o uso.",
+    "verso": "Começar com 100 mg/dia (50 mg se DRC) e titular até ácido úrico < 6 mg/dL, com colchicina profilática. Se já usa e tem crise, não suspender; se não usa, não iniciar durante a crise.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-endocardite-infecciosa-1",
@@ -8949,6 +11940,25 @@
     "verso": "Migratória: febre reumática, gonococo. Aditiva: artrite reumatoide."
   },
   {
+    "id": "fc-introducao-reumatologia-11",
+    "temaId": "introducao-reumatologia",
+    "frente": "Autoanticorpos do lúpus e o que cada um indica.",
+    "verso": "Anti-DNA nativo: específico, acompanha atividade e nefrite. Anti-Sm: o mais específico, não acompanha atividade. Anti-histona: lúpus induzido por droga. Anti-Ro/La: lúpus neonatal (bloqueio cardíaco) e Sjögren. FAN homogêneo em título alto sugere anti-DNA.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-introducao-reumatologia-12",
+    "temaId": "introducao-reumatologia",
+    "frente": "Autoanticorpos de outras colagenoses e vasculites.",
+    "verso": "Anti-RNP: doença mista do tecido conjuntivo. Anticentrômero: esclerose sistêmica limitada (CREST). Anti-Scl-70: esclerose difusa (pulmão). Anti-Jo-1: síndrome antissintetase. c-ANCA (PR3): granulomatose com poliangiite; p-ANCA (MPO): poliangiite microscópica.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-neutropenia-febril-1",
     "temaId": "neutropenia-febril",
     "frente": "Definição de neutropenia febril.",
@@ -9141,6 +12151,24 @@
     "verso": "Infiltrado de plasmócitos IgG4+, fibrose estoriforme e flebite obliterativa, sem granulomas; responde a corticoide."
   },
   {
+    "id": "fc-reumatologia-miscelanea-pmr-acg-10",
+    "temaId": "reumatologia-miscelanea-pmr-acg",
+    "frente": "Doença de Still do adulto: dado laboratorial mais específico.",
+    "verso": "Ferritina muito alta com fração glicosilada baixa (< 20%). FAN e FR são negativos; leucocitose neutrofílica. Cuidado com a síndrome de ativação macrofágica.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-reumatologia-miscelanea-pmr-acg-11",
+    "temaId": "reumatologia-miscelanea-pmr-acg",
+    "frente": "Sarcoidose: apresentação mais comum e órgão mais acometido.",
+    "verso": "Pulmão e linfonodos hilares (> 90%): adenopatia hilar bilateral, muitas vezes assintomática, ou tosse seca e dispneia. Pode dar hipercalcemia (1-alfa-hidroxilase no granuloma) e uveíte.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-espondiloartrites-1",
     "temaId": "espondiloartrites",
     "frente": "Homem jovem com lombalgia que melhora com exercício, piora com repouso e acorda na segunda metade da noite.",
@@ -9195,6 +12223,24 @@
     "tipo": "lacuna"
   },
   {
+    "id": "fc-espondiloartrites-10",
+    "temaId": "espondiloartrites",
+    "frente": "Agentes que desencadeiam artrite reativa.",
+    "verso": "Entéricos: Shigella, Salmonella, Yersinia, Campylobacter. Genital: Chlamydia trachomatis.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-espondiloartrites-11",
+    "temaId": "espondiloartrites",
+    "frente": "Contraindicações aos anti-TNF.",
+    "verso": "Tuberculose ativa ou infecção grave, insuficiência cardíaca classe III–IV, doença desmielinizante (esclerose múltipla) e neoplasia recente. Rastrear TB latente e hepatites antes.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-trauma-face-cervical-1",
     "temaId": "trauma-face-cervical",
     "frente": "Trauma de face com sangramento que impede ver as cordas vocais.",
@@ -9247,6 +12293,34 @@
     "temaId": "trauma-face-cervical",
     "frente": "Rouquidão, enfisema subcutâneo e crepitação após trauma cervical.",
     "verso": "Fratura de laringe: via aérea por traqueostomia (evitar intubação às cegas)."
+  },
+  {
+    "id": "fc-trauma-face-cervical-10",
+    "temaId": "trauma-face-cervical",
+    "frente": "Fratura de mandíbula: achados típicos.",
+    "verso": "Maloclusão, dor ao abrir a boca, parestesia do lábio inferior (nervo alveolar inferior). Fratura bilateral de côndilo: mordida aberta anterior.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-trauma-face-cervical-11",
+    "temaId": "trauma-face-cervical",
+    "frente": "Ferimento cervical com saída de ar e estridor: como garantir a via aérea?",
+    "verso": "Intubação cuidadosa sob visão direta (idealmente com broncoscopia, deixando o balonete abaixo da lesão) ou via aérea cirúrgica se falhar.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-face-cervical-12",
+    "temaId": "trauma-face-cervical",
+    "frente": "Fratura nasal: quando reavaliar e reduzir?",
+    "verso": "O edema limita o exame inicial: reavaliar em 3–5 dias e fazer redução fechada em até 1–2 semanas (sempre drenar hematoma de septo na hora).",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-choque-cardiogenico-classificacao-1",
@@ -9375,6 +12449,51 @@
     "verso": "Exaustão emocional, despersonalização (cinismo) e baixa realização profissional."
   },
   {
+    "id": "fc-saude-trabalhador-doencas-ocupacionais-12",
+    "temaId": "saude-trabalhador-doencas-ocupacionais",
+    "frente": "Doença profissional × doença do trabalho.",
+    "verso": "Profissional: produzida pelo exercício de atividade peculiar a certo ramo (ex.: silicose no jateador). Do trabalho: adquirida pelas condições especiais em que o trabalho é feito (ex.: LER/DORT, PAIR). Ambas são acidentes de trabalho.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-saude-trabalhador-doencas-ocupacionais-13",
+    "temaId": "saude-trabalhador-doencas-ocupacionais",
+    "frente": "Espirometria típica das pneumoconioses (silicose, asbestose).",
+    "verso": "Padrão restritivo: CVF reduzida, VEF1/CVF preservada ou aumentada, CPT reduzida e difusão (DLCO) baixa.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-saude-trabalhador-doencas-ocupacionais-14",
+    "temaId": "saude-trabalhador-doencas-ocupacionais",
+    "frente": "Intoxicação por organofosforado/carbamato: quadro e conduta.",
+    "verso": "Síndrome colinérgica: miose, sialorreia, broncorreia, sudorese, bradicardia, fasciculações, confusão. Descontaminação, atropina (até secar secreções) ± pralidoxima e notificação no SINAN.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-saude-trabalhador-doencas-ocupacionais-15",
+    "temaId": "saude-trabalhador-doencas-ocupacionais",
+    "frente": "Perda auditiva induzida por ruído (PAIR).",
+    "verso": "Neurossensorial, bilateral e simétrica, com entalhe em 3–6 kHz (típico em 4 kHz); irreversível; não progride após cessar a exposição.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-saude-trabalhador-doencas-ocupacionais-16",
+    "temaId": "saude-trabalhador-doencas-ocupacionais",
+    "frente": "Cádmio e formaldeído: doenças ocupacionais.",
+    "verso": "Cádmio: nefropatia tubular proximal, osteomalácia e enfisema. Formaldeído: câncer de nasofaringe.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-artrite-reumatoide-1",
     "temaId": "artrite-reumatoide",
     "frente": "Perfil e padrão articular da artrite reumatoide.",
@@ -9441,6 +12560,35 @@
     "verso": "Subluxação atlantoaxial (C1–C2)."
   },
   {
+    "id": "fc-artrite-reumatoide-12",
+    "temaId": "artrite-reumatoide",
+    "frente": "Quais drogas são modificadoras de doença (DMARD) na AR?",
+    "verso": "Sintéticas: metotrexato (âncora), leflunomida, sulfassalazina, hidroxicloroquina. Biológicas: anti-TNF, tocilizumabe (anti-receptor de IL-6), abatacepte, rituximabe; alvo-específicas: inibidores de JAK. AINE e corticoide não modificam a doença.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-artrite-reumatoide-13",
+    "temaId": "artrite-reumatoide",
+    "frente": "Manifestações extra-articulares e fatores de mau prognóstico da AR.",
+    "verso": "Nódulos reumatoides na face extensora (cotovelos), pulmão intersticial, Sjögren secundário, vasculite, Felty. Mau prognóstico: FR/anti-CCP em títulos altos, erosões precoces, muitas articulações, extra-articulares, atividade alta.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-artrite-reumatoide-14",
+    "temaId": "artrite-reumatoide",
+    "frente": "Doença de Still do adulto: quadro.",
+    "verso": "Febre alta diária (≥ 39 °C), rash cor de salmão evanescente nos picos, artrite, dor de garganta, leucocitose neutrofílica e ferritina muito alta; FR e FAN negativos.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-abordagem-anemias-1",
     "temaId": "abordagem-anemias",
     "frente": "Exames iniciais de toda anemia.",
@@ -9505,6 +12653,51 @@
     "temaId": "abordagem-anemias",
     "frente": "Pancitopenia com medula hipocelular, sem esplenomegalia.",
     "verso": "Anemia aplásica: transplante de medula no jovem; ATG + ciclosporina nos demais."
+  },
+  {
+    "id": "fc-abordagem-anemias-12",
+    "temaId": "abordagem-anemias",
+    "frente": "Onde é produzida a eritropoetina?",
+    "verso": "Principalmente nos rins (células peritubulares); em segundo lugar, no fígado (principal fonte no feto).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-abordagem-anemias-13",
+    "temaId": "abordagem-anemias",
+    "frente": "Anemia com reticulocitopenia grave e medula sem precursores eritroides em paciente com hemólise crônica (ex.: falciforme).",
+    "verso": "Crise aplásica por parvovírus B19 (infecta precursores eritroides). Suporte transfusional; em imunodeprimido com infecção crônica, imunoglobulina IV.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-abordagem-anemias-14",
+    "temaId": "abordagem-anemias",
+    "frente": "Anemia microcítica com ferritina normal, RDW normal, hemácias aumentadas e HbA2 > 3,5%.",
+    "verso": "Traço beta-talassêmico (talassemia minor). Não repor ferro; orientar e fazer aconselhamento genético. Índice de Mentzer (VCM/hemácias) < 13 favorece talassemia.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-abordagem-anemias-15",
+    "temaId": "abordagem-anemias",
+    "frente": "Anemia hemolítica autoimune + plaquetopenia autoimune.",
+    "verso": "Síndrome de Evans (Coombs direto positivo + PTI); associar com LES e imunodeficiências. Tratamento inicial com corticoide.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-abordagem-anemias-16",
+    "temaId": "abordagem-anemias",
+    "frente": "Marcador mais sensível para rastrear hemocromatose hereditária.",
+    "verso": "Saturação da transferrina (> 45%); a ferritina alta reflete a sobrecarga. Confirmar com mutação HFE (C282Y). Tratamento: flebotomias.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-asma-exacerbada-1",
@@ -10449,6 +13642,15 @@
     "verso": "Acelera a reabsorção do ar (até 4 vezes); cuidado no DPOC retentor."
   },
   {
+    "id": "fc-pneumotorax-espontaneo-10",
+    "temaId": "pneumotorax-espontaneo",
+    "frente": "Pneumotórax espontâneo recorrente em jovem: que doenças genéticas lembrar?",
+    "verso": "Síndrome de Marfan (principal), Ehlers-Danlos e Birt-Hogg-Dubé.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-abdome-agudo-ginecologico-1",
     "temaId": "abdome-agudo-ginecologico",
     "frente": "Primeiro exame em toda mulher em idade reprodutiva com dor abdominal aguda.",
@@ -10555,6 +13757,42 @@
     "temaId": "terapia-substituicao-renal",
     "frente": "Anticoagulação do circuito com citrato: distúrbios.",
     "verso": "Hipocalcemia e alcalose metabólica."
+  },
+  {
+    "id": "fc-terapia-substituicao-renal-11",
+    "temaId": "terapia-substituicao-renal",
+    "frente": "Quando confeccionar a fístula arteriovenosa?",
+    "verso": "Quando a TFG cai abaixo de ~20–30 mL/min (DRC estágio 4), cerca de 6 meses antes da previsão de diálise, para dar tempo de maturação.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-terapia-substituicao-renal-12",
+    "temaId": "terapia-substituicao-renal",
+    "frente": "Antibiótico em paciente de hemodiálise: quando dar a dose?",
+    "verso": "Ao final ou após a sessão, pois muitos fármacos (ex.: vancomicina, aminoglicosídeos) são removidos pela diálise.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-terapia-substituicao-renal-13",
+    "temaId": "terapia-substituicao-renal",
+    "frente": "Rejeição aguda × crônica no transplante renal.",
+    "verso": "Aguda: geralmente assintomática, detectada pela subida da creatinina; confirmar com biópsia. Crônica: fibrose indolente, principal causa de perda tardia do enxerto.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-terapia-substituicao-renal-14",
+    "temaId": "terapia-substituicao-renal",
+    "frente": "Contraindicações absolutas ao transplante renal.",
+    "verso": "Infecção ativa, neoplasia ativa, doença grave com expectativa de vida curta e não adesão grave.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-diagnostico-nutricional-pediatria-1",
@@ -10995,6 +14233,15 @@
     "verso": "Aspiração dos corpos cavernosos + fenilefrina intracavernosa; se falhar, shunts."
   },
   {
+    "id": "fc-torcao-testicular-escroto-agudo-12",
+    "temaId": "torcao-testicular-escroto-agudo",
+    "frente": "Gangrena de Fournier: tratamento.",
+    "verso": "Fasciite necrosante perineal polimicrobiana: desbridamento cirúrgico amplo e urgente (repetido) + antibiótico de amplo espectro (carbapenêmico ou piperacilina-tazobactam) com clindamicina (inibe toxinas) ± vancomicina.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-hiperplasia-prostatica-benigna-1",
     "temaId": "hiperplasia-prostatica-benigna",
     "frente": "Zona da próstata da HPB × do câncer.",
@@ -11053,6 +14300,15 @@
     "temaId": "hiperplasia-prostatica-benigna",
     "frente": "Nódulo endurecido ao toque com PSA normal.",
     "verso": "Biópsia."
+  },
+  {
+    "id": "fc-hiperplasia-prostatica-benigna-11",
+    "temaId": "hiperplasia-prostatica-benigna",
+    "frente": "Medicamentos que podem precipitar retenção urinária aguda.",
+    "verso": "Anticolinérgicos (atropina), antidepressivos tricíclicos, anti-histamínicos (prometazina), opioides, descongestionantes alfa-agonistas e relaxantes musculares.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-lombalgia-hernia-disco-1",
@@ -13365,6 +16621,16 @@
     "verso": "I e II: benignos. IIF: seguimento. III e IV: cirurgia."
   },
   {
+    "id": "fc-nefrolitiase-11",
+    "temaId": "nefrolitiase",
+    "frente": "Fatores de risco para nefrolitíase e um alerta sobre a hematúria.",
+    "verso": "Diurese < 1 L/dia, dieta rica em sódio e proteína animal, obesidade, hipercalciúria, hiperuricosúria, hipocitratúria. A ausência de hematúria não exclui cálculo (falta em até 10–30%).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-esquistossomose-1",
     "temaId": "esquistossomose",
     "frente": "Hipertensão portal da esquistossomose.",
@@ -15012,6 +18278,99 @@
     "fonteQuestao": "SES-PE 2021"
   },
   {
+    "id": "fc-trauma-abdominal-6",
+    "temaId": "trauma-abdominal",
+    "frente": "Ferimento por arma branca na parede anterior, paciente estável e sem peritonite: conduta.",
+    "verso": "Exploração digital/local da ferida sob anestesia. Fáscia íntegra: sutura e alta. Fáscia violada ou dúvida: exame físico seriado (ou TC/laparoscopia); laparotomia se piorar.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-trauma-abdominal-7",
+    "temaId": "trauma-abdominal",
+    "frente": "Requisito principal para tratamento não operatório de lesão de baço ou fígado.",
+    "verso": "Estabilidade hemodinâmica (independe do grau na TC). Blush arterial: angioembolização. Instabilidade refratária ou peritonite: cirurgia (esplenectomia).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-trauma-abdominal-8",
+    "temaId": "trauma-abdominal",
+    "frente": "Hipertensão intra-abdominal × síndrome compartimental abdominal.",
+    "verso": "PIA normal ~5–7 mmHg. Hipertensão: PIA ≥ 12 mmHg. Síndrome: PIA > 20 mmHg sustentada com nova disfunção orgânica (ou PPA < 50) → descompressão (laparostomia/bolsa de Bogotá). Não elevar muito a cabeceira.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-abdominal-9",
+    "temaId": "trauma-abdominal",
+    "frente": "Manobra de Pringle: o que clampeia e o que não controla?",
+    "verso": "Clampeia o ligamento hepatoduodenal (artéria hepática e veia porta = influxo). Não controla veias hepáticas nem cava retro-hepática.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-abdominal-10",
+    "temaId": "trauma-abdominal",
+    "frente": "Hematoma retroperitoneal: quando explorar, por zona.",
+    "verso": "Zona I (central: aorta, cava, pâncreas, duodeno): sempre. Zona II (lateral, rins): no penetrante; no fechado só se expansivo/pulsátil. Zona III (pélvica): no penetrante; no fechado não explorar (fixar pelve, angioembolizar, packing pré-peritoneal).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-abdominal-11",
+    "temaId": "trauma-abdominal",
+    "frente": "Lesão de bexiga intra × extraperitoneal: mecanismo e tratamento.",
+    "verso": "Intraperitoneal (cúpula, bexiga cheia, trauma direto): cirurgia. Extraperitoneal (associada a fratura pélvica): sonda vesical por 10–14 dias. Diagnóstico: cistografia retrógrada.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-abdominal-12",
+    "temaId": "trauma-abdominal",
+    "frente": "Sinais que contraindicam sondagem vesical no trauma e o exame indicado.",
+    "verso": "Sangue no meato, hematoma perineal/escrotal, próstata alta ao toque. Fazer uretrografia retrógrada antes.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-abdominal-13",
+    "temaId": "trauma-abdominal",
+    "frente": "Trauma de reto: intra × extraperitoneal.",
+    "verso": "Intraperitoneal: tratar como cólon (rafia primária se pouca contaminação). Extraperitoneal: colostomia derivativa (reparo se acessível).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-trauma-abdominal-14",
+    "temaId": "trauma-abdominal",
+    "frente": "Sinal de Kehr.",
+    "verso": "Dor referida no ombro esquerdo (irritação diafragmática) por hemoperitônio, típica de lesão esplênica.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-trauma-abdominal-15",
+    "temaId": "trauma-abdominal",
+    "frente": "Trauma epigástrico (guidão de bicicleta) com vômitos e amilase alta: pensar em quê?",
+    "verso": "Lesão de pâncreas ou duodeno (hematoma duodenal causa obstrução alta). Hematoma duodenal: geralmente conservador (SNG + nutrição parenteral).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-colelitiase-coledocolitiase-9",
     "temaId": "colelitiase-coledocolitiase",
     "frente": "Qual o diagnóstico?",
@@ -15117,6 +18476,82 @@
     "fonteQuestao": "SES-PE 2018"
   },
   {
+    "id": "fc-tce-avaliacao-neurologica-4",
+    "temaId": "tce-avaliacao-neurologica",
+    "frente": "Escala de Glasgow: pontuação da resposta motora.",
+    "verso": "6 obedece; 5 localiza; 4 retirada (flexão normal); 3 flexão anormal (decorticação); 2 extensão (descerebração); 1 nenhuma.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tce-avaliacao-neurologica-5",
+    "temaId": "tce-avaliacao-neurologica",
+    "frente": "Escala de Glasgow: pontuação ocular e verbal (e o ajuste pupilar).",
+    "verso": "Ocular: 4 espontânea, 3 ao som, 2 à pressão, 1 nenhuma. Verbal: 5 orientado, 4 confuso, 3 palavras inapropriadas, 2 sons incompreensíveis, 1 nenhuma. Glasgow-P: subtrai 1 por pupila sem reação (até 2).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tce-avaliacao-neurologica-6",
+    "temaId": "tce-avaliacao-neurologica",
+    "frente": "Classificação do TCE pela escala de Glasgow.",
+    "verso": "Leve 13–15; moderado 9–12; grave 3–8 (indica via aérea definitiva).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tce-avaliacao-neurologica-7",
+    "temaId": "tce-avaliacao-neurologica",
+    "frente": "Hematoma epidural temporal: quadro clássico e herniação associada.",
+    "verso": "Perda de consciência → intervalo lúcido → piora rápida. Herniação uncal: midríase ipsilateral e hemiparesia contralateral.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tce-avaliacao-neurologica-8",
+    "temaId": "tce-avaliacao-neurologica",
+    "frente": "Quais os dois insultos secundários mais lesivos no TCE grave?",
+    "verso": "Hipotensão (manter PAS ≥ 100–110) e hipóxia. Também evitar hipercapnia, hipertermia e hipo/hiperglicemia.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tce-avaliacao-neurologica-9",
+    "temaId": "tce-avaliacao-neurologica",
+    "frente": "Indutor de escolha para intubar paciente com TCE.",
+    "verso": "Etomidato: não reduz a PA nem aumenta a PIC.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tce-avaliacao-neurologica-10",
+    "temaId": "tce-avaliacao-neurologica",
+    "frente": "Hematoma subdural crônico: perfil e imagem.",
+    "verso": "Idoso, etilista ou anticoagulado, trauma leve semanas antes; cefaleia, confusão, hemiparesia. TC: coleção hipodensa em crescente.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tce-avaliacao-neurologica-11",
+    "temaId": "tce-avaliacao-neurologica",
+    "frente": "TCE leve: quando pedir TC de crânio?",
+    "verso": "Glasgow < 15 após 2 h, suspeita de fratura (afundamento, sinais de base), ≥ 2 vômitos, ≥ 65 anos, amnésia > 30 min, mecanismo de alta energia, anticoagulação, déficit focal. Sem nada disso: observar e liberar com orientação.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-tuberculose-6",
     "temaId": "tuberculose",
     "frente": "Cavidade antiga de tuberculose com esta imagem. Diagnóstico.",
@@ -15160,6 +18595,52 @@
       "SES-PE"
     ],
     "fonteQuestao": "SES-PE 2026"
+  },
+  {
+    "id": "fc-disturbios-respiratorios-periodo-neonatal-6",
+    "temaId": "disturbios-respiratorios-periodo-neonatal",
+    "frente": "Síndrome de aspiração meconial: perfil e radiografia.",
+    "verso": "RN a termo ou pós-termo com líquido meconial e asfixia. Rx: infiltrado nodular grosseiro e irregular, áreas de hiperinsuflação e atelectasia; pode ter pneumotórax. Risco de hipertensão pulmonar.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-respiratorios-periodo-neonatal-7",
+    "temaId": "disturbios-respiratorios-periodo-neonatal",
+    "frente": "Hipertensão pulmonar persistente do RN: causas, achado e tratamento.",
+    "verso": "Asfixia, aspiração meconial, mãe diabética, hérnia diafragmática, sepse. Saturação pré-ductal maior que a pós-ductal. Oxigênio, ventilação, suporte hemodinâmico e óxido nítrico inalatório.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-respiratorios-periodo-neonatal-8",
+    "temaId": "disturbios-respiratorios-periodo-neonatal",
+    "frente": "Síndrome do desconforto respiratório: evolução, prevenção e tratamento.",
+    "verso": "Piora nas primeiras 48–72 h e depois melhora. Prevenção: corticoide antenatal. Tratamento: CPAP precoce e surfactante (diagnóstico clínico, sem esperar o Rx). O surfactante é produzido pelos pneumócitos tipo II.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-respiratorios-periodo-neonatal-9",
+    "temaId": "disturbios-respiratorios-periodo-neonatal",
+    "frente": "Taquipneia transitória do RN: radiografia e evolução.",
+    "verso": "Congestão peri-hilar, líquido nas cisuras e hiperinsuflação leve. Melhora em 24–72 h só com oxigênio (CPAP se necessário).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-respiratorios-periodo-neonatal-10",
+    "temaId": "disturbios-respiratorios-periodo-neonatal",
+    "frente": "Displasia broncopulmonar: definição e prevenção.",
+    "verso": "Dependência de O₂ com 36 semanas de idade corrigida (ou ≥ 28 dias). Prevenir com corticoide antenatal, CPAP/ventilação não invasiva, cafeína, evitar hiperóxia e volutrauma.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-gestacao-multipla-1",
@@ -15280,6 +18761,84 @@
       "ENARE"
     ],
     "fonteQuestao": "ENARE 2026"
+  },
+  {
+    "id": "fc-anemias-hemoliticas-6",
+    "temaId": "anemias-hemoliticas",
+    "frente": "Exames que confirmam hemólise.",
+    "verso": "Reticulócitos altos, LDH alta, bilirrubina indireta alta e haptoglobina baixa. Depois, Coombs direto (antiglobulina direta) para separar autoimune de não autoimune, e esfregaço.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-anemias-hemoliticas-7",
+    "temaId": "anemias-hemoliticas",
+    "frente": "Deficiência de G6PD: gatilhos, esfregaço e quando dosar.",
+    "verso": "Hemólise após infecção, fava ou oxidantes (sulfas, nitrofurantoína, primaquina, dapsona). Esfregaço: corpúsculos de Heinz e hemácias mordidas. Dosar a G6PD fora da crise (reticulócitos têm mais enzima e dão falso normal).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-anemias-hemoliticas-8",
+    "temaId": "anemias-hemoliticas",
+    "frente": "Anemia hemolítica autoimune a quente × a frio.",
+    "verso": "Quente: IgG (± C3d), associa a LES, LLC e fármacos; 1ª linha corticoide (prednisona 1 mg/kg ou pulso), rituximabe na falha; transfundir se instável. Frio: IgM/C3, após Mycoplasma ou EBV, acrocianose; evitar frio, corticoide não funciona bem.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-anemias-hemoliticas-9",
+    "temaId": "anemias-hemoliticas",
+    "frente": "Esferocitose hereditária: diagnóstico e tratamento definitivo.",
+    "verso": "Coombs negativo, CHCM alto, esferócitos; teste de fragilidade osmótica (ou citometria com EMA). Ácido fólico; esplenectomia nos casos moderados/graves, de preferência após os 6 anos, com vacinas antes.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-anemias-hemoliticas-10",
+    "temaId": "anemias-hemoliticas",
+    "frente": "Doença falciforme: complicações agudas e suas condutas.",
+    "verso": "Síndrome torácica aguda (dor torácica, febre, infiltrado novo): internar, O₂, analgesia, cefalosporina + macrolídeo, transfusão. Sequestro esplênico (queda de Hb + baço grande): transfusão de emergência. AVC: exsanguineotransfusão. Priapismo > 4 h: aspiração + fenilefrina intracavernosa.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-anemias-hemoliticas-11",
+    "temaId": "anemias-hemoliticas",
+    "frente": "Doença falciforme: prevenção.",
+    "verso": "Penicilina profilática dos 3 meses aos 5 anos, vacinas para encapsulados, ácido fólico, Doppler transcraniano anual dos 2 aos 16 anos (alterado → transfusão crônica) e hidroxiureia (aumenta HbF e reduz crises e síndrome torácica).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-anemias-hemoliticas-12",
+    "temaId": "anemias-hemoliticas",
+    "frente": "Traço falciforme (HbAS).",
+    "verso": "Assintomático, sem anemia, eletroforese com HbA > HbS (S ~ 35–40%). Pode dar hematúria e isostenúria; não precisa de tratamento, só aconselhamento genético.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-anemias-hemoliticas-13",
+    "temaId": "anemias-hemoliticas",
+    "frente": "Anemia hemolítica microangiopática com plaquetopenia: PTT × SHU.",
+    "verso": "PTT (adulto, febre, alteração neurológica, ADAMTS13 < 10%): plasmaférese urgente + corticoide; não transfundir plaquetas. SHU típica (criança após diarreia sanguinolenta por E. coli produtora de Shiga): suporte e diálise; antibiótico pode aumentar o risco.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-linfomas-1",
