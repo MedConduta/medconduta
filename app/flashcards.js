@@ -1,7 +1,8 @@
 /**
- * MedConduta — Flashcards (frente/verso), com repetição espaçada (SM-2, ver
- * sm2.js) — mesmo motor de app/erros.js, só que aqui a qualidade vem de uma
- * autoavaliação manual (3 botões), não de acerto/erro automático de questão.
+ * MedConduta — Flashcards (frente/verso), com repetição espaçada no estilo
+ * SM-2/Anki: quatro respostas (Errei, Difícil, Bom, Fácil), cada botão mostra
+ * o intervalo que vai dar, e os cards vencem por dia (ver proximoEstado).
+ * O formato do registro (`srs_flashcards`) é o mesmo do SM-2 de sm2.js.
  *
  * Formatos de card (data/flashcards.json):
  * - comum: { id, temaId, frente, verso, banca? }
@@ -12,21 +13,110 @@
  * de onde o card saiu, quando ele foi escrito a partir de uma questão.
  */
 
-import { getAll, getItem, setItem } from "./db.js";
+import { getAll, getItem, setItem, removeItem } from "./db.js";
 import { fetchJsonCached } from "./utils.js";
-import { revisar, estaVencido, diasAteVencer } from "./sm2.js";
 import { carregarIndiceBanco } from "./bancoQuestoes.js";
 
 const STORE_SRS_FLASHCARDS = "srs_flashcards";
 
-export const QUALIDADE = {
-  naoLembrei: 1,
-  lembrei: 4,
-  facil: 5,
-};
+/**
+ * As quatro respostas da revisão, como nos apps de flashcards dos cursinhos.
+ * `lastQuality` guarda a nota equivalente do SM-2 (0-5) para manter os
+ * registros compatíveis com os que já existem (sm2.js / erros.js).
+ */
+export const RESPOSTAS = ["errei", "dificil", "bom", "facil"];
+export const QUALIDADE = { errei: 1, dificil: 3, bom: 4, facil: 5 };
 
 /** Intervalo (dias) a partir do qual um card conta como dominado. */
 export const INTERVALO_DOMINADO = 21;
+/** Teto do intervalo: até a prova, nenhum card fica mais de 90 dias sem voltar. */
+export const INTERVALO_MAXIMO = 90;
+const EASE_INICIAL = 2.5;
+const EASE_MIN = 1.3;
+const EASE_MAX = 3.0;
+const DIA_MS = 24 * 60 * 60 * 1000;
+
+function inicioDoDia(data) {
+  const d = new Date(data);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+/**
+ * Vencido = vence até o fim de hoje (hora local). Antes a comparação era com a
+ * hora exata: um card revisado às 22h só voltava às 22h do dia seguinte e não
+ * aparecia na revisão da manhã.
+ */
+export function cardVencido(estado, referencia = new Date()) {
+  if (!estado) return true;
+  return inicioDoDia(estado.dueDate).getTime() <= inicioDoDia(referencia).getTime();
+}
+
+/** Dias (de calendário) até o card vencer: 0 = hoje ou atrasado, 1 = amanhã... */
+export function diasAteVencerCard(estado, referencia = new Date()) {
+  if (!estado) return 0;
+  return Math.max(0, Math.round((inicioDoDia(estado.dueDate) - inicioDoDia(referencia)) / DIA_MS));
+}
+
+/** Pequena variação (±5%) nos intervalos longos, fixa por card, para os cards não vencerem todos no mesmo dia. */
+function variacao(cardId, repeticoes, intervalo) {
+  if (intervalo < 7 || !cardId) return intervalo;
+  let h = 2166136261;
+  for (const ch of `${cardId}:${repeticoes}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const fracao = ((h >>> 0) % 1001) / 1000; // 0..1
+  return Math.round(intervalo * (0.95 + fracao * 0.1));
+}
+
+/**
+ * Próximo estado do card para cada resposta (repetição espaçada no estilo
+ * SM-2/Anki, com 4 botões):
+ * - card novo: Difícil 1 dia, Bom 2 dias, Fácil 4 dias;
+ * - depois: Difícil ×1,2, Bom ×facilidade (2,5 no início), Fácil ×facilidade×1,3;
+ * - Errei: volta amanhã (e ainda nesta sessão), a facilidade cai 0,2.
+ * O vencimento é sempre à meia-noite local do dia marcado.
+ */
+export function proximoEstado(estado, resposta, cardId, agora = new Date()) {
+  const ease0 = estado?.ease ?? EASE_INICIAL;
+  const base = Math.max(1, estado?.interval || 0);
+  let ease = ease0;
+  let repetitions;
+  let interval;
+  if (resposta === "errei") {
+    repetitions = 0;
+    interval = 1;
+    ease -= 0.2;
+  } else {
+    repetitions = (estado?.repetitions || 0) + 1;
+    if (!estado) {
+      interval = { dificil: 1, bom: 2, facil: 4 }[resposta];
+    } else {
+      const bom = Math.max(base + 1, Math.round(base * ease0));
+      if (resposta === "dificil") {
+        interval = Math.max(base + 1, Math.round(base * 1.2));
+        ease -= 0.15;
+      } else if (resposta === "bom") {
+        interval = bom;
+      } else {
+        interval = Math.max(bom + 1, Math.round(base * ease0 * 1.3));
+        ease += 0.15;
+      }
+      interval = variacao(cardId, repetitions, interval);
+    }
+  }
+  interval = Math.min(INTERVALO_MAXIMO, interval);
+  ease = Math.round(Math.min(EASE_MAX, Math.max(EASE_MIN, ease)) * 100) / 100;
+  const due = inicioDoDia(agora);
+  due.setDate(due.getDate() + interval);
+  return { ease, interval, repetitions, dueDate: due.toISOString(), lastQuality: QUALIDADE[resposta], ultimaRevisao: agora.toISOString() };
+}
+
+/** Texto curto do intervalo que cada botão vai dar ("1 dia", "2 sem", "3 meses"). */
+export function rotuloIntervalo(dias) {
+  if (dias <= 1) return "1 dia";
+  if (dias < 14) return `${dias} dias`;
+  if (dias < 60) return `${Math.round(dias / 7)} sem`;
+  return `${Math.round(dias / 30)} meses`;
+}
 
 /**
  * Cards antigos gerados a partir das questões (enunciado inteiro na frente).
@@ -41,13 +131,22 @@ export async function todosOsFlashcards() {
   return [...fixos, ...gerados];
 }
 
-/** Registra a autoavaliação; guarda também quantas vezes o card já foi esquecido (`erros`). */
-export async function registrarRevisaoFlashcard(cardId, qualidade) {
-  const estadoAtual = await getItem(STORE_SRS_FLASHCARDS, cardId);
-  const erros = (estadoAtual?.erros || 0) + (qualidade < 3 ? 1 : 0);
-  const novoEstado = { id: cardId, ...revisar(estadoAtual, qualidade), erros };
-  await setItem(STORE_SRS_FLASHCARDS, novoEstado);
-  return novoEstado;
+/**
+ * Registra a resposta e devolve { novo, anterior } — `anterior` permite
+ * desfazer. Guarda também quantas vezes o card já foi esquecido (`erros`).
+ */
+export async function registrarRevisaoFlashcard(cardId, resposta) {
+  const anterior = (await getItem(STORE_SRS_FLASHCARDS, cardId)) || null;
+  const erros = (anterior?.erros || 0) + (resposta === "errei" ? 1 : 0);
+  const novo = { id: cardId, ...proximoEstado(anterior, resposta, cardId), erros };
+  await setItem(STORE_SRS_FLASHCARDS, novo);
+  return { novo, anterior };
+}
+
+/** Desfaz a última resposta: volta o estado anterior (ou apaga, se o card era novo). */
+export async function desfazerRevisaoFlashcard(cardId, anterior) {
+  if (anterior) await setItem(STORE_SRS_FLASHCARDS, anterior);
+  else await removeItem(STORE_SRS_FLASHCARDS, cardId);
 }
 
 /** Baralho do Curso: temas da semana atual + temas do Curso já estudados (ver focoCurso.js). */
@@ -140,9 +239,13 @@ async function cardsDoBaralho(cards, srsMap, { baralho, temaIdsCurso }) {
  * dos baralhos acima. `novos` traz só os nunca vistos, do tema mais
  * importante para o baralho ao menos importante, em rodízio entre temas.
  */
-export async function getFilaRevisao({ temaId, baralho, categorias, temaIdsCurso, temaIdsPrioritarios } = {}) {
+async function carregarBase() {
   const [cards, srsRecords, temas] = await Promise.all([todosOsFlashcards(), getAll(STORE_SRS_FLASHCARDS), fetchJsonCached("data/temas.json")]);
-  const srsMap = new Map(srsRecords.map((r) => [r.id, r]));
+  return { cards, srsMap: new Map(srsRecords.map((r) => [r.id, r])), temas };
+}
+
+async function montarFila(base, { temaId, baralho, categorias, temaIdsCurso, temaIdsPrioritarios } = {}) {
+  const { cards, srsMap, temas } = base;
   const { cards: doBaralho, ranking } = await cardsDoBaralho(cards, srsMap, { baralho, temaIdsCurso });
   let filtrados = temaId ? doBaralho.filter((c) => c.temaId === temaId) : doBaralho;
   if (categorias?.size) {
@@ -151,8 +254,8 @@ export async function getFilaRevisao({ temaId, baralho, categorias, temaIdsCurso
   }
 
   const itens = filtrados.map((card) => ({ card, estado: srsMap.get(card.id) ?? null }));
-  const vencidos = itens.filter((i) => estaVencido(i.estado));
-  const futuros = itens.filter((i) => !estaVencido(i.estado)).sort((a, b) => diasAteVencer(a.estado) - diasAteVencer(b.estado));
+  const vencidos = itens.filter((i) => cardVencido(i.estado));
+  const futuros = itens.filter((i) => !cardVencido(i.estado)).sort((a, b) => new Date(a.estado.dueDate) - new Date(b.estado.dueDate));
 
   // Rodízio entre temas: 1º card de cada tema (do mais importante ao menos),
   // depois o 2º de cada um... — uma sessão de novos não vira um tema só.
@@ -174,8 +277,60 @@ export async function getFilaRevisao({ temaId, baralho, categorias, temaIdsCurso
     .map(({ k, ...i }) => i);
   // Os que a pessoa mais esquece vêm primeiro entre as revisões.
   const revisoes = vencidos.filter((i) => i.estado).sort((a, b) => (b.estado.erros || 0) - (a.estado.erros || 0));
+  // "Reaprender": cards que a pessoa errou na última vez que viu.
+  const reaprender = revisoes.filter((i) => i.estado.lastQuality != null && i.estado.lastQuality < 3);
 
-  return { vencidos, revisoes, novos, futuros, total: itens.length, itens };
+  return { vencidos, revisoes, reaprender, novos, futuros, total: itens.length, itens };
+}
+
+/**
+ * Fila de revisão: `vencidos` (nunca vistos ou vencendo até hoje), `futuros`
+ * do mais próximo de vencer ao mais distante. `temaId` restringe a um tema,
+ * `categorias` (Set) a uma ou mais especialidades e `baralho` a um dos
+ * baralhos acima. `novos` traz só os nunca vistos, do tema mais importante
+ * para o baralho ao menos importante, em rodízio entre temas.
+ */
+export async function getFilaRevisao(opcoes = {}) {
+  return montarFila(await carregarBase(), opcoes);
+}
+
+/** Contagem de revisões e novos de cada baralho, com uma leitura só do progresso. */
+export async function resumoDosBaralhos(baralhos, opcoes = {}) {
+  const base = await carregarBase();
+  const resumo = {};
+  for (const b of baralhos) {
+    const f = await montarFila(base, { ...opcoes, baralho: b });
+    resumo[b] = { revisoes: f.revisoes.length, novos: f.novos.length, total: f.total };
+  }
+  return resumo;
+}
+
+/** Quantos cards vencem em cada um dos próximos `dias` dias (índice 0 = amanhã). */
+export function previsaoProximosDias(itens, dias = 7) {
+  const contagem = Array(dias).fill(0);
+  for (const { estado } of itens) {
+    if (!estado || cardVencido(estado)) continue;
+    const d = diasAteVencerCard(estado);
+    if (d >= 1 && d <= dias) contagem[d - 1] += 1;
+  }
+  return contagem;
+}
+
+/**
+ * Ordem da sessão: revisões e novos intercalados (os novos espalhados entre as
+ * revisões), começando pelos cards a reaprender.
+ */
+export function ordemDaSessao(revisoes, novos) {
+  if (!novos.length || !revisoes.length) return [...revisoes, ...novos];
+  const saida = [];
+  const passo = (revisoes.length + novos.length) / novos.length;
+  let r = 0;
+  let n = 0;
+  for (let pos = 0; r < revisoes.length || n < novos.length; pos++) {
+    const vezDoNovo = n < novos.length && (r >= revisoes.length || pos + 1 >= Math.round((n + 1) * passo));
+    saida.push(vezDoNovo ? novos[n++] : revisoes[r++]);
+  }
+  return saida;
 }
 
 /**

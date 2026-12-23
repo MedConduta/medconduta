@@ -1,11 +1,17 @@
 import { escapeHtml, fetchJsonCached, renderImagemEstudo } from "../utils.js";
 import {
   getFilaRevisao,
+  resumoDosBaralhos,
+  previsaoProximosDias,
+  ordemDaSessao,
   registrarRevisaoFlashcard,
+  desfazerRevisaoFlashcard,
+  proximoEstado,
+  rotuloIntervalo,
   dominioPorTema,
   cardsDificeis,
   todosOsFlashcards,
-  QUALIDADE,
+  RESPOSTAS,
   BARALHO_CURSO,
   BARALHO_SESPE,
   BARALHO_ENAMED,
@@ -18,6 +24,11 @@ import { AREA_POR_CATEGORIA } from "../areas.js";
 
 const CHAVE_NOVOS_POR_SESSAO = "medconduta:flashcards_novos_por_sessao";
 const OPCOES_NOVOS = [10, 20, 30, 50];
+/** Quantos cards depois o card errado volta na mesma sessão. */
+const VOLTA_DEPOIS_DE = 4;
+/** Tempo médio por card (segundos) para a estimativa da sessão. */
+const SEGUNDOS_POR_REVISAO = 10;
+const SEGUNDOS_POR_NOVO = 18;
 
 function lerNovosPorSessao() {
   try {
@@ -36,20 +47,39 @@ function salvarNovosPorSessao(valor) {
   }
 }
 
-const DESCRICAO_BARALHO = {
-  [BARALHO_SESPE]: "Cards dos temas que a IAUPE/SES-PE mais cobra, do tema mais cobrado para o menos.",
-  [BARALHO_ENAMED]: "Cards dos temas que o ENAMED e o ENARE mais cobram (mesma matriz), do mais cobrado para o menos.",
-  [BARALHO_ERROS]: "Cards dos temas das questões que você errou, começando pelo tema em que você mais erra.",
-  [BARALHO_DIFICEIS]: "Os cards que você já esqueceu duas vezes ou mais.",
-  [BARALHO_QUESTOES]: "Cards antigos gerados a partir das suas questões.",
-  todos: "Frente e verso com repetição espaçada: erre e o card volta rápido, acerte e o intervalo cresce. Os cards novos entram aos poucos, começando pelos temas que mais caem na prova.",
+const BARALHOS = {
+  [BARALHO_CURSO]: { nome: "Curso", sigla: "CU", cor: "cat-1" },
+  todos: { nome: "Todos os cards", sigla: "TD", cor: "cat-2", desc: "Todos os temas, começando pelos que mais caem na prova." },
+  [BARALHO_SESPE]: { nome: "Mais cobrados SES-PE", sigla: "PE", cor: "cat-3", desc: "Temas que a IAUPE/SES-PE mais cobra, do mais cobrado para o menos." },
+  [BARALHO_ENAMED]: { nome: "Mais cobrados ENAMED", sigla: "EN", cor: "cat-5", desc: "Temas que o ENAMED e o ENARE mais cobram (mesma matriz)." },
+  [BARALHO_ERROS]: { nome: "Temas que errei", sigla: "TE", cor: "cat-4", desc: "Temas das questões que você errou, do que mais erra para o menos." },
+  [BARALHO_DIFICEIS]: { nome: "Mais esquecidos", sigla: "ME", cor: "danger", desc: "Cards que você já esqueceu duas vezes ou mais." },
+  [BARALHO_QUESTOES]: { nome: "Das minhas questões", sigla: "MQ", cor: "cat-1", desc: "Cards antigos gerados a partir das suas questões." },
 };
+
+const BOTOES = {
+  errei: { rotulo: "Errei", tecla: "1" },
+  dificil: { rotulo: "Difícil", tecla: "2" },
+  bom: { rotulo: "Bom", tecla: "3" },
+  facil: { rotulo: "Fácil", tecla: "4" },
+};
+
+const DIAS_SEMANA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
 
 /** Frente de card de lacuna: {{termo}} vira um espaço até mostrar a resposta. */
 function renderLacuna(texto, revelada) {
   return escapeHtml(texto).replace(/\{\{(.+?)\}\}/g, (_, termo) =>
     revelada ? `<mark class="fc-lacuna fc-lacuna--revelada">${termo}</mark>` : `<span class="fc-lacuna" aria-label="lacuna">${"_".repeat(Math.max(5, Math.min(14, termo.length)))}</span>`
   );
+}
+
+function plural(n, um, varios) {
+  return `${n} ${n === 1 ? um : varios}`;
+}
+
+function minutos(segundos) {
+  const m = Math.max(1, Math.round(segundos / 60));
+  return `~${m} min`;
 }
 
 export async function renderFlashcards(container, params, query = {}) {
@@ -59,12 +89,13 @@ export async function renderFlashcards(container, params, query = {}) {
   const focoCurso = temaIdFiltro ? null : await getFocoCurso().catch(() => null);
   const temNoAparelho = (await todosOsFlashcards()).some((c) => c.origem === "questao");
   const baralhosValidos = [
+    ...(focoCurso ? [BARALHO_CURSO] : []),
+    "todos",
     BARALHO_SESPE,
     BARALHO_ENAMED,
     BARALHO_ERROS,
     BARALHO_DIFICEIS,
     ...(temNoAparelho ? [BARALHO_QUESTOES] : []),
-    ...(focoCurso ? [BARALHO_CURSO] : []),
   ];
   let baralho = baralhosValidos.includes(query.baralho) ? query.baralho : focoCurso && !temaIdFiltro ? BARALHO_CURSO : "todos";
   let area = query.area || "";
@@ -72,8 +103,12 @@ export async function renderFlashcards(container, params, query = {}) {
   let fila = [];
   let indiceAtual = 0;
   let mostrandoVerso = false;
-  let jaAvaliados = new Set(); // cards que voltaram na mesma sessão não mexem de novo no SM-2
-  const resultado = { naoLembrei: 0, lembrei: 0, facil: 0 };
+  let animarEntrada = true;
+  let jaAvaliados = new Set(); // cards que voltaram na mesma sessão não mexem de novo no intervalo
+  let historico = []; // pilha para desfazer: { fila, indice, cardId, anterior, resposta, contou }
+  let errados = new Map(); // cardId -> card, para a lista do fim da sessão
+  let inicioSessao = 0;
+  const resultado = { errei: 0, dificil: 0, bom: 0, facil: 0 };
   let temaPorId = new Map();
 
   async function montar() {
@@ -96,7 +131,7 @@ export async function renderFlashcards(container, params, query = {}) {
       porArea.get(a).push(c);
     }
     return `
-      <div class="field fc-area">
+      <div class="field fc-filtro">
         <label for="fc-area">Área</label>
         <select id="fc-area">
           <option value="">Todas as áreas</option>
@@ -113,21 +148,69 @@ export async function renderFlashcards(container, params, query = {}) {
       </div>`;
   }
 
-  function chip(valor, rotulo) {
-    const ativo = baralho === valor;
-    return `<button type="button" class="tag-filter${ativo ? " is-active" : ""}" data-baralho="${valor}" aria-pressed="${ativo}">${rotulo}</button>`;
+  function contadores({ novos, reaprender, revisar }, classe = "") {
+    return `<div class="fc-contadores ${classe}">
+      <span class="fc-cont fc-cont--novo" title="Cards novos"><b>${novos}</b> novos</span>
+      <span class="fc-cont fc-cont--reaprender" title="Cards que você errou da última vez"><b>${reaprender}</b> reaprender</span>
+      <span class="fc-cont fc-cont--revisar" title="Revisões que vencem hoje"><b>${revisar}</b> revisar</span>
+    </div>`;
+  }
+
+  function linhaBaralho(chave, resumo) {
+    const info = BARALHOS[chave];
+    const ativo = baralho === chave;
+    const nome = chave === BARALHO_CURSO ? `Curso — semana ${focoCurso.semana}` : info.nome;
+    const desc = chave === BARALHO_CURSO ? "Temas da semana atual e os do Curso que você já estudou." : info.desc;
+    const r = resumo?.[chave] || { revisoes: 0, novos: 0, total: 0 };
+    return `<button type="button" class="fc-baralho${ativo ? " is-active" : ""}" data-baralho="${chave}" aria-pressed="${ativo}">
+      <span class="fc-baralho__sigla fc-baralho__sigla--${info.cor}" aria-hidden="true">${info.sigla}</span>
+      <span class="fc-baralho__texto">
+        <span class="fc-baralho__nome">${escapeHtml(nome)}</span>
+        <span class="fc-baralho__desc">${escapeHtml(desc)} · ${plural(r.total, "card", "cards")}</span>
+      </span>
+      <span class="fc-baralho__nums">
+        <span class="fc-baralho__num fc-baralho__num--revisar${r.revisoes ? "" : " is-zero"}" title="Revisões para hoje">${r.revisoes}</span>
+        <span class="fc-baralho__num fc-baralho__num--novo${r.novos ? "" : " is-zero"}" title="Cards novos">${r.novos}</span>
+      </span>
+    </button>`;
+  }
+
+  function graficoPrevisao(previsao, hoje) {
+    const max = Math.max(hoje, ...previsao, 1);
+    const dia0 = new Date();
+    const colunas = [{ rotulo: "hoje", n: hoje, hoje: true }].concat(
+      previsao.map((n, i) => {
+        const d = new Date(dia0);
+        d.setDate(d.getDate() + i + 1);
+        return { rotulo: i === 0 ? "amanhã" : DIAS_SEMANA[d.getDay()], n };
+      })
+    );
+    return `<div class="fc-previsao" role="img" aria-label="Revisões nos próximos dias: ${colunas.map((c) => `${c.rotulo} ${c.n}`).join(", ")}">
+      ${colunas
+        .map(
+          (c) => `<div class="fc-previsao__col" title="${c.rotulo}: ${plural(c.n, "revisão", "revisões")}">
+        <span class="fc-previsao__n">${c.n || ""}</span>
+        <span class="fc-previsao__barra${c.hoje ? " is-hoje" : ""}" style="height:${c.n ? Math.max(6, Math.round((c.n / max) * 56)) : 2}px"></span>
+        <span class="fc-previsao__dia">${c.rotulo}</span>
+      </div>`
+        )
+        .join("")}
+    </div>`;
   }
 
   async function montarConfig() {
     const temas = await fetchJsonCached("data/temas.json");
     temaPorId = new Map(temas.map((t) => [t.id, t]));
-    const { revisoes, novos, futuros, total, itens } = await getFilaRevisao({
+    const opcoesFila = {
       temaId: temaIdFiltro || undefined,
-      baralho,
       categorias: temaIdFiltro ? null : categoriasDaArea(temas),
       temaIdsCurso: focoCurso?.temaIdsCurso,
       temaIdsPrioritarios: focoCurso?.temaIdsSemana,
-    });
+    };
+    const [{ revisoes, reaprender, novos, futuros, total, itens }, resumo] = await Promise.all([
+      getFilaRevisao({ ...opcoesFila, baralho }),
+      temaIdFiltro ? Promise.resolve(null) : resumoDosBaralhos(baralhosValidos, opcoesFila),
+    ]);
 
     const tema = temaIdFiltro ? temaPorId.get(temaIdFiltro) : null;
     const novosDaSessao = Math.min(novos.length, novosPorSessao);
@@ -135,6 +218,10 @@ export async function renderFlashcards(container, params, query = {}) {
     const dominio = dominioPorTema(itens);
     const dificeis = cardsDificeis(itens);
     const dominados = dominio.reduce((s, t) => s + t.dominados, 0);
+    const vistos = dominio.reduce((s, t) => s + t.vistos, 0);
+    const previsao = previsaoProximosDias(itens);
+    const segundos = revisoes.length * SEGUNDOS_POR_REVISAO + novosDaSessao * SEGUNDOS_POR_NOVO;
+    const nomeBaralho = baralho === BARALHO_CURSO ? `Curso — semana ${focoCurso.semana}` : BARALHOS[baralho]?.nome || "Todos os cards";
 
     const vazio =
       baralho === BARALHO_ERROS
@@ -146,57 +233,52 @@ export async function renderFlashcards(container, params, query = {}) {
         : `<h2>Ainda sem flashcards ${tema ? "para este tema" : "neste filtro"}</h2><p>Escolha outro baralho ou outra área.</p>`;
 
     container.innerHTML = `
-      <div class="main__container" id="fc-config">
+      <div class="main__container fc-inicio" id="fc-config">
         <div class="page-header">
           <div class="page-header__eyebrow">Residência — Flashcards</div>
           <h1>${tema ? `Flashcards — ${escapeHtml(tema.titulo)}` : "Flashcards"}</h1>
-          <p class="page-header__desc">${
-            baralho === BARALHO_CURSO
-              ? `Foco no Curso: cards dos temas da semana ${focoCurso.semana} primeiro, e revisão dos temas do Curso que você já estudou.`
-              : DESCRICAO_BARALHO[baralho] || DESCRICAO_BARALHO.todos
-          }</p>
         </div>
 
-        <div class="tag-filter-bar" role="group" aria-label="Baralho" style="margin-bottom:12px;">
-          ${focoCurso ? chip(BARALHO_CURSO, `📘 Curso — semana ${focoCurso.semana}`) : ""}
-          ${chip("todos", "Todos os cards")}
-          ${chip(BARALHO_SESPE, "Mais cobrados SES-PE")}
-          ${chip(BARALHO_ENAMED, "Mais cobrados ENAMED")}
-          ${chip(BARALHO_ERROS, "Temas que errei")}
-          ${chip(BARALHO_DIFICEIS, "Mais esquecidos")}
-          ${temNoAparelho ? chip(BARALHO_QUESTOES, "Das minhas questões") : ""}
-        </div>
-        ${tema ? "" : seletorArea(temas)}
-
-        <div class="stat-row" style="margin:16px 0 24px;">
-          <div class="stat-tile"><div class="stat-tile__value">${revisoes.length}</div><div class="stat-tile__label">Revisões para hoje</div></div>
-          <div class="stat-tile"><div class="stat-tile__value">${novos.length}</div><div class="stat-tile__label">Cards novos</div></div>
-          <div class="stat-tile"><div class="stat-tile__value">${futuros.length}</div><div class="stat-tile__label">Em dia (revisão futura)</div></div>
-          <div class="stat-tile"><div class="stat-tile__value">${total ? Math.round((dominados / total) * 100) : 0}%</div><div class="stat-tile__label">Dominados (${dominados} de ${total})</div></div>
-        </div>
+        <section class="card fc-hoje" aria-labelledby="fc-hoje-titulo">
+          <div class="fc-hoje__topo">
+            <div>
+              <div class="fc-hoje__rotulo">Para hoje</div>
+              <h2 class="fc-hoje__titulo" id="fc-hoje-titulo">${escapeHtml(tema ? tema.titulo : nomeBaralho)}</h2>
+            </div>
+            <div class="fc-hoje__dominio" title="Cards com intervalo de 21 dias ou mais">
+              <span class="fc-hoje__pct">${total ? Math.round((dominados / total) * 100) : 0}%</span>
+              <span class="fc-hoje__pct-rotulo">dominados<br />${dominados} de ${total}</span>
+            </div>
+          </div>
+          ${contadores({ novos: novosDaSessao, reaprender: reaprender.length, revisar: revisoes.length - reaprender.length })}
+          ${
+            tamanhoSessao
+              ? `<button class="btn btn--primary fc-hoje__estudar" id="btn-revisar">Estudar ${plural(tamanhoSessao, "card", "cards")} <span class="fc-hoje__tempo">${minutos(segundos)}</span></button>`
+              : `<div class="empty-state fc-hoje__vazio">${total ? `<h2>Tudo revisado por hoje ✓</h2><p>${novos.length ? "" : "Nenhum card vencido agora. "}Volte amanhã: ${plural(previsao[0], "revisão espera", "revisões esperam")} por você.</p>` : vazio}</div>`
+          }
+          <div class="fc-hoje__meta">${plural(vistos, "card visto", "cards vistos")} · ${plural(novos.length, "novo restante", "novos restantes")} · ${plural(futuros.length, "em dia", "em dia")}</div>
+          ${vistos ? `<div class="fc-hoje__prev"><div class="fc-secao-titulo">Revisões dos próximos dias</div>${graficoPrevisao(previsao, revisoes.length)}</div>` : ""}
+        </section>
 
         ${
-          novos.length
-            ? `<div class="field" style="max-width:280px;margin-bottom:20px;">
-          <label for="novos-por-sessao">Cards novos por sessão</label>
-          <select id="novos-por-sessao">
-            ${OPCOES_NOVOS.map((n) => `<option value="${n}"${n === novosPorSessao ? " selected" : ""}>${n} novos</option>`).join("")}
-          </select>
-        </div>`
-            : ""
+          tema
+            ? ""
+            : `<h2 class="fc-secao-titulo fc-secao-titulo--grande">Baralhos</h2>
+        <div class="fc-baralhos" role="group" aria-label="Baralho">
+          ${baralhosValidos.map((b) => linhaBaralho(b, resumo)).join("")}
+        </div>
+        <div class="fc-legenda"><span class="fc-baralho__num fc-baralho__num--revisar">0</span> revisar hoje <span class="fc-baralho__num fc-baralho__num--novo">0</span> novos</div>`
         }
 
-        ${
-          tamanhoSessao
-            ? `<button class="btn btn--primary" id="btn-revisar">Estudar ${tamanhoSessao} card${tamanhoSessao > 1 ? "s" : ""} agora</button>
-          <p style="margin-top:8px;font-size:var(--fs-sm);color:var(--color-text-secondary);">${[
-            revisoes.length ? `${revisoes.length} revis${revisoes.length > 1 ? "ões" : "ão"}` : "",
-            novosDaSessao ? `${novosDaSessao} novo${novosDaSessao > 1 ? "s" : ""}` : "",
-          ]
-            .filter(Boolean)
-            .join(" + ")}</p>`
-            : `<div class="empty-state">${total ? `<h2>Tudo revisado por hoje ✓</h2><p>Nenhum card vencido agora. Volte mais tarde.</p>` : vazio}</div>`
-        }
+        <div class="fc-filtros">
+          ${tema ? "" : seletorArea(temas)}
+          <div class="field fc-filtro">
+            <label for="novos-por-sessao">Novos por sessão</label>
+            <select id="novos-por-sessao">
+              ${OPCOES_NOVOS.map((n) => `<option value="${n}"${n === novosPorSessao ? " selected" : ""}>${n} novos</option>`).join("")}
+            </select>
+          </div>
+        </div>
 
         ${
           dificeis.length
@@ -239,6 +321,16 @@ export async function renderFlashcards(container, params, query = {}) {
         </details>`
             : ""
         }
+        <details class="card fc-painel fc-como">
+          <summary><strong>Como funciona a revisão</strong></summary>
+          <ul>
+            <li><b>Errei</b>: o card volta daqui a ${VOLTA_DEPOIS_DE} cards nesta sessão e de novo amanhã.</li>
+            <li><b>Difícil</b>: lembrou com esforço; o intervalo cresce pouco.</li>
+            <li><b>Bom</b>: lembrou; o intervalo multiplica (1 → 3 → 8 → 20 dias…).</li>
+            <li><b>Fácil</b>: sabia de cara; o card some por mais tempo.</li>
+          </ul>
+          <p>Cada botão mostra quando o card volta. Os cards vencem por dia, então tudo o que vence hoje aparece a qualquer hora. Nenhum card fica mais de 90 dias sem voltar. Errou sem querer? Use <b>Desfazer</b>.</p>
+        </details>
         ${tema ? `<a class="btn btn--ghost" href="#/residencia/conteudo/${tema.id}" style="margin-top:12px;">← Voltar para ${escapeHtml(tema.titulo)}</a>` : ""}
       </div>
     `;
@@ -247,7 +339,7 @@ export async function renderFlashcards(container, params, query = {}) {
       botao.addEventListener("click", () => {
         if (baralho === botao.dataset.baralho) return;
         baralho = botao.dataset.baralho;
-        montar();
+        montar().then(() => container.querySelector(".fc-hoje")?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
       })
     );
 
@@ -263,75 +355,121 @@ export async function renderFlashcards(container, params, query = {}) {
     });
 
     container.querySelector("#btn-revisar")?.addEventListener("click", () => {
-      fila = [...revisoes, ...novos.slice(0, novosDaSessao)];
+      fila = ordemDaSessao(revisoes, novos.slice(0, novosDaSessao));
       indiceAtual = 0;
       mostrandoVerso = false;
+      animarEntrada = true;
       jaAvaliados = new Set();
-      resultado.naoLembrei = 0;
-      resultado.lembrei = 0;
-      resultado.facil = 0;
+      historico = [];
+      errados = new Map();
+      inicioSessao = Date.now();
+      for (const k of RESPOSTAS) resultado[k] = 0;
       estado = "revisando";
       ligarTeclado();
       montar();
+      window.scrollTo({ top: 0 });
     });
   }
 
+  /** O que falta na sessão a partir do card atual, para os contadores do topo. */
+  function restantes() {
+    const vistos = new Set();
+    const r = { novos: 0, reaprender: 0, revisar: 0 };
+    for (let i = indiceAtual; i < fila.length; i++) {
+      const it = fila[i];
+      if (vistos.has(it.card.id)) continue;
+      vistos.add(it.card.id);
+      if (it.repeticao || (it.estado && it.estado.lastQuality != null && it.estado.lastQuality < 3)) r.reaprender += 1;
+      else if (!it.estado) r.novos += 1;
+      else r.revisar += 1;
+    }
+    return r;
+  }
+
   function montarRevisao() {
-    const { card, estado: estadoCard, repeticao } = fila[indiceAtual];
+    const item = fila[indiceAtual];
+    const { card, estado: estadoCard, repeticao } = item;
     const temaDoCard = temaPorId.get(card.temaId);
     const lacuna = card.tipo === "lacuna";
-    const alinhamento = card.origem === "questao" ? "text-align:left;" : "";
+    const textoLongo = card.origem === "questao";
     const frente = lacuna ? renderLacuna(card.frente, mostrandoVerso) : escapeHtml(card.frente);
+    const unicos = new Set(fila.map((i) => i.card.id)).size;
+    const feitos = jaAvaliados.size;
+    const etiqueta = repeticao ? "De novo" : !estadoCard ? "Novo" : estadoCard.lastQuality != null && estadoCard.lastQuality < 3 ? "Reaprender" : "Revisão";
+    const classeEtiqueta = repeticao || etiqueta === "Reaprender" ? "reaprender" : !estadoCard ? "novo" : "revisar";
+    const area = temaDoCard ? AREA_POR_CATEGORIA[temaDoCard.categoria] || temaDoCard.categoria : "";
+    // Card que voltou na sessão: o intervalo já foi marcado na 1ª resposta,
+    // então os botões só dizem se ele volta de novo nesta sessão.
+    const jaContou = jaAvaliados.has(card.id);
 
     container.innerHTML = `
       <div class="main__container fc-sessao">
-        <div class="page-header">
-          <div class="page-header__eyebrow">Flashcard ${indiceAtual + 1} de ${fila.length}${repeticao ? " · de novo" : estadoCard ? "" : " · novo"}</div>
-          <p class="page-header__desc" style="margin-top:4px;">${temaDoCard ? escapeHtml(temaDoCard.titulo) : ""}${
-            card.fonteQuestao || card.banca ? ` <span class="badge" style="margin-left:6px;">${escapeHtml(card.fonteQuestao || card.banca)}</span>` : ""
-          }</p>
+        <div class="fc-topo">
+          <button type="button" class="fc-topo__btn" id="btn-encerrar" aria-label="Encerrar sessão" title="Encerrar sessão (Esc)">✕</button>
+          <div class="fc-topo__meio">
+            <div class="fc-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="${unicos}" aria-valuenow="${feitos}"><span style="width:${Math.round((feitos / unicos) * 100)}%"></span></div>
+            <div class="fc-topo__conta">Card ${indiceAtual + 1} de ${fila.length}</div>
+          </div>
+          <button type="button" class="fc-topo__btn" id="btn-desfazer" aria-label="Desfazer a última resposta" title="Desfazer (Z)"${historico.length ? "" : " disabled"}>↶</button>
         </div>
-        <div class="fc-progresso" aria-hidden="true"><span style="width:${Math.round((indiceAtual / fila.length) * 100)}%"></span></div>
+        ${contadores(restantes(), "fc-contadores--sessao")}
 
-        <div class="card fc-card${mostrandoVerso ? "" : " fc-card--frente"}" id="fc-card">
-          ${card.imagem ? renderImagemEstudo(card.imagem) : ""}
-          <p class="enunciado-texto fc-card__frente" style="${alinhamento}">${frente}</p>
-          ${
-            mostrandoVerso && card.verso
-              ? `<div class="fc-card__verso"><p class="enunciado-texto" style="${alinhamento}">${escapeHtml(card.verso)}</p></div>`
-              : ""
-          }
-          ${
-            mostrandoVerso && temaDoCard
-              ? `<a class="fc-card__resumo" href="#/residencia/conteudo/${encodeURIComponent(card.temaId)}" target="_blank" rel="noopener">Ver no resumo ↗</a>`
-              : ""
-          }
-        </div>
+        <article class="fc-card${mostrandoVerso ? " fc-card--verso" : " fc-card--frente"}${animarEntrada ? " fc-card--entra" : ""}${mostrandoVerso && !animarEntrada ? " fc-card--vira" : ""}" id="fc-card" aria-live="polite">
+          <div class="fc-card__tags">
+            <span class="fc-etiqueta fc-etiqueta--${classeEtiqueta}">${etiqueta}</span>
+            ${area ? `<span class="fc-card__area">${escapeHtml(area)}</span>` : ""}
+            ${card.fonteQuestao || card.banca ? `<span class="fc-card__fonte">${escapeHtml(card.fonteQuestao || card.banca)}</span>` : ""}
+          </div>
+          <div class="fc-card__tema">${temaDoCard ? escapeHtml(temaDoCard.titulo) : ""}</div>
+          <div class="fc-card__corpo">
+            ${card.imagem ? renderImagemEstudo(card.imagem) : ""}
+            <p class="fc-card__frente${textoLongo ? " fc-card__frente--longo" : ""}${mostrandoVerso ? " fc-card__frente--pequena" : ""}">${frente}</p>
+            ${
+              mostrandoVerso
+                ? `<div class="fc-card__verso">
+              <div class="fc-card__rotulo">Resposta</div>
+              ${card.verso ? `<p class="${textoLongo ? "fc-card__frente--longo" : card.verso.length > 110 ? "fc-card__verso--longo" : ""}">${escapeHtml(card.verso)}</p>` : ""}
+              ${temaDoCard ? `<a class="fc-card__resumo" href="#/residencia/conteudo/${encodeURIComponent(card.temaId)}" target="_blank" rel="noopener">Ver no resumo ↗</a>` : ""}
+            </div>`
+                : `<div class="fc-card__toque">Toque para ver a resposta</div>`
+            }
+          </div>
+          <div class="fc-card__selo fc-card__selo--errei" aria-hidden="true">Errei</div>
+          <div class="fc-card__selo fc-card__selo--bom" aria-hidden="true">Bom</div>
+        </article>
 
-        ${
-          mostrandoVerso
-            ? `
-          <div class="btn-row fc-botoes">
-            <button class="btn btn--secondary" id="btn-nao-lembrei">Não lembrei <kbd>1</kbd></button>
-            <button class="btn btn--secondary" id="btn-lembrei">Lembrei <kbd>2</kbd></button>
-            <button class="btn btn--primary" id="btn-facil">Fácil <kbd>3</kbd></button>
+        <div class="fc-acoes">
+          ${
+            mostrandoVerso
+              ? `<div class="fc-respostas">
+            ${RESPOSTAS.map((r) => {
+              const prox = jaContou ? null : proximoEstado(estadoCard, r, card.id);
+              const quando = r === "errei" ? "agora" : jaContou ? "ok" : rotuloIntervalo(prox.interval);
+              return `<button class="fc-resp fc-resp--${r}" id="btn-${r}" data-resposta="${r}">
+                <span class="fc-resp__quando">${quando}</span>
+                <span class="fc-resp__rotulo">${BOTOES[r].rotulo}</span>
+                <kbd>${BOTOES[r].tecla}</kbd>
+              </button>`;
+            }).join("")}
           </div>`
-            : `<button class="btn btn--primary fc-mostrar" id="btn-mostrar">Mostrar resposta <kbd>espaço</kbd></button>`
-        }
-        <p class="fc-dica">No celular: toque no card para virar; depois deslize para a esquerda (não lembrei) ou para a direita (lembrei).</p>
-        <button type="button" class="btn btn--ghost" id="btn-encerrar" style="margin-top:8px;">Encerrar sessão</button>
+              : `<button class="btn btn--primary fc-mostrar" id="btn-mostrar">Mostrar resposta <kbd>espaço</kbd></button>`
+          }
+        </div>
+        <p class="fc-dica">${mostrandoVerso ? "Deslize o card: esquerda = Errei · direita = Bom" : "Toque no card para virar"}</p>
       </div>
     `;
+    animarEntrada = false;
 
     container.querySelector("#btn-mostrar")?.addEventListener("click", mostrar);
-    container.querySelector("#btn-nao-lembrei")?.addEventListener("click", () => avaliar("naoLembrei"));
-    container.querySelector("#btn-lembrei")?.addEventListener("click", () => avaliar("lembrei"));
-    container.querySelector("#btn-facil")?.addEventListener("click", () => avaliar("facil"));
-    container.querySelector("#btn-encerrar").addEventListener("click", () => {
-      estado = "resumo";
-      montar();
-    });
+    container.querySelectorAll("[data-resposta]").forEach((b) => b.addEventListener("click", () => avaliar(b.dataset.resposta)));
+    container.querySelector("#btn-encerrar").addEventListener("click", encerrar);
+    container.querySelector("#btn-desfazer").addEventListener("click", desfazer);
     ligarToque(container.querySelector("#fc-card"));
+  }
+
+  function encerrar() {
+    estado = "resumo";
+    montar();
   }
 
   function mostrar() {
@@ -343,16 +481,44 @@ export async function renderFlashcards(container, params, query = {}) {
   function ligarToque(el) {
     let x0 = null;
     let y0 = null;
-    el.addEventListener("touchstart", (e) => {
-      x0 = e.touches[0].clientX;
-      y0 = e.touches[0].clientY;
-    }, { passive: true });
+    let arrastando = false;
+    el.addEventListener(
+      "touchstart",
+      (e) => {
+        x0 = e.touches[0].clientX;
+        y0 = e.touches[0].clientY;
+        arrastando = false;
+      },
+      { passive: true }
+    );
+    el.addEventListener(
+      "touchmove",
+      (e) => {
+        if (x0 === null || !mostrandoVerso) return;
+        const dx = e.touches[0].clientX - x0;
+        const dy = e.touches[0].clientY - y0;
+        if (!arrastando && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) arrastando = true;
+        if (!arrastando) return;
+        el.style.transition = "none";
+        el.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`;
+        el.classList.toggle("is-errei", dx < -40);
+        el.classList.toggle("is-bom", dx > 40);
+      },
+      { passive: true }
+    );
     el.addEventListener("touchend", (e) => {
       if (x0 === null) return;
       const dx = e.changedTouches[0].clientX - x0;
       const dy = e.changedTouches[0].clientY - y0;
       x0 = null;
-      if (mostrandoVerso && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) avaliar(dx < 0 ? "naoLembrei" : "lembrei");
+      el.style.transition = "";
+      if (mostrandoVerso && Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        el.style.transform = `translateX(${dx < 0 ? -120 : 120}vw) rotate(${dx < 0 ? -12 : 12}deg)`;
+        setTimeout(() => avaliar(dx < 0 ? "errei" : "bom"), 160);
+      } else {
+        el.style.transform = "";
+        el.classList.remove("is-errei", "is-bom");
+      }
     });
     el.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
@@ -369,9 +535,17 @@ export async function renderFlashcards(container, params, query = {}) {
     if (!mostrandoVerso && (e.key === " " || e.key === "Enter")) {
       e.preventDefault();
       mostrar();
-    } else if (mostrandoVerso && ["1", "2", "3"].includes(e.key)) {
+    } else if (mostrandoVerso && ["1", "2", "3", "4"].includes(e.key)) {
       e.preventDefault();
-      avaliar(["naoLembrei", "lembrei", "facil"][Number(e.key) - 1]);
+      avaliar(RESPOSTAS[Number(e.key) - 1]);
+    } else if (mostrandoVerso && (e.key === " " || e.key === "Enter")) {
+      e.preventDefault();
+      avaliar("bom");
+    } else if (e.key === "z" || e.key === "Z" || e.key === "Backspace") {
+      e.preventDefault();
+      desfazer();
+    } else if (e.key === "Escape") {
+      encerrar();
     }
   }
 
@@ -380,48 +554,129 @@ export async function renderFlashcards(container, params, query = {}) {
     document.addEventListener("keydown", aoTeclar);
   }
 
-  let avaliando = false;
-  async function avaliar(tipo) {
-    if (avaliando) return;
-    avaliando = true;
+  let ocupado = false;
+  async function avaliar(resposta) {
+    if (ocupado || estado !== "revisando" || !mostrandoVerso) return;
+    ocupado = true;
     try {
       const item = fila[indiceAtual];
-      // Só a primeira resposta da sessão conta para o intervalo; o card esquecido
-      // volta no fim da sessão até a pessoa lembrar.
+      const passo = { fila: [...fila], indice: indiceAtual, cardId: item.card.id, anterior: null, resposta, contou: false, erroNovo: false };
+      // Só a primeira resposta da sessão conta para o intervalo; o card errado
+      // volta algumas posições depois até a pessoa lembrar.
       if (!jaAvaliados.has(item.card.id)) {
-        await registrarRevisaoFlashcard(item.card.id, QUALIDADE[tipo]);
+        const { anterior } = await registrarRevisaoFlashcard(item.card.id, resposta);
+        passo.anterior = anterior;
+        passo.contou = true;
         jaAvaliados.add(item.card.id);
-        resultado[tipo] += 1;
+        resultado[resposta] += 1;
+        if (resposta === "errei" && !errados.has(item.card.id)) {
+          errados.set(item.card.id, item.card);
+          passo.erroNovo = true;
+        }
       }
-      if (tipo === "naoLembrei") fila.push({ ...item, repeticao: true });
+      if (resposta === "errei") fila.splice(Math.min(fila.length, indiceAtual + 1 + VOLTA_DEPOIS_DE), 0, { ...item, repeticao: true });
+      historico.push(passo);
       indiceAtual += 1;
       mostrandoVerso = false;
+      animarEntrada = true;
       if (indiceAtual >= fila.length) estado = "resumo";
       await montar();
     } finally {
-      avaliando = false;
+      ocupado = false;
     }
   }
 
-  function montarResumo() {
+  async function desfazer() {
+    if (ocupado || !historico.length) return;
+    ocupado = true;
+    try {
+      const passo = historico.pop();
+      if (passo.contou) {
+        await desfazerRevisaoFlashcard(passo.cardId, passo.anterior);
+        jaAvaliados.delete(passo.cardId);
+        resultado[passo.resposta] -= 1;
+        if (passo.erroNovo) errados.delete(passo.cardId);
+      }
+      fila = passo.fila;
+      indiceAtual = passo.indice;
+      mostrandoVerso = true;
+      animarEntrada = true;
+      estado = "revisando";
+      ligarTeclado();
+      await montar();
+    } finally {
+      ocupado = false;
+    }
+  }
+
+  async function montarResumo() {
     document.removeEventListener("keydown", aoTeclar);
+    const respondidos = RESPOSTAS.reduce((s, k) => s + resultado[k], 0);
+    const lembrados = respondidos - resultado.errei;
+    const pct = respondidos ? Math.round((lembrados / respondidos) * 100) : 0;
+    const duracao = Math.max(0, Math.round((Date.now() - inicioSessao) / 1000));
+    const tempo = duracao >= 60 ? `${Math.round(duracao / 60)} min` : `${duracao} s`;
+    const temas = await fetchJsonCached("data/temas.json");
+    const { itens, revisoes, novos } = await getFilaRevisao({
+      temaId: temaIdFiltro || undefined,
+      baralho,
+      categorias: temaIdFiltro ? null : categoriasDaArea(temas),
+      temaIdsCurso: focoCurso?.temaIdsCurso,
+      temaIdsPrioritarios: focoCurso?.temaIdsSemana,
+    });
+    const amanha = previsaoProximosDias(itens, 1)[0];
+    const aindaHoje = revisoes.length + Math.min(novos.length, novosPorSessao);
+
     container.innerHTML = `
-      <div class="main__container">
+      <div class="main__container fc-fim">
         <div class="page-header">
           <div class="page-header__eyebrow">Residência — Flashcards</div>
-          <h1>Revisão concluída</h1>
+          <h1>${respondidos ? "Sessão concluída" : "Sessão encerrada"}</h1>
         </div>
-        <div class="stat-row" style="margin-bottom:24px;">
-          <div class="stat-tile"><div class="stat-tile__value">${resultado.naoLembrei}</div><div class="stat-tile__label">Não lembrei</div></div>
-          <div class="stat-tile"><div class="stat-tile__value">${resultado.lembrei}</div><div class="stat-tile__label">Lembrei</div></div>
-          <div class="stat-tile"><div class="stat-tile__value">${resultado.facil}</div><div class="stat-tile__label">Fácil</div></div>
+        <section class="card fc-fim__hero">
+          <div class="fc-fim__pct" style="--pct:${pct}">
+            <span><b>${pct}%</b><small>lembrados</small></span>
+          </div>
+          <div class="fc-fim__info">
+            <p><b>${plural(respondidos, "card respondido", "cards respondidos")}</b> em ${tempo}.</p>
+            <p>${amanha ? `Amanhã: ${plural(amanha, "revisão", "revisões")}.` : "Nada marcado para amanhã ainda."}</p>
+          </div>
+        </section>
+        <div class="fc-fim__resps">
+          ${RESPOSTAS.map((r) => `<div class="fc-fim__resp fc-fim__resp--${r}"><b>${resultado[r]}</b><span>${BOTOES[r].rotulo}</span></div>`).join("")}
         </div>
-        <button class="btn btn--primary" id="btn-voltar">Voltar</button>
+        ${
+          errados.size
+            ? `<details class="card fc-painel" open>
+          <summary><strong>Cards que você errou</strong> <span class="badge badge--danger">${errados.size}</span> <span class="fc-painel__dica">voltam amanhã</span></summary>
+          <ul class="fc-errados">
+            ${[...errados.values()]
+              .map(
+                (c) => `<li>
+              <span class="fc-errados__frente">${c.tipo === "lacuna" ? renderLacuna(c.frente, true) : escapeHtml(c.frente)}</span>
+              ${c.verso ? `<span class="fc-errados__verso">${escapeHtml(c.verso)}</span>` : ""}
+              ${temaPorId.get(c.temaId) ? `<a href="#/residencia/conteudo/${encodeURIComponent(c.temaId)}" class="fc-errados__tema">${escapeHtml(temaPorId.get(c.temaId).titulo)} ↗</a>` : ""}
+            </li>`
+              )
+              .join("")}
+          </ul>
+        </details>`
+            : ""
+        }
+        <div class="btn-row fc-fim__botoes">
+          ${aindaHoje ? `<button class="btn btn--primary" id="btn-continuar">Continuar: mais ${plural(aindaHoje, "card", "cards")}</button>` : ""}
+          <button class="btn ${aindaHoje ? "btn--secondary" : "btn--primary"}" id="btn-voltar">Voltar aos baralhos</button>
+        </div>
       </div>
     `;
     container.querySelector("#btn-voltar").addEventListener("click", () => {
       estado = "config";
       montar();
+    });
+    container.querySelector("#btn-continuar")?.addEventListener("click", async () => {
+      estado = "config";
+      await montar();
+      container.querySelector("#btn-revisar")?.click();
     });
   }
 
