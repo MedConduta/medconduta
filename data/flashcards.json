@@ -240,6 +240,36 @@
     "verso": "Descompressão da via biliar, geralmente por CPRE."
   },
   {
+    "id": "fc-colecistite-colangite-5",
+    "temaId": "colecistite-colangite",
+    "frente": "Colecistite aguda pela gravidade de Tóquio e conduta.",
+    "verso": "Grau I (leve) e II (moderada: leucócitos > 18.000, massa palpável, > 72 h, inflamação local grave): colecistectomia laparoscópica precoce (idealmente em até 72 h) + antibiótico. Grau III (disfunção orgânica): suporte e antibiótico; colecistostomia percutânea se alto risco cirúrgico.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-colecistite-colangite-6",
+    "temaId": "colecistite-colangite",
+    "frente": "Colecistite: exame mais acurado e forma alitiásica.",
+    "verso": "Cintilografia com HIDA/DISIDA (a vesícula não enche) é o padrão-ouro; o US é o exame inicial. Alitiásica: paciente grave (queimado, UTI, nutrição parenteral, trauma); colecistostomia percutânea ou colecistectomia. Enfisematosa: diabético, gás na parede (Clostridium), cirurgia de urgência.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-colecistite-colangite-7",
+    "temaId": "colecistite-colangite",
+    "frente": "Colangite aguda: germes, antibiótico e quando drenar.",
+    "verso": "Gram-negativos entéricos (E. coli, Klebsiella, Enterobacter), enterococo e anaeróbios: ceftriaxona + metronidazol ou piperacilina-tazobactam. Leve: drenar após melhorar. Moderada: drenagem precoce. Grave (Reynolds): estabilizar e drenar com urgência, por CPRE; percutânea se CPRE impossível.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-hemorragia-1a-metade-1",
     "temaId": "hemorragia-1a-metade",
     "frente": "Quais as 3 principais causas de sangramento na 1ª metade da gestação?",
@@ -740,6 +770,25 @@
     "temaId": "abdome-agudo-perfurativo",
     "frente": "O que é o sinal de Jobert?",
     "verso": "Timpanismo à percussão do hipocôndrio direito por desaparecimento da macicez hepática — sugere pneumoperitônio."
+  },
+  {
+    "id": "fc-abdome-agudo-perfurativo-4",
+    "temaId": "abdome-agudo-perfurativo",
+    "frente": "Úlcera péptica perfurada: cirurgia.",
+    "verso": "Laparoscopia ou laparotomia com rafia + patch de omento (Graham) e lavagem da cavidade; biopsiar a borda se for gástrica; depois, erradicar H. pylori e IBP. Tratamento não operatório só em paciente estável, pouco sintomático, com perfuração tamponada no exame contrastado.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-abdome-agudo-perfurativo-5",
+    "temaId": "abdome-agudo-perfurativo",
+    "frente": "Pneumoperitônio: exame mais sensível e sinais radiográficos.",
+    "verso": "TC é o mais sensível; no raio X, ortostático com cúpulas ou decúbito lateral esquerdo. Sinal de Rigler (as duas faces da parede da alça visíveis). Sinal de Chilaiditi é falso pneumoperitônio (cólon entre fígado e diafragma).",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-colelitiase-coledocolitiase-1",
@@ -1547,6 +1596,71 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-pre-pos-operatorio-17",
+    "temaId": "pre-pos-operatorio",
+    "frente": "Índice de Lee (risco cardíaco revisado): os 6 itens.",
+    "verso": "Cirurgia de alto risco (intraperitoneal, intratorácica, vascular suprainguinal), doença coronariana, insuficiência cardíaca, doença cerebrovascular, diabetes em uso de insulina e creatinina > 2 mg/dL. No Goldman, B3 ou turgência jugular é o item de maior peso.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-pre-pos-operatorio-18",
+    "temaId": "pre-pos-operatorio",
+    "frente": "Capacidade funcional ≥ 4 METs: o que significa e exemplo.",
+    "verso": "Subir um lance de escadas ou uma ladeira sem parar. Se ≥ 4 METs e sem sintomas, dispensa teste de estresse e segue para a cirurgia.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-pos-operatorio-19",
+    "temaId": "pre-pos-operatorio",
+    "frente": "Efeitos do pneumoperitônio com CO₂ na laparoscopia.",
+    "verso": "Menor retorno venoso e débito cardíaco, aumento da pós-carga, hipercapnia e acidose respiratória, bradicardia vagal pela distensão e risco de embolia gasosa (hipotensão súbita, queda do ETCO₂, sopro em roda de moinho).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-pos-operatorio-20",
+    "temaId": "pre-pos-operatorio",
+    "frente": "Medidas que reduzem infecção de sítio cirúrgico.",
+    "verso": "Não raspar (se preciso, tricotomia com máquina logo antes), clorexidina alcoólica, antibiótico em até 60 min antes da incisão em dose única, normotermia, controle glicêmico, parar de fumar e, no colorretal, preparo mecânico + antibiótico oral. Antibiótico por 48 h não reduz infecção.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-pre-pos-operatorio-21",
+    "temaId": "pre-pos-operatorio",
+    "frente": "Esplenectomia: vacinas e complicações.",
+    "verso": "Vacinar contra pneumococo, meningococo e Haemophilus pelo menos 2 semanas antes (ou 2 semanas depois, na urgência). Risco de sepse fulminante por encapsulados; trombocitose reativa no pós-operatório. Baço acessório em até 20%.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-pos-operatorio-22",
+    "temaId": "pre-pos-operatorio",
+    "frente": "Fístula enterocutânea: o que favorece o fechamento espontâneo?",
+    "verso": "Trajeto longo (> 2 cm), orifício pequeno (< 1 cm), baixo débito, sem obstrução distal, sem corpo estranho, sem infecção, neoplasia, radiação ou doença inflamatória, boa nutrição.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-pos-operatorio-23",
+    "temaId": "pre-pos-operatorio",
+    "frente": "DOAC antes de cirurgia ou punção neuraxial.",
+    "verso": "Rivaroxabana/apixabana: suspender 2–3 dias antes (alto risco de sangramento). Dabigatrana: depende da função renal, até 4 dias ou mais se TFG reduzida. Sem necessidade de ponte com heparina.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-aps-esf-4",
     "temaId": "aps-esf",
     "frente": "Quais são os atributos derivados da APS segundo Starfield?",
@@ -1783,6 +1897,36 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-cancer-esofago-1",
+    "temaId": "cancer-esofago",
+    "frente": "Carcinoma epidermoide × adenocarcinoma de esôfago.",
+    "verso": "CEC: terço médio, tabagismo, álcool, bebidas muito quentes, acalasia, estenose cáustica, tilose. Adeno: terço distal/JEG, DRGE, Barrett, obesidade; hoje o mais comum em países ricos. Sintoma típico: disfagia progressiva com emagrecimento.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-esofago-2",
+    "temaId": "cancer-esofago",
+    "frente": "Câncer de esôfago: tratamento conforme o estádio.",
+    "verso": "T1a (mucosa): ressecção endoscópica. T1b–T2 N0: esofagectomia. ≥ T3 ou N+: neoadjuvância (CROSS = quimiorradio) seguida de esofagectomia. T4b (aorta, traqueia, pericárdio, coluna) ou metástase: irressecável, paliação (prótese, quimiorradio).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-esofago-3",
+    "temaId": "cancer-esofago",
+    "frente": "Tipos de esofagectomia e vaso do tubo gástrico.",
+    "verso": "Ivor-Lewis: laparotomia + toracotomia direita, anastomose intratorácica (terço médio/distal). McKeown: 3 campos (tórax, abdome, pescoço), anastomose cervical. Trans-hiatal (Orringer): abdome + pescoço, sem toracotomia. O tubo gástrico vive da artéria gastroepiploica direita.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-cancer-gastrico-esofago-5",
     "temaId": "cancer-gastrico",
     "frente": "Qual o número mínimo de linfonodos para estadiamento adequado no câncer gástrico?",
@@ -1816,6 +1960,64 @@
     "frente": "Qual alvo molecular e droga no adenocarcinoma gástrico metastático HER2 positivo?",
     "verso": "HER2 → trastuzumabe associado à quimioterapia.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-cancer-gastrico-1",
+    "temaId": "cancer-gastrico",
+    "frente": "Fatores de risco do câncer gástrico.",
+    "verso": "H. pylori (o principal), gastrite atrófica/anemia perniciosa, metaplasia intestinal, dieta salgada e defumados, tabagismo, gastrectomia parcial prévia (coto), tipo sanguíneo A, pólipo adenomatoso e mutação da E-caderina (CDH1, tipo difuso hereditário).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-gastrico-2",
+    "temaId": "cancer-gastrico",
+    "frente": "Câncer gástrico difuso hereditário: gene e conduta.",
+    "verso": "Mutação germinativa da E-caderina (CDH1); risco também de câncer de mama lobular. Portadores: gastrectomia total profilática (em geral a partir dos 20 anos) ou vigilância endoscópica intensiva.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-gastrico-3",
+    "temaId": "cancer-gastrico",
+    "frente": "Câncer gástrico: tratamento conforme o estádio.",
+    "verso": "Precoce restrito à mucosa, bem diferenciado e sem úlcera: dissecção endoscópica da submucosa. Ressecável (≥ T2 ou N+): FLOT perioperatório + gastrectomia com linfadenectomia D2 (≥ 15 linfonodos). Distal: subtotal; proximal ou difuso: total com Y de Roux. Metastático: quimioterapia paliativa.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-gastrico-4",
+    "temaId": "cancer-gastrico",
+    "frente": "Estadiamento do câncer gástrico: exames e sinais de doença avançada.",
+    "verso": "EDA com biópsia, TC de tórax, abdome e pelve, ecoendoscopia (T e N) e laparoscopia com lavado peritoneal (≥ T1b sem metástase visível). Sinais: nódulo da Irmã Maria José (umbigo), linfonodo de Virchow, prateleira de Blumer, tumor de Krukenberg (ovário).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-gastrico-5",
+    "temaId": "cancer-gastrico",
+    "frente": "GIST: origem, tratamento e metástase típica.",
+    "verso": "Células intersticiais de Cajal; mutação KIT (CD117) ou PDGFRA. Ressecção com margens livres, sem linfadenectomia (dissemina por via hematogênica, sobretudo para o fígado). Imatinibe adjuvante nos de alto risco ou paliativo.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-gastrico-6",
+    "temaId": "cancer-gastrico",
+    "frente": "Linfoma MALT gástrico localizado com H. pylori positivo.",
+    "verso": "Erradicação do H. pylori isoladamente como 1ª linha, com vigilância endoscópica; radioterapia se não regredir.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-puericultura-pni-4",
@@ -2226,6 +2428,84 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-hernias-parede-abdominal-9",
+    "temaId": "hernias-parede-abdominal",
+    "frente": "Hérnia encarcerada × estrangulada: conduta.",
+    "verso": "Encarcerada sem sinais de sofrimento (sem dor intensa, febre, leucocitose, pele hiperemiada): pode-se tentar redução manual. Estrangulada ou redução duvidosa: cirurgia de urgência com avaliação da viabilidade da alça.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hernias-parede-abdominal-10",
+    "temaId": "hernias-parede-abdominal",
+    "frente": "Hérnias de Richter, Littré, por deslizamento e de Spiegel.",
+    "verso": "Richter: só parte da borda antimesentérica (pode estrangular sem obstrução). Littré: contém divertículo de Meckel. Deslizamento: a víscera (bexiga, cólon) forma parte da parede do saco. Spiegel: na linha semilunar, abaixo da linha arqueada; tela pré-peritoneal.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hernias-parede-abdominal-11",
+    "temaId": "hernias-parede-abdominal",
+    "frente": "Hérnia obturadora: quem e qual sinal.",
+    "verso": "Mulher idosa, emagrecida e multípara, com obstrução intestinal. Sinal de Howship-Romberg: dor na face medial da coxa à rotação interna (compressão do nervo obturador). Diagnóstico por TC.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hernias-parede-abdominal-12",
+    "temaId": "hernias-parede-abdominal",
+    "frente": "Técnicas de herniorrafia inguinal: quando cada uma.",
+    "verso": "Lichtenstein (tela sem tensão, via anterior): padrão para unilateral primária. Shouldice: sem tela, 4 camadas de sutura. Laparoscopia (TAPP/TEP): bilateral, recidiva após via anterior, mulheres. McVay (ligamento de Cooper): femoral.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hernias-parede-abdominal-13",
+    "temaId": "hernias-parede-abdominal",
+    "frente": "Hérnia inguinal pouco sintomática no homem × hérnia em mulher.",
+    "verso": "Homem com sintomas mínimos: espera vigiada é aceitável, mas a maioria acaba operando. Mulher: operar, pelo risco de ser femoral (encarcera mais).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hernias-parede-abdominal-14",
+    "temaId": "hernias-parede-abdominal",
+    "frente": "Hérnia umbilical na criança: conduta.",
+    "verso": "Costuma fechar sozinha: observar até 4–5 anos. Operar antes se o anel for grande (> 1,5–2 cm), se aumentar depois dos 2 anos ou se encarcerar.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hernias-parede-abdominal-15",
+    "temaId": "hernias-parede-abdominal",
+    "frente": "Hérnia incisional: prevenção e grande hérnia com perda de domicílio.",
+    "verso": "Prevenir com fechamento em 'pequenos pontos' (0,5 cm da borda e entre pontos, fio monofilamentar de absorção lenta, relação fio:ferida ≥ 4:1). Reparo com tela retromuscular (Rives-Stoppa) ou separação de componentes. Perda de domicílio > 20–25%: pneumoperitônio progressivo e/ou toxina botulínica antes.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hernias-parede-abdominal-16",
+    "temaId": "hernias-parede-abdominal",
+    "frente": "Nervos lesados na herniorrafia inguinal.",
+    "verso": "Ílio-inguinal: dor ou anestesia na base do pênis/escroto e face medial da coxa (o mais lesado no Lichtenstein). Ramo genital do genitofemoral: lateral do escroto. Ílio-hipogástrico: acima do púbis. Na laparoscopia: cutâneo femoral lateral (triângulo da dor).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-cancer-colo-utero-hpv-4",
     "temaId": "cancer-colo-utero-hpv",
     "frente": "Estadiamento FIGO 2018 do câncer de colo: estádio I.",
@@ -2630,6 +2910,44 @@
     "frente": "Tratamento de primeira linha e cirúrgico na incontinência de esforço.",
     "verso": "Primeira linha: fisioterapia do assoalho pélvico (Kegel), perda de peso. Cirúrgico padrão: sling de uretra média (TVT/TOT).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-uroginecologia-incontinencia-prolapso-8",
+    "temaId": "uroginecologia-incontinencia-prolapso",
+    "frente": "Bexiga hiperativa: tratamento em etapas.",
+    "verso": "Comportamental (micção programada, reduzir cafeína e líquidos à noite) + fisioterapia/biofeedback. Depois: anticolinérgico (oxibutinina, solifenacina; evitar em idoso com risco cognitivo) ou mirabegrona (agonista β3). Refratária: toxina botulínica intravesical ou neuromodulação sacral/tibial.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-uroginecologia-incontinencia-prolapso-9",
+    "temaId": "uroginecologia-incontinencia-prolapso",
+    "frente": "Estudo urodinâmico: quando pedir e o que mostra o defeito esfincteriano.",
+    "verso": "Não é obrigatório na incontinência de esforço pura típica. Pedir se sintomas não batem com o exame, incontinência mista, falha cirúrgica prévia, suspeita neurológica ou retenção. Defeito esfincteriano intrínseco: pressão de perda sob esforço baixa (< 60 cmH₂O) → sling.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-uroginecologia-incontinencia-prolapso-10",
+    "temaId": "uroginecologia-incontinencia-prolapso",
+    "frente": "Perda urinária contínua pela vagina semanas após histerectomia.",
+    "verso": "Fístula vesicovaginal. Teste com azul de metileno na bexiga (gaze vaginal corada) e cistoscopia; ureterovaginal: gaze não cora, investigar com urografia/uro-TC. Sonda vesical nas pequenas e recentes; senão, correção cirúrgica.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-uroginecologia-incontinencia-prolapso-11",
+    "temaId": "uroginecologia-incontinencia-prolapso",
+    "frente": "Prolapso genital: opções de tratamento.",
+    "verso": "Assintomático: observar. Sintomático: pessário ou cirurgia. Colporrafia anterior (cistocele) e posterior (retocele); hipertrofia de colo com desejo de preservar o útero: cirurgia de Manchester; prolapso uterino: histerectomia vaginal com fixação apical; idosa sem vida sexual: colpocleise.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-ictericia-neonatal-4",
@@ -3483,6 +3801,45 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-anatomia-fisiologia-pancreas-neoplasias-7",
+    "temaId": "anatomia-fisiologia-pancreas-neoplasias",
+    "frente": "Adenocarcinoma de pâncreas: quadro, critérios de ressecabilidade e cirurgia.",
+    "verso": "Cabeça: icterícia indolor, perda de peso, vesícula palpável (Courvoisier); CA 19-9. Ressecável: AMS, tronco celíaco e hepática livres e contato venoso ≤ 180° sem deformidade. Borderline: neoadjuvância (FOLFIRINOX). Cabeça: Whipple (anastomoses pancreatojejunal, hepaticojejunal e gastrojejunal); corpo/cauda: pancreatectomia distal com esplenectomia.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-anatomia-fisiologia-pancreas-neoplasias-8",
+    "temaId": "anatomia-fisiologia-pancreas-neoplasias",
+    "frente": "Insulinoma: diagnóstico e tratamento.",
+    "verso": "Tríade de Whipple: sintomas de hipoglicemia, glicose baixa no momento e alívio com glicose. Jejum prolongado com insulina e peptídeo C inapropriadamente altos. Geralmente benigno e pequeno: enucleação (ou pancreatectomia distal laparoscópica).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-anatomia-fisiologia-pancreas-neoplasias-9",
+    "temaId": "anatomia-fisiologia-pancreas-neoplasias",
+    "frente": "Tumores neuroendócrinos pancreáticos: marcadores, imagem e síndromes.",
+    "verso": "Cromogranina A e sinaptofisina; PET com Ga-68-DOTATATE é o melhor exame de extensão; análogos de somatostatina aliviam sintomas. Glucagonoma: eritema necrolítico migratório + diabetes. VIPoma: diarreia aquosa, hipocalemia e acloridria. Associação com NEM-1, von Hippel-Lindau e NF1.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-anatomia-fisiologia-pancreas-neoplasias-10",
+    "temaId": "anatomia-fisiologia-pancreas-neoplasias",
+    "frente": "Cistos pancreáticos: seroso × mucinoso × IPMN.",
+    "verso": "Cistoadenoma seroso: idosa, microcístico com cicatriz central, benigno. Neoplasia cística mucinosa: mulher, corpo/cauda, estroma ovariano, CEA alto, sem comunicação ductal → ressecar. IPMN: comunica com o ducto (amilase alta no líquido); ducto principal → cirurgia; ramo secundário pequeno sem sinais de alarme → seguimento com imagem.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-principios-sus-1",
     "temaId": "principios-sus",
     "frente": "Quais são os princípios doutrinários do SUS?",
@@ -3906,6 +4263,54 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-climaterio-6",
+    "temaId": "climaterio",
+    "frente": "Terapia hormonal da menopausa: janela, via e esquema.",
+    "verso": "Iniciar em < 60 anos ou < 10 anos da menopausa. Com útero: estrogênio + progestagênio; histerectomizada: só estrogênio. Via transdérmica se risco de TEV, hipertrigliceridemia, enxaqueca, obesidade, tabagismo ou doença hepática. Porfiria aguda contraindica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-climaterio-7",
+    "temaId": "climaterio",
+    "frente": "Fogachos com contraindicação à terapia hormonal: opções.",
+    "verso": "ISRS/IRSN (paroxetina, escitalopram, venlafaxina, desvenlafaxina), gabapentina, clonidina ou fezolinetante. Síndrome geniturinária: hidratantes/lubrificantes e estrogênio vaginal em baixa dose (absorção mínima).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-climaterio-8",
+    "temaId": "climaterio",
+    "frente": "Insuficiência ovariana prematura: definição e conduta.",
+    "verso": "Amenorreia com FSH elevado (> 25–40, em 2 dosagens) antes dos 40 anos. Terapia hormonal até a idade habitual da menopausa (~50 anos), para sintomas e proteção óssea e cardiovascular; investigar cariótipo, X frágil e autoimunidade.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-climaterio-9",
+    "temaId": "climaterio",
+    "frente": "Sangramento irregular na perimenopausa: mecanismo.",
+    "verso": "Ciclos anovulatórios com deficiência de progesterona e estrogênio sem oposição (hiperplasia endometrial). Investigar o endométrio se fatores de risco ou sangramento persistente; tratar com progestagênio.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-climaterio-10",
+    "temaId": "climaterio",
+    "frente": "Efeitos da terapia hormonal combinada.",
+    "verso": "Melhora fogachos e atrofia, reduz fraturas e câncer colorretal. Aumenta TEV e AVC (via oral), câncer de mama após uso prolongado e densidade mamográfica. Não é indicada para prevenção cardiovascular.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-cancer-colorretal-1",
     "temaId": "cancer-colorretal",
     "frente": "Tumores com instabilidade de microssatélites (MSI-H): características.",
@@ -3939,6 +4344,54 @@
     "frente": "Qual lesão nervosa da cirurgia retal causa ejaculação retrógrada?",
     "verso": "Lesão do plexo hipogástrico superior (simpático) na dissecção do retossigmoide; lesão dos nervos esplâncnicos pélvicos (parassimpático) causa disfunção erétil e vesical.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-cancer-colorretal-6",
+    "temaId": "cancer-colorretal",
+    "frente": "Câncer de cólon direito × esquerdo: apresentação.",
+    "verso": "Direito: anemia ferropriva, fadiga, massa palpável, obstrução tardia. Esquerdo e sigmoide: alteração do hábito intestinal, fezes afiladas, sangue vivo, obstrução mais precoce. Diagnóstico por colonoscopia com biópsia.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cancer-colorretal-7",
+    "temaId": "cancer-colorretal",
+    "frente": "Câncer de cólon: cirurgia, linfonodos e quimioterapia adjuvante.",
+    "verso": "Colectomia com ligadura vascular na origem (direita: ileocólica) e ≥ 12 linfonodos. Adjuvância (FOLFOX/CAPOX) no estádio III (N+) e no II de alto risco. Câncer de cólon não faz neoadjuvância de rotina (diferente do reto).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-colorretal-8",
+    "temaId": "cancer-colorretal",
+    "frente": "CEA no câncer colorretal: para que serve?",
+    "verso": "Prognóstico (pré-operatório) e seguimento pós-tratamento (com TC e colonoscopia), não rastreamento nem diagnóstico. Pode subir com tabagismo, cirrose e DII. O seguimento dura 5 anos, não 1.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cancer-colorretal-9",
+    "temaId": "cancer-colorretal",
+    "frente": "Câncer de reto: técnica cirúrgica e quando amputar.",
+    "verso": "Excisão total do mesorreto, margem distal de 1–2 cm aceitável no reto baixo. Amputação abdominoperineal (Miles, colostomia definitiva) se o tumor invade o esfíncter ou a função esfincteriana é ruim. Excisão local transanal: T1 < 3 cm, bem/moderadamente diferenciado, < 30% da circunferência, sem invasão angiolinfática.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-colorretal-10",
+    "temaId": "cancer-colorretal",
+    "frente": "Metástase hepática de câncer colorretal ressecável.",
+    "verso": "Ressecar a metástase (junto com o primário ou em tempos separados) com quimioterapia perioperatória: há chance de cura. Pesquisar RAS e BRAF: RAS selvagem → anti-EGFR (cetuximabe); BRAF V600E → encorafenibe + cetuximabe.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-desenvolvimento-neuropsicomotor-crescimento-1",
@@ -4386,6 +4839,65 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-hemorragia-2a-metade-gestacao-6",
+    "temaId": "hemorragia-2a-metade-gestacao",
+    "frente": "Placenta prévia: diagnóstico, o que evitar e via de parto.",
+    "verso": "Sangramento indolor, vermelho vivo, de repetição, útero relaxado. Não fazer toque vaginal. Diagnóstico por US transvaginal (é seguro). Prévia que recobre o orifício interno: cesárea eletiva com 36–37 semanas; sangramento grave: cesárea em qualquer idade gestacional.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-2a-metade-gestacao-7",
+    "temaId": "hemorragia-2a-metade-gestacao",
+    "frente": "Acretismo placentário: fatores de risco, exames e conduta.",
+    "verso": "Placenta prévia sobre cicatriz de cesárea (o principal), cesáreas múltiplas, curetagens, ablação endometrial, miomectomia. US com Doppler e RM (melhor para percretismo). Cesárea programada com histerectomia, deixando a placenta no lugar, em centro preparado.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-2a-metade-gestacao-8",
+    "temaId": "hemorragia-2a-metade-gestacao",
+    "frente": "DPP: diagnóstico e classificação de Sher.",
+    "verso": "Diagnóstico clínico: dor súbita, hipertonia (útero lenhoso), sangue escuro, sofrimento fetal; US normal não exclui. Sher: I sem repercussão; II feto vivo com sofrimento; III óbito fetal (IIIa sem e IIIb com coagulopatia). Fatores: hipertensão, cocaína, tabagismo, trauma, RPM, descompressão súbita.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-2a-metade-gestacao-9",
+    "temaId": "hemorragia-2a-metade-gestacao",
+    "frente": "DPP com feto morto: conduta.",
+    "verso": "Estabilizar, corrigir a coagulopatia (CIVD: fibrinogênio, plaquetas, plasma) e preferir parto vaginal com amniotomia se a mãe estiver estável; cesárea se instabilidade ou parto demorado.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-2a-metade-gestacao-10",
+    "temaId": "hemorragia-2a-metade-gestacao",
+    "frente": "Iminência de rotura e rotura uterina.",
+    "verso": "Iminência: anel de Bandl (útero em ampulheta), ligamentos redondos retesados (Frommel), dor intensa e contrações fortes. Rotura: dor súbita com parada das contrações, subida da apresentação, partes fetais palpáveis, bradicardia fetal e choque. Conduta: laparotomia imediata.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-2a-metade-gestacao-11",
+    "temaId": "hemorragia-2a-metade-gestacao",
+    "frente": "Hemorragia pós-parto por atonia: sequência de tratamento.",
+    "verso": "Massagem uterina, ocitocina (1ª linha), ácido tranexâmico em até 3 h, metilergometrina (evitar na hipertensão) e misoprostol. Falhou: balão intrauterino (Bakri), sutura de B-Lynch, ligadura arterial e, por fim, histerectomia.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-vigilancia-epidemiologica-1",
     "temaId": "vigilancia-epidemiologica",
     "frente": "Quais critérios orientam a inclusão de doenças na lista de notificação compulsória?",
@@ -4561,6 +5073,73 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-hda-5",
+    "temaId": "hda",
+    "frente": "Classificação de Forrest e conduta endoscópica.",
+    "verso": "Ia sangramento em jato; Ib em porejamento; IIa vaso visível; IIb coágulo aderido; IIc hematina; III fundo limpo. Ia, Ib e IIa: terapia combinada (adrenalina + método térmico ou clipe; adrenalina sozinha não). IIb: remover o coágulo e tratar o que achar. IIc e III: só IBP.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hda-6",
+    "temaId": "hda",
+    "frente": "HDA não varicosa: medidas antes e depois da EDA.",
+    "verso": "Dois acessos, cristaloide, transfusão restritiva (Hb < 7; < 8 se cardiopata), IBP EV em bolus e EDA em até 24 h. Glasgow-Blatchford ≤ 1: pode ser ambulatorial. Ressangramento: nova EDA; se falhar, arteriografia com embolização ou cirurgia.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hda-7",
+    "temaId": "hda",
+    "frente": "Úlcera na parede posterior do bulbo sangrando: artéria responsável.",
+    "verso": "Artéria gastroduodenal. Na cirurgia: duodenotomia e ligadura em 3 pontos (cranial, caudal e medial, este pela pancreaticoduodenal).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hda-8",
+    "temaId": "hda",
+    "frente": "Lesão de Dieulafoy × síndrome de Mallory-Weiss.",
+    "verso": "Dieulafoy: artéria submucosa calibrosa que sangra por uma pequena erosão, sem úlcera nem malformação (geralmente no fundo/corpo alto); tratamento endoscópico. Mallory-Weiss: laceração da mucosa da JEG após vômitos; a maioria para sozinha.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hda-9",
+    "temaId": "hda",
+    "frente": "Varizes de esôfago: profilaxia primária e secundária.",
+    "verso": "Primária (varizes de médio/grosso calibre ou com sinais vermelhos): betabloqueador não seletivo (propranolol, nadolol, carvedilol) ou ligadura elástica. Secundária, após o 1º sangramento (recorrência de ~60% em 1 ano): ligadura elástica + betabloqueador.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hda-10",
+    "temaId": "hda",
+    "frente": "HDA varicosa: antibiótico profilático.",
+    "verso": "Todo cirrótico com HDA: ceftriaxona 1 g/dia IV (ou quinolona) por até 7 dias, iniciada na admissão. Reduz infecção, ressangramento e mortalidade.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hda-11",
+    "temaId": "hda",
+    "frente": "Esquistossomose hepatoesplênica com HDA recorrente: cirurgia.",
+    "verso": "Esplenectomia com desconexão ázigo-portal (cirurgia de Hassab), seguida de terapia endoscópica. A função hepática costuma estar preservada (hipertensão portal pré-sinusoidal).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-obstrucao-intestinal-5",
     "temaId": "obstrucao-intestinal",
     "frente": "Síndrome de Ogilvie: quando indicar descompressão?",
@@ -4573,6 +5152,55 @@
     "frente": "Íleo biliar: tríade de Rigler.",
     "verso": "Pneumobilia (aerobilia), obstrução de delgado e cálculo ectópico (geralmente no íleo terminal) — por fístula colecistoentérica.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-obstrucao-intestinal-7",
+    "temaId": "obstrucao-intestinal",
+    "frente": "Obstrução de delgado por brida sem sinais de sofrimento: conduta.",
+    "verso": "Jejum, sonda nasogástrica, hidratação e correção eletrolítica, com observação. Contraste hidrossolúvel oral prevê resolução (chegou ao cólon em 24 h) e pode ser terapêutico. Operar se piorar, se houver sinais de estrangulamento ou se não resolver em 48–72 h.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-obstrucao-intestinal-8",
+    "temaId": "obstrucao-intestinal",
+    "frente": "Obstrução em alça fechada no cólon: por que o ceco rompe?",
+    "verso": "Com válvula ileocecal competente, o cólon não descomprime para o delgado. O ceco tem o maior diâmetro e, pela lei de Laplace, a maior tensão na parede; risco alto quando > 12 cm.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-obstrucao-intestinal-9",
+    "temaId": "obstrucao-intestinal",
+    "frente": "Volvo de sigmoide × volvo de ceco.",
+    "verso": "Sigmoide: idoso, constipado; 'grão de café' apontando para a pelve; descompressão por retossigmoidoscopia e sigmoidectomia eletiva na mesma internação (recorre). Gangrena/peritonite: cirurgia de Hartmann. Ceco: cirurgia (colectomia direita), a endoscopia não resolve.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-obstrucao-intestinal-10",
+    "temaId": "obstrucao-intestinal",
+    "frente": "Síndrome de Ogilvie: tratamento em etapas.",
+    "verso": "Suporte (jejum, sonda, corrigir K, Mg e Ca), suspender opioides e anticolinérgicos. Sem melhora ou ceco > 12 cm: neostigmina IV com monitorização (bradicardia, atropina à mão). Falhou: colonoscopia descompressiva; perfuração ou isquemia: cirurgia.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-obstrucao-intestinal-11",
+    "temaId": "obstrucao-intestinal",
+    "frente": "Íleo biliar: tratamento.",
+    "verso": "Laparotomia com enterolitotomia (retirar o cálculo, geralmente no íleo terminal) e revisar todo o intestino; colecistectomia e fechamento da fístula ficam para depois, se necessário. Icterícia não faz parte do quadro.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-modificacoes-fisiologicas-gestacao-1",
@@ -4751,6 +5379,55 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-cirrose-complicacoes-5",
+    "temaId": "cirrose-complicacoes",
+    "frente": "Análise do líquido ascítico: GASA e proteína.",
+    "verso": "GASA ≥ 1,1 g/dL = hipertensão portal: proteína < 2,5 → cirrose; ≥ 2,5 → cardíaca ou Budd-Chiari. GASA < 1,1: carcinomatose, tuberculose, pancreatite, síndrome nefrótica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cirrose-complicacoes-6",
+    "temaId": "cirrose-complicacoes",
+    "frente": "PBE: tratamento completo e PB secundária.",
+    "verso": "Ceftriaxona ou cefotaxima por 5–7 dias + albumina 1,5 g/kg no D1 e 1 g/kg no D3 (previne síndrome hepatorrenal); suspender diuréticos. Suspeitar de secundária (perfuração) se polimicrobiana, proteína > 1 g/dL, glicose < 50 mg/dL, LDH alto → TC.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cirrose-complicacoes-7",
+    "temaId": "cirrose-complicacoes",
+    "frente": "Profilaxia de PBE: quem recebe.",
+    "verso": "Após o 1º episódio de PBE: norfloxacino 400 mg/dia contínuo (ou alternativa). Na HDA do cirrótico: ceftriaxona por até 7 dias. Primária: proteína do líquido < 1,5 g/dL com disfunção renal, hiponatremia ou Child grave.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-cirrose-complicacoes-8",
+    "temaId": "cirrose-complicacoes",
+    "frente": "Ascite do cirrótico: tratamento e adesão.",
+    "verso": "Sódio ≤ 2 g/dia; espironolactona 100 mg + furosemida 40 mg (proporção 100:40), aumentando até 400:160. Na/K urinário > 1 sem perda de peso = não adesão à dieta; < 1 = aumentar diurético. Ascite tensa: paracentese de alívio com albumina (6–8 g por litro se > 5 L). Refratária: paracenteses seriadas ou TIPS.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cirrose-complicacoes-9",
+    "temaId": "cirrose-complicacoes",
+    "frente": "MELD, transplante e rastreio de carcinoma hepatocelular.",
+    "verso": "MELD (bilirrubina, INR, creatinina e sódio): encaminhar para transplante se MELD ≥ 15 ou descompensação (ascite, encefalopatia, HDA, Child C). Rastreio de CHC em todo cirrótico: US ± alfafetoproteína a cada 6 meses.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-oncologia-principios-basicos-1",
     "temaId": "oncologia-principios-basicos",
     "frente": "Como se gradua o tumor neuroendócrino gastroenteropancreático?",
@@ -4861,6 +5538,35 @@
     "frente": "Adenomiose: quadro clínico típico.",
     "verso": "Mulheres de 40–50 anos multíparas com menorragia, dismenorreia progressiva e útero aumentado difusamente, amolecido e doloroso. RM: zona juncional espessada (> 12 mm).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-miomatose-uterina-5",
+    "temaId": "miomatose-uterina",
+    "frente": "Mioma: origem, fator protetor curioso e evolução na menopausa.",
+    "verso": "Proliferação monoclonal de uma célula miometrial, dependente de estrogênio e progesterona (mais receptores que o miométrio). Tabagismo reduz o risco (menos estrogênio ativo). Costumam regredir após a menopausa.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-miomatose-uterina-6",
+    "temaId": "miomatose-uterina",
+    "frente": "Tratamento dos miomas conforme o quadro.",
+    "verso": "Assintomático: acompanhar. Sangramento: SIU-LNG, ACO/progestágeno, ácido tranexâmico; análogo de GnRH só por tempo curto (pré-operatório). Quer engravidar: miomectomia (submucoso FIGO 0–2 → histeroscópica). Prole completa e sintomas refratários: histerectomia; alternativa: embolização.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-miomatose-uterina-7",
+    "temaId": "miomatose-uterina",
+    "frente": "Adenomiose: imagem, confirmação e tratamento.",
+    "verso": "USG/RM: útero aumentado globoso, miométrio heterogêneo e assimétrico, cistos miometriais, zona juncional espessada (> 12 mm na RM). Confirmação só no anatomopatológico. Tratamento: SIU-LNG ou progestágeno contínuo; definitivo: histerectomia.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-puberdade-normal-disturbios-1",
@@ -5220,6 +5926,73 @@
     "frente": "Efeitos adversos associados ao uso prolongado de IBP.",
     "verso": "Deficiência de B12, magnésio e ferro, fraturas osteoporóticas, infecção por C. difficile, pneumonia, nefrite intersticial. Não há aumento comprovado e significativo de risco de neoplasia.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-doenca-refluxo-gastroesofagico-5",
+    "temaId": "doenca-refluxo-gastroesofagico",
+    "frente": "DRGE: exame padrão para confirmar e o que NÃO fazer.",
+    "verso": "pHmetria de 24 h (ou impedâncio-pHmetria) sem IBP: tempo de exposição ácida > 6% confirma. Erradicar H. pylori não trata DRGE e não está indicado por causa dela. Dieta sem glúten/lactose não tem papel.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-doenca-refluxo-gastroesofagico-6",
+    "temaId": "doenca-refluxo-gastroesofagico",
+    "frente": "Fundoplicatura (Nissen): indicações e exame obrigatório antes.",
+    "verso": "Refratariedade ou dependência de IBP em paciente jovem, intolerância ao IBP, complicações (estenose, esofagite grave), sintomas respiratórios por refluxo comprovado e hérnia paraesofágica. Antes: manometria (excluir acalasia e aperistalse) e pHmetria. Na cirurgia, ligam-se os vasos gástricos curtos.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-doenca-refluxo-gastroesofagico-7",
+    "temaId": "doenca-refluxo-gastroesofagico",
+    "frente": "Hérnia de hiato: tipos.",
+    "verso": "I: por deslizamento (JEG sobe; a mais comum, associada à DRGE). II: paraesofágica pura (fundo sobe, JEG no lugar). III: mista. IV: outro órgão no saco. II, III e IV são paraesofágicas e sintomáticas devem ser operadas (risco de volvo).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-doenca-refluxo-gastroesofagico-8",
+    "temaId": "doenca-refluxo-gastroesofagico",
+    "frente": "Esofagite eosinofílica: diagnóstico e tratamento.",
+    "verso": "Jovem atópico com disfagia e impactação alimentar; EDA com anéis, sulcos longitudinais e exsudato, biópsias com ≥ 15 eosinófilos por campo. Tratamento: IBP, corticoide tópico deglutido (fluticasona, budesonida) ou dieta de eliminação; dilatação se estenose.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-doenca-refluxo-gastroesofagico-9",
+    "temaId": "doenca-refluxo-gastroesofagico",
+    "frente": "Esôfago de Barrett com displasia: conduta.",
+    "verso": "Displasia de baixo grau: confirmar com 2º patologista especialista, otimizar IBP e repetir EDA; ablação por radiofrequência é preferida se confirmada. Alto grau ou lesão visível: ressecção endoscópica + ablação do Barrett restante.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-doenca-refluxo-gastroesofagico-10",
+    "temaId": "doenca-refluxo-gastroesofagico",
+    "frente": "Lactente que regurgita, mas ganha peso e está bem.",
+    "verso": "Refluxo fisiológico ('regurgitador feliz'): orientar a família, posição e evitar superalimentação. Não precisa de exame, IBP nem troca de fórmula. Pensar em DRGE se baixo ganho, recusa alimentar, irritabilidade importante ou sintomas respiratórios.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-doenca-refluxo-gastroesofagico-11",
+    "temaId": "doenca-refluxo-gastroesofagico",
+    "frente": "Corpo estranho no esôfago: bateria de botão × moeda.",
+    "verso": "Bateria de botão no esôfago: retirada endoscópica de emergência (necrose em poucas horas). Moeda em paciente assintomático pode aguardar até 24 h (pode passar); retirar se sintomas ou se não progredir. Raio X localiza (bateria tem duplo contorno).",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-trauma-toracico-5",
@@ -5709,6 +6482,84 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-hepatites-virais-5",
+    "temaId": "hepatites-virais",
+    "frente": "Sorologia da hepatite B: os 4 perfis básicos.",
+    "verso": "Anti-HBs + isolado: vacinado. Anti-HBc IgG + anti-HBs +: infecção curada. HBsAg + com anti-HBc IgM: aguda. HBsAg + por > 6 meses (anti-HBc IgG): crônica; HBeAg + indica replicação alta. Anti-HBc isolado: cura antiga, janela ou infecção oculta.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hepatites-virais-6",
+    "temaId": "hepatites-virais",
+    "frente": "Hepatite A: sorologia.",
+    "verso": "Anti-HAV IgM: infecção aguda (já presente no início dos sintomas). Anti-HAV IgG (ou total) com IgM negativo: infecção passada curada ou vacina. Não cronifica.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hepatites-virais-7",
+    "temaId": "hepatites-virais",
+    "frente": "Hepatite B crônica: quando tratar e com quê.",
+    "verso": "Cirrose com qualquer viremia; HBV-DNA > 2.000 UI/mL com ALT elevada ou fibrose significativa; manifestações extra-hepáticas; imunossupressão (profilaxia). Tenofovir (TDF; alafenamida se doença renal ou óssea) ou entecavir, por tempo prolongado. Rastrear CHC com US a cada 6 meses.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hepatites-virais-8",
+    "temaId": "hepatites-virais",
+    "frente": "Hepatite B na gestação e no recém-nascido.",
+    "verso": "Gestante HBsAg +: pedir HBeAg, ALT e HBV-DNA; tenofovir a partir de 28 semanas se carga alta (> 200.000 UI/mL ou HBeAg +). RN: vacina + imunoglobulina (HBIG) nas primeiras 12–24 h. Amamentação liberada.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hepatites-virais-9",
+    "temaId": "hepatites-virais",
+    "frente": "Hepatite C: diagnóstico e tratamento atual.",
+    "verso": "Anti-HCV positivo → confirmar com HCV-RNA (anti-HCV sozinho pode ser cura). Tratamento pangenotípico com antivirais de ação direta: sofosbuvir + velpatasvir 12 semanas ou glecaprevir + pibrentasvir 8 semanas; cura > 95%.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hepatites-virais-10",
+    "temaId": "hepatites-virais",
+    "frente": "Manifestações extra-hepáticas das hepatites B e C.",
+    "verso": "C: crioglobulinemia mista, glomerulonefrite membranoproliferativa, líquen plano, porfiria cutânea tarda, linfoma B, resistência insulínica. B: poliarterite nodosa e glomerulonefrite membranosa.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hepatites-virais-11",
+    "temaId": "hepatites-virais",
+    "frente": "Hepatites D e E.",
+    "verso": "D: só existe com o vírus B (coinfecção ou superinfecção, esta mais grave e crônica); transmissão parenteral/sexual, endêmica na Amazônia. E: fecal-oral, autolimitada, mas pode ser fulminante em gestantes e cronificar em imunossuprimidos.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-hepatites-virais-12",
+    "temaId": "hepatites-virais",
+    "frente": "Acidente com material biológico de fonte HBsAg positiva: conduta conforme o profissional.",
+    "verso": "Vacinado com anti-HBs ≥ 10 documentado: nada a fazer. Não vacinado: vacina + HBIG. Não respondedor após 2 esquemas: HBIG em 2 doses. Resposta desconhecida: dosar anti-HBs e decidir.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-disturbios-coagulacao-1",
     "temaId": "disturbios-coagulacao",
     "frente": "PTI da infância: quadro e quando tratar.",
@@ -5735,6 +6586,82 @@
     "frente": "CIVD: perfil laboratorial.",
     "verso": "Plaquetopenia, TP e TTPa prolongados, fibrinogênio baixo, D-dímero/PDF elevados e esquizócitos. Tratar a causa base; repor plaquetas, plasma, crioprecipitado se sangramento.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-disturbios-coagulacao-5",
+    "temaId": "disturbios-coagulacao",
+    "frente": "Trombocitopenia induzida por heparina (tipo 2): quadro e conduta.",
+    "verso": "Queda > 50% das plaquetas 5–10 dias após iniciar heparina, com trombose (não sangramento); anticorpos IgG contra PF4-heparina; escore 4T. Suspender TODA heparina (inclusive flush) e anticoagular com fondaparinux, argatrobana ou DOAC. Não transfundir plaquetas.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-coagulacao-6",
+    "temaId": "disturbios-coagulacao",
+    "frente": "Reversão de anticoagulantes.",
+    "verso": "Heparina não fracionada: protamina. Varfarina com sangramento grave ou INR muito alto: vitamina K IV + complexo protrombínico (plasma se não houver). Dabigatrana: idarucizumabe. Anti-Xa (rivaroxabana, apixabana): andexanet alfa ou complexo protrombínico.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-coagulacao-7",
+    "temaId": "disturbios-coagulacao",
+    "frente": "Varfarina: fatores afetados e contraindicações dos DOACs.",
+    "verso": "Varfarina reduz os fatores dependentes de vitamina K (II, VII, IX, X) e as proteínas C e S, não o fibrinogênio. DOAC é contraindicado em valva mecânica, estenose mitral importante, SAAF de alto risco e cirrose Child-Pugh C.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-coagulacao-8",
+    "temaId": "disturbios-coagulacao",
+    "frente": "Doença de von Willebrand: investigação e tratamento.",
+    "verso": "Sangramento mucocutâneo (epistaxe, menorragia) com plaquetas normais e TTPa normal ou pouco alargado. Pedir antígeno do FvW, atividade (cofator de ristocetina) e fator VIII. Tipo 1: DDAVP (teste terapêutico antes). Graves ou sem resposta: concentrado de fator VIII rico em FvW; antifibrinolítico.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-coagulacao-9",
+    "temaId": "disturbios-coagulacao",
+    "frente": "Hemofílico que para de responder à reposição de fator.",
+    "verso": "Inibidor (anticorpo anti-fator VIII). Sangramento agudo: agentes de bypass (complexo protrombínico ativado, fator VIIa recombinante) ou emicizumabe; erradicação com imunotolerância (doses altas e regulares de fator VIII). Hemofilia B: repor fator IX.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-coagulacao-10",
+    "temaId": "disturbios-coagulacao",
+    "frente": "Quando e como investigar trombofilia?",
+    "verso": "Trombose não provocada em < 50 anos, local incomum (portal, cerebral, mesentérica), recorrente, história familiar forte ou perdas gestacionais. Não investigar trombose provocada (cirurgia, imobilização). Proteínas C, S e antitrombina caem na fase aguda e com anticoagulantes; testes genéticos (fator V de Leiden, protrombina) não sofrem interferência.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-coagulacao-11",
+    "temaId": "disturbios-coagulacao",
+    "frente": "Síndrome antifosfolípide: laboratório e gestação.",
+    "verso": "Anticoagulante lúpico, anticardiolipina e anti-β2-glicoproteína I, positivos em 2 dosagens com ≥ 12 semanas de intervalo + trombose ou morbidade gestacional. Na gestação: AAS em dose baixa + heparina (profilática ou plena, se trombose prévia).",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-disturbios-coagulacao-12",
+    "temaId": "disturbios-coagulacao",
+    "frente": "RN a termo saudável com plaquetopenia grave ou hemorragia intracraniana.",
+    "verso": "Trombocitopenia aloimune neonatal (anticorpos maternos contra antígeno plaquetário paterno, HPA-1a). Transfundir plaquetas compatíveis (maternas lavadas) + imunoglobulina IV.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-resposta-endocrino-metabolica-trauma-4",
@@ -6132,6 +7059,15 @@
     "frente": "Como medir a pressão intra-abdominal e quando é síndrome compartimental?",
     "verso": "Pela sonda vesical (bexiga com 25 mL de SF, ao fim da expiração, decúbito dorsal). SCA: PIA > 20 mmHg sustentada com nova disfunção orgânica — descompressão (laparotomia) se refratária.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-abdome-agudo-classificacao-5",
+    "temaId": "abdome-agudo-classificacao",
+    "frente": "Síndrome compartimental abdominal: definição e conduta.",
+    "verso": "Pressão intra-abdominal (pela sonda vesical) > 20 mmHg com disfunção orgânica nova (oligúria, piora ventilatória). Medidas clínicas (sedação, descompressão gástrica, balanço negativo); refratária ou > 25 mmHg com disfunção: laparotomia descompressiva com abdome aberto.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-disturbios-respiratorios-periodo-neonatal-1",
@@ -6571,6 +7507,44 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-sindrome-disfagica-5",
+    "temaId": "sindrome-disfagica",
+    "frente": "Acalasia: exame padrão-ouro e tratamento.",
+    "verso": "Manometria: aperistalse do corpo e relaxamento incompleto do EEI. Tratamento: miotomia de Heller laparoscópica com fundoplicatura parcial (Dor ou Toupet) ou POEM; dilatação pneumática é alternativa. Megaesôfago avançado (grau IV, dolicomegaesôfago): esofagectomia. Aumenta risco de CEC.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sindrome-disfagica-6",
+    "temaId": "sindrome-disfagica",
+    "frente": "Divertículo de Zenker: origem, exame e tratamento.",
+    "verso": "Pseudodivertículo posterior pelo triângulo de Killian (entre o tireofaríngeo e o cricofaríngeo), em idosos com disfagia alta, regurgitação de alimento não digerido e halitose. Diagnóstico por esofagograma (cuidado com EDA às cegas). Tratamento: diverticulectomia ou diverticulopexia + miotomia do cricofaríngeo, ou septotomia endoscópica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sindrome-disfagica-7",
+    "temaId": "sindrome-disfagica",
+    "frente": "Ruptura esofágica após vômitos intensos.",
+    "verso": "Síndrome de Boerhaave: ruptura transmural, em geral distal à esquerda. Dor torácica, enfisema subcutâneo e derrame pleural esquerdo; esofagograma com contraste hidrossolúvel ou TC. Tratamento cirúrgico precoce, antibiótico e jejum. (Mallory-Weiss é só laceração de mucosa com hematêmese.)",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sindrome-disfagica-8",
+    "temaId": "sindrome-disfagica",
+    "frente": "Outras causas de disfagia: saca-rolhas, esclerodermia, anel de Schatzki, disfagia lusória.",
+    "verso": "Espasmo esofagiano distal: dor torácica, esôfago em saca-rolhas; nitrato ou bloqueador de cálcio. Esclerodermia: aperistalse distal com EEI hipotônico (refluxo grave). Schatzki: disfagia intermitente para sólidos (impactação de carne). Lusória: artéria subclávia direita aberrante.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-tep-1",
     "temaId": "tep",
     "frente": "Qual a principal origem dos êmbolos no TEP?",
@@ -6861,6 +7835,44 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-isquemia-mesenterica-abdome-vascular-5",
+    "temaId": "isquemia-mesenterica-abdome-vascular",
+    "frente": "Isquemia mesentérica aguda: exame de escolha e tratamento por causa.",
+    "verso": "Angiotomografia (não o Doppler). Embolia: heparina + laparotomia com embolectomia e ressecção do que estiver necrosado (second look). Trombose arterial: revascularização. Trombose venosa (trombofilia, evolução mais lenta): anticoagulação. Não oclusiva (baixo débito, vasopressor, digital): tratar a causa + papaverina intra-arterial.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-isquemia-mesenterica-abdome-vascular-6",
+    "temaId": "isquemia-mesenterica-abdome-vascular",
+    "frente": "Colite isquêmica: locais e conduta.",
+    "verso": "Áreas de transição vascular: ângulo esplênico (Griffiths) e junção retossigmoide (Sudeck); após aneurismectomia da aorta, sigmoide (ligadura da AMI). Dor leve seguida de diarreia com sangue em idoso; colonoscopia confirma. A maioria melhora com suporte; cirurgia se gangrena ou perfuração.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-isquemia-mesenterica-abdome-vascular-7",
+    "temaId": "isquemia-mesenterica-abdome-vascular",
+    "frente": "Arco de Riolan.",
+    "verso": "Anastomose entre a artéria mesentérica superior (cólica média) e a inferior (cólica esquerda); importante colateral quando uma delas oclui.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-isquemia-mesenterica-abdome-vascular-8",
+    "temaId": "isquemia-mesenterica-abdome-vascular",
+    "frente": "Vômitos pós-prandiais após grande emagrecimento, com compressão da 3ª porção do duodeno.",
+    "verso": "Síndrome da artéria mesentérica superior (pinça aortomesentérica). Tratamento: recuperação nutricional; se falhar, duodenojejunostomia.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-inducao-parto-pos-datismo-1",
     "temaId": "inducao-parto-pos-datismo",
     "frente": "Parâmetros do índice de Bishop.",
@@ -7128,6 +8140,45 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-abdome-agudo-7",
+    "temaId": "abdome-agudo",
+    "frente": "Escore de Alvarado (MANTRELS).",
+    "verso": "Migração da dor 1, Anorexia 1, Náusea/vômito 1, dor em FID (Tenderness) 2, descompressão dolorosa (Rebound) 1, febre (Elevação da temperatura) 1, Leucocitose 2, desvio à esquerda (Shift) 1. ≥ 7: alta probabilidade; 5–6: imagem; ≤ 4: baixa. O AIR acrescenta PCR e % de neutrófilos.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-abdome-agudo-8",
+    "temaId": "abdome-agudo",
+    "frente": "Abscesso apendicular e tratamento não operatório da apendicite.",
+    "verso": "Abscesso bem formado: antibiótico + drenagem percutânea, com apendicectomia de intervalo opcional (6–8 semanas). Antibiótico isolado na apendicite não complicada funciona, mas recorre em cerca de 30%; a cirurgia segue como padrão.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-abdome-agudo-9",
+    "temaId": "abdome-agudo",
+    "frente": "Tumor carcinoide (neuroendócrino) do apêndice: conduta.",
+    "verso": "Geralmente achado na apendicectomia, na ponta. < 1–2 cm sem fatores de risco: só a apendicectomia. > 2 cm, base acometida, mesoapêndice invadido ou linfonodo: hemicolectomia direita.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-abdome-agudo-10",
+    "temaId": "abdome-agudo",
+    "frente": "Sinais de Dunphy, Carnett e do psoas.",
+    "verso": "Dunphy: dor em FID ao tossir (irritação peritoneal). Carnett: dor que piora ao contrair o abdome indica origem na parede (melhora se visceral). Psoas: dor à extensão passiva do quadril direito (apêndice retrocecal).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-cetoacidose-diabetica-5",
     "temaId": "cetoacidose-diabetica",
     "frente": "Na CAD, quando acrescentar glicose ao soro?",
@@ -7224,6 +8275,45 @@
     "frente": "Qual exame avalia melhor o intestino delgado no Crohn?",
     "verso": "Enterotomografia/enterorressonância; cápsula endoscópica para mucosa (cuidado com estenoses — risco de retenção).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-doenca-inflamatoria-intestinal-5",
+    "temaId": "doenca-inflamatoria-intestinal",
+    "frente": "DII: tabagismo, anticorpos e marcador fecal.",
+    "verso": "Tabagismo protege da RCU e piora o Crohn. p-ANCA favorece RCU; ASCA favorece Crohn. Calprotectina fecal separa inflamação de distúrbio funcional e acompanha a atividade; elevada → ileocolonoscopia com biópsias.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-doenca-inflamatoria-intestinal-6",
+    "temaId": "doenca-inflamatoria-intestinal",
+    "frente": "RCU aguda grave: critérios e tratamento.",
+    "verso": "Truelove-Witts: ≥ 6 evacuações com sangue + febre, taquicardia, anemia ou VHS alto. Internar, hidrocortisona IV, profilaxia de TEV, excluir C. difficile e CMV. Sem resposta em 3–5 dias: infliximabe ou ciclosporina; falha, megacólon tóxico ou perfuração: colectomia.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-doenca-inflamatoria-intestinal-7",
+    "temaId": "doenca-inflamatoria-intestinal",
+    "frente": "DII: vigilância de câncer colorretal.",
+    "verso": "Colonoscopia com cromoscopia a partir de 8 anos do diagnóstico de colite extensa (RCU ou Crohn colônico), repetida a cada 1–3 anos. Com colangite esclerosante primária: anual desde o diagnóstico.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-doenca-inflamatoria-intestinal-8",
+    "temaId": "doenca-inflamatoria-intestinal",
+    "frente": "Crohn: tratamento de manutenção, abscesso e cirurgia.",
+    "verso": "Corticoide induz, mas não mantém; manutenção com azatioprina/metotrexato e biológicos (anti-TNF, vedolizumabe, ustequinumabe). Abscesso: drenagem percutânea + antibiótico antes do imunossupressor. Cirurgia só nas complicações, poupando intestino (ressecção econômica, estricturoplastia); colonoscopia 6–12 meses após (Rutgeerts).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-iam-5",
@@ -7509,6 +8599,63 @@
     "frente": "Billroth I × Billroth II.",
     "verso": "BI: gastroduodenostomia (mais fisiológica). BII: gastrojejunostomia com alça aferente — tecnicamente mais simples, mas com mais gastrite alcalina/refluxo biliar, síndrome da alça aferente e dumping. Y de Roux reduz refluxo biliar.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-doenca-ulcerosa-peptica-5",
+    "temaId": "doenca-ulcerosa-peptica",
+    "frente": "Classificação de Johnson das úlceras gástricas.",
+    "verso": "I: pequena curvatura, incisura (a mais comum, hipossecreção). II: gástrica + duodenal. III: pré-pilórica. IV: alta, junto à JEG. V: qualquer local, por AINE. II e III são hipersecretoras (comportam-se como duodenal).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-doenca-ulcerosa-peptica-6",
+    "temaId": "doenca-ulcerosa-peptica",
+    "frente": "Úlcera gástrica: o que fazer sempre?",
+    "verso": "Biopsiar as bordas (excluir câncer) e pesquisar H. pylori; repetir a EDA após 8–12 semanas de tratamento para confirmar cicatrização e rebiopsiar se persistir. Sugere benignidade: bordas regulares, fundo fibrinoso limpo, pregas convergindo até a borda.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-doenca-ulcerosa-peptica-7",
+    "temaId": "doenca-ulcerosa-peptica",
+    "frente": "Erradicação do H. pylori: esquema e controle de cura.",
+    "verso": "IBP + amoxicilina 1 g + claritromicina 500 mg, de 12/12 h por 14 dias (alérgico: trocar amoxicilina por metronidazol, ou quádrupla com bismuto). Confirmar cura com teste respiratório ou antígeno fecal ≥ 4 semanas após o antibiótico e 2 semanas sem IBP.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-doenca-ulcerosa-peptica-8",
+    "temaId": "doenca-ulcerosa-peptica",
+    "frente": "Úlceras múltiplas, refratárias ou em locais atípicos com diarreia.",
+    "verso": "Síndrome de Zollinger-Ellison (gastrinoma, 25% com NEM-1). Gastrina sérica muito alta sem IBP (> 10× o normal com pH gástrico ácido) ou teste da secretina; localizar com PET Ga-68-DOTATATE/octreoscan (triângulo do gastrinoma); ressecção se localizado; IBP em dose alta.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-doenca-ulcerosa-peptica-9",
+    "temaId": "doenca-ulcerosa-peptica",
+    "frente": "Síndromes pós-gastrectomia: dumping precoce, tardio e gastrite alcalina.",
+    "verso": "Precoce (15–30 min): osmótico, cólica, diarreia e sintomas vasomotores; refeições pequenas, sem açúcar simples, líquidos fora das refeições. Tardio (1–3 h): hipoglicemia por pico de insulina. Gastrite alcalina (refluxo biliar, mais no Billroth II): conversão para Y de Roux.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-doenca-ulcerosa-peptica-10",
+    "temaId": "doenca-ulcerosa-peptica",
+    "frente": "Fatores de risco para lesão gastrointestinal por AINE.",
+    "verso": "Idade > 60–65 anos, úlcera ou sangramento prévios, dose alta ou mais de um AINE, uso de corticoide, anticoagulante ou AAS, e H. pylori. Nesses casos: IBP junto ou coxibe.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-anatomia-embriologia-genital-feminino-1",
@@ -8097,6 +9244,26 @@
     "frente": "Imunoglobulina anti-D após mola hidatiforme completa: indicada?",
     "verso": "Não é necessária na mola completa confirmada (sem tecido fetal/eritrócitos D). Na mola parcial, está indicada.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-aloimunizacao-doenca-hemolitica-perinatal-5",
+    "temaId": "aloimunizacao-doenca-hemolitica-perinatal",
+    "frente": "Gestante Rh negativo com Coombs indireto positivo: conduta.",
+    "verso": "Título ≥ 1:16 (crítico; anti-Kell, qualquer título): Doppler da artéria cerebral média a cada 1–2 semanas. Pico sistólico > 1,5 MoM indica anemia fetal moderada/grave → cordocentese com transfusão intrauterina (até 34–35 semanas); depois disso, interromper.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-aloimunizacao-doenca-hemolitica-perinatal-6",
+    "temaId": "aloimunizacao-doenca-hemolitica-perinatal",
+    "frente": "Imunoglobulina anti-D pós-parto: quando e mecanismo da doença.",
+    "verso": "Mãe Rh negativo com Coombs indireto negativo e RN Rh positivo: 300 mcg IM em até 72 h. A doença ocorre porque IgG materna contra antígenos eritrocitários fetais (D, Kell, c) atravessa a placenta e causa hemólise. Hidropsia com Coombs negativo: pensar em parvovírus B19.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-diverticulite-1",
@@ -9131,6 +10298,15 @@
     "tipo": "lacuna"
   },
   {
+    "id": "fc-introducao-hepatologia-10",
+    "temaId": "introducao-hepatologia",
+    "frente": "Insuficiência hepática aguda grave: marcador de prognóstico.",
+    "verso": "Fator V (pró-acelerina) e INR: queda do fator V para < 20–30% indica mau prognóstico e transplante. Na hepatite isquêmica (choque), as transaminases sobem muito e de repente e caem rápido.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-polipos-colonicos-rastreamento-1",
     "temaId": "polipos-colonicos-rastreamento",
     "frente": "Rastreamento de câncer colorretal no risco médio: idade e opções.",
@@ -9183,6 +10359,35 @@
     "temaId": "polipos-colonicos-rastreamento",
     "frente": "Primeiro gene alterado na via clássica adenoma-carcinoma.",
     "verso": "APC (depois KRAS, DCC/SMAD4 e, por último, TP53)."
+  },
+  {
+    "id": "fc-polipos-colonicos-rastreamento-10",
+    "temaId": "polipos-colonicos-rastreamento",
+    "frente": "Pólipo maligno pediculado: níveis de Haggitt.",
+    "verso": "Níveis 1–3 (até a cabeça, colo ou pedículo) com margem livre, bem diferenciado e sem invasão angiolinfática: a polipectomia basta. Nível 4 (submucosa da base) ou séssil invasivo: colectomia oncológica.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-polipos-colonicos-rastreamento-11",
+    "temaId": "polipos-colonicos-rastreamento",
+    "frente": "Intervalo de colonoscopia após polipectomia.",
+    "verso": "1–2 adenomas tubulares < 10 mm: 7–10 anos. 3–4 adenomas < 10 mm: 3–5 anos. Adenoma ≥ 10 mm, viloso, displasia de alto grau ou 5–10 adenomas: 3 anos. Ressecção fragmentada de pólipo grande: 6 meses.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-polipos-colonicos-rastreamento-12",
+    "temaId": "polipos-colonicos-rastreamento",
+    "frente": "Síndrome de Lynch: mecanismo, confirmação e rastreamento.",
+    "verso": "Mutação em genes de reparo (MLH1, MSH2, MSH6, PMS2) → instabilidade de microssatélites; poucos pólipos, câncer de cólon direito, endométrio, ovário e urotélio. Confirmar com teste genético. Colonoscopia a cada 1–2 anos desde os 20–25 anos.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-farmacologia-anestesicos-locais-gerais-1",
@@ -9243,6 +10448,34 @@
     "temaId": "farmacologia-anestesicos-locais-gerais",
     "frente": "Dose máxima de lidocaína: {{4,5 mg/kg}} sem adrenalina e {{7 mg/kg}} com adrenalina.",
     "tipo": "lacuna"
+  },
+  {
+    "id": "fc-farmacologia-anestesicos-locais-gerais-11",
+    "temaId": "farmacologia-anestesicos-locais-gerais",
+    "frente": "Cetamina: efeitos e quando preferir.",
+    "verso": "Simpaticomimética: mantém ou aumenta PA e FC, broncodilata, preserva o drive respiratório, dá analgesia e reações dissociativas. Boa no choque e na asma; evitar em coronariopata e hipertenso grave.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-farmacologia-anestesicos-locais-gerais-12",
+    "temaId": "farmacologia-anestesicos-locais-gerais",
+    "frente": "Óxido nitroso: contraindicação.",
+    "verso": "Difunde para cavidades fechadas com ar e as expande: pneumotórax, obstrução intestinal, embolia gasosa, cirurgia de ouvido médio e retina com gás.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-farmacologia-anestesicos-locais-gerais-13",
+    "temaId": "farmacologia-anestesicos-locais-gerais",
+    "frente": "Heparina e cateter peridural: intervalos.",
+    "verso": "Enoxaparina profilática: punção ou retirada do cateter 12 h após a última dose; dose terapêutica: 24 h. Próxima dose só 4 h após retirar o cateter. Risco: hematoma espinhal.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-cirurgia-cabeca-pescoco-laringologia-apneia-sono-1",
@@ -9476,6 +10709,16 @@
     "verso": "Cápsula endoscópica (enterotomografia antes se suspeita de estenose); enteroscopia para tratar."
   },
   {
+    "id": "fc-hemorragia-digestiva-baixa-9",
+    "temaId": "hemorragia-digestiva-baixa",
+    "frente": "Sangramento do delgado: cápsula × enteroscopia; e cintilografia.",
+    "verso": "Cápsula: diagnóstica, não trata nem biopsia, não define causa em todos. Enteroscopia de duplo balão (oral ou anal): diagnóstica e terapêutica. Cintilografia com tecnécio (pertecnetato) acha mucosa gástrica ectópica do Meckel, causa de HDB maciça na criança.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-pac-1",
     "temaId": "pac",
     "frente": "Itens do CURB-65 e conduta por pontuação.",
@@ -9668,6 +10911,43 @@
     "verso": "Os esporos resistem ao álcool. Também precaução de contato."
   },
   {
+    "id": "fc-iras-infeccao-sitio-cirurgico-11",
+    "temaId": "iras-infeccao-sitio-cirurgico",
+    "frente": "Diarreia em uso de antibiótico: como investigar C. difficile?",
+    "verso": "Só testar se ≥ 3 evacuações líquidas em 24 h. Teste em 2 etapas: GDH (antígeno) ou PCR + pesquisa das toxinas A/B. Diarreia leve sem febre e sem leucocitose costuma ser só alteração da microbiota, autolimitada.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-iras-infeccao-sitio-cirurgico-12",
+    "temaId": "iras-infeccao-sitio-cirurgico",
+    "frente": "Os 5 momentos da higiene das mãos (OMS).",
+    "verso": "Antes de tocar o paciente, antes de procedimento limpo/asséptico, após risco de exposição a fluidos, após tocar o paciente e após tocar superfícies próximas ao paciente.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-iras-infeccao-sitio-cirurgico-13",
+    "temaId": "iras-infeccao-sitio-cirurgico",
+    "frente": "Biofilme: o que é e por que importa.",
+    "verso": "Comunidade de bactérias em forma séssil (não planctônica) aderida a cateteres, próteses e implantes, protegida por matriz; resiste a antibiótico e imunidade, por isso costuma exigir retirada do dispositivo. Típico do S. epidermidis.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-iras-infeccao-sitio-cirurgico-14",
+    "temaId": "iras-infeccao-sitio-cirurgico",
+    "frente": "Esterilização × desinfecção × antissepsia.",
+    "verso": "Esterilização: elimina todas as formas de vida, inclusive esporos (autoclave). Desinfecção: elimina a maioria, não todos os esporos, em superfícies e objetos. Antissepsia: antimicrobiano aplicado na pele ou mucosa.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-guillain-barre-1",
     "temaId": "guillain-barre",
     "frente": "Quadro típico da síndrome de Guillain-Barré.",
@@ -9828,6 +11108,26 @@
     "temaId": "hepatopatia-cronica-outras-causas",
     "frente": "Child-Pugh: os cinco itens.",
     "verso": "Bilirrubina, albumina, INR (ou TP), ascite e encefalopatia. 5–6 = A; 7–9 = B; 10–15 = C."
+  },
+  {
+    "id": "fc-hepatopatia-cronica-outras-causas-12",
+    "temaId": "hepatopatia-cronica-outras-causas",
+    "frente": "Hepatite autoimune: tipos e armadilha diagnóstica.",
+    "verso": "Tipo 1 (o mais comum, adultos): FAN e antimúsculo liso. Tipo 2 (crianças): anti-LKM1. IgG alta e biópsia com hepatite de interface, plasmócitos e rosetas. Ausência de autoanticorpos não exclui. Tratamento: prednisona (ou budesonida) + azatioprina.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hepatopatia-cronica-outras-causas-13",
+    "temaId": "hepatopatia-cronica-outras-causas",
+    "frente": "Doença hepática esteatótica metabólica (MASLD): diagnóstico e tratamento.",
+    "verso": "Esteatose (US) + ao menos um fator cardiometabólico, excluindo álcool importante e outras causas. Tratamento base: perda de 7–10% do peso e exercício. Esteato-hepatite com fibrose: pioglitazona, vitamina E (não diabético), agonista de GLP-1; resmetirom só na fibrose F2–F3, não na cirrose descompensada.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-dislipidemias-1",
@@ -10786,6 +12086,25 @@
     "tipo": "lacuna"
   },
   {
+    "id": "fc-infertilidade-conjugal-11",
+    "temaId": "infertilidade-conjugal",
+    "frente": "Citrato de clomifeno: mecanismo.",
+    "verso": "Modulador seletivo do receptor de estrogênio, não esteroide, oral: bloqueia o feedback negativo do estrogênio no hipotálamo e aumenta os pulsos de GnRH e a secreção de FSH/LH. Efeito antiestrogênico no endométrio e no muco cervical.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-infertilidade-conjugal-12",
+    "temaId": "infertilidade-conjugal",
+    "frente": "Indicações de fertilização in vitro e o útero septado.",
+    "verso": "FIV: obstrução tubária bilateral, fator masculino grave (com ICSI), endometriose avançada, idade avançada/baixa reserva, falha de outros tratamentos. Útero septado com perdas ou infertilidade: ressecção histeroscópica do septo.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-neoplasias-pulmonares-1",
     "temaId": "neoplasias-pulmonares",
     "frente": "Síndrome paraneoplásica e subtipo: hipercalcemia × SIADH, Cushing e Lambert-Eaton.",
@@ -11219,6 +12538,25 @@
     "tipo": "lacuna"
   },
   {
+    "id": "fc-sindromes-disabsortivas-12",
+    "temaId": "sindromes-disabsortivas",
+    "frente": "Doença celíaca: como confirmar, tratar e complicações a longo prazo.",
+    "verso": "No adulto, anti-tTG IgA positivo é confirmado por biópsia duodenal (≥ 4–6 fragmentos, comendo glúten). Tratamento: dieta sem glúten por toda a vida; seguir com anti-tTG, que normaliza. Sem dieta: risco de linfoma T intestinal, adenocarcinoma de delgado, osteoporose e anemia.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sindromes-disabsortivas-13",
+    "temaId": "sindromes-disabsortivas",
+    "frente": "Supercrescimento bacteriano: fatores de risco e tratamento.",
+    "verso": "Estase (alça cega, diverticulose de delgado, esclerodermia, pseudo-obstrução, diabetes) e hipocloridria (IBP, gastrite atrófica). Teste respiratório do hidrogênio/glicose ou aspirado jejunal. Tratamento: rifaximina (ou outro antibiótico) e corrigir a causa.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-transtornos-uso-substancias-1",
     "temaId": "transtornos-uso-substancias",
     "frente": "Cronologia da abstinência alcoólica.",
@@ -11409,6 +12747,35 @@
     "temaId": "desnutricao-deficiencias-vitaminicas",
     "frente": "Cegueira noturna e manchas de Bitot.",
     "verso": "Deficiência de vitamina A."
+  },
+  {
+    "id": "fc-desnutricao-deficiencias-vitaminicas-12",
+    "temaId": "desnutricao-deficiencias-vitaminicas",
+    "frente": "Deficiência de tiamina (B1): quadros e tratamento.",
+    "verso": "Wernicke (confusão, ataxia, oftalmoplegia) em etilista, desnutrido, hiperêmese ou pós-bariátrica; beribéri seco (neuropatia) e úmido (insuficiência cardíaca de alto débito); acidose lática. Tiamina IV em dose alta (ex.: 500 mg 8/8 h) antes ou junto com a glicose; também previne a síndrome de realimentação.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-desnutricao-deficiencias-vitaminicas-13",
+    "temaId": "desnutricao-deficiencias-vitaminicas",
+    "frente": "Hipervitaminose A: sinais.",
+    "verso": "Hipertensão intracraniana (cefaleia, abaulamento de fontanela, papiledema), pele seca e descamativa, queda de cabelo, fissuras labiais, hepatomegalia e dor óssea. Na gestação, teratogênica.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-desnutricao-deficiencias-vitaminicas-14",
+    "temaId": "desnutricao-deficiencias-vitaminicas",
+    "frente": "Desnutrido grave: alterações hidroeletrolíticas e por que hidratar com cuidado.",
+    "verso": "Sódio corporal total alto (bomba Na/K falha) apesar de sódio sérico às vezes baixo, potássio e magnésio corporais baixos, hipoglicemia e hipotermia. Hidratar devagar, de preferência por via oral com solução de baixo sódio e mais potássio (ReSoMal), pelo risco de insuficiência cardíaca.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-depressao-maior-1",
@@ -13060,6 +14427,24 @@
     "verso": "Pensar em mieloma (paraproteína catiônica)."
   },
   {
+    "id": "fc-mieloma-multiplo-gamopatias-9",
+    "temaId": "mieloma-multiplo-gamopatias",
+    "frente": "Suspeita de mieloma: exames para achar o componente M.",
+    "verso": "Eletroforese de proteínas séricas e urinárias com imunofixação + dosagem de cadeias leves livres (relação kappa/lambda). Proteína de Bence Jones (cadeia leve na urina) não aparece na fita urinária.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-mieloma-multiplo-gamopatias-10",
+    "temaId": "mieloma-multiplo-gamopatias",
+    "frente": "Amiloidose AL: órgãos e pista renal.",
+    "verso": "Cadeias leves de discrasia plasmocitária; a forma sistêmica mais comum. Rim: síndrome nefrótica (sem hipertensão importante), coração (cardiomiopatia restritiva), macroglossia, neuropatia. Biópsia com vermelho do Congo.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-sua-1",
     "temaId": "sua",
     "frente": "Classificação das causas de sangramento uterino anormal.",
@@ -13100,6 +14485,15 @@
     "temaId": "sua",
     "frente": "Tratamento clínico de primeira linha do SUA ovulatório.",
     "verso": "DIU de levonorgestrel; alternativas: ACO, progestágeno, ácido tranexâmico e AINE."
+  },
+  {
+    "id": "fc-sua-8",
+    "temaId": "sua",
+    "frente": "SUA agudo intenso em paciente estável: opções de tratamento.",
+    "verso": "Excluir gravidez e checar Hb. Ácido tranexâmico IV (ou oral) 8/8 h, ACO em dose alta ou progestágeno em dose alta; estrogênio conjugado IV nos graves. Curetagem/histeroscopia se falha ou instabilidade.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-disseccao-aorta-1",
@@ -16267,6 +17661,15 @@
     "verso": "IBP, gastrite atrófica autoimune e vagotomia."
   },
   {
+    "id": "fc-gastrite-dispepsia-funcional-10",
+    "temaId": "gastrite-dispepsia-funcional",
+    "frente": "Metaplasia intestinal gástrica: quando seguir?",
+    "verso": "Erradicar H. pylori se presente. Vigilância endoscópica (cerca de 3 anos) se metaplasia extensa (antro + corpo, OLGIM III/IV), do tipo incompleto ou com história familiar de câncer gástrico. Metaplasia limitada ao antro sem outros riscos: não precisa.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-osteoporose-doenca-paget-1",
     "temaId": "osteoporose-doenca-paget",
     "frente": "Densitometria: T-score que define osteoporose.",
@@ -16331,6 +17734,35 @@
     "temaId": "osteoporose-doenca-paget",
     "frente": "Teriparatida: classe e contraindicação.",
     "verso": "Anabólico (análogo do PTH); contraindicada em Paget (risco de osteossarcoma)."
+  },
+  {
+    "id": "fc-osteoporose-doenca-paget-12",
+    "temaId": "osteoporose-doenca-paget",
+    "frente": "Osteomalácia × osteoporose no laboratório.",
+    "verso": "Osteomalácia (falha de mineralização, deficiência de vitamina D): dor óssea, fraqueza proximal, fosfatase alcalina alta, cálcio e fósforo baixos, PTH alto, pseudofraturas de Looser. Osteoporose: laboratório normal e sem dor se não houver fratura.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-osteoporose-doenca-paget-13",
+    "temaId": "osteoporose-doenca-paget",
+    "frente": "Osteoporose: quando tratar osteopenia, duração do bisfosfonato e muito alto risco.",
+    "verso": "Tratar osteopenia se FRAX alto (≥ 20% fratura maior ou ≥ 3% quadril). Bisfosfonato por 5 anos (oral) ou 3 anos (zoledronato) e reavaliar pausa. Muito alto risco (fratura recente, T ≤ −3): começar por anabólico (teriparatida ou romosozumabe) e depois antirreabsortivo.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-osteoporose-doenca-paget-14",
+    "temaId": "osteoporose-doenca-paget",
+    "frente": "Doença de Paget: quadro e tratamento.",
+    "verso": "Idoso com dor óssea, deformidade (crânio, tíbia em sabre), surdez, fosfatase alcalina isolada alta; cintilografia mostra a extensão. Tratar com bisfosfonato (zoledronato) se sintomas ou acometimento de áreas de risco (crânio, coluna, ossos que sustentam peso). Risco raro de osteossarcoma.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-psicofarmacologia-1",
@@ -16559,6 +17991,15 @@
     "temaId": "via-aerea-dificil",
     "frente": "Indicações de via aérea definitiva no trauma.",
     "verso": "Apneia, Glasgow ≤ 8, incapacidade de proteger a via aérea, queimadura de via aérea com estridor, hematoma cervical expansivo, hipóxia refratária."
+  },
+  {
+    "id": "fc-via-aerea-dificil-11",
+    "temaId": "via-aerea-dificil",
+    "frente": "Classificação de Cormack-Lehane.",
+    "verso": "Vista na laringoscopia direta. I: glote inteira. II: parte posterior da glote. III: só a epiglote. IV: nem a epiglote. III e IV indicam laringoscopia difícil.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-nefrolitiase-1",
@@ -18128,6 +19569,36 @@
     "fonteQuestao": "ENARE 2024"
   },
   {
+    "id": "fc-fa-6",
+    "temaId": "fa",
+    "frente": "FA: controle da frequência conforme a função ventricular.",
+    "verso": "FE preservada: betabloqueador ou diltiazem/verapamil. FE reduzida ou IC descompensada: betabloqueador (se compensado), digoxina ou amiodarona; evitar bloqueador de cálcio não di-hidropiridínico. Alvo inicial: FC < 110 em repouso.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-fa-7",
+    "temaId": "fa",
+    "frente": "FA: cardioversão eletiva e anticoagulação.",
+    "verso": "FA < 48 h e baixo risco: pode cardioverter. ≥ 48 h ou tempo desconhecido: anticoagular 3 semanas antes (ou ecocardiograma transesofágico sem trombo) e manter por pelo menos 4 semanas depois. Reversão química: propafenona se coração estruturalmente normal; amiodarona se cardiopatia.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-fa-8",
+    "temaId": "fa",
+    "frente": "FA: quando anticoagular e com o quê.",
+    "verso": "CHA₂DS₂-VASc ≥ 2 em homem ou ≥ 3 em mulher (considerar com 1/2), independentemente de ser paroxística ou persistente. DOAC é preferido. Varfarina (INR 2–3) se prótese valvar mecânica ou estenose mitral moderada/grave; na doença renal terminal, varfarina ou apixabana.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-bradiarritmias-1",
     "temaId": "bradiarritmias",
     "frente": "FC de 24 bpm com tontura. Qual o ritmo?",
@@ -18171,6 +19642,44 @@
       "ENARE"
     ],
     "fonteQuestao": "ENARE 2026"
+  },
+  {
+    "id": "fc-eletrocardiograma-interpretacao-14",
+    "temaId": "eletrocardiograma-interpretacao",
+    "frente": "Causas de QT longo × QT curto.",
+    "verso": "Longo: hipocalemia, hipomagnesemia, hipocalcemia, antiarrítmicos (amiodarona, sotalol), macrolídeos, quinolonas, antipsicóticos, ondansetrona, QT longo congênito. Curto: hipercalcemia, digoxina, hipercalemia, acidose e QT curto congênito. Sódio não altera o QT.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-eletrocardiograma-interpretacao-15",
+    "temaId": "eletrocardiograma-interpretacao",
+    "frente": "Bloqueios atrioventriculares no ECG e conduta.",
+    "verso": "1º grau: PR > 200 ms fixo. 2º Mobitz I: PR aumenta até uma P não conduzir (nodal, benigno). 2º Mobitz II: P bloqueada súbita com PR fixo (infranodal). 3º grau: P e QRS dissociados. Mobitz II e BAVT: marcapasso definitivo (transcutâneo/atropina na urgência).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-eletrocardiograma-interpretacao-16",
+    "temaId": "eletrocardiograma-interpretacao",
+    "frente": "Wolff-Parkinson-White: ECG e FA pré-excitada.",
+    "verso": "PR curto + onda delta + QRS alargado. FA pré-excitada (QRS largo, irregular, muito rápida): não usar bloqueadores do nó AV (adenosina, verapamil, diltiazem, digoxina, betabloqueador); estável → procainamida (ou ibutilida), instável → cardioversão. Definitivo: ablação da via acessória.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-eletrocardiograma-interpretacao-17",
+    "temaId": "eletrocardiograma-interpretacao",
+    "frente": "Digoxina: efeito no ECG e sinais de intoxicação.",
+    "verso": "Efeito digitálico: infra de ST 'em colher' e QT curto (não é intoxicação). Intoxicação: náuseas, visão amarelada, taquicardia atrial com bloqueio, TV bidirecional, bradiarritmias; agravada por hipocalemia e insuficiência renal. Antídoto: anticorpo antidigoxina.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-pericardite-tamponamento-8",
@@ -18218,6 +19727,44 @@
     "fonteQuestao": "SES-PE 2025"
   },
   {
+    "id": "fc-taquiarritmias-5",
+    "temaId": "taquiarritmias",
+    "frente": "TSV estável (QRS estreito e regular): sequência de tratamento.",
+    "verso": "Manobra vagal (Valsalva modificada) → adenosina 6 mg IV em bolus rápido com flush → 12 mg. Sem sucesso: betabloqueador ou bloqueador de cálcio não di-hidropiridínico. Instável: cardioversão sincronizada (criança: 0,5–1 J/kg, depois 2 J/kg). Recorrente: ablação.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-taquiarritmias-6",
+    "temaId": "taquiarritmias",
+    "frente": "Taquicardia de QRS largo estável: conduta.",
+    "verso": "Na dúvida, tratar como TV. TV monomórfica estável: amiodarona (ou procainamida) IV, ou cardioversão sincronizada eletiva; instável: cardioversão sincronizada. Polimórfica com QT longo (torsades): magnésio. Sem pulso: desfibrilar.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-taquiarritmias-7",
+    "temaId": "taquiarritmias",
+    "frente": "Antiarrítmicos: classes de Vaughan Williams.",
+    "verso": "I: bloqueadores de sódio (IA procainamida, quinidina; IB lidocaína; IC propafenona, flecainida). II: betabloqueadores. III: bloqueadores de potássio (amiodarona, sotalol). IV: bloqueadores de cálcio (verapamil, diltiazem).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-taquiarritmias-8",
+    "temaId": "taquiarritmias",
+    "frente": "Amiodarona: efeitos adversos.",
+    "verso": "Hipo ou hipertireoidismo, pneumonite e fibrose pulmonar, hepatotoxicidade, depósitos corneanos, fotossensibilidade e pele azul-acinzentada, bradicardia e QT longo. IV pode causar hipotensão e flebite. Interage com varfarina e digoxina (aumenta níveis).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-emergencias-pediatricas-geral-5",
     "temaId": "emergencias-pediatricas-geral",
     "frente": "Criança sem pulso com este ritmo. Conduta.",
@@ -18248,6 +19795,76 @@
     "fonteQuestao": "SES-PE 2019"
   },
   {
+    "id": "fc-pancreatite-aguda-8",
+    "temaId": "pancreatite-aguda",
+    "frente": "Pancreatite aguda: causas e pistas laboratoriais.",
+    "verso": "Biliar (~40%, ALT > 3× o normal sugere), álcool, hipertrigliceridemia (> 1.000 mg/dL; amilase pode vir pouco elevada), pós-CPRE, hipercalcemia, fármacos, caxumba e outros vírus, trauma. Lipase é mais específica e fica alta por mais tempo que a amilase.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pancreatite-aguda-9",
+    "temaId": "pancreatite-aguda",
+    "frente": "Pancreatite aguda: hidratação e dieta.",
+    "verso": "Hidratação moderada guiada por metas (Ringer lactato), evitando excesso. Dieta oral precoce assim que tolerar (em 24–48 h), sem esperar a lipase normalizar. Se não tolerar: enteral (sonda nasogástrica ou nasojejunal); parenteral só se a via enteral for impossível ou insuficiente.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pancreatite-aguda-10",
+    "temaId": "pancreatite-aguda",
+    "frente": "Marcadores e escores de gravidade da pancreatite.",
+    "verso": "PCR > 150 mg/dL em 48 h, BISAP, APACHE II, Ranson (admissão: idade, leucócitos, glicose, LDH, AST; 48 h: queda do Ht, ureia, cálcio, PaO₂, déficit de base, sequestro de líquido). Marshall mede falência orgânica. Balthazar (A–E) e índice de gravidade na TC.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pancreatite-aguda-11",
+    "temaId": "pancreatite-aguda",
+    "frente": "Pancreatite biliar: quando fazer CPRE?",
+    "verso": "CPRE de urgência só se colangite associada; também se obstrução biliar persistente. Sem isso, colecistectomia na mesma internação; risco intermediário de coledocolitíase → colangiorressonância ou ecoendoscopia antes (ou colangiografia intraoperatória).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pancreatite-aguda-12",
+    "temaId": "pancreatite-aguda",
+    "frente": "Necrose pancreática infectada: tratamento (step-up).",
+    "verso": "Suspeita: febre e piora após a 1ª semana, gás na TC. Antibiótico que penetre no pâncreas (carbapenêmico) e adiar a intervenção para depois de 4 semanas (necrose encapsulada). Se precisar: drenagem percutânea ou endoscópica, depois necrosectomia endoscópica/minimamente invasiva; cirurgia aberta só em último caso.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pancreatite-aguda-13",
+    "temaId": "pancreatite-aguda",
+    "frente": "Pseudocisto pancreático: definição e tratamento.",
+    "verso": "Coleção líquida sem necrose com parede definida, após 4 semanas. Maioria regride: observar. Tratar se sintomático, infectado ou complicado: drenagem endoscópica transgástrica (1ª escolha); cirúrgica: cistogastrostomia ou cistojejunostomia em Y de Roux.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pancreatite-aguda-14",
+    "temaId": "pancreatite-aguda",
+    "frente": "Equimose periumbilical × em flancos na pancreatite.",
+    "verso": "Cullen: periumbilical. Grey Turner: flancos. Ambos indicam hemorragia retroperitoneal (pancreatite necro-hemorrágica, grave).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-diverticulite-5",
     "temaId": "diverticulite",
     "frente": "Dor em fossa ilíaca esquerda, febre e leucocitose. O que a TC mostra?",
@@ -18261,6 +19878,35 @@
       "SES-PE"
     ],
     "fonteQuestao": "SES-PE 2024"
+  },
+  {
+    "id": "fc-diverticulite-6",
+    "temaId": "diverticulite",
+    "frente": "Diverticulite: quando a imagem e a colonoscopia são necessárias.",
+    "verso": "TC com contraste confirma e estadia na 1ª crise ou dúvida. Colonoscopia 6–8 semanas após um episódio complicado (ou sem colonoscopia recente) para excluir câncer. Pneumoperitônio pequeno, sem peritonite, pode ser tratado sem cirurgia.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-diverticulite-7",
+    "temaId": "diverticulite",
+    "frente": "Diverticulite: cirurgia de urgência e eletiva.",
+    "verso": "Hinchey III (purulenta) e IV (fecal): cirurgia (Hartmann; ressecção com anastomose primária ± ileostomia em pacientes estáveis). Eletiva: decisão individual (crises frequentes, fístula, estenose, imunossuprimido), não mais automática após 2 episódios.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-diverticulite-8",
+    "temaId": "diverticulite",
+    "frente": "Divertículo de Meckel: regra dos 2 e complicações.",
+    "verso": "2% da população, a 2 pés (~60 cm) da válvula ileocecal, 2 polegadas, 2 tipos de mucosa ectópica (gástrica, pancreática), sintomas antes dos 2 anos. Persistência do ducto onfalomesentérico. Sangramento indolor por úlcera no íleo oposto (cintilografia com tecnécio), obstrução (intussuscepção, volvo) ou diverticulite.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-trauma-abdominal-5",
@@ -18384,6 +20030,54 @@
       "SES-PE"
     ],
     "fonteQuestao": "SES-PE 2025"
+  },
+  {
+    "id": "fc-colelitiase-coledocolitiase-10",
+    "temaId": "colelitiase-coledocolitiase",
+    "frente": "Tipos de cálculo biliar e suas causas.",
+    "verso": "Colesterol (o mais comum): mulher, obesidade, gestação, emagrecimento rápido. Pigmentar preto: hemólise crônica e cirrose. Pigmentar marrom: infecção e estase, típico do cálculo primário de colédoco.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-colelitiase-coledocolitiase-11",
+    "temaId": "colelitiase-coledocolitiase",
+    "frente": "Pólipo de vesícula: quando operar?",
+    "verso": "≥ 10 mm, crescimento no seguimento, sintomas, idade > 50–60 anos, colangite esclerosante, base séssil ou cálculos associados. Menores e sem risco: US seriado. Adenomiomatose (seios de Rokitansky-Aschoff) assintomática: só observar.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-colelitiase-coledocolitiase-12",
+    "temaId": "colelitiase-coledocolitiase",
+    "frente": "Visão crítica de segurança na colecistectomia.",
+    "verso": "Triângulo hepatocístico dissecado (gordura e fibrose retiradas), terço inferior da vesícula descolado do leito hepático e só duas estruturas entrando na vesícula (ducto e artéria císticos). Sem isso, não clipar; em vesícula muito difícil, colecistectomia subtotal.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-colelitiase-coledocolitiase-13",
+    "temaId": "colelitiase-coledocolitiase",
+    "frente": "Lesão iatrogênica da via biliar: diagnóstico e reparo.",
+    "verso": "Colangiorressonância define o nível (Bismuth/Strasberg). Lesão pequena vista na cirurgia: rafia sobre dreno em T (Kehr). Secção ou perda de segmento: hepaticojejunostomia em Y de Roux, de preferência por cirurgião experiente.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-colelitiase-coledocolitiase-14",
+    "temaId": "colelitiase-coledocolitiase",
+    "frente": "Cálculo residual ou recorrente no colédoco após colecistectomia.",
+    "verso": "CPRE com papilotomia e extração. Colédoco muito dilatado com múltiplos cálculos ou cálculos primários: derivação biliodigestiva (coledocoduodenostomia ou hepaticojejunostomia).",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-tumores-hepaticos-7",
@@ -18688,6 +20382,85 @@
     "fonteQuestao": "SES-PE 2024"
   },
   {
+    "id": "fc-hemorragia-1a-metade-7",
+    "temaId": "hemorragia-1a-metade",
+    "frente": "Critérios de gestação não evolutiva no ultrassom.",
+    "verso": "Saco gestacional ≥ 25 mm sem embrião, ou embrião com CCN ≥ 7 mm sem batimentos. Abaixo disso, repetir o US em 7–14 dias. Abortamento completo: cavidade fina e homogênea (endométrio < 15 mm).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-1a-metade-8",
+    "temaId": "hemorragia-1a-metade",
+    "frente": "Esvaziamento uterino: método preferido e aborto infectado.",
+    "verso": "Até 12 semanas: aspiração (AMIU ou elétrica), preferível à curetagem; misoprostol é alternativa clínica. Aborto infectado: antibiótico amplo (clindamicina + gentamicina) e esvaziamento logo após iniciar. Rh negativo: imunoglobulina anti-D.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-1a-metade-9",
+    "temaId": "hemorragia-1a-metade",
+    "frente": "Gravidez ectópica: local, fatores de risco e zona discriminatória.",
+    "verso": "Tuba (90–95%), sobretudo ampola. Risco: ectópica prévia, cirurgia tubária, DIP/clamídia, tabagismo, reprodução assistida, gravidez com DIU. Beta-hCG acima de 1.500–3.500 sem saco intrauterino no US transvaginal sugere ectópica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-1a-metade-10",
+    "temaId": "hemorragia-1a-metade",
+    "frente": "Ectópica: quando usar metotrexato e como controlar.",
+    "verso": "Estável, tuba íntegra, massa < 3,5 cm, sem batimentos, beta-hCG < 5.000 e desejo de gestar. MTX 50 mg/m² IM em dose única; dosar hCG no D4 e D7: queda ≥ 15% = sucesso; senão, 2ª dose ou cirurgia. Expectante só se hCG baixo e caindo.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-1a-metade-11",
+    "temaId": "hemorragia-1a-metade",
+    "frente": "Ectópica: quando operar e salpingectomia × salpingostomia.",
+    "verso": "Cirurgia se rota, instável, critérios de MTX ausentes ou falha. Instável com hemoperitônio: laparotomia (ou laparoscopia) com salpingectomia. Salpingostomia (conservadora) se tuba contralateral doente e desejo de gestar; salpingectomia se prole completa/laqueadura desejada.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-1a-metade-12",
+    "temaId": "hemorragia-1a-metade",
+    "frente": "Mola completa × parcial.",
+    "verso": "Completa: 46,XX androgenética (óvulo sem DNA + espermatozoide que duplica), sem embrião, hCG muito alto, útero grande, maior risco de neoplasia (15–20%). Parcial: triploide (óvulo + 2 espermatozoides), feto malformado, hCG menor, risco ~5%. Histologia: degeneração hidrópica das vilosidades.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-1a-metade-13",
+    "temaId": "hemorragia-1a-metade",
+    "frente": "Mola: manifestações e seguimento após esvaziamento.",
+    "verso": "Sangramento, hiperêmese, pré-eclâmpsia precoce, hipertireoidismo e cistos teca-luteínicos. Esvaziar por aspiração a vácuo. hCG semanal até 3 negativos seguidos e depois mensal por alguns meses, com contracepção eficaz (ACO é permitido).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-hemorragia-1a-metade-14",
+    "temaId": "hemorragia-1a-metade",
+    "frente": "Neoplasia trofoblástica gestacional pós-mola: critérios e tratamento.",
+    "verso": "hCG em platô por 4 dosagens (3 semanas), elevação em 3 dosagens (2 semanas), hCG positivo 6 meses depois ou coriocarcinoma na histologia. Tratar com quimioterapia sem precisar de biópsia. Baixo risco: metotrexato ou actinomicina D; alto risco: EMA-CO. Metástase mais comum: pulmão.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-cancer-endometrio-10",
     "temaId": "cancer-endometrio",
     "frente": "Pós-menopausa com sangramento e este endométrio. O que fazer?",
@@ -18716,6 +20489,44 @@
       "SES-PE"
     ],
     "fonteQuestao": "SES-PE 2024"
+  },
+  {
+    "id": "fc-endometriose-6",
+    "temaId": "endometriose",
+    "frente": "Classificação de Acosta da endometriose.",
+    "verso": "Leve: implantes esparsos no peritônio, sem cicatriz nem aderências. Moderada: implantes em ovário com cicatriz/retração ou endometrioma < 2 cm, aderências periovarianas mínimas. Grave: endometrioma > 2 cm, aderências extensas, obliteração do fundo de saco, acometimento de intestino ou trato urinário.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-endometriose-7",
+    "temaId": "endometriose",
+    "frente": "Classificação da ASRM e definição de endometriose profunda.",
+    "verso": "ASRM por pontos: I mínima (1–5), II leve (6–15), III moderada (16–40), IV grave (> 40). Profunda: infiltração > 5 mm abaixo do peritônio (ligamentos uterossacros, septo retovaginal, intestino, bexiga, ureter).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-endometriose-8",
+    "temaId": "endometriose",
+    "frente": "Endometriose: quando operar e por que causa infertilidade.",
+    "verso": "Cirurgia: falha do tratamento clínico, endometrioma grande ou suspeito, obstrução intestinal ou ureteral, e casos de infertilidade selecionados. Infertilidade por aderências e distorção tubária, inflamação peritoneal (macrófagos que fagocitam espermatozoides), disovulia e menor reserva ovariana.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-endometriose-9",
+    "temaId": "endometriose",
+    "frente": "Nódulo doloroso na cicatriz de cesárea que piora durante a menstruação.",
+    "verso": "Endometrioma de parede abdominal. Tratamento: excisão cirúrgica com margem.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-obesidade-infantil-8",
@@ -18854,6 +20665,53 @@
       "ENARE"
     ],
     "fonteQuestao": "ENARE 2026"
+  },
+  {
+    "id": "fc-linfomas-2",
+    "temaId": "linfomas",
+    "frente": "Linfonodo: quando é suspeito e quando biopsiar?",
+    "verso": "Normal até 1 cm (inguinal até 1,5 cm). Suspeito: > 2 cm, endurecido, fixo, indolor, crescendo ou persistente > 4–6 semanas, com sintomas B ou supraclavicular (biopsiar qualquer tamanho). Biópsia excisional (não PAAF) para linfoma.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-linfomas-3",
+    "temaId": "linfomas",
+    "frente": "Linfoma de Hodgkin × não Hodgkin: padrão de acometimento.",
+    "verso": "Hodgkin: cervical e mediastinal, disseminação por contiguidade, raro extranodal; sintomas B; prurido e dor com álcool. Não Hodgkin: disseminação não contígua, extranodal frequente (TGI, anel de Waldeyer, medula), inclusive linfonodos periféricos como inguinais.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-linfomas-4",
+    "temaId": "linfomas",
+    "frente": "Criança com massa abdominal (íleo terminal) de crescimento muito rápido e padrão em 'céu estrelado'.",
+    "verso": "Linfoma de Burkitt: t(8;14), c-MYC, ligado ao EBV na forma endêmica (mandíbula). Altíssimo risco de lise tumoral.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-linfomas-5",
+    "temaId": "linfomas",
+    "frente": "Linfomas gástricos: o mais comum e o MALT.",
+    "verso": "O mais comum é o difuso de grandes células B. O MALT de baixo grau associa-se ao H. pylori e pode regredir só com a erradicação.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-linfomas-6",
+    "temaId": "linfomas",
+    "frente": "Linfadenite regional subaguda após arranhão de gato.",
+    "verso": "Doença da arranhadura do gato (Bartonella henselae): linfonodo axilar/epitroclear/cervical, autolimitada; azitromicina nos casos mais intensos.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-sindromes-geneticas-erros-inatos-5",
