@@ -50,11 +50,11 @@ const irPara = (page, hash) => page.evaluate((h) => { location.hash = h; }, hash
   // 1) Página própria, com os baralhos por prova e o filtro de área.
   await page.click(".nav-link:has-text('Flashcards')");
   await page.waitForSelector("#fc-config", { timeout: 20000 });
-  const chips = await page.$$eval("[data-baralho].tag-filter", (els) => els.map((e) => e.textContent.trim()));
+  const chips = await page.$$eval("[data-baralho].fc-baralho .fc-baralho__nome", (els) => els.map((e) => e.textContent.trim()));
   ok(["Mais cobrados SES-PE", "Mais cobrados ENAMED", "Temas que errei", "Mais esquecidos"].every((c) => chips.includes(c)), `baralhos: ${chips.join(", ")}`);
   ok(!chips.includes("Das minhas questões"), "sem o baralho antigo de questões numa conta nova");
   ok(!(await page.$("#btn-gerar-cards")), "botão 'Gerar cards' saiu");
-  const totalDe = async () => Number((await page.textContent(".stat-row .stat-tile:last-child .stat-tile__label")).match(/de (\d+)/)[1]);
+  const totalDe = async () => Number((await page.textContent(".fc-hoje__pct-rotulo")).match(/de (\d+)/)[1]);
   const totalTodos = await totalDe();
 
   await page.click("[data-baralho=enamed]");
@@ -77,31 +77,54 @@ const irPara = (page, hash) => page.evaluate((h) => { location.hash = h; }, hash
   await page.selectOption("#fc-area", "");
   await page.waitForTimeout(500);
 
-  // 2) Sessão pelo teclado: espaço vira, 1 = não lembrei (volta no fim), 2 = lembrei.
+  // 2) Sessão pelo teclado: espaço vira, 1 = Errei (volta 4 cards depois), 3 = Bom; Z desfaz.
   await page.selectOption("#novos-por-sessao", "10");
   await page.waitForTimeout(400);
   await page.click("#btn-revisar");
   await page.waitForSelector("#btn-mostrar");
-  const tamanho = Number((await page.textContent(".page-header__eyebrow")).match(/de (\d+)/)[1]);
+  const contaSessao = async (p = page) => Number((await p.textContent(".fc-topo__conta")).match(/de (\d+)/)[1]);
+  const tamanho = await contaSessao();
   await page.keyboard.press(" ");
-  await page.waitForSelector("#btn-nao-lembrei");
+  await page.waitForSelector("#btn-errei");
+  const quando = await page.$$eval(".fc-resp__quando", (els) => els.map((e) => e.textContent.trim()));
+  ok(quando.join("|") === "agora|1 dia|2 dias|4 dias", `card novo mostra o intervalo de cada botão (${quando.join(" | ")})`);
   ok(!!(await page.$(".fc-card__resumo[target=_blank]")), "link 'Ver no resumo' abre em outra aba");
   await page.screenshot({ path: `${SHOTS}/flashcards_verso.png` });
+  const primeiroId = await page.evaluate(() => document.querySelector(".fc-card__frente").textContent);
   await page.keyboard.press("1");
   await page.waitForSelector("#btn-mostrar");
-  const tamanhoDepois = Number((await page.textContent(".page-header__eyebrow")).match(/de (\d+)/)[1]);
-  ok(tamanhoDepois === tamanho + 1, `card esquecido volta no fim da sessão (${tamanho} → ${tamanhoDepois})`);
+  const tamanhoDepois = await contaSessao();
+  ok(tamanhoDepois === tamanho + 1, `card errado volta na sessão (${tamanho} → ${tamanhoDepois})`);
+  // Desfazer: volta o card errado, com a resposta à mostra, e apaga o registro.
+  await page.keyboard.press("z");
+  await page.waitForSelector("#btn-errei");
+  const desfeito = await page.evaluate(async (frente) => {
+    const { getAll } = await import("/app/db.js");
+    return { mesmo: document.querySelector(".fc-card__frente").textContent === frente, srs: (await getAll("srs_flashcards")).length };
+  }, primeiroId);
+  ok(desfeito.mesmo && desfeito.srs === 0 && (await contaSessao()) === tamanho, `desfazer volta o card e apaga a resposta (${JSON.stringify(desfeito)})`);
+  await page.keyboard.press("1");
+  await page.waitForSelector("#btn-mostrar");
   for (let i = 1; i < tamanhoDepois; i++) {
     await page.keyboard.press(" ");
-    await page.waitForSelector("#btn-lembrei");
-    await page.keyboard.press("2");
+    await page.waitForSelector("#btn-bom");
+    await page.keyboard.press("3");
     await page.waitForSelector("#btn-mostrar, #btn-voltar");
   }
   await page.waitForSelector("#btn-voltar");
-  const res = await page.$$eval(".stat-tile__value", (els) => els.map((e) => Number(e.textContent)));
-  ok(res[0] === 1 && res[1] === tamanho - 1, `resumo conta só a 1ª resposta de cada card (${res.join("/")})`);
+  const res = await page.$$eval(".fc-fim__resp b", (els) => els.map((e) => Number(e.textContent)));
+  ok(res[0] === 1 && res[2] === tamanho - 1, `resumo conta só a 1ª resposta de cada card (${res.join("/")})`);
+  ok((await page.$$(".fc-errados li")).length === 1, "lista dos cards errados no fim da sessão");
+  // Vencimento por dia: o card errado vence amanhã à meia-noite, não 24 h depois.
+  const venc = await page.evaluate(async () => {
+    const { getAll } = await import("/app/db.js");
+    const e = (await getAll("srs_flashcards")).find((s) => s.erros === 1);
+    const d = new Date(e.dueDate);
+    return d.getHours() + d.getMinutes();
+  });
+  ok(venc === 0, "card vence à meia-noite local do dia marcado");
 
-  // 3) Cards mais esquecidos: dois "não lembrei" no mesmo card o colocam na lista.
+  // 3) Cards mais esquecidos: dois "Errei" no mesmo card o colocam na lista.
   const cardId = await page.evaluate(async () => {
     const { getAll, setItem } = await import("/app/db.js");
     const srs = await getAll("srs_flashcards");
@@ -112,7 +135,7 @@ const irPara = (page, hash) => page.evaluate((h) => { location.hash = h; }, hash
   await page.click("#btn-voltar");
   await page.waitForSelector(".fc-dificeis li", { timeout: 10000 });
   ok(true, `lista 'Cards que você mais esquece' mostra o card ${cardId}`);
-  await page.click("[data-baralho=dificeis].tag-filter");
+  await page.click("[data-baralho=dificeis].fc-baralho");
   await page.waitForSelector("[data-baralho=dificeis].is-active");
   ok((await totalDe()) === 1, "baralho 'Mais esquecidos' tem o card");
 
@@ -127,16 +150,16 @@ const irPara = (page, hash) => page.evaluate((h) => { location.hash = h; }, hash
   const temasErros = await page.$$eval(".fc-dominio__titulo", (els) => els.map((e) => e.textContent));
   ok(totalErros > 0 && temasErros.length === 1 && /Hipertens/.test(temasErros[0]), `baralho 'Temas que errei' traz os cards de HAS (${totalErros})`);
 
-  // 5) Celular: tocar vira o card, deslizar para a esquerda = não lembrei.
+  // 5) Celular: tocar vira o card, deslizar para a esquerda = Errei.
   const sessao = await page.context().storageState();
   const cel = await novaPagina(browser, { width: 393, height: 851 }, { hasTouch: true, isMobile: true, storageState: sessao });
   await cel.goto(`${ORIGEM}/#/residencia/flashcards`);
   await cel.waitForSelector("#btn-revisar", { timeout: 20000 });
   await cel.click("#btn-revisar");
   await cel.waitForSelector("#fc-card");
-  const n0 = Number((await cel.textContent(".page-header__eyebrow")).match(/de (\d+)/)[1]);
+  const n0 = await contaSessao(cel);
   await cel.tap("#fc-card .fc-card__frente");
-  await cel.waitForSelector("#btn-nao-lembrei");
+  await cel.waitForSelector("#btn-errei");
   await cel.screenshot({ path: `${SHOTS}/flashcards_celular.png` });
   await cel.evaluate(() => {
     const el = document.querySelector("#fc-card");
@@ -145,8 +168,8 @@ const irPara = (page, hash) => page.evaluate((h) => { location.hash = h; }, hash
     el.dispatchEvent(new TouchEvent("touchend", { changedTouches: [t(100)], bubbles: true }));
   });
   await cel.waitForSelector("#btn-mostrar");
-  const n1 = Number((await cel.textContent(".page-header__eyebrow")).match(/de (\d+)/)[1]);
-  ok(n1 === n0 + 1, "deslizar para a esquerda marca 'não lembrei'");
+  const n1 = await contaSessao(cel);
+  ok(n1 === n0 + 1, "deslizar para a esquerda marca 'Errei'");
   const largura = await cel.evaluate(() => document.documentElement.scrollWidth);
   ok(largura <= 393, "sem rolagem horizontal no celular");
 

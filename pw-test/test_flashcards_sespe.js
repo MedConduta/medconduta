@@ -30,12 +30,12 @@ const ok = (cond, msg) => console.log(`${cond ? "✓" : "✗ FALHOU:"} ${msg}`);
   // Com o Curso ativo o baralho padrão é o do Curso — este teste mede o baralho completo.
   await page.click('[data-baralho="todos"]');
   await page.waitForFunction(() => document.querySelector('[data-baralho="todos"]').classList.contains("is-active"));
-  const valores = async () => page.$$eval(".stat-tile__value", (els) => els.map((e) => Number(e.textContent)));
-  const totalBaralho = async () => Number((await page.textContent(".stat-row .stat-tile:last-child .stat-tile__label")).match(/de (\d+)/)[1]);
+  const revisoesHoje = async () => page.$$eval(".fc-hoje .fc-cont--revisar b, .fc-hoje .fc-cont--reaprender b", (els) => els.reduce((s, e) => s + Number(e.textContent), 0));
+  const totalBaralho = async () => Number((await page.textContent(".fc-hoje__pct-rotulo")).match(/de (\d+)/)[1]);
   const totalTodos = await totalBaralho();
   ok(totalTodos >= 800, `baralho completo com ${totalTodos} cards`);
   const botao = await page.textContent("#btn-revisar");
-  ok(/Estudar (\d+)/.test(botao) && Number(botao.match(/\d+/)[0]) <= 20 + (await valores())[0], `sessão limitada: "${botao.trim()}"`);
+  ok(/Estudar (\d+)/.test(botao) && Number(botao.match(/\d+/)[0]) <= 20 + (await revisoesHoje()), `sessão limitada: "${botao.trim()}"`);
 
   await page.click(`[data-baralho="sespe"]`);
   await page.waitForFunction(() => document.querySelector('[data-baralho="sespe"]').classList.contains("is-active"));
@@ -49,10 +49,10 @@ const ok = (cond, msg) => console.log(`${cond ? "✓" : "✗ FALHOU:"} ${msg}`);
   await page.waitForSelector("#btn-mostrar");
   const temas = [];
   for (let i = 0; i < 3; i++) {
-    temas.push((await page.textContent(".page-header__desc")).trim());
+    temas.push((await page.textContent(".fc-card__tema")).trim());
     if (i === 0) ok(temas[0].length > 3, `card mostra o tema: ${temas[0]}`);
     await page.click("#btn-mostrar");
-    await page.click("#btn-lembrei");
+    await page.click("#btn-bom");
     await page.waitForTimeout(300);
   }
   ok(new Set(temas).size === 3, `novos alternam entre temas: ${temas.join(" | ")}`);
