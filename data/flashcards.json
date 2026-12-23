@@ -658,6 +658,34 @@
     "verso": "AAS, estatina de alta potência e betabloqueador, associando nitrato se sintomas persistirem."
   },
   {
+    "id": "fc-doenca-arterial-coronariana-cronica-4",
+    "temaId": "doenca-arterial-coronariana-cronica",
+    "frente": "DAC crônica: o que a angioplastia faz e quando operar.",
+    "verso": "Na angina estável, a angioplastia alivia sintomas, mas não reduz IAM nem morte em relação ao tratamento clínico otimizado; dupla antiagregação só após stent ou SCA. Cirurgia de revascularização: lesão de tronco de coronária esquerda, triarterial (sobretudo com diabetes ou FE reduzida).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-doenca-arterial-coronariana-cronica-5",
+    "temaId": "doenca-arterial-coronariana-cronica",
+    "frente": "Angina vasoespástica (Prinzmetal).",
+    "verso": "Dor em repouso, de madrugada, com supra de ST transitório; associa a tabagismo, cocaína e enxaqueca. Tratamento: bloqueador de canal de cálcio + nitrato; evitar betabloqueador isolado. Nitrato é contraindicado com sildenafil/tadalafila.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-doenca-arterial-coronariana-cronica-6",
+    "temaId": "doenca-arterial-coronariana-cronica",
+    "frente": "Testes provocativos de isquemia: preparo e contraindicações.",
+    "verso": "Cintilografia com dipiridamol ou adenosina: suspender cafeína e xantinas 24 h antes; evitar em broncoespasmo. Contraindicações ao teste de esforço: IAM ou angina instável recentes, estenose aórtica grave sintomática, IC descompensada, arritmia não controlada.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-angina-instavel-iamssst-1",
     "temaId": "angina-instavel-iamssst",
     "frente": "Qual a principal diferença laboratorial entre angina instável e IAMSSST?",
@@ -676,10 +704,30 @@
     "verso": "TIMI e GRACE."
   },
   {
+    "id": "fc-angina-instavel-iamssst-4",
+    "temaId": "angina-instavel-iamssst",
+    "frente": "SCA sem supra: tratamento farmacológico inicial.",
+    "verso": "AAS + inibidor de P2Y12 (ticagrelor preferido; clopidogrel se trombólise, anticoagulação oral ou alto risco de sangramento), anticoagulante (enoxaparina ou fondaparinux), estatina de alta potência, betabloqueador se sem IC/choque, nitrato para dor. Sem trombólise.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-angina-instavel-iamssst-5",
+    "temaId": "angina-instavel-iamssst",
+    "frente": "SCA sem supra: quando fazer o cateterismo.",
+    "verso": "Imediato (< 2 h): instabilidade hemodinâmica, arritmia grave, IC aguda, dor refratária, complicação mecânica. Precoce (< 24 h): troponina positiva com curva, alteração dinâmica de ST ou GRACE > 140. Baixo risco: teste não invasivo ou estratégia seletiva.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-arritmias-cardiacas-gerais-1",
     "temaId": "bradiarritmias",
     "frente": "Qual a droga de primeira linha para bradicardia sintomática?",
-    "verso": "Atropina 0,5 mg IV."
+    "verso": "Atropina 1 mg IV a cada 3–5 minutos (máximo 3 mg), pelo ACLS 2020. Se não responder: marcapasso transcutâneo ou infusão de dopamina ou adrenalina."
   },
   {
     "id": "fc-arritmias-cardiacas-gerais-2",
@@ -710,6 +758,36 @@
     "temaId": "emergencia-hipertensiva",
     "frente": "Por que iniciar betabloqueador antes de vasodilatador na dissecção de aorta?",
     "verso": "Vasodilatador isolado pode causar taquicardia reflexa e aumentar o estresse de cisalhamento na parede aórtica — betabloqueador controla a frequência e a força de contração primeiro."
+  },
+  {
+    "id": "fc-emergencia-hipertensiva-4",
+    "temaId": "emergencia-hipertensiva",
+    "frente": "Emergência hipertensiva: droga por situação.",
+    "verso": "Geral: nitroprussiato. SCA ou edema agudo de pulmão: nitroglicerina (+ diurético no EAP). Dissecção de aorta: betabloqueador IV (esmolol) e depois vasodilatador, alvo PAS < 120 e FC < 60. Pré-eclâmpsia grave: hidralazina, labetalol ou nifedipino + sulfato de magnésio.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-emergencia-hipertensiva-5",
+    "temaId": "emergencia-hipertensiva",
+    "frente": "PA no AVC isquêmico agudo.",
+    "verso": "Sem trombólise: só reduzir se > 220/120 mmHg (cerca de 15% em 24 h). Candidato a trombólise: baixar para < 185/110 antes e manter < 180/105 por 24 h depois.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-emergencia-hipertensiva-6",
+    "temaId": "emergencia-hipertensiva",
+    "frente": "PA muito alta sem lesão aguda de órgão-alvo: conduta.",
+    "verso": "Urgência hipertensiva ou pseudocrise (dor, ansiedade, omissão de remédio): tratar a causa, repouso e anti-hipertensivo oral (ex.: ajustar ou retomar o habitual), com reavaliação em poucos dias. Não usar nifedipino sublingual nem reduzir a PA rapidamente.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-arboviroses-zika-chikungunya-febre-amarela-1",
@@ -935,6 +1013,45 @@
     "verso": "Glicemia de jejum ≥126, TOTG 2h ≥200, HbA1c ≥6,5%, ou glicemia aleatória ≥200 com sintomas clássicos."
   },
   {
+    "id": "fc-diabetes-classificacao-diagnostico-4",
+    "temaId": "diabetes-classificacao-diagnostico",
+    "frente": "Confirmação do diagnóstico de diabetes sem sintomas.",
+    "verso": "Precisa de 2 exames alterados: dois testes diferentes na mesma amostra ou o mesmo teste repetido em outro dia. Com sintomas clássicos (poliúria, polidipsia, perda de peso), basta uma glicemia ao acaso ≥ 200 mg/dL.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-diabetes-classificacao-diagnostico-5",
+    "temaId": "diabetes-classificacao-diagnostico",
+    "frente": "HbA1c: vantagens e quando falha.",
+    "verso": "Vantagens: não precisa de jejum, menor variação diária, reflete 2–3 meses (HbA1c 7% ≈ glicemia média 154; 9% ≈ 212). Falsamente baixa: anemia hemolítica, sangramento, gestação, transfusão, vitaminas C e E. Falsamente alta: anemia ferropriva, esplenectomia (hemácias vivem mais), DRC.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-diabetes-classificacao-diagnostico-6",
+    "temaId": "diabetes-classificacao-diagnostico",
+    "frente": "DM1 × DM2 × LADA: exames que ajudam.",
+    "verso": "Autoanticorpos (anti-GAD, o que mais persiste positivo; anti-insulina, anti-IA2, anti-ZnT8) indicam autoimunidade (DM1 e LADA). Peptídeo C baixo indica pouca reserva de insulina. LADA: adulto magro, anti-GAD positivo, falha rápida de orais. Lua de mel do DM1: autoimunidade com normoglicemia transitória após iniciar insulina.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-diabetes-classificacao-diagnostico-7",
+    "temaId": "diabetes-classificacao-diagnostico",
+    "frente": "Estágios do DM1.",
+    "verso": "Estágio 1: ≥ 2 autoanticorpos com normoglicemia. Estágio 2: autoanticorpos com disglicemia, ainda sem sintomas. Estágio 3: hiperglicemia sintomática (diabetes clínico).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-abdome-agudo-classificacao-1",
     "temaId": "abdome-agudo-classificacao",
     "frente": "Quais são as 5 categorias clássicas de abdome agudo?",
@@ -1005,6 +1122,42 @@
     "temaId": "sincope",
     "frente": "Qual exame é usado para investigar síncope vasovagal recorrente?",
     "verso": "Teste de inclinação (tilt test)."
+  },
+  {
+    "id": "fc-sincope-4",
+    "temaId": "sincope",
+    "frente": "Hipotensão ortostática × POTS.",
+    "verso": "Ortostática: queda da PAS ≥ 20 ou PAD ≥ 10 mmHg em até 3 min de pé (medir após 5 min deitado). POTS: aumento da FC ≥ 30 bpm (≥ 40 no adolescente) ou FC > 120 de pé, sem hipotensão, com intolerância ortostática; pode surgir após COVID.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sincope-5",
+    "temaId": "sincope",
+    "frente": "Síncope vasovagal recorrente: tratamento.",
+    "verso": "Explicar a benignidade, evitar gatilhos, mais água e sal, manobras de contrapressão isométrica nos pródromos (cruzar as pernas, apertar as mãos). Refratária: fludrocortisona ou midodrina; marcapasso só em casos selecionados com assistolia.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sincope-6",
+    "temaId": "sincope",
+    "frente": "Síncope ao esforço com sopro sistólico que aumenta com Valsalva.",
+    "verso": "Cardiomiopatia hipertrófica obstrutiva (o sopro aumenta quando cai a pré-carga: Valsalva, ficar de pé). Principal causa de morte súbita em jovens atletas; ecocardiograma e afastar do esporte competitivo.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-sincope-7",
+    "temaId": "sincope",
+    "frente": "Criança de 6 meses a 2 anos que perde a consciência após choro intenso.",
+    "verso": "Crise de perda de fôlego (cianótica, mais comum, ou pálida). Benigna e autolimitada: tranquilizar a família; pesquisar e tratar anemia ferropriva, que aumenta as crises.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-parada-cardiorrespiratoria-rcp-1",
@@ -1738,6 +1891,42 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-aps-esf-15",
+    "temaId": "aps-esf",
+    "frente": "Conferência de Astana (2018).",
+    "verso": "Reafirmou Alma-Ata 40 anos depois: APS como base da cobertura universal de saúde e dos Objetivos de Desenvolvimento Sustentável. Alma-Ata (1978) lançou 'Saúde para Todos no ano 2000'.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-aps-esf-16",
+    "temaId": "aps-esf",
+    "frente": "ACS: cobertura e população por agente na PNAB.",
+    "verso": "Até 750 pessoas por ACS. Número de ACS definido por critérios demográficos, epidemiológicos e socioeconômicos; em áreas de risco e vulnerabilidade, cobertura de 100% da população. Equipe de Saúde da Família: 2.000 a 3.500 pessoas.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-aps-esf-17",
+    "temaId": "aps-esf",
+    "frente": "Registro clínico orientado por problemas (RCOP) e SOAP.",
+    "verso": "S (subjetivo): queixa e relato do paciente. O (objetivo): exame físico e exames (ex.: PA medida). A (avaliação): problemas/diagnóstico. P (plano): condutas, exames, orientações. A lista de problemas fica no início do prontuário.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-aps-esf-18",
+    "temaId": "aps-esf",
+    "frente": "Característica de uma boa agenda na APS.",
+    "verso": "Mistura consultas programadas e demanda espontânea, com horário previsto para atrasos e encaixes (acesso avançado). Não deve ser dividida rigidamente por programas.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-pre-natal-baixo-alto-risco-4",
     "temaId": "pre-natal-baixo-alto-risco",
     "frente": "Como calcular a idade gestacional pela regra de MacDonald?",
@@ -2187,6 +2376,33 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-marcos-legais-sus-9",
+    "temaId": "marcos-legais-sus",
+    "frente": "Paridade nos conselhos e conferências: exemplo numérico.",
+    "verso": "Usuários = 50% e os outros 50% divididos em trabalhadores (25%) e gestores/prestadores (25%). Conselho com 24 membros: 12 usuários, 6 trabalhadores e 6 gestores/prestadores. Conselho é permanente e deliberativo; conferência é a cada 4 anos.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-marcos-legais-sus-10",
+    "temaId": "marcos-legais-sus",
+    "frente": "Participação da iniciativa privada no SUS.",
+    "verso": "Complementar, quando a rede pública for insuficiente, por contrato ou convênio, com preferência para entidades filantrópicas e sem fins lucrativos; segue as diretrizes do SUS. Dirigentes de entidades contratadas não podem exercer chefia ou função de confiança no SUS.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-marcos-legais-sus-11",
+    "temaId": "marcos-legais-sus",
+    "frente": "Campo de atuação do SUS (Lei 8.080, art. 6º).",
+    "verso": "Vigilância sanitária, epidemiológica e de saúde do trabalhador, assistência terapêutica integral inclusive farmacêutica, participação na política de saneamento, formação de recursos humanos, vigilância nutricional, sangue e hemoderivados, fiscalização de alimentos, água e medicamentos, e colaboração na proteção do meio ambiente.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-colelitiase-coledocolitiase-4",
     "temaId": "colelitiase-coledocolitiase",
     "frente": "Em quais pacientes ASSINTOMÁTICOS com colelitíase a colecistectomia está indicada?",
@@ -2250,6 +2466,66 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-pre-eclampsia-9",
+    "temaId": "pre-eclampsia",
+    "frente": "Intoxicação por sulfato de magnésio: sinais e conduta.",
+    "verso": "Sinais em ordem: perda do reflexo patelar (Mg > 7–10 mEq/L), depressão respiratória (FR < 12–16), parada cardíaca. Monitorar reflexo, FR e diurese (≥ 25–30 mL/h). Reflexo abolido ou FR baixa: suspender o MgSO4; depressão respiratória: gluconato de cálcio 10% 10 mL IV lento.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-eclampsia-10",
+    "temaId": "pre-eclampsia",
+    "frente": "Crise hipertensiva na gestante: drogas.",
+    "verso": "PA ≥ 160/110 confirmada: hidralazina IV (5 mg a cada 20 min), nifedipino oral de liberação imediata (10 mg a cada 20–30 min) ou labetalol IV. Meta: reduzir 15–25%, mantendo PAD entre 90 e 100. Manutenção: metildopa, nifedipino retard, hidralazina oral, anlodipino.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-eclampsia-11",
+    "temaId": "pre-eclampsia",
+    "frente": "Pré-eclâmpsia: quando interromper a gestação?",
+    "verso": "Sem gravidade: com 37 semanas. Com gravidade: estabilizar e interromper com ≥ 34 semanas; antes disso, conduta expectante em centro terciário com corticoide se estável. Interromper em qualquer idade gestacional: eclâmpsia, HELLP, EAP, DPP, PA refratária, deterioração renal/neurológica ou sofrimento fetal. Via de parto: obstétrica (indução é possível, inclusive na HELLP).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-eclampsia-12",
+    "temaId": "pre-eclampsia",
+    "frente": "Síndrome HELLP: critérios.",
+    "verso": "Hemólise (esquizócitos, DHL ≥ 600, bilirrubina > 1,2, haptoglobina baixa), enzimas hepáticas elevadas (AST/ALT ≥ 70, 2× o normal) e plaquetas < 100.000. Dor em epigástrio/hipocôndrio direito. Conduta: MgSO4, controle da PA e interrupção após estabilização; risco de hematoma hepático.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-eclampsia-13",
+    "temaId": "pre-eclampsia",
+    "frente": "Rastreio e predição da pré-eclâmpsia.",
+    "verso": "1º trimestre (11–14 semanas): fatores maternos + PA média + Doppler das artérias uterinas + PlGF (± PAPP-A); risco > 1/100 indica AAS 100–150 mg à noite de 12 a 36 semanas. Relação sFlt-1/PlGF ajuda a excluir pré-eclâmpsia em suspeitas. Cálcio 1–2 g/dia se baixa ingestão, a partir de 12 semanas.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pre-eclampsia-14",
+    "temaId": "pre-eclampsia",
+    "frente": "Iminência de eclâmpsia: sinais.",
+    "verso": "Cefaleia intensa, escotomas e alterações visuais, dor epigástrica ou em hipocôndrio direito, hiper-reflexia. Conduta: sulfato de magnésio imediato (Pritchard ou Zuspan), mantido até 24 h após o parto ou a última convulsão.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-diarreia-infantil-4",
     "temaId": "diarreia-infantil",
     "frente": "Qual o volume do Plano C (desidratação grave) para criança > 1 ano?",
@@ -2283,6 +2559,53 @@
     "frente": "Qual a suplementação de zinco na diarreia aguda?",
     "verso": "Zinco por 10–14 dias: 10 mg/dia em < 6 meses e 20 mg/dia em ≥ 6 meses — reduz duração e recorrência.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-diarreia-infantil-9",
+    "temaId": "diarreia-infantil",
+    "frente": "Plano B: quanto e como dar a solução de reidratação oral.",
+    "verso": "Criança com sinais de desidratação (sem gravidade): 50–100 mL/kg (cerca de 75 mL/kg) de SRO em 4–6 h na unidade, em pequenas quantidades frequentes; reavaliar e, hidratada, passar ao plano A. Se vomitar: reduzir volume e intervalo; ondansetrona em dose única se vômitos persistentes.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-diarreia-infantil-10",
+    "temaId": "diarreia-infantil",
+    "frente": "Diarreia aguda na criança: quando dar antibiótico.",
+    "verso": "Só em disenteria (sangue nas fezes) com comprometimento do estado geral, cólera grave, imunossuprimidos e lactentes pequenos com suspeita de bacteremia; escolha atual: azitromicina (ou ceftriaxona se grave). Diarreia aquosa comum não recebe antibiótico.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-diarreia-infantil-11",
+    "temaId": "diarreia-infantil",
+    "frente": "Plano A: orientações para casa.",
+    "verso": "Mais líquidos que o habitual (SRO após cada evacuação: 50–100 mL < 1 ano; 100–200 mL de 1 a 10 anos), manter o aleitamento e a alimentação habitual, zinco por 10–14 dias e sinais de retorno (piora, sangue, vômitos, sede intensa, recusa).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-diarreia-infantil-12",
+    "temaId": "diarreia-infantil",
+    "frente": "Soro caseiro × SRO da OMS.",
+    "verso": "O soro caseiro tem só água, sal e açúcar: falta potássio e citrato (corrige a acidose). A SRO de osmolaridade reduzida diminui vômitos, volume fecal e necessidade de hidratação venosa.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-diarreia-infantil-13",
+    "temaId": "diarreia-infantil",
+    "frente": "Parasitoses: tratamento das mais cobradas.",
+    "verso": "Giardíase: metronidazol ou tinidazol (dose única). Estrongiloidíase: ivermectina (hiperinfecção em imunossuprimidos e em uso de corticoide). Esquistossomose (Kato-Katz): praziquantel. Ascaridíase e ancilostomíase: albendazol.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-etica-medica-bioetica-4",
@@ -2539,6 +2862,55 @@
     "frente": "Mulheres histerectomizadas por doença benigna devem fazer rastreamento citológico?",
     "verso": "Não, se a histerectomia foi total por causa benigna e sem história de NIC de alto grau.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-cancer-colo-utero-hpv-9",
+    "temaId": "cancer-colo-utero-hpv",
+    "frente": "Conduta na citologia: ASC-US e LSIL por idade.",
+    "verso": "ASC-US: < 25 anos, repetir em 3 anos; 25–29, repetir em 12 meses; ≥ 30, repetir em 6 meses. LSIL: < 25 anos, repetir em 3 anos; ≥ 25, repetir em 6 meses. Dois exames alterados seguidos (ou qualquer imunossuprimida): colposcopia.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-colo-utero-hpv-10",
+    "temaId": "cancer-colo-utero-hpv",
+    "frente": "Citologias que vão direto para colposcopia.",
+    "verso": "ASC-H, HSIL, AGC (com avaliação endometrial a partir de 35 anos ou se sangramento), adenocarcinoma in situ e suspeita de invasão. HSIL com JEC visível e lesão compatível: 'ver e tratar' com exérese da zona de transformação. JEC não visível: avaliar o canal endocervical.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-colo-utero-hpv-11",
+    "temaId": "cancer-colo-utero-hpv",
+    "frente": "Rastreamento com teste de DNA-HPV (novas diretrizes).",
+    "verso": "25 a 64 anos a cada 5 anos se negativo. HPV 16/18 positivo: colposcopia. Outros HPV oncogênicos: citologia reflexa (alterada → colposcopia; normal → repetir o teste em 1 ano).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-colo-utero-hpv-12",
+    "temaId": "cancer-colo-utero-hpv",
+    "frente": "Situações especiais no rastreamento do colo.",
+    "verso": "Gestante: rastrear normalmente; colposcopia pode, biópsia só se suspeita de invasão; tratar lesão precursora após o parto (reavaliar 90 dias depois). Pós-menopausa com atrofia: estrogênio vaginal antes de repetir a citologia. Ausência de células endocervicais não torna a amostra insatisfatória. Sem início sexual: não rastrear.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-colo-utero-hpv-13",
+    "temaId": "cancer-colo-utero-hpv",
+    "frente": "Carcinogênese do HPV: E6 e E7.",
+    "verso": "E6 inativa a p53 (impede a apoptose) e E7 inativa a proteína do retinoblastoma (Rb), liberando o ciclo celular. A integração do DNA viral (16 e 18) é o passo-chave para a transformação.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-tpp-rpm-gestacao-multipla-1",
@@ -4012,6 +4384,101 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-tireoidopatias-7",
+    "temaId": "tireoidopatias",
+    "frente": "Hipotireoidismo subclínico: quando tratar com levotiroxina?",
+    "verso": "TSH alto com T4 livre normal. Tratar se TSH > 10 mUI/L, gestação ou desejo de gestar; considerar entre 4,5 e 10 se sintomas, anti-TPO positivo ou risco cardiovascular. Antes, repetir TSH e T4 livre em 2–3 meses para confirmar. Não repetir anti-TPO depois de positivo.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tireoidopatias-8",
+    "temaId": "tireoidopatias",
+    "frente": "Levotiroxina na gestação.",
+    "verso": "Quem já usa deve aumentar a dose em 30–50% (cerca de 2 comprimidos a mais por semana) assim que confirmar a gravidez; meta de TSH < 2,5 no 1º trimestre. Hipotireoidismo diagnosticado na gestação: iniciar levotiroxina.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tireoidopatias-9",
+    "temaId": "tireoidopatias",
+    "frente": "Febre e dor de garganta em uso de metimazol ou PTU.",
+    "verso": "Suspeitar de agranulocitose: suspender a droga imediatamente e pedir hemograma urgente. Contraindica voltar a qualquer tionamida; tratar com radioiodo ou cirurgia. O PTU ainda tem risco de hepatite fulminante.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tireoidopatias-10",
+    "temaId": "tireoidopatias",
+    "frente": "Tireoidite subaguda de De Quervain.",
+    "verso": "Pós-viral, tireoide dolorosa, febre, VHS/PCR altos, tireotoxicose com captação de iodo BAIXA (diferencia de Graves). Tratamento: betabloqueador + AINE (dor leve) ou corticoide (dor intensa). Não usar antitireoidiano. Pode evoluir para hipotireoidismo transitório.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tireoidopatias-11",
+    "temaId": "tireoidopatias",
+    "frente": "Função tireoidiana alterada no paciente internado grave (sepse, UTI).",
+    "verso": "Síndrome do eutireoidiano doente: T3 baixo (às vezes T4 e TSH também), sem doença tireoidiana. Não tratar; tratar a doença de base e repetir a função após a recuperação.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tireoidopatias-12",
+    "temaId": "tireoidopatias",
+    "frente": "Hipotireoidismo central: como monitorar a levotiroxina?",
+    "verso": "Pelo T4 livre (alvo na metade superior da normalidade), nunca pelo TSH, que fica baixo/inapropriado. Causas: macroadenoma, sela vazia, Sheehan, cirurgia/radioterapia. Avaliar e repor cortisol antes da levotiroxina.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-tireoidopatias-13",
+    "temaId": "tireoidopatias",
+    "frente": "Tireotoxicose pela amiodarona: tipo 1 × tipo 2.",
+    "verso": "Tipo 1: excesso de iodo em tireoide doente (Graves/bócio nodular), captação normal ou alta, fluxo aumentado no Doppler → antitireoidiano. Tipo 2: tireoidite destrutiva, captação baixa, fluxo ausente → corticoide. A amiodarona também causa hipotireoidismo (efeito Wolff-Chaikoff).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tireoidopatias-14",
+    "temaId": "tireoidopatias",
+    "frente": "Nódulo tireoidiano com TSH normal ou alto.",
+    "verso": "Fazer USG e PAAF guiada conforme o TI-RADS/tamanho (resultado pelo sistema Bethesda). Cintilografia só se TSH baixo. Após tireoidectomia total por carcinoma diferenciado, seguir com tireoglobulina (e anti-Tg).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tireoidopatias-15",
+    "temaId": "tireoidopatias",
+    "frente": "Complicações da tireoidectomia total.",
+    "verso": "Hipocalcemia por hipoparatireoidismo (parestesia perioral, Chvostek, Trousseau, nas primeiras 24–48 h) e rouquidão por lesão do nervo laríngeo recorrente (paralisia de prega vocal; bilateral pode obstruir a via aérea). Laríngeo superior: perda de agudos.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tireoidopatias-16",
+    "temaId": "tireoidopatias",
+    "frente": "Hipotireoidismo primário com prolactina elevada.",
+    "verso": "O TRH alto estimula a prolactina: hiperprolactinemia secundária ao hipotireoidismo (pode haver galactorreia, amenorreia e aumento hipofisário). Repor levotiroxina antes de investigar prolactinoma.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-ciclo-menstrual-normal-1",
     "temaId": "ciclo-menstrual-normal",
     "frente": "Teoria das duas células na esteroidogênese ovariana.",
@@ -4720,6 +5187,24 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-historia-sus-6",
+    "temaId": "historia-sus",
+    "frente": "Linha do tempo: do sanitarismo campanhista ao SUDS.",
+    "verso": "Sanitarismo campanhista (Oswaldo Cruz, Revolta da Vacina, 1904). CAPs (1923) → IAPs (anos 30) → INPS (1966) → INAMPS (1977, no SINPAS). Lei 6.259/1975 (vigilância epidemiológica, PNI, notificação). Ações Integradas de Saúde (1983), 8ª CNS (1986), SUDS (1987), CF (1988).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-historia-sus-7",
+    "temaId": "historia-sus",
+    "frente": "Relatório Lalonde e Lei Paulo Delgado.",
+    "verso": "Relatório Lalonde (Canadá, 1974): campo da saúde com 4 componentes (biologia humana, ambiente, estilo de vida e organização dos serviços), base da promoção da saúde. Lei Paulo Delgado (10.216/2001): reforma psiquiátrica, direitos das pessoas com transtorno mental e substituição dos manicômios.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-dm2-4",
     "temaId": "dm2",
     "frente": "DM2 com doença aterosclerótica cardiovascular estabelecida: qual classe associar à metformina?",
@@ -4732,6 +5217,64 @@
     "frente": "DM2 com DRC (TFG ≥ 20) ou insuficiência cardíaca: qual classe priorizar?",
     "verso": "Inibidor de SGLT2 (dapagliflozina, empagliflozina) — benefício cardiorrenal; efeitos adversos: infecção genital, cetoacidose euglicêmica, depleção de volume.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-dm2-6",
+    "temaId": "dm2",
+    "frente": "Mecanismo e efeitos das classes de antidiabéticos orais.",
+    "verso": "Metformina: reduz a gliconeogênese hepática, não causa hipoglicemia, pode dar diarreia e déficit de B12. Sulfonilureia: secretagogo, causa hipoglicemia e ganho de peso. iDPP-4 (gliptinas): neutras no peso. Pioglitazona: retém líquido, contraindicada na IC. iSGLT2: glicosúria, infecção genital, cetoacidose euglicêmica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dm2-7",
+    "temaId": "dm2",
+    "frente": "Agonistas do GLP-1: mecanismo e benefícios.",
+    "verso": "Aumentam a secreção de insulina dependente de glicose, reduzem o glucagon, retardam o esvaziamento gástrico e dão saciedade (perda de peso). Liraglutida, semaglutida e dulaglutida reduzem eventos cardiovasculares (não é efeito de toda a classe). Indicação forte: DM2 com doença aterosclerótica ou obesidade.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dm2-8",
+    "temaId": "dm2",
+    "frente": "Queda da TFG ao iniciar iSGLT2.",
+    "verso": "Queda inicial de até ~30% é esperada (hemodinâmica, por redução da pressão intraglomerular) e não exige suspender; o efeito a longo prazo é nefroprotetor. Manter a dapagliflozina/empagliflozina.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dm2-9",
+    "temaId": "dm2",
+    "frente": "Como iniciar insulina no DM2.",
+    "verso": "Manter os orais e adicionar insulina basal à noite: NPH ao deitar (10 UI ou 0,1–0,2 UI/kg) ou glargina; ajustar pela glicemia de jejum (2 UI a cada 3 dias). Glicemia alta de manhã com hipoglicemia de madrugada (Somogyi): reduzir a dose noturna. Basais longas (degludeca, glargina U300): perfil mais plano e menos hipoglicemia noturna.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dm2-10",
+    "temaId": "dm2",
+    "frente": "Metas de controle glicêmico no DM2.",
+    "verso": "Adulto em geral: HbA1c < 7%, glicemia de jejum 80–130 e pós-prandial < 180 mg/dL. Idoso frágil ou com expectativa de vida curta: HbA1c < 8–8,5%, priorizando evitar hipoglicemia.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dm2-11",
+    "temaId": "dm2",
+    "frente": "Hipoglicemia grave em paciente sem acesso venoso ou inconsciente.",
+    "verso": "Glucagon 1 mg IM/SC (ou intranasal). Com acesso venoso: glicose a 50% (ou 10% em crianças) IV. Consciente: 15 g de carboidrato oral e repetir a glicemia em 15 min. Por sulfonilureia: observar por mais tempo, pois pode recorrer.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-disturbios-calcio-paratireoide-1",
@@ -4767,6 +5310,65 @@
     "frente": "Quais sinais clínicos indicam hipocalcemia?",
     "verso": "Trousseau (espasmo carpal com manguito) e Chvostek (contração facial à percussão do nervo facial), parestesias periorais, tetania, QT longo.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-disturbios-calcio-paratireoide-6",
+    "temaId": "disturbios-calcio-paratireoide",
+    "frente": "Hiperparatireoidismo primário: causa e laboratório.",
+    "verso": "Adenoma único em ~85% (hiperplasia em ~15%, carcinoma < 1%). Cálcio alto, PTH alto ou inapropriadamente normal, fósforo baixo, calciúria normal/alta. Localização pré-operatória (cintilografia com sestamibi, USG) só depois do diagnóstico bioquímico.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-calcio-paratireoide-7",
+    "temaId": "disturbios-calcio-paratireoide",
+    "frente": "PTH intraoperatório na paratireoidectomia (critério de Miami).",
+    "verso": "Queda > 50% do PTH em relação ao maior valor basal, 10 minutos após retirar a glândula, indica cura. Se não cair, explorar as outras glândulas (segundo adenoma ou hiperplasia).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-calcio-paratireoide-8",
+    "temaId": "disturbios-calcio-paratireoide",
+    "frente": "PTH alto com cálcio normal ou baixo.",
+    "verso": "Pensar em hiperparatireoidismo secundário: deficiência de vitamina D (mais comum) ou DRC (fósforo alto). Dosar 25-OH vitamina D e repor (ex.: colecalciferol 50.000 UI/semana por 8 semanas); o PTH tende a normalizar. Terciário: hipercalcemia autônoma após DRC longa.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-calcio-paratireoide-9",
+    "temaId": "disturbios-calcio-paratireoide",
+    "frente": "Hipercalcemia com PTH suprimido: causas.",
+    "verso": "PTHrP (carcinoma escamoso de pulmão, esôfago, cabeça e pescoço; rim, mama). Osteólise local (mieloma, metástases). Calcitriol elevado (linfomas, sarcoidose e outras granulomatoses, disgerminoma). Intoxicação por vitamina D ou cálcio, tiazídico, lítio, imobilização.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-calcio-paratireoide-10",
+    "temaId": "disturbios-calcio-paratireoide",
+    "frente": "Hipercalcemia × hipocalcemia no ECG.",
+    "verso": "Hipercalcemia: QT curto (pode haver onda de Osborn e bradicardia). Hipocalcemia: QT longo, à custa do segmento ST.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-calcio-paratireoide-11",
+    "temaId": "disturbios-calcio-paratireoide",
+    "frente": "Furosemida na hipercalcemia: quando usar?",
+    "verso": "Só depois de corrigir a hipovolemia, e apenas se houver hipervolemia (IC, DRC). Não é tratamento de rotina: o pilar é SF 0,9% + calcitonina (efeito em horas, taquifilaxia em 48 h) + bisfosfonato IV (efeito em 2–4 dias; pode dar febre). Denosumabe se DRC.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-meningite-1",
@@ -5031,6 +5633,85 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-nodulo-mama-ca-mama-6",
+    "temaId": "nodulo-mama-ca-mama",
+    "frente": "Rastreamento do câncer de mama: risco habitual × alto risco.",
+    "verso": "Ministério da Saúde: mamografia a cada 2 anos dos 50 aos 69 anos (ampliado em 2025 até 74, e sob demanda dos 40 aos 49). SBM/CBR/Febrasgo: anual a partir dos 40. Alto risco (BRCA, radioterapia torácica jovem, risco > 20%): RM anual + mamografia a partir dos 25–30 anos.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-nodulo-mama-ca-mama-7",
+    "temaId": "nodulo-mama-ca-mama",
+    "frente": "Lesões benignas da mama: fibroadenoma, cisto, esteatonecrose e Mondor.",
+    "verso": "Fibroadenoma: tumor benigno mais comum, jovem, nódulo móvel; calcificação 'em pipoca' na idosa; involui após a menopausa. Cisto: anecoico; puncionar se doloroso. Esteatonecrose: após trauma/cirurgia, simula câncer. Mondor: tromboflebite de veia superficial, cordão doloroso; calor local e AINE.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-nodulo-mama-ca-mama-8",
+    "temaId": "nodulo-mama-ca-mama",
+    "frente": "Biópsia da mama: qual método para cada lesão.",
+    "verso": "Nódulo palpável ou visto no US: core biopsy guiada por US. Microcalcificações suspeitas só na mamografia: mamotomia (biópsia a vácuo) por estereotaxia. Lesão vista só na RM: biópsia guiada por RM. Cisto simples: não precisa.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-nodulo-mama-ca-mama-9",
+    "temaId": "nodulo-mama-ca-mama",
+    "frente": "Subtipos moleculares do câncer de mama e tratamento sistêmico.",
+    "verso": "Luminal A (RE/RP+, HER2−, Ki-67 baixo): hormonioterapia. Luminal B (Ki-67 alto ou HER2+): hormonioterapia + quimio. HER2+: quimio + trastuzumabe. Triplo negativo: quimio (± imunoterapia); doença residual após neoadjuvância → capecitabina.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-nodulo-mama-ca-mama-10",
+    "temaId": "nodulo-mama-ca-mama",
+    "frente": "Hormonioterapia no câncer de mama: pré × pós-menopausa.",
+    "verso": "Pré-menopausa: tamoxifeno (SERM; risco de câncer de endométrio e TEV) ± supressão ovariana. Pós-menopausa: inibidor de aromatase (anastrozol, letrozol; risco de osteoporose e artralgia). Duração de 5 a 10 anos.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-nodulo-mama-ca-mama-11",
+    "temaId": "nodulo-mama-ca-mama",
+    "frente": "Axila no câncer de mama: linfonodo sentinela, níveis e nervos.",
+    "verso": "Axila clinicamente negativa: biópsia do linfonodo sentinela (negativo dispensa esvaziamento). Níveis pelo peitoral menor: I lateral, II posterior, III medial. No esvaziamento, preservar nervo torácico longo (escápula alada) e toracodorsal (grande dorsal) e a veia axilar.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-nodulo-mama-ca-mama-12",
+    "temaId": "nodulo-mama-ca-mama",
+    "frente": "Descarga papilar sanguinolenta uniductal sem nódulo.",
+    "verso": "Papiloma intraductal (causa mais comum). US e mamografia; tratamento: ressecção do ducto acometido guiada pelo ponto de gatilho. Descarga bilateral, multiductal e provocada costuma ser fisiológica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-nodulo-mama-ca-mama-13",
+    "temaId": "nodulo-mama-ca-mama",
+    "frente": "Prazos legais no câncer de mama no SUS.",
+    "verso": "Diagnóstico em até 30 dias quando houver suspeita (Lei 13.896/2019) e início do tratamento em até 60 dias após o diagnóstico (Lei 12.732/2012).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-medicina-familia-comunidade-4",
     "temaId": "medicina-familia-comunidade",
     "frente": "O que é prevenção quaternária?",
@@ -5043,6 +5724,55 @@
     "frente": "Quais são os estágios do luto segundo Kübler-Ross?",
     "verso": "Negação, raiva, barganha, depressão e aceitação (medo não é um dos cinco estágios).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-medicina-familia-comunidade-6",
+    "temaId": "medicina-familia-comunidade",
+    "frente": "Método clínico centrado na pessoa (McWhinney e Stewart): componentes.",
+    "verso": "1) Explorar a saúde, a doença e a experiência da doença (SIFE: sentimentos, ideias, funcionalidade, expectativas). 2) Entender a pessoa como um todo (contexto). 3) Elaborar um plano conjunto de manejo. 4) Intensificar a relação médico-pessoa.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-medicina-familia-comunidade-7",
+    "temaId": "medicina-familia-comunidade",
+    "frente": "Protocolo SPIKES para más notícias.",
+    "verso": "S: setting (preparar o ambiente). P: percepção (o que o paciente já sabe). I: convite (quanto quer saber). K: knowledge (dar a notícia em frases curtas, sem jargão, com aviso prévio). E: emoções (acolher com empatia, permitir o choro). S: estratégia e resumo.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-medicina-familia-comunidade-8",
+    "temaId": "medicina-familia-comunidade",
+    "frente": "Estágios de mudança de Prochaska e DiClemente.",
+    "verso": "Pré-contemplação (não vê problema), contemplação (admite, mas ambivalente), preparação (planeja mudar em breve), ação (mudou há < 6 meses), manutenção (> 6 meses); recaída faz parte. Entrevista motivacional na contemplação.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-medicina-familia-comunidade-9",
+    "temaId": "medicina-familia-comunidade",
+    "frente": "Ciclo de vida familiar e ferramentas de abordagem familiar.",
+    "verso": "Genograma (estrutura e padrões repetitivos entre gerações), ecomapa (relações com a comunidade), APGAR familiar (funcionalidade), FIRO e PRACTICE (problemas). Crises: previsíveis (ciclo de vida) ou acidentais (desemprego, doença, morte).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-medicina-familia-comunidade-10",
+    "temaId": "medicina-familia-comunidade",
+    "frente": "Cuidados paliativos: conceito e marco histórico.",
+    "verso": "Abordagem precoce e integrada, centrada na qualidade de vida, que previne e alivia o sofrimento físico, psíquico, social e espiritual de pacientes com doença ameaçadora da vida e de suas famílias. Moderno movimento hospice: Cicely Saunders (Reino Unido, 1967), com o conceito de dor total.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-hda-1",
@@ -5351,6 +6081,55 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-dpoc-exacerbado-5",
+    "temaId": "dpoc-exacerbado",
+    "frente": "Classificação espirométrica GOLD da DPOC.",
+    "verso": "Com VEF1/CVF < 0,70 pós-broncodilatador: GOLD 1 (leve) VEF1 ≥ 80%; GOLD 2 (moderada) 50–79%; GOLD 3 (grave) 30–49%; GOLD 4 (muito grave) < 30%. Grupos A, B e E pelos sintomas (mMRC/CAT) e exacerbações.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dpoc-exacerbado-6",
+    "temaId": "dpoc-exacerbado",
+    "frente": "DPOC estável: o que reduz mortalidade.",
+    "verso": "Cessação do tabagismo, oxigenoterapia domiciliar ≥ 15 h/dia quando indicada, reabilitação pulmonar após exacerbação, VNI domiciliar na hipercapnia crônica e terapia tripla (LABA + LAMA + CI) em selecionados. Vacinas: influenza, pneumococo, VSR, covid, dTpa. Corticoide sistêmico na fase estável não é indicado.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dpoc-exacerbado-7",
+    "temaId": "dpoc-exacerbado",
+    "frente": "Indicações de oxigenoterapia domiciliar prolongada na DPOC.",
+    "verso": "Em repouso, estável e tratada: PaO2 ≤ 55 mmHg ou SatO2 ≤ 88%; ou PaO2 56–59 (SatO2 89%) com cor pulmonale, hematócrito > 55% ou hipertensão pulmonar. Uso ≥ 15 h/dia; O2 só no sono ou esforço não tem o mesmo benefício.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dpoc-exacerbado-8",
+    "temaId": "dpoc-exacerbado",
+    "frente": "Exacerbação de DPOC: corticoide, VNI e ventilação.",
+    "verso": "Prednisona 40 mg por 5 dias (não altera a progressão da doença). O2 alvo de SatO2 88–92%. VNI se pH < 7,35 com PaCO2 > 45 (reduz intubação e mortalidade). Intubação se rebaixamento grave ou falha. Na VM: FR baixa e tempo expiratório longo para evitar auto-PEEP.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dpoc-exacerbado-9",
+    "temaId": "dpoc-exacerbado",
+    "frente": "Eosinófilos no sangue e corticoide inalatório na DPOC.",
+    "verso": "Eosinófilos ≥ 300/µL com exacerbações: maior benefício do CI (associar a LABA + LAMA). < 100: pouco benefício e mais pneumonia. Com eosinófilos altos e exacerbações apesar da tripla terapia: considerar dupilumabe.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-cirrose-complicacoes-1",
     "temaId": "cirrose-complicacoes",
     "frente": "Critério diagnóstico de PBE e tratamento.",
@@ -5470,11 +6249,89 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-pneumonia-pediatrica-5",
+    "temaId": "pneumonia-pediatrica",
+    "frente": "Pneumonia na criança: sinais que indicam internação.",
+    "verso": "< 2 meses, tiragem subcostal, SatO2 < 92%, gemência, batimento de asa nasal, apneia, incapacidade de beber, vômitos, convulsão, letargia/alteração da consciência, desnutrição grave, complicação (derrame, abscesso) ou falha do tratamento ambulatorial.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pneumonia-pediatrica-6",
+    "temaId": "pneumonia-pediatrica",
+    "frente": "Antibiótico da pneumonia pediátrica conforme idade e gravidade.",
+    "verso": "< 2 meses: ampicilina + gentamicina (ou cefotaxima). Ambulatorial: amoxicilina. Internado: penicilina cristalina ou ampicilina. Grave/UTI: ceftriaxona ± oxacilina ou vancomicina (se suspeita de estafilococo). Atípica (escolar, adolescente): macrolídeo.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-pneumonia-pediatrica-7",
+    "temaId": "pneumonia-pediatrica",
+    "frente": "Pneumonia afebril do lactente (1 a 3 meses).",
+    "verso": "Chlamydia trachomatis: tosse em staccato, taquipneia, sem febre, conjuntivite prévia, eosinofilia; raio X com infiltrado intersticial. Tratamento: macrolídeo (azitromicina ou eritromicina).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-pneumonia-pediatrica-8",
+    "temaId": "pneumonia-pediatrica",
+    "frente": "Derrame pleural parapneumônico na criança.",
+    "verso": "USG de tórax avalia volume, septações e guia a punção. Drenagem se derrame volumoso/com desconforto, septado, empiema (pus) ou pH < 7,2/glicose < 40. Agentes: pneumococo e Staphylococcus aureus (pneumatoceles). Raio X de controle não é necessário após boa resposta.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-bronquiolite-viral-aguda-4",
     "temaId": "bronquiolite-viral-aguda",
     "frente": "Prevenção do VSR disponível atualmente.",
     "verso": "Vacina de proteína F pré-fusão bivalente para gestantes (32–36 semanas) — se o RN nasce ≥ 14 dias após a vacina, não precisa de nirsevimabe. Nirsevimabe (anticorpo monoclonal de longa ação) para prematuros e crianças com comorbidades; palivizumabe é o antigo padrão.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-bronquiolite-viral-aguda-5",
+    "temaId": "bronquiolite-viral-aguda",
+    "frente": "Bronquiolite: o que NÃO usar.",
+    "verso": "Broncodilatador, corticoide, antibiótico, fisioterapia respiratória de rotina, epinefrina e raio X/exames de rotina não têm benefício. Fazer: lavagem nasal com soro, hidratação/alimentação fracionada, cabeceira elevada, O2 se SatO2 < 90–92%. Salina hipertônica 3% só em internados (pode reduzir o tempo de internação).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-bronquiolite-viral-aguda-6",
+    "temaId": "bronquiolite-viral-aguda",
+    "frente": "Bronquiolite: quando internar?",
+    "verso": "Desconforto respiratório moderado/grave, SatO2 < 90–92%, apneia, recusa alimentar ou desidratação, toxemia, < 3 meses (especialmente < 6 semanas), prematuro, cardiopatia, displasia broncopulmonar ou imunodeficiência.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-bronquiolite-viral-aguda-7",
+    "temaId": "bronquiolite-viral-aguda",
+    "frente": "Nirsevimabe e palivizumabe: indicações.",
+    "verso": "Anticorpos monoclonais contra o VSR. Nirsevimabe: dose única na sazonalidade, para prematuros (no SUS, ≤ 36 semanas e 6 dias) e crianças < 2 anos com cardiopatia ou pneumopatia significativa; não precisa se a mãe recebeu a vacina ≥ 14 dias antes do parto. Palivizumabe: 15 mg/kg IM mensal por até 5 meses na sazonalidade.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-bronquiolite-viral-aguda-8",
+    "temaId": "bronquiolite-viral-aguda",
+    "frente": "Sibilância persistente após bronquiolite grave por adenovírus.",
+    "verso": "Bronquiolite obliterante pós-infecciosa: taquipneia, sibilos e estertores persistentes por > 6 semanas, hipoxemia; TC de tórax com padrão em mosaico e aprisionamento aéreo.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-calendario-vacinal-adulto-idoso-1",
@@ -5503,6 +6360,122 @@
     "frente": "Quais vacinas o RN recebe ao nascer no PNI?",
     "verso": "BCG e hepatite B (preferencialmente nas primeiras 12–24 horas).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-imunizacoes-1",
+    "temaId": "imunizacoes",
+    "frente": "Calendário PNI do 1º ano: 2, 3, 4, 5, 6 e 9 meses.",
+    "verso": "2 m: penta, VIP, VPC10, rotavírus. 3 m: meningo C. 4 m: penta, VIP, VPC10, rotavírus. 5 m: meningo C. 6 m: penta, VIP (+ influenza e COVID). 9 m: febre amarela.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-2",
+    "temaId": "imunizacoes",
+    "frente": "Calendário PNI de 12 meses, 15 meses e 4 anos.",
+    "verso": "12 m: tríplice viral, VPC10 (reforço) e meningo C (reforço). 15 m: DTP, VIP (reforço; a VOP saiu do calendário em 2024), hepatite A e tetraviral. 4 anos: DTP, febre amarela e varicela.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-3",
+    "temaId": "imunizacoes",
+    "frente": "Vacina rotavírus: limites de idade.",
+    "verso": "1ª dose de 1 mês e 15 dias até 3 meses e 15 dias; 2ª dose até 7 meses e 29 dias. Fora desses prazos não se aplica (risco de invaginação). Vírus vivo, oral.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-4",
+    "temaId": "imunizacoes",
+    "frente": "Vacinas do adolescente (9–14 anos) no PNI.",
+    "verso": "HPV em dose única para meninas e meninos de 9 a 14 anos (3 doses em imunossuprimidos de 9 a 45 anos) e meningocócica ACWY dose única aos 11–14 anos; atualizar hepatite B, dT, febre amarela e tríplice viral.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-5",
+    "temaId": "imunizacoes",
+    "frente": "Vacinas na gestação.",
+    "verso": "dTpa a cada gestação a partir de 20 semanas (protege o bebê da coqueluche), influenza, hepatite B (se não vacinada), COVID e vírus sincicial respiratório no 3º trimestre quando disponível. Vacinas vivas (tríplice viral, varicela, febre amarela de rotina) são contraindicadas.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-6",
+    "temaId": "imunizacoes",
+    "frente": "Pneumocócica conjugada na SBP × PNI.",
+    "verso": "PNI: VPC10 aos 2 e 4 meses + reforço aos 12. SBP: VPC13, 15 ou 20 em esquema 3+1 (2, 4 e 6 meses + reforço aos 12–15), cobrindo os sorotipos que aumentaram após a VPC10 (19A, 3 e 6A/6C). Adulto/idoso de risco: VPC20 em dose única.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-7",
+    "temaId": "imunizacoes",
+    "frente": "Dose zero da tríplice viral e sarampo.",
+    "verso": "Em surto ou viagem, dose zero dos 6 aos 11 meses; não conta para o calendário, que segue com doses aos 12 e 15 meses. Quem já teve sarampo pode e deve vacinar se não comprovar vacinação.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-8",
+    "temaId": "imunizacoes",
+    "frente": "Falsas contraindicações à vacinação.",
+    "verso": "Doença leve com febre baixa, uso de antibiótico, desnutrição, prematuridade (vacinar pela idade cronológica), alergia ao ovo (tríplice viral pode; febre amarela só se anafilaxia, em ambiente preparado), história familiar de convulsão. Doença febril moderada/grave: adiar. Vacina atrasada: completar, nunca reiniciar.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-9",
+    "temaId": "imunizacoes",
+    "frente": "Vacinas e imunossupressão.",
+    "verso": "Vacinas vivas (BCG, febre amarela, tríplice/tetraviral, varicela, rotavírus) são contraindicadas em imunossupressão importante e na gestação. Vacinar antes de imunossuprimir: inativadas ≥ 2 semanas antes, vivas ≥ 4 semanas. Herpes-zóster recombinante (não viva): 2 doses, pode em imunossuprimidos.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-10",
+    "temaId": "imunizacoes",
+    "frente": "Prematuro extremo: proteção contra o vírus sincicial respiratório.",
+    "verso": "Anticorpo monoclonal (palivizumabe mensal na sazonalidade, ou nirsevimabe dose única): prematuros < 29 semanas no 1º ano e crianças < 2 anos com cardiopatia congênita significativa ou displasia broncopulmonar. Não é vacina.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-11",
+    "temaId": "imunizacoes",
+    "frente": "Ferimento e profilaxia do tétano.",
+    "verso": "Ferimento limpo e superficial: vacinar se < 3 doses ou última há > 10 anos; não precisa de imunoglobulina. Ferimento grave/sujo: vacinar se última dose há > 5 anos; imunoglobulina antitetânica (ou soro) se < 3 doses ou vacinação desconhecida.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-imunizacoes-12",
+    "temaId": "imunizacoes",
+    "frente": "BCG: até que idade e contraindicações.",
+    "verso": "Ao nascer, para todas as crianças até 4 anos, 11 meses e 29 dias não vacinadas. Adiar se < 2 kg. Contraindicada em imunodeficiência e em filho de mãe que usou imunossupressor biológico na gestação (até 6 meses). Úlcera e cicatriz no local são esperadas; não revacinar se não houver cicatriz.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-dengue-4",
@@ -5663,6 +6636,55 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-otites-media-externa-1",
+    "temaId": "otites-media-externa",
+    "frente": "Diagnóstico de otite média aguda: achado mais importante.",
+    "verso": "Abaulamento moderado a intenso da membrana timpânica (ou otorreia nova sem otite externa). Hiperemia isolada não basta. Agentes: pneumococo (mais comum), Haemophilus não tipável e Moraxella.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-otites-media-externa-2",
+    "temaId": "otites-media-externa",
+    "frente": "OMA: quando observar sem antibiótico?",
+    "verso": "6 meses a 2 anos com OMA unilateral não grave sem otorreia, ou ≥ 2 anos sem otorreia e não grave: pode observar 48–72 h com analgesia, se houver reavaliação garantida. Antibiótico sempre: < 6 meses, otorreia, sintomas graves (febre ≥ 39 °C, otalgia intensa, > 48 h) e < 2 anos bilateral.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-otites-media-externa-3",
+    "temaId": "otites-media-externa",
+    "frente": "Otite média com efusão (secretora).",
+    "verso": "Líquido atrás da membrana sem sinais agudos; timpanometria curva B, otoscopia pneumática com mobilidade reduzida. Conduta: observar por 3 meses. Tubo de ventilação se efusão bilateral ≥ 3 meses com perda auditiva, atraso de fala ou alterações estruturais da membrana. Não usar antibiótico, corticoide nem anti-histamínico.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-otites-media-externa-4",
+    "temaId": "otites-media-externa",
+    "frente": "Otite externa difusa × maligna (necrosante).",
+    "verso": "Difusa ('do nadador'): Pseudomonas, dor à tração do pavilhão; gotas de antibiótico (quinolona) ± corticoide, evitar água. Maligna: idoso diabético ou imunossuprimido, otalgia intensa, tecido de granulação no conduto, paralisia facial; Pseudomonas; ciprofloxacino/antipseudomonas prolongado; diagnóstico com TC e cintilografia com tecnécio.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-otites-media-externa-5",
+    "temaId": "otites-media-externa",
+    "frente": "Colesteatoma e outras complicações da OMA.",
+    "verso": "Colesteatoma: otorreia fétida crônica e perda auditiva condutiva por epitélio escamoso na orelha média que erode ossículos; cirurgia. Complicações da OMA: mastoidite (abaulamento retroauricular, orelha em abano; internar, antibiótico IV, TC), paralisia facial, meningite, abscesso cerebral. Ramsay-Hunt: herpes-zóster com vesículas no pavilhão e paralisia facial.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-ivas-otite-2",
     "temaId": "rinossinusite-faringite",
     "frente": "Faringoamigdalite estreptocócica: antibióticos adequados e inadequado.",
@@ -5682,6 +6704,55 @@
     "frente": "Rinite alérgica persistente versus intermitente.",
     "verso": "Persistente: sintomas ≥ 4 dias/semana E ≥ 4 semanas consecutivas. Intermitente: < 4 dias/semana ou < 4 semanas.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-rinossinusite-faringite-1",
+    "temaId": "rinossinusite-faringite",
+    "frente": "Faringite viral × estreptocócica: como diferenciar?",
+    "verso": "Viral: coriza, tosse, rouquidão, conjuntivite, aftas, diarreia. Estreptocócica: 5–15 anos, início súbito, febre, exsudato, adenite cervical anterior dolorosa, petéquias no palato, sem sintomas gripais. Confirmar com teste rápido ou cultura antes do antibiótico; o objetivo principal é prevenir a febre reumática.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-rinossinusite-faringite-2",
+    "temaId": "rinossinusite-faringite",
+    "frente": "Mononucleose infecciosa.",
+    "verso": "EBV: febre, faringite exsudativa, linfonodomegalia cervical posterior, esplenomegalia, linfocitose com atípicos. Diagnóstico: anticorpo heterófilo (Paul-Bunnell) ou anti-VCA IgM. Amoxicilina causa exantema. Evitar esporte de contato pelo risco de ruptura esplênica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-rinossinusite-faringite-3",
+    "temaId": "rinossinusite-faringite",
+    "frente": "Abscesso periamigdaliano × retrofaríngeo.",
+    "verso": "Periamigdaliano: adolescente/adulto, trismo, voz de 'batata quente', úvula desviada para o lado oposto; punção/drenagem + antibiótico. Retrofaríngeo: < 5 anos, febre, torcicolo/rigidez cervical, abaulamento da parede posterior; TC e drenagem. Complicação mais temida dos abscessos cervicais: mediastinite.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-rinossinusite-faringite-4",
+    "temaId": "rinossinusite-faringite",
+    "frente": "Síndrome de Lemierre.",
+    "verso": "Faringite seguida de tromboflebite séptica da veia jugular interna com êmbolos pulmonares sépticos; agente típico: Fusobacterium necrophorum.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-rinossinusite-faringite-5",
+    "temaId": "rinossinusite-faringite",
+    "frente": "Rinossinusite bacteriana aguda: tratamento e sinal de complicação.",
+    "verso": "Amoxicilina (amoxicilina-clavulanato se uso recente de antibiótico, < 2 anos em creche ou falha). Lavagem nasal com soro ajuda. Edema/eritema periorbitário, proptose, dor à movimentação ocular ou alteração visual: complicação orbitária → internar, TC de seios da face e antibiótico IV.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-ic-1",
@@ -5710,6 +6781,63 @@
     "frente": "Qual o papel da digoxina na IC?",
     "verso": "Reduz internações (não reduz mortalidade) na ICFEr sintomática ou com FA para controle de frequência. Não é indicada na IC com fração de ejeção preservada (diastólica).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-ic-5",
+    "temaId": "ic",
+    "frente": "IC com fração de ejeção preservada: diagnóstico e tratamento.",
+    "verso": "FE ≥ 50% + sintomas + evidência objetiva (BNP/NT-proBNP elevado e alteração estrutural/diastólica no eco); não basta a clínica. Perfil típico: idosa, obesa, hipertensa, com FA. Tratamento: iSGLT2 (dapagliflozina/empagliflozina reduzem internação), diurético para congestão e controle das comorbidades.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-ic-6",
+    "temaId": "ic",
+    "frente": "ICFEr: quando usar hidralazina + nitrato e cuidados com espironolactona e ARNI.",
+    "verso": "Hidralazina + nitrato: negros autodeclarados sintomáticos (somar) ou intolerância a IECA/BRA/ARNI (hipercalemia, piora renal). Espironolactona: evitar se K > 5 ou TFG < 30. ARNI: 36 h sem IECA antes de iniciar; não usar se angioedema prévio ou PAS < 100 mmHg.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-ic-7",
+    "temaId": "ic",
+    "frente": "Ressincronizador e CDI na ICFEr.",
+    "verso": "Terapia de ressincronização: FE ≤ 35%, ritmo sinusal, BRE com QRS ≥ 150 ms, NYHA II–IV apesar do tratamento otimizado. CDI na prevenção primária: FE ≤ 35% com ≥ 3 meses de tratamento otimizado (≥ 40 dias após IAM). Secundária: após PCR por FV/TV.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-ic-8",
+    "temaId": "ic",
+    "frente": "IC aguda: perfis hemodinâmicos e tratamento.",
+    "verso": "Quente e úmido (o mais comum): diurético de alça IV ± vasodilatador. Frio e úmido: inotrópico (dobutamina) ± vasopressor, depois diurético. Frio e seco: volume com cautela. Quente e seco: compensado, ajustar orais.",
+    "provas": [
+      "ENAMED",
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-ic-9",
+    "temaId": "ic",
+    "frente": "Classificação NYHA × estágios da ACC/AHA.",
+    "verso": "NYHA (sintomas): I sem limitação; II sintomas aos esforços habituais; III aos pequenos esforços; IV em repouso. ACC/AHA (evolução): A risco sem doença estrutural; B doença estrutural sem sintomas; C sintomas atuais ou prévios; D refratária (transplante, dispositivo, paliação).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-ic-10",
+    "temaId": "ic",
+    "frente": "IC com baixa voltagem no ECG e hipertrofia no eco.",
+    "verso": "Amiloidose cardíaca (transtirretina no idoso ou AL). Intolerância a vasodilatadores e betabloqueador (hipotensão). Cintilografia com pirofosfato confirma a forma TTR; tafamidis reduz internação e mortalidade.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-trauma-choque-1",
@@ -5830,6 +6958,74 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-has-6",
+    "temaId": "has",
+    "frente": "Tratamento inicial da HAS: classes e combinação.",
+    "verso": "1ª linha: IECA ou BRA, bloqueador de canal de cálcio di-hidropiridínico (anlodipino) e diurético tiazídico/similar. A maioria já começa com combinação dupla em dose baixa (ex.: BRA + anlodipino), junto com mudança de estilo de vida, sem esperar meses. Monoterapia: estágio 1 de baixo risco, idoso frágil.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-has-7",
+    "temaId": "has",
+    "frente": "HAS resistente: definição e 4º fármaco.",
+    "verso": "PA fora da meta com 3 classes em dose otimizada (incluindo diurético) ou controlada com ≥ 4. Antes, confirmar adesão, técnica e MAPA (excluir jaleco branco). 4º fármaco: espironolactona. Investigar causas secundárias.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-has-8",
+    "temaId": "has",
+    "frente": "Quando investigar hipertensão secundária.",
+    "verso": "Início antes dos 30 anos sem história familiar ou obesidade, HAS resistente, piora súbita, hipocalemia espontânea, lesão de órgão-alvo desproporcional, sopro abdominal, paroxismos adrenérgicos, roncos e sonolência (apneia), creatinina subindo com IECA/BRA.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-has-9",
+    "temaId": "has",
+    "frente": "Causas secundárias: as pistas de cada uma.",
+    "verso": "Hiperaldosteronismo primário (a endócrina mais comum): hipocalemia, relação aldosterona/renina alta. Renovascular: aterosclerose no idoso, displasia fibromuscular na mulher jovem; sopro e piora renal com IECA. Feocromocitoma: cefaleia, sudorese e palpitações; metanefrinas. Apneia do sono: obeso que ronca, HAS noturna.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-has-10",
+    "temaId": "has",
+    "frente": "Anti-hipertensivos: efeitos e contraindicações principais.",
+    "verso": "IECA/BRA: hipercalemia, piora da creatinina, proibidos na gestação; tosse e angioedema só com IECA. Tiazídico: hipocalemia, hiponatremia, hiperuricemia, hiperglicemia e dislipidemia. Anlodipino: edema maleolar. Verapamil/diltiazem: evitar em BAV e IC com FE reduzida. Betabloqueador não seletivo: evitar na asma.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-has-11",
+    "temaId": "has",
+    "frente": "Hipertensão na gestação: fármacos permitidos.",
+    "verso": "Metildopa, nifedipino de liberação prolongada e labetalol (ou outro betabloqueador). Na crise: hidralazina IV, nifedipino oral ou labetalol IV. IECA, BRA e espironolactona são contraindicados.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-has-12",
+    "temaId": "has",
+    "frente": "Técnica correta de medida da PA.",
+    "verso": "Sentado após 5 min de repouso, costas apoiadas, pernas descruzadas, braço apoiado na altura do coração, manguito adequado, sem falar; 3 medidas com 1–2 min de intervalo (usar a média das 2 últimas). Na 1ª consulta, medir nos dois braços e de pé em idosos/diabéticos.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-avaliacao-geriatrica-ampla-1",
     "temaId": "avaliacao-geriatrica-ampla",
     "frente": "Medidas não farmacológicas de prevenção de delirium no idoso internado.",
@@ -5891,6 +7087,24 @@
     "frente": "O que foi o Programa Mais Médicos (Lei 12.871/2013)?",
     "verso": "Programa para reduzir a carência de médicos em regiões prioritárias do SUS, com 3 eixos: provimento emergencial (Projeto Mais Médicos para o Brasil), infraestrutura das UBS e formação médica (expansão de vagas de graduação e residência, com ênfase em MFC).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-politica-saude-5",
+    "temaId": "politica-saude",
+    "frente": "Saúde indígena: DSEI × polo-base.",
+    "verso": "DSEI: unidade gestora descentralizada do Subsistema de Atenção à Saúde Indígena (SESAI), por território étnico-cultural, não por município. Polo-base: primeira referência para os agentes indígenas e equipes multidisciplinares nas aldeias; casos complexos vão à rede do SUS via CASAI.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-politica-saude-6",
+    "temaId": "politica-saude",
+    "frente": "PNAISC: faixa etária e primeira infância.",
+    "verso": "Política Nacional de Atenção Integral à Saúde da Criança atende de 0 a 9 anos; primeira infância é de 0 a 5 anos (72 meses), com atenção especial. O ECA considera criança até 12 anos incompletos e adolescente de 12 a 18.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-tuberculose-5",
@@ -6217,6 +7431,55 @@
     "frente": "CIV não corrigida: qual complicação tardia?",
     "verso": "Hiper-resistência vascular pulmonar com inversão do shunt (direita→esquerda) — síndrome de Eisenmenger, com cianose.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-cardiopatias-congenitas-comuns-5",
+    "temaId": "cardiopatias-congenitas-comuns",
+    "frente": "Cardiopatias canal-dependentes: tipos e conduta.",
+    "verso": "Fluxo sistêmico dependente (coarctação crítica, interrupção do arco, hipoplasia do VE): choque e pulsos fracos ao fechar o canal. Fluxo pulmonar dependente (atresia pulmonar, Fallot grave): cianose intensa. Mistura (TGA). Conduta: prostaglandina E1 imediata, mesmo antes do ecocardiograma.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cardiopatias-congenitas-comuns-6",
+    "temaId": "cardiopatias-congenitas-comuns",
+    "frente": "Teste do coraçãozinho (oximetria neonatal).",
+    "verso": "Entre 24 e 48 h de vida, SatO2 no membro superior direito e em um membro inferior. Normal: ambas ≥ 95% e diferença ≤ 3%. Alterado ou duvidoso: repetir em 1 hora; se persistir, ecocardiograma em até 24 h.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cardiopatias-congenitas-comuns-7",
+    "temaId": "cardiopatias-congenitas-comuns",
+    "frente": "Cardiopatias mais frequentes.",
+    "verso": "Mais comum no geral: CIV. Cianótica mais comum no RN: transposição das grandes artérias (cianose intensa nas primeiras horas, sem sopro). Cianótica mais comum após o período neonatal: tetralogia de Fallot (CIV, estenose pulmonar/obstrução da saída do VD, dextroposição da aorta, hipertrofia de VD; 'coração em bota').",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cardiopatias-congenitas-comuns-8",
+    "temaId": "cardiopatias-congenitas-comuns",
+    "frente": "Sopro inocente × patológico.",
+    "verso": "Inocente: sistólico, suave, curto, ≤ 2/6, sem frêmito, varia com a posição (Still: vibratório, borda esternal esquerda baixa, aumenta deitado). Zumbido venoso: contínuo, some ao deitar ou girar o pescoço. Patológico: diastólico, holossistólico, ≥ 3/6, frêmito, B2 anormal, sintomas.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cardiopatias-congenitas-comuns-9",
+    "temaId": "cardiopatias-congenitas-comuns",
+    "frente": "Persistência do canal arterial.",
+    "verso": "Sopro contínuo 'em maquinaria' no 2º espaço intercostal esquerdo, pulsos amplos. Comum em prematuros: fechamento com ibuprofeno, indometacina ou paracetamol; cirurgia/cateterismo se falhar. Hiperfluxo pulmonar aumenta a pré-carga do VE.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-processo-saude-doenca-1",
@@ -6942,6 +8205,24 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-descentralizacao-regionalizacao-sus-5",
+    "temaId": "descentralizacao-regionalizacao-sus",
+    "frente": "Decreto 7.508/2011: conceitos principais.",
+    "verso": "Regulamenta a Lei 8.080: Região de Saúde, portas de entrada, Mapa da Saúde, RENASES (ações e serviços) e RENAME (medicamentos), Contrato Organizativo da Ação Pública (COAP) e Comissões Intergestores (CIT, CIB e CIR).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-descentralizacao-regionalizacao-sus-6",
+    "temaId": "descentralizacao-regionalizacao-sus",
+    "frente": "Normas operacionais do SUS (NOB e NOAS).",
+    "verso": "NOB 91/92: repasse por produção (convênio). NOB 93: municipalização gradual (incipiente, parcial, semiplena). NOB 96: PAB fixo e variável, gestão plena da atenção básica ou do sistema, PSF. NOAS 2001/2002: regionalização (PDR, PPI). Depois, Pacto pela Saúde (2006).",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-trauma-abdominal-1",
     "temaId": "trauma-abdominal",
     "frente": "Janelas do FAST e do E-FAST.",
@@ -7052,6 +8333,16 @@
     "frente": "De onde vêm os recursos do SUS?",
     "verso": "Orçamento da Seguridade Social e orçamentos fiscais da União, estados, DF e municípios.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-financiamento-saude-5",
+    "temaId": "financiamento-saude",
+    "frente": "Modelos de sistema de saúde: Beveridge, Bismarck e liberal.",
+    "verso": "Beveridge (seguridade social): universal, financiado por impostos (Reino Unido, Canadá; inspira o SUS). Bismarck (seguro social): contribuição de trabalhadores e empregadores (Alemanha; lembra o INAMPS). Liberal/de mercado: seguros privados, Estado para pobres e idosos (EUA).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-abdome-agudo-classificacao-4",
@@ -7573,6 +8864,45 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-tep-5",
+    "temaId": "tep",
+    "frente": "Algoritmo diagnóstico do TEP no paciente estável.",
+    "verso": "Probabilidade clínica (Wells ou Genebra). Baixa/intermediária (TEP improvável): D-dímero; negativo exclui (alta sensibilidade, baixa especificidade). Alta (provável) ou D-dímero positivo: angio-TC. Alta probabilidade: iniciar anticoagulação antes do exame. Contraindicação ao contraste/gestante: cintilografia V/Q ou Doppler dos membros.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tep-6",
+    "temaId": "tep",
+    "frente": "Estratificação de risco do TEP.",
+    "verso": "Alto risco: instabilidade (PAS < 90 ou choque) → trombólise. Intermediário: estável com sPESI ≥ 1 e/ou disfunção de VD (eco/TC) e troponina/BNP elevados (intermediário-alto: monitorar, trombólise de resgate se piorar). Baixo risco (sPESI 0): pode tratar em casa com DOAC.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tep-7",
+    "temaId": "tep",
+    "frente": "Achados inespecíficos do TEP em ECG, gasometria e eco.",
+    "verso": "ECG: taquicardia sinusal (o mais comum); S1Q3T3 e BRD na sobrecarga de VD. Gasometria: hipoxemia, hipocapnia e alcalose respiratória, gradiente A-a aumentado. Eco: VD dilatado, septo com movimento paradoxal, sinal de McConnell. Raio X geralmente normal (sinais de Westermark e Hampton).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tep-8",
+    "temaId": "tep",
+    "frente": "Filtro de veia cava inferior: indicação.",
+    "verso": "TVP proximal/TEP com contraindicação absoluta à anticoagulação (sangramento ativo, cirurgia recente de alto risco) ou complicação grave da anticoagulação. Não é usado de rotina nem associado à anticoagulação eficaz; retirar quando a anticoagulação for possível.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
     "id": "fc-colagenoses-esclerodermia-miopatias-1",
     "temaId": "colagenoses-esclerodermia-miopatias",
     "frente": "Autoanticorpos da esclerodermia e associações.",
@@ -7721,6 +9051,86 @@
     "frente": "Alterações laboratoriais da síndrome de Cushing.",
     "verso": "Hiperglicemia, hipocalemia e alcalose metabólica, leucocitose com neutrofilia, linfopenia e eosinopenia.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-disturbios-adrenais-5",
+    "temaId": "disturbios-adrenais",
+    "frente": "Insuficiência adrenal primária × secundária.",
+    "verso": "Primária (Addison; autoimune, TB): ACTH alto, hiperpigmentação, hiponatremia E hipercalemia (falta aldosterona); repor hidrocortisona + fludrocortisona. Secundária (corticoide exógeno, hipófise): ACTH baixo, sem hiperpigmentação, sem hipercalemia; só glicocorticoide.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-adrenais-6",
+    "temaId": "disturbios-adrenais",
+    "frente": "Diagnóstico de insuficiência adrenal.",
+    "verso": "Cortisol sérico matinal (8 h): < 3–5 µg/dL confirma; > 15–18 praticamente exclui. Valores intermediários: teste da cortrosina (ACTH 250 µg), com cortisol < 18 µg/dL em 30–60 min confirmando. Depois, dosar ACTH para separar primária de secundária.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-adrenais-7",
+    "temaId": "disturbios-adrenais",
+    "frente": "Crise adrenal: tratamento.",
+    "verso": "Não esperar exames (colher cortisol e ACTH antes, se possível): hidrocortisona 100 mg IV/IM em bolus, depois 50 mg a cada 6 h (ou 200 mg/24 h), e SF 0,9% vigoroso com glicose. Em dose alta, a hidrocortisona já tem efeito mineralocorticoide.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-adrenais-8",
+    "temaId": "disturbios-adrenais",
+    "frente": "Uso de corticoide: quando supõe supressão do eixo HHA?",
+    "verso": "Prednisona ≥ 20 mg/dia (ou equivalente) por ≥ 3 semanas, ou aspecto cushingoide. Doses < 5 mg ou uso < 3 semanas: supressão improvável. Retirar de forma gradual; sintomas na retirada pedem desmame mais lento. Síndrome de Cushing mais comum: iatrogênica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-adrenais-9",
+    "temaId": "disturbios-adrenais",
+    "frente": "Síndrome de Cushing: sequência diagnóstica.",
+    "verso": "1) Afastar corticoide exógeno. 2) Confirmar hipercortisolismo com 2 testes: cortisol após 1 mg de dexametasona à noite (normal < 1,8 µg/dL), cortisol salivar à meia-noite, cortisol livre urinário de 24 h. 3) Dosar ACTH: baixo = adrenal (TC); normal/alto = hipófise (RM de sela, doença de Cushing) ou ectópico.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-adrenais-10",
+    "temaId": "disturbios-adrenais",
+    "frente": "Hiperaldosteronismo primário: quem rastrear e como seguir.",
+    "verso": "Rastrear (relação aldosterona/renina) na HAS resistente, HAS com hipocalemia (espontânea ou por diurético), HAS grave, incidentaloma adrenal, AOS ou história familiar. Laboratório: hipocalemia e alcalose metabólica. Depois: teste confirmatório, TC de adrenais e cateterismo de veias adrenais antes da adrenalectomia unilateral. Hiperplasia bilateral: espironolactona.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-adrenais-11",
+    "temaId": "disturbios-adrenais",
+    "frente": "Feocromocitoma: clínica e preparo pré-operatório.",
+    "verso": "Tríade: cefaleia, sudorese e palpitações em paroxismos, com HAS. Diagnóstico: metanefrinas plasmáticas livres ou urinárias fracionadas; depois TC/RM (MIBG se ectópico ou metastático). Preparo: alfabloqueador (doxazosina/fenoxibenzamina) 10–14 dias e só depois betabloqueador; hidratação e sal. Regra dos 10%: bilateral, extra-adrenal, maligno, pediátrico, familiar.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-disturbios-adrenais-12",
+    "temaId": "disturbios-adrenais",
+    "frente": "Incidentaloma adrenal: imagem e quando operar.",
+    "verso": "Adenoma benigno: < 10 UH na TC sem contraste e washout rápido. Suspeitos de carcinoma: > 4 cm, heterogêneo, > 20 UH, crescimento. Operar se funcionante (Cushing, aldosterona, feocromocitoma) ou suspeito; < 4 cm, não funcionante e benigno: seguimento.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-cardiotocografia-bem-estar-fetal-1",
@@ -8193,6 +9603,45 @@
     "banca": "IAUPE/SES-PE"
   },
   {
+    "id": "fc-cetoacidose-diabetica-7",
+    "temaId": "cetoacidose-diabetica",
+    "frente": "CAD × estado hiperosmolar hiperglicêmico.",
+    "verso": "CAD: glicemia > 250, pH < 7,3, bicarbonato < 18, cetonemia; dor abdominal e vômitos comuns; DM1. EHH: glicemia > 600, osmolalidade > 320, pH > 7,3, cetose mínima; idoso com DM2, desidratação grave e rebaixamento; dor abdominal é rara.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cetoacidose-diabetica-8",
+    "temaId": "cetoacidose-diabetica",
+    "frente": "Insulina e bicarbonato na CAD.",
+    "verso": "Insulina regular IV 0,1 UI/kg/h (com ou sem bolus de 0,1 UI/kg) após hidratação inicial e com K ≥ 3,3. Bicarbonato só se pH < 6,9. Fósforo só se < 1 mg/dL, IC ou anemia. Na insulinização, o potássio cai e o sódio medido sobe.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cetoacidose-diabetica-9",
+    "temaId": "cetoacidose-diabetica",
+    "frente": "Reposição de potássio na CAD.",
+    "verso": "K < 3,3: repor potássio e adiar a insulina. K 3,3–5,2: repor 20–30 mEq em cada litro de soro, mirando 4–5. K > 5,2: não repor e dosar a cada 2 h. O potássio corporal total está sempre baixo, mesmo com K sérico normal ou alto.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cetoacidose-diabetica-10",
+    "temaId": "cetoacidose-diabetica",
+    "frente": "Cetoacidose euglicêmica.",
+    "verso": "Acidose com cetose e glicemia < 250 mg/dL; associada a iSGLT2, gestação, jejum e alcoolismo. Tratar como CAD, com soro glicosado desde o início junto com a insulina. Suspender o iSGLT2 3 dias antes de cirurgias.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-tvp-1",
     "temaId": "tvp",
     "frente": "Mecanismo de ação dos anticoagulantes orais diretos.",
@@ -8219,6 +9668,35 @@
     "frente": "Tríade de Virchow.",
     "verso": "Estase venosa, lesão endotelial e hipercoagulabilidade.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-tvp-5",
+    "temaId": "tvp",
+    "frente": "DOACs: esquema na TVP e quando evitar.",
+    "verso": "Apixabana 10 mg 2×/dia por 7 dias e depois 5 mg 2×/dia; rivaroxabana 15 mg 2×/dia por 21 dias e depois 20 mg/dia (sem heparina antes). Dabigatrana e edoxabana exigem 5 dias de heparina antes. Evitar: gestação/lactação, valva mecânica, síndrome antifosfolípide triplo-positiva, ClCr < 15–30, cirrose Child B/C (rivaroxabana).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tvp-6",
+    "temaId": "tvp",
+    "frente": "Profilaxia de TEV no paciente cirúrgico.",
+    "verso": "Estratificar (Caprini; cirurgia de quadril/joelho e de câncer pontuam muito). Alto risco: enoxaparina 40 mg SC/dia (iniciar 12 h antes ou 12–24 h depois) + meias/compressão pneumática; manter 4 semanas após cirurgia de câncer abdominopélvico e artroplastia (nesta, DOAC também é opção). Deambulação precoce.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-tvp-7",
+    "temaId": "tvp",
+    "frente": "TVP associada a câncer: anticoagulante.",
+    "verso": "HBPM ou DOAC (apixabana, rivaroxabana, edoxabana), por pelo menos 6 meses e enquanto o câncer estiver ativo. Evitar DOAC em tumores gastrointestinais/urológicos com alto risco de sangramento. Varfarina é a menos indicada.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-cefaleias-primarias-1",
@@ -8321,6 +9799,64 @@
     "frente": "Supradesnivelamento de ST em D2, D3 e aVF: qual artéria e qual cuidado?",
     "verso": "Parede inferior — coronária direita (geralmente). Fazer derivações direitas (V3R, V4R): se VD acometido, evitar nitratos e diuréticos e fazer volume.",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-iam-6",
+    "temaId": "iam",
+    "frente": "IAM com supra: angioplastia primária × trombólise.",
+    "verso": "Até 12 h de sintomas (12–24 h se isquemia persistir). Angioplastia se for possível em ≤ 120 min do 1º contato. Senão, trombolítico em até 30 min da chegada e transferir para cateterismo em 2–24 h; sem critérios de reperfusão em 60–90 min (ST cai < 50%, dor persiste): angioplastia de resgate.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-iam-7",
+    "temaId": "iam",
+    "frente": "Contraindicações absolutas à trombólise.",
+    "verso": "AVC hemorrágico prévio em qualquer época, AVC isquêmico nos últimos 3 meses, neoplasia ou malformação vascular intracraniana, TCE ou cirurgia craniana/espinhal recentes (3 meses), sangramento ativo (exceto menstruação), suspeita de dissecção de aorta. AVC isquêmico há 6 meses é relativa.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-iam-8",
+    "temaId": "iam",
+    "frente": "Equivalentes de IAM com supra de ST.",
+    "verso": "BRE novo com clínica típica (ou critérios de Sgarbossa), infra de ST em V1–V3 com R alto (IAM posterior; confirmar com V7–V9), supra em aVR com infra difuso (tronco/triarterial), hiperagudização de T e padrão de De Winter.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-iam-9",
+    "temaId": "iam",
+    "frente": "Complicações mecânicas do IAM.",
+    "verso": "Ruptura de septo (CIV): sopro holossistólico novo e salto de oximetria no VD. Ruptura de músculo papilar (posteromedial, IAM inferior): IM aguda com edema pulmonar. Ruptura de parede livre: tamponamento, AESP. Em geral 3–5 dias após; cirurgia de urgência (balão como ponte).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-iam-10",
+    "temaId": "iam",
+    "frente": "Prescrição de alta após IAM.",
+    "verso": "AAS por toda a vida + inibidor de P2Y12 por 12 meses, estatina de alta potência (LDL < 50), betabloqueador, IECA/BRA (sobretudo se FE ≤ 40%, DM ou HAS) e antagonista mineralocorticoide se FE ≤ 40% com IC ou DM; reabilitação cardíaca e parar de fumar.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-iam-11",
+    "temaId": "iam",
+    "frente": "Pericardite pós-IAM: precoce × Dressler.",
+    "verso": "Precoce (1–3 dias): pericardite epistenocárdica sobre área necrosada. Tardia (semanas): síndrome de Dressler, autoimune, com febre e derrame. Tratamento: AAS em dose anti-inflamatória (+ colchicina); evitar outros AINEs e corticoide no início.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-trauma-raquimedular-politrauma-ortopedico-1",
@@ -8505,6 +10041,45 @@
     "frente": "Principal anormalidade associada a ITU de repetição na criança.",
     "verso": "Refluxo vesicoureteral; também disfunção vesical e intestinal (constipação).",
     "banca": "IAUPE/SES-PE"
+  },
+  {
+    "id": "fc-itu-pediatrica-5",
+    "temaId": "itu-pediatrica",
+    "frente": "Urocultura positiva na criança conforme a coleta.",
+    "verso": "Punção suprapúbica: qualquer crescimento de uropatógeno. Cateterismo vesical: ≥ 50.000 UFC/mL (alguns aceitam ≥ 10.000). Jato médio: ≥ 100.000 UFC/mL. Saco coletor só vale se negativo (positivo exige confirmação). Agente mais comum: E. coli.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-itu-pediatrica-6",
+    "temaId": "itu-pediatrica",
+    "frente": "ITU febril na criança: tratamento.",
+    "verso": "Ambulatorial se bom estado e aceita via oral: cefalosporina (cefalexina, cefuroxima) ou amoxicilina-clavulanato por 7–10 dias. Internar e usar ceftriaxona/gentamicina IV se < 2 meses, toxemia, vômitos, desidratação ou falha. Sem melhora em 48–72 h: reavaliar, rever urocultura e trocar o antibiótico.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-itu-pediatrica-7",
+    "temaId": "itu-pediatrica",
+    "frente": "Investigação por imagem após ITU febril na criança.",
+    "verso": "USG de rins e vias urinárias após a primeira ITU febril (especialmente < 2 anos). Uretrocistografia miccional (refluxo vesicoureteral) se USG alterada, ITU febril recorrente, agente atípico ou evolução atípica. Cintilografia com DMSA avalia cicatrizes renais (4–6 meses após).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-itu-pediatrica-8",
+    "temaId": "itu-pediatrica",
+    "frente": "Enurese noturna monossintomática.",
+    "verso": "Perda urinária só durante o sono a partir dos 5 anos, sem sintomas diurnos; mais em meninos, com forte componente familiar e funcional. Tratamento: medidas comportamentais, alarme noturno (melhor resultado duradouro) e desmopressina. Tratar constipação associada.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-invaginacao-intestinal-1",
@@ -10196,6 +11771,53 @@
     "tipo": "lacuna"
   },
   {
+    "id": "fc-introducao-pneumologia-10",
+    "temaId": "introducao-pneumologia",
+    "frente": "Semiologia da consolidação × derrame pleural.",
+    "verso": "Consolidação: macicez, frêmito toracovocal aumentado, murmúrio reduzido com estertores, sopro tubário, broncofonia, pectorilóquia (fônica e áfona) e egofonia. Derrame: macicez, frêmito e murmúrio abolidos; egofonia só no limite superior do derrame.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-introducao-pneumologia-11",
+    "temaId": "introducao-pneumologia",
+    "frente": "Pneumotórax hipertensivo: conduta imediata.",
+    "verso": "Diagnóstico clínico (não esperar raio X): descompressão com agulha, no adulto no 4º/5º espaço intercostal na linha axilar média (ATLS 10; na criança, 2º EIC na linha hemiclavicular), seguida de drenagem torácica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-introducao-pneumologia-12",
+    "temaId": "introducao-pneumologia",
+    "frente": "Contraindicações da ventilação não invasiva.",
+    "verso": "Rebaixamento do nível de consciência/incapacidade de proteger a via aérea, parada respiratória, instabilidade hemodinâmica, vômitos ou hemorragia digestiva alta, trauma ou cirurgia de face, secreção abundante e recusa do paciente. Benefício maior: DPOC com acidose respiratória e EAP cardiogênico.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-introducao-pneumologia-13",
+    "temaId": "introducao-pneumologia",
+    "frente": "Hipertensão pulmonar pré-capilar: definição hemodinâmica.",
+    "verso": "Cateterismo direito com pressão média da artéria pulmonar > 20 mmHg, pressão capilar pulmonar ≤ 15 mmHg e resistência vascular pulmonar > 2 unidades Wood. PCP > 15: pós-capilar (doença do coração esquerdo).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-introducao-pneumologia-14",
+    "temaId": "introducao-pneumologia",
+    "frente": "Corpo estranho aspirado: lado mais comum e por quê.",
+    "verso": "Brônquio principal direito, mais curto, calibroso e verticalizado. Pode dar sibilo localizado e hiperinsuflação unilateral; diagnóstico e tratamento por broncoscopia rígida.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-doenca-parkinson-1",
     "temaId": "doenca-parkinson",
     "frente": "Critério motor da doença de Parkinson (MDS 2015).",
@@ -11178,6 +12800,52 @@
     "tipo": "lacuna"
   },
   {
+    "id": "fc-dislipidemias-9",
+    "temaId": "dislipidemias",
+    "frente": "LDL fora da meta com estatina: sequência de escalonamento.",
+    "verso": "1) Estatina de alta intensidade na dose máxima tolerada + dieta. 2) Associar ezetimiba (reduz a absorção intestinal, ~20% a mais). 3) Inibidor de PCSK9 (evolocumabe, alirocumabe; aumentam os receptores de LDL) ou inclisirana (RNA de interferência, a cada 6 meses). Intolerância a estatina: ácido bempedoico.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dislipidemias-10",
+    "temaId": "dislipidemias",
+    "frente": "Miopatia por estatina: conduta.",
+    "verso": "Mialgia sem CK alta: trocar estatina, reduzir dose ou dose alternada. CK > 10× o limite com sintomas: suspender (risco de rabdomiólise). Fatores de risco: idade, hipotireoidismo, DRC, deficiência de vitamina D, genfibrozila, macrolídeos, azólicos.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-dislipidemias-11",
+    "temaId": "dislipidemias",
+    "frente": "Colesterol não HDL: cálculo e utilidade.",
+    "verso": "Colesterol total − HDL. Não sofre interferência do jejum e engloba todas as partículas aterogênicas; útil quando os triglicerídeos estão altos. Meta: a do LDL + 30 mg/dL.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-dislipidemias-12",
+    "temaId": "dislipidemias",
+    "frente": "Quem é de risco cardiovascular muito alto ou extremo (SBC)?",
+    "verso": "Muito alto: doença aterosclerótica estabelecida (coronária, cerebrovascular, periférica) ou obstrução ≥ 50% em qualquer território. Extremo (LDL < 40): eventos recorrentes ou doença em múltiplos territórios. Diabetes com estratificadores ou lesão de órgão-alvo: alto/muito alto.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-dislipidemias-13",
+    "temaId": "dislipidemias",
+    "frente": "Triglicerídeos altos persistentes após fibrato.",
+    "verso": "Afastar causas secundárias (álcool, DM descompensado, hipotireoidismo, obesidade, drogas) e reforçar dieta. Pode associar ômega-3 em dose alta. TG ≥ 1.000: risco alto de pancreatite, dieta muito pobre em gordura.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-vasculites-1",
     "temaId": "vasculites",
     "frente": "Idoso com cefaleia temporal, claudicação mandibular e VHS > 100: diagnóstico e conduta.",
@@ -11528,6 +13196,34 @@
     "verso": "Estadiamento cirúrgico e citorredução máxima + carboplatina e paclitaxel; manutenção com inibidor de PARP (BRCA ou HRD) e/ou bevacizumabe."
   },
   {
+    "id": "fc-cancer-ovario-10",
+    "temaId": "cancer-ovario",
+    "frente": "Câncer de ovário: fatores de risco e proteção.",
+    "verso": "Risco: idade, nuliparidade, menarca precoce/menopausa tardia, BRCA1/2, Lynch e endometriose (tipos endometrioide e células claras). Proteção: anticoncepcional oral, gestações, amamentação, laqueadura ou salpingectomia.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-ovario-11",
+    "temaId": "cancer-ovario",
+    "frente": "Tumores germinativos do ovário: disgerminoma.",
+    "verso": "Jovens; marcador LDH (e às vezes hCG); bilateral em 10–15%; muito sensível a quimioterapia (BEP) e radioterapia; cirurgia preservadora de fertilidade é possível. Teratoma imaturo e seio endodérmico: AFP.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-cancer-ovario-12",
+    "temaId": "cancer-ovario",
+    "frente": "Massa ovariana bilateral ou com primário suspeito: o que investigar e pseudomixoma.",
+    "verso": "Metástase (Krukenberg: estômago, cólon, mama): procurar o primário com EDA, colonoscopia e mamografia. Pseudomixoma peritoneal (ascite gelatinosa): geralmente tumor mucinoso do apêndice; citorredução + quimioterapia intraperitoneal.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-acidentes-animais-peconhentos-1",
     "temaId": "acidentes-animais-peconhentos",
     "frente": "Edema local progressivo, equimose e sangramento sistêmico após picada de cobra.",
@@ -11796,6 +13492,35 @@
     "temaId": "diabetes-gestacional",
     "frente": "Diabetes gestacional indica cesárea?",
     "verso": "Não. A via de parto é obstétrica; cesárea se macrossomia importante (peso estimado > 4.500 g)."
+  },
+  {
+    "id": "fc-diabetes-gestacional-10",
+    "temaId": "diabetes-gestacional",
+    "frente": "TOTG na gestação: um, dois ou três valores alterados.",
+    "verso": "Um único valor alterado (jejum ≥ 92, 1 h ≥ 180 ou 2 h ≥ 153) já diagnostica DMG. Jejum ≥ 126 ou 2 h ≥ 200: diabetes franco (pré-gestacional) diagnosticado na gestação.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-diabetes-gestacional-11",
+    "temaId": "diabetes-gestacional",
+    "frente": "DMG no puerpério: insulina e seguimento.",
+    "verso": "Suspender a insulina logo após o parto (a resistência some com a saída da placenta) e manter glicemias por 24–48 h. TOTG 75 g em 6–8 semanas e depois rastreio a cada 1–3 anos (alto risco de DM2). Amamentar reduz o risco.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-diabetes-gestacional-12",
+    "temaId": "diabetes-gestacional",
+    "frente": "Hormônios contrainsulares da gestação.",
+    "verso": "Hormônio lactogênio placentário (o principal), GH placentário, cortisol, progesterona, estrogênio, prolactina. Por isso a resistência insulínica aumenta a partir do 2º trimestre. Dieta muito restritiva (< 1.500 kcal) não é recomendada (cetose).",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-cancer-endometrio-1",
@@ -12157,6 +13882,16 @@
     "temaId": "neoplasias-pulmonares",
     "frente": "Estadiamento do câncer de pulmão não pequenas células.",
     "verso": "TC, PET-CT e RM de crânio; mediastino por EBUS ou mediastinoscopia."
+  },
+  {
+    "id": "fc-neoplasias-pulmonares-10",
+    "temaId": "neoplasias-pulmonares",
+    "frente": "Câncer de pulmão de pequenas células: características.",
+    "verso": "Central, fortemente ligado ao tabagismo, crescimento rápido e metástase precoce; neuroendócrino (SIADH, Cushing por ACTH ectópico, Lambert-Eaton). Estadiamento: limitado × extenso. Tratamento: quimioterapia ± radioterapia (cirurgia raramente). Osteoartropatia hipertrófica (baqueteamento, periostite): mais ligada ao adenocarcinoma.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-osteoartrite-1",
@@ -13748,6 +15483,25 @@
     "temaId": "choque-cardiogenico-classificacao",
     "frente": "Delta PP acima de {{12–13%}} indica fluidorresponsividade (só em ventilação controlada e ritmo sinusal).",
     "tipo": "lacuna"
+  },
+  {
+    "id": "fc-choque-cardiogenico-classificacao-11",
+    "temaId": "choque-cardiogenico-classificacao",
+    "frente": "Milrinona × dobutamina e efeitos do balão intra-aórtico.",
+    "verso": "Milrinona: inibe a fosfodiesterase 3 (sobe AMPc), inotrópica e vasodilatadora, útil em usuário de betabloqueador; causa hipotensão e se acumula na insuficiência renal. Dobutamina: agonista β1. Balão intra-aórtico: reduz a pós-carga e aumenta a perfusão coronária na diástole.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-choque-cardiogenico-classificacao-12",
+    "temaId": "choque-cardiogenico-classificacao",
+    "frente": "Marcadores de hipoperfusão no choque além do lactato.",
+    "verso": "SvcO₂ < 70%, gap venoarterial de CO₂ > 6 mmHg, tempo de enchimento capilar > 3 s, livedo e oligúria. Choque distributivo: PVC baixa, débito alto e resistência vascular baixa.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-saude-trabalhador-doencas-ocupacionais-1",
@@ -16323,6 +18077,35 @@
     "verso": "Biológica no idoso ou em mulher que quer engravidar; mecânica no jovem (exige varfarina)."
   },
   {
+    "id": "fc-valvopatias-12",
+    "temaId": "valvopatias",
+    "frente": "Insuficiência mitral aguda × crônica: causas e quando operar.",
+    "verso": "Aguda (ruptura de músculo papilar no IAM inferior, ruptura de cordoalha, endocardite): edema agudo de pulmão com sopro curto; cirurgia de urgência (balão intra-aórtico como ponte). Crônica primária grave: operar se sintomas, FE ≤ 60% ou diâmetro sistólico do VE ≥ 40 mm; preferir plástica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-valvopatias-13",
+    "temaId": "valvopatias",
+    "frente": "Insuficiência aórtica crônica grave: quando operar.",
+    "verso": "Sintomas, FE ≤ 55% ou diâmetro sistólico do VE > 50 mm (ou > 25 mm/m²), ou se outra cirurgia cardíaca for feita. Vasodilatador só para sintomas/HAS enquanto aguarda.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-valvopatias-14",
+    "temaId": "valvopatias",
+    "frente": "Profilaxia de endocardite antes de procedimento dentário.",
+    "verso": "Só em alto risco: prótese valvar (ou material de reparo), endocardite prévia, cardiopatia congênita cianótica não corrigida ou corrigida com material há < 6 meses, transplantado cardíaco com valvopatia. Procedimentos com manipulação gengival: amoxicilina 2 g VO 30–60 min antes (alérgico: azitromicina).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-olho-vermelho-diagnostico-diferencial-1",
     "temaId": "olho-vermelho-diagnostico-diferencial",
     "frente": "Uveíte anterior × glaucoma agudo: pupila e PIO.",
@@ -17073,6 +18856,16 @@
     "verso": "Altura da coluna acima do ângulo de Louis + 5 cm."
   },
   {
+    "id": "fc-semiologia-cardiaca-11",
+    "temaId": "semiologia-cardiaca",
+    "frente": "Tipos de pulso arterial e seu significado.",
+    "verso": "Parvus et tardus: estenose aórtica. Martelo d'água (Corrigan): insuficiência aórtica. Bisferiens: insuficiência aórtica ± estenose, cardiomiopatia hipertrófica. Alternante: disfunção grave do VE. Paradoxal: tamponamento. O nó dicrótico marca o fechamento da valva aórtica.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-eletrocardiograma-interpretacao-1",
     "temaId": "eletrocardiograma-interpretacao",
     "frente": "Ritmo sinusal no ECG.",
@@ -17263,6 +19056,24 @@
     "temaId": "infeccoes-vias-aereas-superiores-pediatricas",
     "frente": "Tiragem e estridor que diminuem com a criança sonolenta.",
     "verso": "Piora (fadiga), não melhora."
+  },
+  {
+    "id": "fc-infeccoes-vias-aereas-superiores-pediatricas-11",
+    "temaId": "infeccoes-vias-aereas-superiores-pediatricas",
+    "frente": "Estridor desde o nascimento com piora à alimentação e choro, que não muda com a posição.",
+    "verso": "Pensar em anel vascular (duplo arco aórtico) comprimindo traqueia e esôfago; investigar com esofagograma/angio-TC. Laringomalácia é a causa mais comum de estridor congênito e melhora em prono.",
+    "provas": [
+      "SES-PE"
+    ]
+  },
+  {
+    "id": "fc-infeccoes-vias-aereas-superiores-pediatricas-12",
+    "temaId": "infeccoes-vias-aereas-superiores-pediatricas",
+    "frente": "Difteria: clínica e tratamento.",
+    "verso": "Pseudomembrana branco-acinzentada aderente na faringe (sangra ao remover), pescoço taurino, toxemia; risco de miocardite e neurite. Tratamento: soro antidiftérico (o mais precoce possível) + penicilina (ou eritromicina). Isolamento e quimioprofilaxia dos contatos.",
+    "provas": [
+      "ENAMED"
+    ]
   },
   {
     "id": "fc-neuroftalmologia-basica-1",
@@ -19614,6 +21425,24 @@
     "fonteQuestao": "ENARE 2021"
   },
   {
+    "id": "fc-bradiarritmias-2",
+    "temaId": "bradiarritmias",
+    "frente": "Causas reversíveis de bradicardia e bloqueio AV.",
+    "verso": "Fármacos (betabloqueador, verapamil/diltiazem, digoxina, amiodarona), hipercalemia, hipotireoidismo, IAM inferior (geralmente transitório), hipotermia, aumento do tônus vagal, Chagas e doença de Lyme. Hipertireoidismo causa taquicardia, não bloqueio.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-bradiarritmias-3",
+    "temaId": "bradiarritmias",
+    "frente": "Indicações de marcapasso definitivo.",
+    "verso": "BAV total ou Mobitz II (mesmo assintomáticos), BAV de alto grau, doença do nó sinusal ou bradicardia sintomática sem causa reversível, bloqueio alternante de ramo. BAV de 1º grau e Mobitz I assintomáticos não precisam.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-taquiarritmias-3",
     "temaId": "taquiarritmias",
     "frente": "Jovem com síncope e este ECG. Diagnóstico e prevenção da morte súbita.",
@@ -19712,6 +21541,55 @@
     "fonteQuestao": "ENARE 2026"
   },
   {
+    "id": "fc-parada-cardiorrespiratoria-rcp-5",
+    "temaId": "parada-cardiorrespiratoria-rcp",
+    "frente": "Adrenalina na PCR: quando dar conforme o ritmo.",
+    "verso": "Ritmo não chocável (assistolia/AESP): o mais cedo possível, depois a cada 3–5 min. Ritmo chocável (FV/TV sem pulso): após o 2º choque. Choque bifásico 120–200 J (monofásico 360 J). AESP não é ritmo chocável.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-parada-cardiorrespiratoria-rcp-6",
+    "temaId": "parada-cardiorrespiratoria-rcp",
+    "frente": "Causas reversíveis da PCR (5 Hs e 5 Ts).",
+    "verso": "Hs: hipovolemia, hipóxia, H+ (acidose), hipo/hipercalemia, hipotermia. Ts: tensão no tórax (pneumotórax hipertensivo), tamponamento, toxinas, trombose pulmonar, trombose coronária.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-parada-cardiorrespiratoria-rcp-7",
+    "temaId": "parada-cardiorrespiratoria-rcp",
+    "frente": "Qualidade da RCP: números.",
+    "verso": "Compressões 100–120/min, 5–6 cm, retorno total do tórax, interrupções < 10 s; 30:2 sem via aérea avançada; com via aérea avançada, 1 ventilação a cada 6 s, compressão contínua. ETCO₂ < 10 mmHg indica RCP ruim; subida súbita sugere retorno da circulação.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-parada-cardiorrespiratoria-rcp-8",
+    "temaId": "parada-cardiorrespiratoria-rcp",
+    "frente": "PCR na gestante: medidas específicas.",
+    "verso": "Deslocamento manual do útero para a esquerda durante a RCP, acesso acima do diafragma e via aérea precoce. Sem retorno da circulação em 4 minutos com útero na cicatriz umbilical ou acima: cesárea perimortem (nascimento em até 5 min).",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-parada-cardiorrespiratoria-rcp-9",
+    "temaId": "parada-cardiorrespiratoria-rcp",
+    "frente": "Cuidados pós-PCR.",
+    "verso": "PAM ≥ 65 mmHg, SatO₂ 92–98% (evitar hiperóxia), PaCO₂ normal, glicemia controlada, controle de temperatura (32–36 °C e evitar febre) no comatoso, cateterismo se supra de ST ou suspeita coronária. Prognóstico neurológico só após 72 h; surto-supressão no EEG indica mau prognóstico.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-taquiarritmias-4",
     "temaId": "taquiarritmias",
     "frente": "Lactente com taquidispneia e este traçado, sem febre. Qual o ritmo?",
@@ -19778,6 +21656,45 @@
       "SES-PE"
     ],
     "fonteQuestao": "SES-PE 2025"
+  },
+  {
+    "id": "fc-emergencias-pediatricas-geral-6",
+    "temaId": "emergencias-pediatricas-geral",
+    "frente": "RCP pediátrica: relação compressão-ventilação e drogas.",
+    "verso": "1 socorrista: 30:2; 2 socorristas: 15:2. Com via aérea avançada: compressões contínuas e 1 ventilação a cada 2–3 segundos. Adrenalina 0,01 mg/kg IV/IO (0,1 mL/kg da 1:10.000) a cada 3–5 min. Desfibrilação 2 J/kg, depois 4 J/kg (até 10 J/kg). Ritmos mais comuns: bradicardia e assistolia.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-emergencias-pediatricas-geral-7",
+    "temaId": "emergencias-pediatricas-geral",
+    "frente": "Anafilaxia na criança: dose de adrenalina.",
+    "verso": "Adrenalina 1:1.000 (1 mg/mL) 0,01 mg/kg IM no vasto lateral da coxa, máximo 0,3 mg (pré-púbere) a 0,5 mg; repetir a cada 5–15 min se necessário. Anti-histamínico e corticoide são adjuvantes.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-emergencias-pediatricas-geral-8",
+    "temaId": "emergencias-pediatricas-geral",
+    "frente": "Engasgo com obstrução total: manobras.",
+    "verso": "< 1 ano: 5 golpes nas costas + 5 compressões torácicas, alternando. ≥ 1 ano: Heimlich (compressões abdominais). Ficou inconsciente: iniciar RCP, olhando a boca antes de ventilar. Não fazer varredura às cegas com o dedo. Bateria de botão no esôfago: retirada endoscópica urgente.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-emergencias-pediatricas-geral-9",
+    "temaId": "emergencias-pediatricas-geral",
+    "frente": "Taquicardia supraventricular na criança.",
+    "verso": "Arritmia sintomática mais comum na infância: FC > 220 (lactente) ou > 180 (criança), sem variação, P ausente. Estável: manobras vagais (gelo no rosto) e adenosina 0,1 mg/kg em bolus rápido (2ª dose 0,2 mg/kg). Instável: cardioversão sincronizada 0,5–1 J/kg.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-pancreatite-aguda-7",
@@ -20276,6 +22193,24 @@
     "fonteQuestao": "ENARE 2024"
   },
   {
+    "id": "fc-asma-exacerbada-11",
+    "temaId": "asma-exacerbada",
+    "frente": "Imunobiológicos na asma grave: alvo e indicação.",
+    "verso": "Omalizumabe (anti-IgE): asma alérgica grave com IgE elevada e sensibilização. Mepolizumabe/benralizumabe (anti-IL-5/receptor): asma eosinofílica (eosinófilos altos, polipose nasal, uso crônico de corticoide oral). Dupilumabe (anti-IL-4R): eosinofílica ou FeNO alto. Tezepelumabe: anti-TSLP.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-asma-exacerbada-12",
+    "temaId": "asma-exacerbada",
+    "frente": "Droga contraindicada no paciente com asma.",
+    "verso": "Betabloqueador não seletivo (propranolol, carvedilol, timolol colírio) pode precipitar broncoespasmo grave. AAS e AINEs em asma com polipose nasal (DREA). Se betabloqueador for indispensável, usar cardiosseletivo.",
+    "provas": [
+      "ENAMED"
+    ]
+  },
+  {
     "id": "fc-disturbios-respiratorios-periodo-neonatal-5",
     "temaId": "disturbios-respiratorios-periodo-neonatal",
     "frente": "Prematuro com desconforto respiratório desde o nascimento. Diagnóstico.",
@@ -20350,6 +22285,35 @@
       "SES-PE"
     ],
     "fonteQuestao": "SES-PE 2026"
+  },
+  {
+    "id": "fc-gestacao-multipla-2",
+    "temaId": "gestacao-multipla",
+    "frente": "Corionicidade conforme o dia da divisão (monozigóticos).",
+    "verso": "Até o 3º dia: dicoriônica diamniótica. 4º–8º dia: monocoriônica diamniótica (a mais comum). 8º–12º dia: monocoriônica monoamniótica. Após o 13º dia: gemelaridade imperfeita (siameses). Melhor momento para definir: USG do 1º trimestre (até 14 semanas).",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-gestacao-multipla-3",
+    "temaId": "gestacao-multipla",
+    "frente": "Síndrome de transfusão feto-fetal.",
+    "verso": "Complicação da monocoriônica diamniótica por anastomoses placentárias: doador com oligoidrâmnio, bexiga não visível e restrição; receptor com polidrâmnio, bexiga grande e risco de hidropisia. Estadiamento de Quintero. Tratamento: ablação a laser das anastomoses por fetoscopia (16–26 semanas). USG a cada 2 semanas desde 16 semanas nas monocoriônicas.",
+    "provas": [
+      "SES-PE",
+      "ENAMED"
+    ]
+  },
+  {
+    "id": "fc-gestacao-multipla-4",
+    "temaId": "gestacao-multipla",
+    "frente": "Via de parto e momento na gestação gemelar.",
+    "verso": "Dicoriônica sem complicação: parto com 37–38 semanas. Monocoriônica diamniótica: 36–37 semanas. Monoamniótica: cesárea com 32–34 semanas. Parto vaginal possível se o primeiro gemelar for cefálico; primeiro pélvico ou monoamniótica: cesárea.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-hemorragia-1a-metade-5",
@@ -20474,6 +22438,15 @@
       "SES-PE"
     ],
     "fonteQuestao": "SES-PE 2025"
+  },
+  {
+    "id": "fc-cancer-endometrio-11",
+    "temaId": "cancer-endometrio",
+    "frente": "Sangramento pós-menopausa com endométrio fino.",
+    "verso": "Causa mais provável: atrofia endometrial. Endométrio ≤ 4 mm sem fatores de risco: pode-se observar; sangramento persistente ou recorrente → histeroscopia com biópsia, mesmo com endométrio fino.",
+    "provas": [
+      "SES-PE"
+    ]
   },
   {
     "id": "fc-endometriose-5",
