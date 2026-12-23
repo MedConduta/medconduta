@@ -8,7 +8,7 @@ Nesta pasta, lote2024A/dec guarda as decisões do lote 2024-A.
 - Refaz a deduplicação contra o banco atual (a main muda toda semana): questão já no banco fica fora.
 - Cópias dentro do lote (R1 que repete o R+ etc.) entram com repetidaDe = id da original, com o
   comentário da original e as letras remapeadas pelo texto das alternativas.
-- IDOR: a prova traz sempre a A como certa; as alternativas são embaralhadas de forma determinística
+- IDOR até 2024: a prova traz sempre a A como certa (de 2025 em diante não); as alternativas são embaralhadas de forma determinística
   e o gabarito e as letras do comentário são remapeados.
 - "GAB: X" na decisão substitui o gabarito do arquivo; "EXCLUIR" deixa a questão fora.
 """
@@ -24,6 +24,10 @@ sys.path.insert(0, os.path.join(REPO, "ferramentas"))
 import banco_questoes as BQ  # noqa
 
 LETRAS = "ABCDE"
+
+
+def idor_embaralha(q):
+    return q["instituicao"] == "IDOR" and int(q["ano"]) < 2025
 
 
 def norm(s):
@@ -223,7 +227,7 @@ for q in fila:
         continue
     enun, alts, gab, com = montar_base(q, d)
     base = (alts, gab)
-    if q["instituicao"] == "IDOR":
+    if idor_embaralha(q):
         alts, gab, com = embaralhar(k, alts, gab, com)
     n = nova_questao(q, enun, alts, gab, com, d["tema"])
     n["_base"] = base
@@ -253,7 +257,7 @@ for q in fila:
         alts, gab, com = list(q["alternativas"]), m[ogab], remapear(oc, m)
         if q["gabarito"] != gab and not dec[ko].get("gabarito"):
             avisos.append(f"{k}: gabarito {q['gabarito']} na cópia, {gab} pela original {ko}")
-        if q["instituicao"] == "IDOR":
+        if idor_embaralha(q):
             alts, gab, com = embaralhar(k, alts, gab, com)
         n = nova_questao(q, q["enunciado"], alts, gab, com, o["temaId"])
         n["_rep"] = ko
@@ -297,7 +301,7 @@ for k, n in saida:
 print(dict(res))
 print("a gravar:", len(saida), "| com imagem:", sum(1 for _, n in saida if n["imagens"]), "| sem comentário:", sum(1 for _, n in saida if not n["comentario"]))
 print(collections.Counter(n["instituicao"] for _, n in saida))
-for a in avisos[:80]:
+for a in [a for a in avisos if "sem decisão" not in a][:80]:
     print("AVISO", a)
 if len(avisos) > 80:
     print(f"... mais {len(avisos) - 80} avisos")
