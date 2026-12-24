@@ -25,6 +25,8 @@ for a in L['arquivos']:
     else: prova="R+ — "+(suf if suf else AREA[tipo])
     prova=prova.replace("NEUROPED","Neuropediatria")
     meta[a['instituicao'],a['prova']]=(sig,prova)
+# a Medway põe a área no começo do enunciado ("Pediatria - ..."): tirar
+PREF=re.compile(r"^\s*(Pediatria|Neuropediatria|Cirurgia(?: Geral)?|Cl[ií]nica M[eé]dica|Ginecologia e Obstetr[ií]cia|Ginecologia|Obstetr[ií]cia|Medicina Preventiva(?: e Social)?|Sa[uú]de Coletiva)\s+-\s+")
 ext=[]; vis=collections.Counter(); key={}
 for q in json.load(open('mw/extraidas.json',encoding='utf8')):
     m=meta.get((q['instituicao'],q['prova']))
@@ -32,7 +34,7 @@ for q in json.load(open('mw/extraidas.json',encoding='utf8')):
     k=(q['instituicao'],q['prova'])
     if k not in key:
         vis[m,q['ano']]+=1; key[k]=m[1] if vis[m,q['ano']]==1 else f"{m[1]} (caderno {vis[m,q['ano']]})"
-    q.update(instituicao=m[0],prova=key[k],origem='Medway'); ext.append(q)
+    q.update(instituicao=m[0],prova=key[k],origem='Medway',enunciado=PREF.sub('',q['enunciado'])); ext.append(q)
 for q in json.load(open('rv/extraidas.json',encoding='utf8')):
     if q['ano']<ANO-1: continue
     src=q['instituicao'].split('·')[0].split('-')[1]
