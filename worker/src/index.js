@@ -138,6 +138,15 @@ function emailValido(email) {
 
 // Lista de e-mails de administrador vem do secret ADMIN_EMAILS (separados por
 // vírgula), para não deixar e-mail pessoal versionado no repositório.
+// E-mail é comparado sem diferenciar maiúsculas e sem espaços nas pontas:
+// "Lucas.Alencar@..." e "lucas.alencar@... " são a mesma conta. Contas antigas
+// podem ter sido gravadas com maiúsculas, por isso as buscas usam lower(email).
+function normalizarEmail(email) {
+  return typeof email === "string" ? email.trim().toLowerCase() : "";
+}
+
+const SQL_USUARIO_POR_EMAIL = "lower(email) = ?";
+
 function ehAdmin(env, email) {
   if (!email) return false;
   const admins = String(env.ADMIN_EMAILS || "")
@@ -165,7 +174,8 @@ function normalizarConvite(codigo) {
 async function handleRegister(request, env, origin) {
   const corpo = await readJson(request);
   if (!corpo) return jsonResponse({ erro: "JSON inválido no corpo da requisição." }, 400, origin);
-  const { email, password, convite } = corpo;
+  const { password, convite } = corpo;
+  const email = normalizarEmail(corpo.email);
   if (!emailValido(email)) return jsonResponse({ erro: "E-mail inválido." }, 400, origin);
   if (typeof password !== "string" || password.length < 8) {
     return jsonResponse({ erro: "Senha precisa ter pelo menos 8 caracteres." }, 400, origin);
@@ -179,7 +189,7 @@ async function handleRegister(request, env, origin) {
     if (!livre) return jsonResponse({ erro: "Código de convite inválido ou já utilizado." }, 403, origin);
   }
 
-  const existente = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+  const existente = await env.DB.prepare(`SELECT id FROM users WHERE ${SQL_USUARIO_POR_EMAIL}`).bind(email).first();
   if (existente) return jsonResponse({ erro: "Já existe uma conta com esse e-mail." }, 409, origin);
 
   const id = gerarId();
@@ -209,12 +219,13 @@ async function handleRegister(request, env, origin) {
 async function handleLogin(request, env, origin) {
   const corpo = await readJson(request);
   if (!corpo) return jsonResponse({ erro: "JSON inválido no corpo da requisição." }, 400, origin);
-  const { email, password } = corpo;
+  const { password } = corpo;
+  const email = normalizarEmail(corpo.email);
   if (!emailValido(email) || typeof password !== "string") {
     return jsonResponse({ erro: "E-mail ou senha inválidos." }, 400, origin);
   }
 
-  const usuario = await env.DB.prepare("SELECT id, password_hash FROM users WHERE email = ?").bind(email).first();
+  const usuario = await env.DB.prepare(`SELECT id, password_hash FROM users WHERE ${SQL_USUARIO_POR_EMAIL}`).bind(email).first();
   if (!usuario || !(await verificarSenha(password, usuario.password_hash))) {
     return jsonResponse({ erro: "E-mail ou senha incorretos." }, 401, origin);
   }
@@ -394,10 +405,10 @@ async function handleTrocarSenha(request, env, origin) {
 
 async function handlePedirRedefinicao(request, env, origin) {
   const corpo = await readJson(request);
-  const email = String(corpo?.email || "").trim();
+  const email = normalizarEmail(corpo?.email);
   if (!emailValido(email)) return jsonResponse({ erro: "E-mail inválido." }, 400, origin);
   await garantirTabelasSenha(env);
-  const usuario = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+  const usuario = await env.DB.prepare(`SELECT id FROM users WHERE ${SQL_USUARIO_POR_EMAIL}`).bind(email).first();
   if (usuario) {
     await env.DB.prepare(
       "INSERT INTO password_reset_requests (email, requested_at) VALUES (?, ?) ON CONFLICT(email) DO UPDATE SET requested_at = excluded.requested_at"
@@ -412,13 +423,13 @@ async function handlePedirRedefinicao(request, env, origin) {
 async function handleConfirmarRedefinicao(request, env, origin) {
   const corpo = await readJson(request);
   if (!corpo) return jsonResponse({ erro: "JSON inválido no corpo da requisição." }, 400, origin);
-  const email = String(corpo.email || "").trim();
+  const email = normalizarEmail(corpo.email);
   const codigo = normalizarConvite(corpo.codigo);
   if (!emailValido(email) || !codigo) return jsonResponse({ erro: "E-mail ou código inválido." }, 400, origin);
   if (!senhaValida(corpo.novaSenha)) return jsonResponse({ erro: "A nova senha precisa ter pelo menos 8 caracteres." }, 400, origin);
   await garantirTabelasSenha(env);
 
-  const usuario = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+  const usuario = await env.DB.prepare(`SELECT id FROM users WHERE ${SQL_USUARIO_POR_EMAIL}`).bind(email).first();
   const agora = new Date().toISOString();
   const valido =
     usuario &&
@@ -432,7 +443,7 @@ async function handleConfirmarRedefinicao(request, env, origin) {
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET password_hash = ? WHERE id = ?").bind(await criarHashSenha(corpo.novaSenha), usuario.id),
     env.DB.prepare("UPDATE password_reset_codes SET used_at = ? WHERE code_hash = ?").bind(agora, valido.code_hash),
-    env.DB.prepare("DELETE FROM password_reset_requests WHERE email = ?").bind(email),
+    env.DB.prepare("DELETE FROM password_reset_requests WHERE lower(email) = ?").bind(email),
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(usuario.id),
   ]);
   const token = await criarSessao(env, usuario.id);
@@ -449,9 +460,9 @@ async function handleAdminRedefinicoes(env, origin) {
 
 async function handleAdminGerarRedefinicao(request, env, origin) {
   const corpo = await readJson(request);
-  const email = String(corpo?.email || "").trim();
+  const email = normalizarEmail(corpo?.email);
   await garantirTabelasSenha(env);
-  const usuario = emailValido(email) && (await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first());
+  const usuario = emailValido(email) && (await env.DB.prepare(`SELECT id FROM users WHERE ${SQL_USUARIO_POR_EMAIL}`).bind(email).first());
   if (!usuario) return jsonResponse({ erro: "Conta não encontrada." }, 404, origin);
 
   const codigo = gerarCodigoConvite();
@@ -466,7 +477,7 @@ async function handleAdminGerarRedefinicao(request, env, origin) {
       agora.toISOString(),
       expira.toISOString()
     ),
-    env.DB.prepare("DELETE FROM password_reset_requests WHERE email = ?").bind(email),
+    env.DB.prepare("DELETE FROM password_reset_requests WHERE lower(email) = ?").bind(email),
   ]);
   return jsonResponse({ email, codigo, expiraEm: expira.toISOString() }, 201, origin);
 }
