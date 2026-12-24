@@ -61,7 +61,7 @@ ext = json.load(open(os.path.join(LOTE, "extraidas.json"), encoding="utf-8"))
 res, fila = collections.Counter(), []
 vistos = []  # (shingles, chave, instituicao)
 for q in ext:
-    q["chave"] = f"{q['instituicao']}|{q['prova']}|{q['numero']:03d}"
+    q["chave"] = f"{q['instituicao']}|{q['ano']} {q['prova']}|{q['numero']:03d}"  # o ano entra na chave: a mesma prova se repete de um ano para outro
     alts = q["alternativas"]
     if not q["tem_gab"]:
         res["sem gabarito"] += 1; continue
