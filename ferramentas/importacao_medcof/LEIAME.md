@@ -9,3 +9,6 @@
    (`repetidaDe`), embaralha IDOR, copia as imagens e grava. Depois: `banco_questoes.py indice`, `validar`, subir a versão do sw.js.
 
 As decisões do lote 2024-A estão em `lote2024A/dec/` (uma linha JSON por questão; vale a última linha de cada chave).
+
+As decisões das provas R+ e R1 da SES-PE 2023–2026 (pasta do Drive com gabaritos definitivos) estão em `loteSESPE_R/dec/`. `SES-PE-copias.jsonl` traz as questões repetidas de outros cadernos do mesmo processo (entram com `forcar` e ficam ligadas à original por `repetidaDe`); `excluir` marca as que já estavam no banco com o mesmo número.
+Para listar no aviso todas as decisões de duplicata, rode `aplicar.py` com `AVISOS=5000`.

@@ -57,6 +57,7 @@ for f in sorted(glob.glob(os.path.join(BQ.DIR, "*.json"))):
         continue
     arquivos[os.path.basename(f)] = json.load(open(f, encoding="utf-8"))
 banco = [q for qs in arquivos.values() for q in qs]
+ATIVOS = {q["id"] for q in banco}  # só liga cópia a questão que ainda está no banco
 codigos = {q["codigo"]: q["id"] for q in banco}
 removidas = json.load(open(os.path.join(REPO, "ferramentas/revisao/questoes-removidas-2026-11-03.json"), encoding="utf-8"))
 ids_usados = {q["id"] for q in banco} | {x["questao"]["id"] for x in removidas}
@@ -82,7 +83,8 @@ for _b in todas:
 
 def mesmo_slot(q):
     for b in _slot.get((q["instituicao"], q["ano"], q["prova"], q["numero"]), ()):
-        if not q.get("edicao") or not b.get("edicao") or q["edicao"] == b["edicao"]:
+        # sem edição dos dois lados, ou a mesma edição; se só um lado tem edição, decide o texto
+        if (q.get("edicao") or None) == (b.get("edicao") or None):
             return b
     return None
 
@@ -264,6 +266,7 @@ for q in fila:
     b, sc = no_banco(q)
     if sc >= 0.6 and not d.get("forcar"):
         res["já no banco agora"] += 1
+        avisos.append(f"{k}: já no banco como {b['id']} ({b.get('prova')} {b.get('ano')} {b.get('edicao') or ''})")
         if b["id"] in {x["id"] for x in banco}:
             id_de[k] = b["id"]
         continue
@@ -275,10 +278,11 @@ for q in fila:
     n["anulada"] = bool(d.get("anulada"))
     n["_base"] = base
     n["_q"] = q
-    if sc >= 0.6 and d.get("forcar") and b is not None:
+    if sc >= 0.6 and d.get("forcar") and b is not None and b["id"] in ATIVOS and not d.get("sem_ligar"):
         # entrou forçada por ser igual a uma do banco (outra prova do mesmo processo): liga como cópia
         n["_repid"] = b.get("repetidaDe") or b["id"]
         res["forçada como cópia do banco"] += 1
+        avisos.append(f"{k}: cópia de {n['_repid']} ({b.get('prova')} {b.get('ano')}), semelhança {sc:.2f}")
     final[k] = n
     res["nova"] += 1
 
@@ -361,7 +365,7 @@ for k, n in saida:
 print(dict(res))
 print("a gravar:", len(saida), "| com imagem:", sum(1 for _, n in saida if n["imagens"]), "| sem comentário:", sum(1 for _, n in saida if not n["comentario"]))
 print(collections.Counter(n["instituicao"] for _, n in saida))
-for a in [a for a in avisos if "sem decisão" not in a][:80]:
+for a in [a for a in avisos if "sem decisão" not in a][:int(os.environ.get("AVISOS", "80"))]:
     print("AVISO", a)
 if len(avisos) > 80:
     print(f"... mais {len(avisos) - 80} avisos")
