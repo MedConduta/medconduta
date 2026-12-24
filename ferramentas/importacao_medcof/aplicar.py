@@ -73,7 +73,24 @@ for i, q in enumerate(todas):
         inv[t].append(i)
 
 
+# mesma prova e mesmo número já no banco (outra origem: MedCof x Medway x prova oficial)
+_slot = collections.defaultdict(list)
+for _b in todas:
+    if _b.get("numero") is not None:
+        _slot[(_b.get("instituicao"), _b.get("ano"), _b.get("prova"), _b.get("numero"))].append(_b)
+
+
+def mesmo_slot(q):
+    for b in _slot.get((q["instituicao"], q["ano"], q["prova"], q["numero"]), ()):
+        if not q.get("edicao") or not b.get("edicao") or q["edicao"] == b["edicao"]:
+            return b
+    return None
+
+
 def no_banco(q):
+    b = mesmo_slot(q)
+    if b is not None:
+        return b, 1.0
     s = sh(palavras(q))
     cont = collections.Counter()
     for t in s:
@@ -179,7 +196,11 @@ final = {}  # chave -> questão nova (antes do id)
 id_de = {}  # chave -> id (nova ou do banco)
 
 
+PREFIXO_AREA = re.compile(r"^\s*(Pediatria|Neuropediatria|Cirurgia(?: Geral)?|Cl[ií]nica M[eé]dica|Ginecologia e Obstetr[ií]cia|Ginecologia|Obstetr[ií]cia|Medicina Preventiva(?: e Social)?|Sa[uú]de Coletiva)\s+-\s+")
+
+
 def limpar_medway(q):
+    q = dict(q, enunciado=PREFIXO_AREA.sub("", q["enunciado"]))
     if q.get("origem") == "Medway":
         q = dict(q, enunciado=rodape.limpar(q["enunciado"]), alternativas=[rodape.limpar(a) for a in q["alternativas"]])
     return q
@@ -201,7 +222,7 @@ def montar_base(q, d):
 def nova_questao(q, enun, alts, gab, com, tema):
     t = temas[tema]
     n = {
-        "id": None, "codigo": None, "instituicao": q["instituicao"], "ano": q["ano"], "edicao": None,
+        "id": None, "codigo": None, "instituicao": q["instituicao"], "ano": q["ano"], "edicao": q.get("edicao"),
         "prova": q["prova"], "numero": q["numero"], "origem": q.get("origem") or "MedCof",
         "enunciado": enun.strip(), "alternativas": alts, "gabarito": gab, "imagens": [],
         "comentario": com.strip(),
