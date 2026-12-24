@@ -438,7 +438,7 @@ async function handleConfirmarRedefinicao(request, env, origin) {
     )
       .bind(await sha256Hex(codigo), usuario.id, agora)
       .first());
-  if (!valido) return jsonResponse({ erro: "Código inválido, expirado ou já usado." }, 403, origin);
+  if (!valido) return jsonResponse({ erro: "Não deu certo. Confira se o e-mail está igual ao da sua conta e se o código está certo. O código vale 24 horas, uma vez só, e só o último gerado funciona." }, 403, origin);
 
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET password_hash = ? WHERE id = ?").bind(await criarHashSenha(corpo.novaSenha), usuario.id),
