@@ -191,7 +191,7 @@ def nova_questao(q, enun, alts, gab, com, tema):
     t = temas[tema]
     n = {
         "id": None, "codigo": None, "instituicao": q["instituicao"], "ano": q["ano"], "edicao": None,
-        "prova": q["prova"], "numero": q["numero"], "origem": "MedCof",
+        "prova": q["prova"], "numero": q["numero"], "origem": q.get("origem") or "MedCof",
         "enunciado": enun.strip(), "alternativas": alts, "gabarito": gab, "imagens": [],
         "comentario": com.strip(),
         "grandeArea": BQ.AREA_POR_CATEGORIA[t["categoria"]], "especialidade": t["categoria"],
