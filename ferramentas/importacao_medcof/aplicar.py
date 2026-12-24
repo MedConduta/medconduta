@@ -11,6 +11,9 @@ Nesta pasta, lote2024A/dec guarda as decisões do lote 2024-A.
 - IDOR até 2024: a prova traz sempre a A como certa (de 2025 em diante não); as alternativas são embaralhadas de forma determinística
   e o gabarito e as letras do comentário são remapeados.
 - "GAB: X" na decisão substitui o gabarito do arquivo; "EXCLUIR" deixa a questão fora.
+- "ANULADA" grava anulada=true (as cópias da mesma instituição herdam); "FORCAR" grava mesmo que o filtro
+  ache parecida no banco (questão adaptada de outra prova, com outras alternativas).
+- Questões da Medway passam por rodape.limpar (tira "ENAMED - 2027" etc. do fim das alternativas).
 """
 import collections, glob, hashlib, json, os, random, re, shutil, sys, unicodedata
 
@@ -22,6 +25,8 @@ if "--inst" in sys.argv:
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO, "ferramentas"))
 import banco_questoes as BQ  # noqa
+sys.path.insert(0, AQUI)
+import rodape  # noqa
 
 LETRAS = "ABCDE"
 
@@ -174,6 +179,12 @@ final = {}  # chave -> questão nova (antes do id)
 id_de = {}  # chave -> id (nova ou do banco)
 
 
+def limpar_medway(q):
+    if q.get("origem") == "Medway":
+        q = dict(q, enunciado=rodape.limpar(q["enunciado"]), alternativas=[rodape.limpar(a) for a in q["alternativas"]])
+    return q
+
+
 def montar_base(q, d):
     alts = list(q["alternativas"])
     for L, txt in sorted((d.get("alts") or {}).items()):
@@ -219,8 +230,9 @@ for q in fila:
     if d.get("excluir"):
         res["excluída"] += 1
         continue
+    q = limpar_medway(q)
     b, sc = no_banco(q)
-    if sc >= 0.6:
+    if sc >= 0.6 and not d.get("forcar"):
         res["já no banco agora"] += 1
         if b["id"] in {x["id"] for x in banco}:
             id_de[k] = b["id"]
@@ -230,19 +242,29 @@ for q in fila:
     if idor_embaralha(q):
         alts, gab, com = embaralhar(k, alts, gab, com)
     n = nova_questao(q, enun, alts, gab, com, d["tema"])
+    n["anulada"] = bool(d.get("anulada"))
     n["_base"] = base
     n["_q"] = q
     final[k] = n
     res["nova"] += 1
 
-# 2) cópias dentro do lote
+# 2) cópias dentro do lote (cópia de cópia aponta para a original de fato)
+def raiz(ko):
+    vistos = set()
+    while ko in por_chave and por_chave[ko].get("repetidaDe_chave") and ko not in dec and ko not in vistos:
+        vistos.add(ko)
+        ko = por_chave[ko]["repetidaDe_chave"]
+    return ko
+
+
 for q in fila:
-    ko = q.get("repetidaDe_chave")
+    ko = raiz(q.get("repetidaDe_chave"))
     if not ko or q["chave"] in dec:
         continue
     if SO_INST and q["instituicao"] not in SO_INST:
         continue
     k = q["chave"]
+    q = limpar_medway(q)
     if ko in final:
         o = final[ko]
         (oalts, ogab), oc = o["_base"], dec[ko]["comentario"]
@@ -260,6 +282,7 @@ for q in fila:
         if idor_embaralha(q):
             alts, gab, com = embaralhar(k, alts, gab, com)
         n = nova_questao(q, q["enunciado"], alts, gab, com, o["temaId"])
+        n["anulada"] = o["anulada"] and o["instituicao"] == n["instituicao"]
         n["_rep"] = ko
         n["_q"] = q
         final[k] = n

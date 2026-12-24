@@ -4,7 +4,7 @@ Certa (X): ...
 Erradas: ...
 Dica: ...
 [Atenção: ...]
-[ENUNCIADO: texto corrigido]   [ALT X: texto]   [SONAPROVA]
+[ENUNCIADO: texto corrigido]   [ALT X: texto]   [SONAPROVA]   [GAB: X]   [ANULADA]   [FORCAR]
 e acrescenta em LOTE/dec/<inst>.jsonl, validando o tema e o formato."""
 import json,sys,os,re
 L,arq=sys.argv[1],sys.argv[2]
@@ -34,6 +34,8 @@ for b in blocos:
             if l.startswith('ENUNCIADO:'): d['enunciado']=l[10:].strip().replace('\\n','\n')
             elif re.match(r'^ALT [A-E]:',l): d.setdefault('alts',{})[l[4]]=l[6:].strip()
             elif l.strip()=='SONAPROVA': d['soNaProva']=True
+            elif l.strip()=='ANULADA': d['anulada']=True
+            elif l.strip()=='FORCAR': d['forcar']=True
             elif l.startswith('GAB:'): d['gabarito']=l[4:].strip()
             else: com.append(l)
         c='\n'.join(com)
