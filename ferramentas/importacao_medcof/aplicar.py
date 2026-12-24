@@ -109,6 +109,15 @@ def no_banco(q):
 
 # ---------- lote ----------
 fila = json.load(open(os.path.join(LOTE, "fila.json"), encoding="utf-8"))
+# siglas e nomes de prova sempre no padrão do banco (a chave da fila não muda)
+_SIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "medway", "siglas_mw.json"), encoding="utf-8"))
+_SIG.update({v: v for v in _SIG.values()})
+PROVA_RENOMEIA = {
+    ("IAMSPE-SP", "R+ — Alergia e Imunologia Pediátrica"): "R+ — Pediatria",
+}
+for _q in fila:
+    _q["instituicao"] = _SIG.get(_q["instituicao"], _q["instituicao"])
+    _q["prova"] = PROVA_RENOMEIA.get((_q["instituicao"], _q["prova"]), _q["prova"])
 dec = {}
 for f in glob.glob(os.path.join(LOTE, "dec", "*.jsonl")):
     for l in open(f, encoding="utf-8"):
