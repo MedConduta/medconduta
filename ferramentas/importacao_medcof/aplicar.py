@@ -266,6 +266,10 @@ for q in fila:
     n["anulada"] = bool(d.get("anulada"))
     n["_base"] = base
     n["_q"] = q
+    if sc >= 0.6 and d.get("forcar") and b is not None:
+        # entrou forçada por ser igual a uma do banco (outra prova do mesmo processo): liga como cópia
+        n["_repid"] = b.get("repetidaDe") or b["id"]
+        res["forçada como cópia do banco"] += 1
     final[k] = n
     res["nova"] += 1
 
@@ -333,6 +337,9 @@ for k, n in saida:
     ko = n.pop("_rep", None)
     if ko:
         n["repetidaDe"] = id_de[ko]
+    rid = n.pop("_repid", None)
+    if rid and not n.get("repetidaDe"):
+        n["repetidaDe"] = rid
     pasta = f"imagens/questoes/{BQ.slug(q['instituicao'])}/{q['ano']}"
     for im in q.get("imagens") or []:
         dest = f"{pasta}/{q['ano']}-{im}"
