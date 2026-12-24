@@ -23,6 +23,7 @@ for a in L['arquivos']:
         m=re.search(r"20\d\d\.(\d)",f); prova=f"Revalida — {ano}/{m.group(1)}" if m else "Revalida"
     elif tipo=='R1' or tipo not in AREA: prova="R1 — Acesso Direto"
     else: prova="R+ — "+(suf if suf else AREA[tipo])
+    prova=prova.replace("NEUROPED","Neuropediatria")
     meta[a['instituicao'],a['prova']]=(sig,prova)
 ext=[]; vis=collections.Counter(); key={}
 for q in json.load(open('mw/extraidas.json',encoding='utf8')):
