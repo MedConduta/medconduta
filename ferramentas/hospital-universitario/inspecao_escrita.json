@@ -317,7 +317,7 @@
  "oncologia-principios-basicos": [
   {
    "v": [
-    "Antes de quimio ou radioterapia, imagem sugestiva não substitui a confirmação histológica.",
+    "No TNM, T é o tumor primário, N os linfonodos regionais e M a metástase à distância.",
     "Karnofsky de 100% corresponde a ECOG 0.",
     "No câncer de testículo, AFP, beta-hCG e LDH entram no estadiamento e no prognóstico.",
     "Seminoma puro não eleva AFP."
@@ -534,7 +534,7 @@
     "Mortalidade neonatal precoce: óbitos de 0 a 6 dias de vida.",
     "Hoje, o componente neonatal responde pela maior parte dos óbitos infantis.",
     "Morte materna ocorre na gestação ou até 42 dias após o término, por causa ligada à gravidez.",
-    "Hipertensão é a principal causa de morte materna no Brasil."
+    "A hipertensão é a principal causa obstétrica direta de morte materna no Brasil."
    ],
    "f": "A mortalidade pós-neonatal reflete principalmente a assistência ao parto e ao recém-nascido.",
    "certo": "A mortalidade pós-neonatal (28 a 364 dias) reflete sobretudo as condições socioambientais.",
@@ -659,7 +659,7 @@
  "colelitiase-coledocolitiase": [
   {
    "v": [
-    "O cálculo biliar mais comum é o misto.",
+    "O cálculo biliar mais comum é o misto, com predomínio de colesterol.",
     "Cálculo pigmentar preto se associa a hemólise e cirrose.",
     "Cólica biliar dura menos de 6 h e não tem febre.",
     "O primeiro exame na suspeita de colelitíase é a ultrassonografia."
@@ -1031,7 +1031,7 @@
     "Gestante hipertensa: metildopa."
    ],
    "f": "No diabético hipertenso, o anti-hipertensivo de preferência é o betabloqueador.",
-   "certo": "No diabético ou com doença renal crônica, prefere-se IECA ou BRA.",
+   "certo": "No diabético ou com doença renal crônica, prefere-se IECA ou BRA, sobretudo se houver albuminúria.",
    "porque": "Eles reduzem a albuminúria e protegem o rim.",
    "fonte": "Resumo: Dicas de prova (pegadinhas)"
   }
@@ -1186,6 +1186,766 @@
    "certo": "Na fome óssea, o fósforo está baixo; no hipoparatireoidismo, alto.",
    "porque": "Na fome óssea, o osso capta cálcio, fósforo e magnésio ao mesmo tempo.",
    "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "planejamento-familiar": [
+  {
+   "v": [
+    "Para o anticoncepcional combinado, mulher com 35 anos ou mais que fuma 15 ou mais cigarros por dia é categoria 4.",
+    "Enxaqueca com aura contraindica o anticoncepcional combinado.",
+    "A contraindicação absoluta dos métodos só de progestagênio é câncer de mama atual.",
+    "Amamentação há menos de 6 semanas é categoria 4 para o combinado."
+   ],
+   "f": "Lúpus com anticorpo antifosfolípide positivo é categoria 2 para o anticoncepcional combinado.",
+   "certo": "Lúpus com antifosfolípide positivo é categoria 4 para o combinado.",
+   "porque": "O estrogênio aumenta o risco de trombose, já alto pelo anticorpo.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "O implante de etonogestrel é o método reversível mais eficaz.",
+    "O SIU de levonorgestrel tem eficácia comparável à da laqueadura.",
+    "Métodos de longa duração são opção para adolescentes e nulíparas.",
+    "Adolescente pode ser atendida sozinha e receber anticoncepcional sem os pais."
+   ],
+   "f": "Pela lei atual, a laqueadura exige o consentimento do cônjuge.",
+   "certo": "A laqueadura não exige consentimento do cônjuge.",
+   "porque": "A lei pede 21 anos ou 2 filhos vivos e 60 dias de espera, e permite fazê-la no parto.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Esquecimento de 1 comprimido: tomar assim que lembrar e seguir a cartela.",
+    "Anticoncepção de emergência: levonorgestrel 1,5 mg em dose única, melhor até 72 h.",
+    "O DIU de cobre é o método de emergência mais eficaz.",
+    "Rifampicina reduz a eficácia do anticoncepcional hormonal."
+   ],
+   "f": "Doença inflamatória pélvica em usuária de DIU: retirar o DIU antes de tratar.",
+   "certo": "Na DIP em usuária de DIU, trata-se com antibiótico sem retirar o DIU.",
+   "porque": "A retirada não melhora a resposta; fica para quando não há melhora com o tratamento.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "uroginecologia-incontinencia-prolapso": [
+  {
+   "v": [
+    "No POP-Q, o estádio é dado pelo ponto mais distal do prolapso.",
+    "O ponto D não existe na mulher histerectomizada.",
+    "Diferença grande entre os pontos C e D, com D alto, sugere hipertrofia de colo.",
+    "Prolapso assintomático não precisa de tratamento."
+   ],
+   "f": "Na idosa sem vida sexual com prolapso grave, a colpocleise é contraindicada.",
+   "certo": "Na idosa sem vida sexual, a colpocleise é uma boa opção.",
+   "porque": "Fecha a vagina com cirurgia curta e baixa recidiva.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Antes de investigar incontinência urinária, pedir EAS e urocultura.",
+    "Incontinência de esforço: fisioterapia do assoalho pélvico é a 1ª linha.",
+    "Sling de uretra média é a cirurgia padrão para incontinência de esforço.",
+    "Na incontinência de esforço, a perda ocorre com tosse, espirro ou esforço."
+   ],
+   "f": "Na incontinência de urgência, a primeira linha é o anticolinérgico.",
+   "certo": "Na urgência, começa-se com medidas comportamentais; depois, anticolinérgico ou beta-3.",
+   "porque": "Toxina botulínica fica para a falha dos medicamentos.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Anticolinérgico é contraindicado no glaucoma de ângulo fechado.",
+    "A acetilcolina contrai o detrusor.",
+    "Fístula vesicovaginal: teste com azul de metileno na bexiga.",
+    "Fístula ureterovaginal: urografia ou uro-TC."
+   ],
+   "f": "Pressão de perda acima de 90 cmH₂O indica defeito esfincteriano intrínseco.",
+   "certo": "Pressão de perda acima de 90 cmH₂O indica hipermobilidade uretral.",
+   "porque": "Defeito esfincteriano intrínseco é a pressão de perda abaixo de 60 cmH₂O.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "aleitamento-materno-alimentacao-complementar": [
+  {
+   "v": [
+    "Aleitamento exclusivo até 6 meses, sem água, chá ou suco.",
+    "Aleitamento predominante: leite materno com água, chá ou suco.",
+    "Aleitamento complementado: leite materno com alimentos sólidos ou semissólidos.",
+    "Mel é contraindicado antes de 1 ano."
+   ],
+   "f": "Aleitamento misto é o leite materno com água ou chá.",
+   "certo": "Aleitamento misto é o leite materno com outro tipo de leite.",
+   "porque": "Com água, chá ou suco, é aleitamento predominante.",
+   "fonte": "Resumo: Dicas de prova e pontos de atenção"
+  },
+  {
+   "v": [
+    "HIV materno contraindica a amamentação no Brasil.",
+    "Galactosemia contraindica a amamentação.",
+    "Hepatite B materna não contraindica a amamentação.",
+    "Na mastite, mantém-se a amamentação."
+   ],
+   "f": "Mãe com tuberculose bacilífera deve suspender a amamentação.",
+   "certo": "Na tuberculose materna, mantém-se a amamentação com máscara.",
+   "porque": "A transmissão é respiratória, não pelo leite; o recém-nascido recebe profilaxia.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova (contraindicações)"
+  },
+  {
+   "v": [
+    "Inibir a lactação: cabergolina 1 mg em dose única.",
+    "Leite ordenhado: até 12 h na geladeira e 15 dias no freezer.",
+    "Leite ordenhado é oferecido em copinho.",
+    "O nutriente mais abundante do leite materno é a lactose."
+   ],
+   "f": "Bebê com mamadas frequentes e mãe que acha o leite fraco: complementar com fórmula.",
+   "certo": "Corrige-se a pega e mantém-se o aleitamento exclusivo.",
+   "porque": "Não existe leite fraco; mamadas frequentes são normais e estimulam a produção.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "disturbios-adrenais": [
+  {
+   "v": [
+    "Hiperpigmentação sugere insuficiência adrenal primária.",
+    "Hipercalemia aponta para insuficiência adrenal primária.",
+    "Na insuficiência adrenal central, a aldosterona é preservada.",
+    "A insuficiência adrenal cursa com eosinofilia e linfocitose."
+   ],
+   "f": "Na crise adrenal, faz-se o teste da cortrosina antes de dar hidrocortisona.",
+   "certo": "Na crise adrenal, dá-se hidrocortisona e soro sem esperar exames.",
+   "porque": "A crise mata em horas; pode-se colher cortisol antes, sem atrasar o tratamento.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Cushing: primeiro excluir uso de corticoide exógeno.",
+    "Rastreio do Cushing: teste de supressão com dexametasona 1 mg.",
+    "Hipercortisolismo confirmado: dosar ACTH para separar dependente de independente.",
+    "Cushing cursa com linfopenia e eosinopenia."
+   ],
+   "f": "Incidentaloma adrenal em paciente com Cushing ACTH-dependente deve ser operado.",
+   "certo": "No Cushing ACTH-dependente, o incidentaloma adrenal é achado casual e não é operado.",
+   "porque": "A causa está na hipófise ou na secreção ectópica de ACTH.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova"
+  },
+  {
+   "v": [
+    "Feocromocitoma: diagnóstico por metanefrinas.",
+    "No feocromocitoma, o alfabloqueador vem antes do betabloqueador.",
+    "Hiperaldosteronismo primário: rastreio pela relação aldosterona/renina.",
+    "A veia adrenal esquerda drena na veia renal esquerda."
+   ],
+   "f": "Massa adrenal com suspeita de feocromocitoma deve ser biopsiada.",
+   "certo": "Suspeita de feocromocitoma não se biopsia.",
+   "porque": "A punção pode desencadear crise hipertensiva; o diagnóstico é bioquímico e por imagem.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova (pegadinhas)"
+  }
+ ],
+ "tuberculose": [
+  {
+   "v": [
+    "Esquema básico: 2 meses de RHZE e 4 meses de RH.",
+    "TB meníngea e osteoarticular: 12 meses de tratamento.",
+    "O teste rápido molecular é o 1º exame diagnóstico.",
+    "Estreptomicina não faz parte do esquema básico."
+   ],
+   "f": "O teste rápido molecular serve para o controle de cura.",
+   "certo": "O controle do tratamento é feito com baciloscopia, não com o teste rápido molecular.",
+   "porque": "O teste molecular detecta DNA de bacilos mortos e segue positivo mesmo com tratamento eficaz.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas); Como cai na prova"
+  },
+  {
+   "v": [
+    "Neuropatia periférica pela isoniazida: piridoxina, mantendo o esquema.",
+    "Hepatotoxicidade é causada sobretudo por rifampicina, isoniazida e pirazinamida.",
+    "Hiperuricemia e artralgia são efeitos clássicos da pirazinamida.",
+    "Rifampicina deixa urina e secreções alaranjadas."
+   ],
+   "f": "A isoniazida é a droga que causa neurite óptica no esquema básico.",
+   "certo": "Neurite óptica é efeito do etambutol, que deve ser suspenso.",
+   "porque": "A isoniazida causa neuropatia periférica, prevenida com piridoxina.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Derrame pleural tuberculoso: exsudato com linfócitos e ADA alta.",
+    "TB ganglionar no imunocompetente costuma ser unilateral.",
+    "TB miliar é disseminação hematogênica.",
+    "Infecção latente: prova tuberculínica ou IGRA positivos, radiografia normal e sem sintomas."
+   ],
+   "f": "A infecção latente por tuberculose transmite a doença.",
+   "certo": "Infecção latente não transmite.",
+   "porque": "Sem doença ativa, não há bacilos sendo eliminados pelas vias aéreas.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "tireoidopatias": [
+  {
+   "v": [
+    "TSH baixo com T4 livre baixo sugere hipotireoidismo central.",
+    "Paciente crítico com função tireoidiana alterada: não tratar e repetir após a melhora.",
+    "Hipotireoidismo subclínico com TSH ≥ 10: tratar.",
+    "Tireotoxicose no idoso pode ser apática e se apresentar como fibrilação atrial."
+   ],
+   "f": "Hipotireóidea que engravida mantém a dose até repetir o TSH no 2º trimestre.",
+   "certo": "Ao engravidar, a dose de levotiroxina é aumentada logo.",
+   "porque": "A demanda de hormônio sobe cedo, e o feto depende do T4 materno no início da gestação.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "No 1º trimestre da gestação, a droga de escolha para hipertireoidismo é a propiltiouracila.",
+    "Fora do 1º trimestre, a escolha é o metimazol.",
+    "Febre e dor de garganta em uso de tionamida: suspender e pedir hemograma.",
+    "Radioiodo é contraindicado na gestação."
+   ],
+   "f": "Tireoidite subaguda dolorosa pós-viral: tratar com metimazol.",
+   "certo": "Na tireoidite subaguda, usa-se AINE ou corticoide com betabloqueador, sem tionamida.",
+   "porque": "A tireotoxicose vem da liberação de hormônio pronto; não há síntese aumentada para bloquear.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Captação baixa na cintilografia sugere tireoidite, ingestão de hormônio ou excesso de iodo.",
+    "Graves: TRAb positivo e captação difusamente aumentada.",
+    "Radioiodo é evitado na oftalmopatia de Graves moderada ou grave.",
+    "Na crise tireotóxica, o AAS é evitado."
+   ],
+   "f": "Na crise tireotóxica, o iodo é dado antes da tionamida.",
+   "certo": "Na crise tireotóxica, o iodo vem pelo menos 1 hora depois da tionamida.",
+   "porque": "Antes dela, o iodo vira substrato e aumenta a síntese de hormônio.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "derrame-pleural": [
+  {
+   "v": [
+    "Os critérios de Light usam proteína e LDH do líquido e do sangue.",
+    "Relação proteína pleural/sérica acima de 0,5 indica exsudato.",
+    "Relação LDH pleural/sérica acima de 0,6 indica exsudato.",
+    "Em cardiopata com diurético, gradiente de albumina acima de 1,2 sugere transudato apesar do Light."
+   ],
+   "f": "Basta um critério de Light para fechar transudato.",
+   "certo": "Basta um critério de Light para fechar exsudato.",
+   "porque": "Transudato exige que nenhum dos três critérios esteja presente.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas da SES-PE); Como cai na prova"
+  },
+  {
+   "v": [
+    "Derrame parapneumônico com pus: drenar.",
+    "Gram ou cultura positivos no líquido pleural: drenar.",
+    "Derrame parapneumônico loculado: drenar.",
+    "No derrame pleural, há macicez, murmúrio abolido e frêmito diminuído."
+   ],
+   "f": "Na pneumonia com consolidação, o frêmito toracovocal está diminuído.",
+   "certo": "Na consolidação, o frêmito está aumentado; no derrame, diminuído.",
+   "porque": "O líquido afasta o pulmão da parede e abafa a transmissão da voz.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "TB pleural: predomínio de linfócitos e ADA acima de 40.",
+    "Na TB pleural, há poucas células mesoteliais no líquido.",
+    "Para derrame pequeno, a radiografia em perfil é mais sensível que a PA.",
+    "Derrame neoplásico recidivante: pleurodese ou cateter pleural de longa permanência."
+   ],
+   "f": "A citologia oncótica do líquido pleural diagnostica cerca de 85% dos derrames neoplásicos.",
+   "certo": "A citologia diagnostica cerca de 60% dos derrames neoplásicos.",
+   "porque": "Se vier negativa e a suspeita persistir, a toracoscopia rende mais de 90%.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas da SES-PE)"
+  }
+ ],
+ "hda": [
+  {
+   "v": [
+    "A causa mais comum de HDA é a úlcera péptica.",
+    "Úlcera de bulbo posterior sangra pela artéria gastroduodenal.",
+    "Mallory-Weiss é laceração da junção esofagogástrica após vômitos.",
+    "Na suspeita de HDA péptica, inicia-se IBP antes da endoscopia."
+   ],
+   "f": "Hemoglobina inicial normal afasta HDA grave.",
+   "certo": "Na HDA aguda, a hemoglobina inicial engana.",
+   "porque": "Ela só cai depois da hemodiluição; a gravidade está nos sinais vitais e na hipotensão postural.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Forrest Ia, Ib, IIa e IIb: terapia endoscópica dupla.",
+    "Forrest IIc e III: IBP, sem terapia endoscópica.",
+    "Ressangramento após a 1ª endoscopia: repetir a endoscopia.",
+    "Falha da 2ª endoscopia: arteriografia ou cirurgia."
+   ],
+   "f": "Ácido tranexâmico de rotina reduz a mortalidade na HDA.",
+   "certo": "Ácido tranexâmico não é usado de rotina na HDA.",
+   "porque": "Não reduziu mortalidade e aumentou o risco de trombose.",
+   "fonte": "Resumo: Dicas de prova; Divergências (ácido tranexâmico)"
+  },
+  {
+   "v": [
+    "HDA varicosa: terlipressina, ceftriaxona e ligadura endoscópica.",
+    "Varizes de fundo gástrico: cianoacrilato.",
+    "HDA varicosa refratária: balão como ponte para o TIPS.",
+    "Varizes gástricas isoladas após pancreatite sugerem trombose de veia esplênica."
+   ],
+   "f": "Na HDA, transfunde-se para manter a hemoglobina acima de 10 g/dL.",
+   "certo": "Na HDA, a transfusão é restritiva, com alvo em torno de 7 g/dL na maioria.",
+   "porque": "Transfundir demais aumenta a pressão portal e o ressangramento.",
+   "fonte": "Resumo: Dicas de prova; Divergências (gatilho de transfusão)"
+  }
+ ],
+ "hemorragia-1a-metade": [
+  {
+   "v": [
+    "Colo fechado com embrião vivo e sangramento: ameaça de abortamento.",
+    "Colo pérvio com restos ovulares: abortamento incompleto.",
+    "Endométrio de até 15 mm após a expulsão: abortamento completo.",
+    "Abortamento infectado: clindamicina com gentamicina e esvaziamento uterino."
+   ],
+   "f": "CCN de 5 mm sem batimento cardíaco já confirma gestação não evolutiva.",
+   "certo": "Gestação não evolutiva: CCN ≥ 7 mm sem BCF ou saco ≥ 25 mm sem embrião.",
+   "porque": "Abaixo desses cortes, repete-se a ultrassonografia antes de concluir.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "O local mais comum da gravidez ectópica é a ampola tubária.",
+    "Útero vazio com beta-hCG acima da zona discriminatória sugere ectópica.",
+    "Ectópica com instabilidade hemodinâmica: laparotomia.",
+    "Metotrexato: beta-hCG < 5.000, massa < 3,5 cm, sem BCF e paciente estável."
+   ],
+   "f": "Ectópica íntegra com BCF presente é a melhor indicação de metotrexato.",
+   "certo": "BCF presente contraindica o metotrexato.",
+   "porque": "Embrião vivo indica tecido ativo, com alta chance de falha e rotura.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Mola completa: cariótipo 46,XX de origem paterna e p57 negativo.",
+    "A mola completa evolui mais para neoplasia trofoblástica que a parcial.",
+    "Mola parcial é triploide e pode ter embrião.",
+    "Rh negativo com sangramento na 1ª metade da gestação: imunoglobulina anti-D."
+   ],
+   "f": "No seguimento pós-molar, o DIU é o contraceptivo de escolha.",
+   "certo": "No pós-molar, usa-se contraceptivo hormonal; o DIU é evitado.",
+   "porque": "Com hCG ainda positivo, o DIU pode perfurar o útero se houver doença residual.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "diarreia-infantil": [
+  {
+   "v": [
+    "Letargia, incapacidade de beber e pulso fraco indicam Plano C.",
+    "Sangue nas fezes não define o plano de hidratação.",
+    "Vômito ocasional não contraindica a terapia de reidratação oral.",
+    "Íleo paralítico na diarreia sugere hipocalemia."
+   ],
+   "f": "Sangue nas fezes indica antibiótico para toda criança com diarreia.",
+   "certo": "Na disenteria, o antibiótico é para quem tem comprometimento do estado geral.",
+   "porque": "A maioria é autolimitada; quando indicado, o antibiótico de escolha na criança é a azitromicina.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova"
+  },
+  {
+   "v": [
+    "SRO de osmolaridade reduzida tem 75 mEq/L de sódio e 75 mmol/L de glicose.",
+    "Plano B: SRO 50 a 100 mL/kg em 4 a 6 h.",
+    "Zinco é dado por 10 a 14 dias.",
+    "Palidez, oligúria e petéquias após disenteria sugerem síndrome hemolítico-urêmica."
+   ],
+   "f": "Salmonella não invasiva em criança sem fator de risco deve receber antibiótico.",
+   "certo": "Salmonella não invasiva em criança hígida não recebe antibiótico.",
+   "porque": "O antibiótico prolonga a eliminação da bactéria nas fezes.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova (armadilhas)"
+  },
+  {
+   "v": [
+    "Ondansetrona em dose única pode ser usada no Plano B com vômitos.",
+    "Plano C: hidratação venosa imediata.",
+    "Convulsão com diarreia: pensar em distúrbio do sódio, hipoglicemia ou Shigella.",
+    "Diarreia persistente pode cursar com intolerância transitória à lactose."
+   ],
+   "f": "Probióticos fazem parte da rotina no tratamento da diarreia aguda infantil.",
+   "certo": "Probióticos não são rotina na diarreia aguda.",
+   "porque": "Os grandes ensaios foram negativos; a base é hidratação, alimentação e zinco.",
+   "fonte": "Resumo: Divergências (probióticos e ondansetrona); Como cai na prova"
+  }
+ ],
+ "doenca-inflamatoria-intestinal": [
+  {
+   "v": [
+    "A retocolite acomete o reto e se estende de forma contínua.",
+    "A doença de Crohn é transmural e pode acometer da boca ao ânus.",
+    "Granuloma não caseoso é típico do Crohn.",
+    "Na retocolite, a colectomia é curativa."
+   ],
+   "f": "O tabagismo protege contra a doença de Crohn.",
+   "certo": "O tabagismo piora o Crohn e protege contra a retocolite.",
+   "porque": "Por isso parar de fumar faz parte do tratamento do Crohn.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Artrite periférica e eritema nodoso seguem a atividade intestinal.",
+    "Calprotectina fecal serve para triagem de inflamação intestinal.",
+    "Cápsula endoscópica é contraindicada se houver suspeita de obstrução.",
+    "Megacólon tóxico: cólon acima de 6 cm com toxicidade sistêmica."
+   ],
+   "f": "A colangite esclerosante primária melhora quando a colite entra em remissão.",
+   "certo": "A colangite esclerosante segue curso próprio, independente da atividade intestinal.",
+   "porque": "Também não seguem a atividade a espondilite, a uveíte e o pioderma.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Proctite ulcerativa: mesalazina retal.",
+    "Crohn ileal leve: budesonida.",
+    "Fístula perianal no Crohn: infliximabe e seton.",
+    "Colite aguda grave: corticoide venoso; sem resposta no 3º dia, infliximabe ou ciclosporina."
+   ],
+   "f": "Mesalazina é a droga de escolha para manter a remissão na doença de Crohn.",
+   "certo": "Mesalazina não é recomendada no Crohn.",
+   "porque": "No Crohn, ela não induz nem mantém remissão; seu papel é na retocolite.",
+   "fonte": "Resumo: Dicas de prova; Divergências (mesalazina no Crohn)"
+  }
+ ],
+ "asma-infantil": [
+  {
+   "v": [
+    "Na crise, SABA com espaçador a cada 20 min na 1ª hora.",
+    "Crise grave: SABA, ipratrópio e corticoide sistêmico na admissão.",
+    "Sulfato de magnésio venoso entra na crise grave que não responde, a partir de 2 anos.",
+    "Alvo de saturação na crise: 94% ou mais."
+   ],
+   "f": "Na crise de asma, o corticoide por via venosa é mais eficaz que o oral.",
+   "certo": "Na crise, o corticoide oral é tão eficaz quanto o venoso.",
+   "porque": "A via venosa fica para quem vomita ou tem dispneia intensa.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Controle da asma: 4 perguntas sobre as últimas 4 semanas.",
+    "Antes de subir a etapa, checar técnica inalatória, adesão e exposição.",
+    "Abaixo de 6 anos, não se usa LABA.",
+    "Espirometria normal não exclui asma."
+   ],
+   "f": "Asma controlada há 3 meses: suspender o corticoide inalatório.",
+   "certo": "Asma controlada há 3 meses: reduzir a etapa, sem suspender o corticoide inalatório.",
+   "porque": "Suspender de vez aumenta o risco de crise.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Rinite ou dermatite atópica com tosse noturna ou ao exercício sugere asma.",
+    "Criança em crise que não fala frases ou usa musculatura acessória tem crise grave.",
+    "Mais de 3 frascos de salbutamol por ano indicam risco de crise.",
+    "Abaixo de 6 anos, a etapa 3 é corticoide inalatório em dose média."
+   ],
+   "f": "Criança de 8 anos com asma leve pode ficar só com salbutamol de resgate.",
+   "certo": "De 6 a 11 anos, não se deixa a criança só com SABA; usa-se corticoide inalatório.",
+   "porque": "Usar só broncodilatador aumenta o risco de crise grave.",
+   "fonte": "Resumo: Dicas de prova; Divergências (etapa 1 em 6–11 anos)"
+  }
+ ],
+ "dm2": [
+  {
+   "v": [
+    "Diagnóstico de diabetes: glicemia de jejum ≥ 126 mg/dL.",
+    "HbA1c ≥ 6,5% é critério diagnóstico.",
+    "Glicemia ao acaso ≥ 200 mg/dL com sintomas fecha o diagnóstico.",
+    "Metformina pode causar deficiência de B12."
+   ],
+   "f": "Metformina pode ser mantida com taxa de filtração abaixo de 30 mL/min.",
+   "certo": "Metformina é suspensa com TFG abaixo de 30 mL/min.",
+   "porque": "O risco de acidose láctica sobe com a perda de função renal.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "DM2 com insuficiência cardíaca: iSGLT2.",
+    "DM2 com doença renal e albuminúria: iSGLT2 e IECA ou BRA.",
+    "DM2 com doença cardiovascular ou obesidade: agonista de GLP-1 com benefício comprovado.",
+    "Queda inicial discreta da TFG com iSGLT2 é esperada."
+   ],
+   "f": "Pioglitazona é boa escolha no diabético com insuficiência cardíaca.",
+   "certo": "Pioglitazona é contraindicada na insuficiência cardíaca.",
+   "porque": "Ela retém líquido e piora a congestão.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Dois antidiabéticos orais fora da meta: associar NPH ao deitar.",
+    "Sintomas de catabolismo indicam insulina desde o início.",
+    "Na seringa, aspira-se a insulina regular antes da NPH.",
+    "Insulina alta com peptídeo C baixo sugere insulina exógena."
+   ],
+   "f": "Hipoglicemia por sulfonilureia pode ser tratada em casa após uma dose de glicose.",
+   "certo": "Hipoglicemia por sulfonilureia pede internação.",
+   "porque": "A ação é longa e a hipoglicemia pode voltar por horas.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "doenca-refluxo-gastroesofagico": [
+  {
+   "v": [
+    "Jovem com refluxo típico e sem alarme: IBP empírico por 8 semanas.",
+    "Disfagia, perda de peso, sangramento ou anemia indicam endoscopia.",
+    "A pHmetria é o padrão-ouro e quantifica o refluxo.",
+    "Esofagite eosinofílica: 15 ou mais eosinófilos por campo de grande aumento."
+   ],
+   "f": "Rouquidão crônica é sinal de alarme que indica endoscopia na DRGE.",
+   "certo": "Rouquidão não é sinal de alarme na DRGE.",
+   "porque": "Alarme são disfagia, perda de peso, sangramento e anemia.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "A manometria não diagnostica DRGE e é feita antes da cirurgia.",
+    "Fundoplicatura de Nissen: válvula de 360°.",
+    "Barrett: metaplasia intestinal com células caliciformes.",
+    "Barrett com displasia confirmada: erradicação endoscópica."
+   ],
+   "f": "Barrett sem displasia: ablação por radiofrequência.",
+   "certo": "Barrett sem displasia: IBP e endoscopia de vigilância a cada 3 a 5 anos.",
+   "porque": "A ablação fica para os casos com displasia confirmada.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Bateria no esôfago: endoscopia imediata.",
+    "Moeda no esôfago em criança assintomática pode esperar 12 a 24 h.",
+    "Esofagite eosinofílica é típica de jovem atópico com impactação alimentar.",
+    "Na esofagite eosinofílica, a endoscopia pode mostrar anéis."
+   ],
+   "f": "Esofagite eosinofílica se trata com fundoplicatura.",
+   "certo": "Esofagite eosinofílica se trata com IBP, corticoide deglutido ou dieta de eliminação.",
+   "porque": "Não é doença de refluxo; a cirurgia não trata a inflamação alérgica.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "les": [
+  {
+   "v": [
+    "FAN é o autoanticorpo mais sensível do lúpus.",
+    "Anti-Sm é o mais específico do lúpus.",
+    "Anti-DNA se associa a atividade e nefrite.",
+    "Complemento baixo indica atividade da doença."
+   ],
+   "f": "Anti-Ro é o anticorpo típico do lúpus induzido por fármacos.",
+   "certo": "No lúpus por fármacos, o anticorpo típico é o anti-histona.",
+   "porque": "O anti-Ro se associa ao lúpus cutâneo subagudo e ao lúpus neonatal com BAV congênito.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Nefrite lúpica classe IV é a mais comum e a mais grave.",
+    "Hidroxicloroquina é indicada para todo paciente com lúpus.",
+    "Hidroxicloroquina exige acompanhamento oftalmológico.",
+    "A alteração cardíaca mais comum do lúpus é a pericardite."
+   ],
+   "f": "Gestante com lúpus deve suspender a hidroxicloroquina.",
+   "certo": "Na gestação, mantém-se a hidroxicloroquina.",
+   "porque": "Suspender aumenta a atividade; quem sai é micofenolato, ciclofosfamida e metotrexato.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Lúpus por fármacos: hidralazina e procainamida são causas clássicas.",
+    "No lúpus por fármacos, rim e sistema nervoso costumam ser poupados.",
+    "Contracepção no lúpus: progestagênio isolado, evitando estrogênio.",
+    "SAF: anticorpo positivo em 2 dosagens com 12 semanas de intervalo."
+   ],
+   "f": "SAF obstétrica: varfarina durante a gestação.",
+   "certo": "SAF obstétrica: heparina com AAS.",
+   "porque": "Varfarina é teratogênica; ela é usada na SAF trombótica fora da gestação.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "sindromes-geneticas-erros-inatos": [
+  {
+   "v": [
+    "Down: a cardiopatia típica é o defeito do septo atrioventricular.",
+    "Down se associa a atresia duodenal.",
+    "Down tem maior risco de hipotireoidismo e de leucemia.",
+    "Down por translocação: fazer cariótipo dos pais."
+   ],
+   "f": "Klinefelter cursa com hipogonadismo hipogonadotrófico.",
+   "certo": "Klinefelter e Turner têm hipogonadismo hipergonadotrófico.",
+   "porque": "O defeito é na gônada; hipogonadotrófico é o de Prader-Willi e Kallmann.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Patau: micro-oftalmia, fenda labiopalatina e polidactilia.",
+    "Turner é 45,X e tem hipogonadismo hipergonadotrófico.",
+    "DiGeorge: cardiopatia conotruncal, hipocalcemia e timo ausente.",
+    "Menina com baixa estatura e atraso puberal: cariótipo, mesmo sem estigmas de Turner."
+   ],
+   "f": "Dedos sobrepostos e pés em mata-borrão são típicos da trissomia do 13.",
+   "certo": "Dedos sobrepostos e pés em mata-borrão são da trissomia do 18 (Edwards).",
+   "porque": "A do 13 (Patau) tem micro-oftalmia, fenda e polidactilia.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Erro inato: intervalo livre de sintomas seguido de descompensação aguda.",
+    "Suspeita de erro inato: gasometria, glicemia, amônia e lactato.",
+    "Hiperamonemia com alcalose respiratória sugere defeito do ciclo da ureia.",
+    "Na crise de erro inato, suspende-se a dieta e dá-se glicose."
+   ],
+   "f": "Na fenilcetonúria, o aleitamento materno é contraindicado.",
+   "certo": "Na fenilcetonúria, pode amamentar com controle da fenilalanina.",
+   "porque": "Quem suspende o leite materno é a galactosemia.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "hemorragia-2a-metade-gestacao": [
+  {
+   "v": [
+    "Dor, hipertonia e sangue escuro sugerem descolamento prematuro de placenta.",
+    "Sangramento indolor e vermelho vivo com tônus normal sugere placenta prévia.",
+    "O principal fator de risco para DPP é a hipertensão.",
+    "Na suspeita de placenta prévia, não se faz toque; faz-se ultrassonografia."
+   ],
+   "f": "O diagnóstico de DPP depende da ultrassonografia mostrando o hematoma.",
+   "certo": "O diagnóstico de DPP é clínico.",
+   "porque": "A ultrassonografia é normal em boa parte dos casos e não deve atrasar a conduta.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "DPP com feto vivo: cesárea, salvo parto iminente.",
+    "DPP com feto morto: amniotomia e parto vaginal.",
+    "Útero de Couvelaire atônico: sutura compressiva.",
+    "Instabilidade ou coagulopatia na cesárea: anestesia geral."
+   ],
+   "f": "Na placenta prévia, a cesárea eletiva é marcada para 40 semanas.",
+   "certo": "Na placenta prévia, a cesárea é programada com 36 a 37 semanas.",
+   "porque": "Esperar mais aumenta o risco de sangramento com o início das contrações.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Placenta prévia com cesáreas anteriores aumenta muito o risco de acretismo.",
+    "Anel de Bandl e sinal de Frommel indicam iminência de rotura uterina.",
+    "Bradicardia fetal é o sinal mais comum da rotura uterina.",
+    "Sangramento na amniorrexe com sofrimento fetal e mãe estável sugere vasa prévia."
+   ],
+   "f": "Na vasa prévia, o sangue perdido é materno, e o feto tolera bem.",
+   "certo": "Na vasa prévia, o sangue perdido é fetal.",
+   "porque": "Pequenas perdas já causam sofrimento e morte fetal.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "ic": [
+  {
+   "v": [
+    "Os quatro pilares: betabloqueador, IECA/BRA ou INRA, antagonista mineralocorticoide e iSGLT2.",
+    "Carvedilol começa com 3,125 mg de 12 em 12 h.",
+    "Sacubitril-valsartana exige 36 h de intervalo após o último IECA.",
+    "Espironolactona não é iniciada com potássio acima de 5,0."
+   ],
+   "f": "Atenolol reduz mortalidade na IC com fração de ejeção reduzida.",
+   "certo": "Atenolol e propranolol não têm benefício comprovado na IC.",
+   "porque": "O benefício é do carvedilol, do bisoprolol e do succinato de metoprolol.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Ivabradina exige ritmo sinusal.",
+    "Ressincronização: BRE com QRS ≥ 150 ms.",
+    "Hidralazina com nitrato: afrodescendentes ou intolerantes aos bloqueadores do SRAA.",
+    "BNP baixo ajuda a excluir IC."
+   ],
+   "f": "Digoxina reduz a mortalidade na IC com fração de ejeção reduzida.",
+   "certo": "Digoxina e diurético aliviam sintomas, mas não reduzem mortalidade.",
+   "porque": "Quem reduz mortalidade são os quatro pilares.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Obesidade baixa o BNP.",
+    "Sacubitril-valsartana eleva o BNP; usa-se o NT-proBNP.",
+    "Débito cardíaco é volume sistólico vezes frequência cardíaca.",
+    "IC refratária com choque: ECMO venoarterial."
+   ],
+   "f": "Na IC descompensada e instável, inicia-se betabloqueador na fase aguda.",
+   "certo": "Não se inicia betabloqueador na descompensação instável; quem já usa, mantém.",
+   "porque": "O início é feito com o paciente compensado e sem congestão.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "trauma-toracico": [
+  {
+   "v": [
+    "Curativo de 4 pontas sem dreno no pneumotórax aberto pode gerar pneumotórax hipertensivo.",
+    "Descompressão no adulto: 4º ou 5º espaço intercostal, entre as linhas axilares anterior e média.",
+    "Pneumotórax aberto: curativo de 3 pontas e dreno de tórax.",
+    "Tamponamento cardíaco: tríade de Beck."
+   ],
+   "f": "No pneumotórax hipertensivo, confirma-se com radiografia antes de descomprimir.",
+   "certo": "No pneumotórax hipertensivo, descomprime-se sem esperar radiografia.",
+   "porque": "É diagnóstico clínico, e a espera pode levar à parada.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hemotórax maciço: 1.500 mL na drenagem imediata indica toracotomia.",
+    "Débito de 200 mL/h por 2 a 4 h indica toracotomia.",
+    "Toracotomia de reanimação: trauma penetrante com sinais de vida, por via anterolateral esquerda.",
+    "Borbulhamento intenso sem expansão após drenar sugere lesão de brônquio."
+   ],
+   "f": "Hemotórax retido após drenagem: colocar um segundo dreno.",
+   "certo": "Hemotórax retido: videotoracoscopia precoce, sem redrenar.",
+   "porque": "Novo dreno raramente esvazia o coágulo; a cirurgia precoce evita empiema e encarceramento.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "No tórax instável, o maior problema é a contusão pulmonar.",
+    "Tórax instável: analgesia, oxigênio e fisioterapia; intubar se houver hipoxemia.",
+    "Ruptura de aorta: alargamento do mediastino e angio-TC.",
+    "Hérnia diafragmática traumática é mais comum à esquerda."
+   ],
+   "f": "No tamponamento cardíaco traumático, a pericardiocentese é o tratamento definitivo.",
+   "certo": "No tamponamento traumático, a pericardiocentese é ponte; o definitivo é a cirurgia.",
+   "porque": "O sangue coagula e a lesão cardíaca precisa ser reparada.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "bacia-obstetrica-pelvimetria": [
+  {
+   "v": [
+    "A conjugata obstétrica, de cerca de 10,5 cm, é o menor diâmetro anteroposterior do estreito superior.",
+    "A conjugata diagonal é a única medida obtida no toque.",
+    "Conjugata obstétrica = conjugata diagonal menos 1,5 cm.",
+    "O diâmetro biespinha ciática é o menor da pelve e marca o plano 0 de De Lee."
+   ],
+   "f": "A pelve androide é a mais comum nas mulheres.",
+   "certo": "A pelve ginecoide é a mais comum.",
+   "porque": "A androide favorece variedades posteriores e distocia.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Apresentação fletida: o ponto de referência é o lambda.",
+    "Deflexão de 1º grau: o ponto de referência é o bregma.",
+    "Deflexão de 3º grau: o ponto de referência é o mento.",
+    "A variedade de posição mais frequente é a occípito-esquerda anterior."
+   ],
+   "f": "Na apresentação de face, o parto vaginal é possível em mento-posterior.",
+   "certo": "Na apresentação de face, só a mento-anterior nasce por via baixa.",
+   "porque": "Na mento-posterior, o pescoço já está em extensão máxima e não há como progredir.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Na cefálica fletida, o foco fetal fica abaixo do umbigo, do lado do dorso.",
+    "Na pélvica, o foco fetal fica acima do umbigo.",
+    "Assinclitismo anterior (Nägele): sutura sagital perto do sacro.",
+    "Escava vazia com polo cefálico no flanco sugere situação transversa."
+   ],
+   "f": "Na deflexão de 2º grau (fronte), o parto vaginal é a regra.",
+   "certo": "Na apresentação de fronte, indica-se cesárea.",
+   "porque": "Ela tem o maior diâmetro, o occipitomentoniano, que não passa pela pelve.",
+   "fonte": "Resumo: Como cai na prova"
   }
  ]
 }
