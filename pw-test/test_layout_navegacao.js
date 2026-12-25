@@ -44,7 +44,7 @@ const ok = (cond, msg) => console.log(`${cond ? "✓" : "✗ FALHOU:"} ${msg}`);
   await d.waitForTimeout(1500);
 
   const itensMenu = await d.$$eval("#sidebar-nav .nav-section:first-child .nav-link__label", (els) => els.map((e) => e.textContent));
-  ok(itensMenu.join(",") === "Início,Curso,Conteúdo,Questões,Flashcards,Revisar,Simulados,Desempenho", `menu com 8 itens: ${itensMenu.join(", ")}`);
+  ok(itensMenu.join(",") === "Início,Curso,Conteúdo,Questões,Flashcards,Revisar,Simulados,Desempenho,Hospital", `menu com 9 itens: ${itensMenu.join(", ")}`);
   ok(await d.isVisible("#topbar-busca"), "busca visível na barra superior do computador");
   ok(await d.isVisible("#topbar-foco"), "botão Modo Foco visível");
   ok(await d.isVisible(".inicio-lateral"), "coluna lateral do Início visível");
