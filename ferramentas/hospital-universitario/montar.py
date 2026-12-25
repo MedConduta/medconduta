@@ -535,6 +535,26 @@ def main():
         + h('Acessórios', '<button class="pl ${e.jaleco?"on":""}" data-t="jaleco">Jaleco</button><button class="pl ${e.esteto?"on":""}" data-t="esteto">Estetoscópio</button><button class="pl ${e.touca?"on":""}" data-t="touca">Touca cirúrgica</button>')
         + fim)
     texto = texto[:a] + html + texto[b:]
+    # Prática: tira as duas práticas de enfermagem sem setor (gotejamento e dimensionamento) que travavam a tela
+    a = texto.index(',{id:"gotas",'); b = texto.index('},{id:"', a + 5) + 1
+    texto = texto[:a] + texto[b:]
+    a = texto.index(',{id:"dim",'); b = texto.index('}];var wc=[', a) + 1
+    texto = texto[:a] + texto[b:]
+    for velho, novo in [
+        ('style="--c:${ji[a.sec[0]].cor}" data-l=', 'style="--c:${(ji[a.sec[0]]||{cor:"#1f7a8c"}).cor}" data-l='),
+        ('go("Prática: aprender fazendo",o=>{o.innerHTML=`<div class="gr">',
+         'go("Prática: aprender fazendo",o=>{o.innerHTML=`<p style="margin-bottom:12px">Simulações rápidas de procedimentos e decisões que caem na prova. Escolha uma, faça e veja a sua nota.</p><div class="gr">'),
+        # botão Início: volta para a tela de abertura com o hospital inteiro
+        ('[["mapa","Mapa"],["busca","Buscar"]', '[["inicio","Início"],["mapa","Mapa"],["busca","Buscar"]'),
+        ('#menu button{min-width:44px;padding:7px 5px;font-size:.68em}', '#menu button{min-width:44px;padding:7px 5px;font-size:.68em}@media(max-width:520px){#menu{left:6px;right:6px;justify-content:space-between}#menu button{min-width:0;flex:1;padding:6px 1px;font-size:.6em}#menu svg{width:19px;height:19px}}'),
+        ('kE={mapa:', 'kE={inicio:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",mapa:'),
+        ('te("#menu").onclick=o=>{let a=o.target.closest("[data-p]");a&&Qi(a.dataset.p)};',
+         'te("#menu").onclick=o=>{let a=o.target.closest("[data-p]");a&&(a.dataset.p==="inicio"?window.__huInicio():Qi(a.dataset.p))};'),
+        ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));',
+         'te("#cpe").onclick=()=>ip(()=>Qi("eu"));window.__huInicio=()=>{te("#hud").classList.add("off");te("#capa").style.display="";uo="capa";te("#ent").textContent="Voltar ao plantão"};'),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
     # hospital de referência: nenhum paciente esperando no corredor (maca, leito e cadeira de rodas ocupada saem)
     for velho, novo in [
         ("pos(30,0,1.2,.6,0,o=>{gn.maca(o,{cor:'#d8453f'})},.95);pos(33.4,.2,.4,.6,.3,o=>M.cadeiraRodas(o,0));pos(27.3,0,.4,.6,-.3,o=>M.cadeiraRodas(o,1));",
