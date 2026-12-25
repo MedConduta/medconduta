@@ -6325,7 +6325,7 @@
   },
   {
    "v": [
-    "Fase inicial: pesquisar hipoglicemia, hipotermia e hiponatremia.",
+    "Fase inicial: tratar hipoglicemia e hipotermia; a hiponatremia não se corrige com sódio.",
     "Ferro só entra na fase de reabilitação.",
     "Realimentação pode causar hipofosfatemia em 24 a 48 h.",
     "Waterlow: só estatura baixa indica desnutrição pregressa."
@@ -6859,7 +6859,7 @@
   },
   {
    "v": [
-    "Hipotermia terapêutica: iniciar até 6 h de vida.",
+    "Filho de pré-eclâmptica grave pode ter neutropenia.",
     "Hipotermia terapêutica: 33 a 34 °C por 72 h.",
     "Na asfixia, evitam-se hiperóxia e hipocapnia.",
     "Fenobarbital é 1ª linha na convulsão neonatal."
@@ -6868,6 +6868,464 @@
    "certo": "No filho de mãe diabética, a hipoglicemia vem do hiperinsulinismo.",
    "porque": "O pâncreas fetal se adaptou à hiperglicemia materna.",
    "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "infertilidade-conjugal": [
+  {
+   "v": [
+    "Infertilidade: 12 meses de tentativa abaixo de 35 anos.",
+    "De 35 a 40 anos, investiga-se após 6 meses.",
+    "Acima de 40 anos, investiga-se já.",
+    "AMH baixo indica reserva ovariana ruim."
+   ],
+   "f": "Na infertilidade, só se investiga o homem se a mulher for normal.",
+   "certo": "O parceiro se investiga desde o início.",
+   "porque": "O fator masculino responde por cerca de um terço dos casos.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Prova de Cotte positiva indica tubas pérvias.",
+    "Padrão-ouro tubário: laparoscopia com cromotubagem.",
+    "Progesterona de fase lútea acima de 3 indica ovulação.",
+    "Asherman pode ocorrer após curetagem."
+   ],
+   "f": "Hidrossalpinge se mantém antes da FIV.",
+   "certo": "Hidrossalpinge: salpingectomia antes da FIV.",
+   "porque": "O líquido tubário reduz a implantação do embrião.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Hiperestimulação ovariana: ovários grandes e ascite após estímulo.",
+    "Clomifeno é SERM não esteroide oral.",
+    "Fatores ovulatório e tubário são os principais femininos.",
+    "Espermograma: morfologia estrita de 4% ou mais é normal."
+   ],
+   "f": "FSH do 3º dia baixo indica reserva ovariana ruim.",
+   "certo": "FSH do 3º dia alto indica reserva ovariana ruim.",
+   "porque": "O ovário com poucos folículos exige mais FSH.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "abdome-agudo-perfurativo": [
+  {
+   "v": [
+    "Dor epigástrica súbita, com hora exata, em usuário de AINE: úlcera perfurada.",
+    "Primeiro exame: radiografia de tórax em pé.",
+    "TC é o exame mais sensível para pneumoperitônio.",
+    "Sinal de Rigler: dupla parede na radiografia."
+   ],
+   "f": "Na suspeita de perfuração, a endoscopia confirma o diagnóstico.",
+   "certo": "Na suspeita de perfuração, não se faz endoscopia nem bário.",
+   "porque": "O ar insuflado e o bário pioram a peritonite.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "No bulbo duodenal, a úlcera anterior perfura.",
+    "Úlcera duodenal posterior sangra.",
+    "Úlcera gástrica perfurada: biópsia das bordas.",
+    "Úlcera pré-pilórica é Johnson III, com hipercloridria."
+   ],
+   "f": "Úlcera gástrica perfurada dispensa biópsia, como a duodenal.",
+   "certo": "Úlcera gástrica perfurada exige biópsia ou ressecção das bordas.",
+   "porque": "É preciso excluir câncer gástrico.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Chilaiditi: falso pneumoperitônio.",
+    "Pós-operatório recente explica ar livre sem perfuração.",
+    "Gastrostomia endoscópica recente explica ar livre.",
+    "Diálise peritoneal pode causar pneumoperitônio sem perfuração."
+   ],
+   "f": "Perfurado instável com peritonite: estabilizar totalmente antes de operar.",
+   "certo": "Instável com peritonite: reanimar e operar logo, em cirurgia curta.",
+   "porque": "O foco contaminante mantém o choque.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "diverticulite": [
+  {
+   "v": [
+    "Hinchey I: abscesso pericólico.",
+    "Hinchey II: abscesso pélvico ou à distância.",
+    "Hinchey III: peritonite purulenta.",
+    "Hinchey IV: peritonite fecal."
+   ],
+   "f": "Na crise de diverticulite, a colonoscopia confirma o diagnóstico.",
+   "certo": "Na crise, faz-se TC com contraste; colonoscopia e enema são contraindicados.",
+   "porque": "A insuflação pode perfurar o cólon inflamado.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Abscesso de 4 cm ou mais: drenagem percutânea e antibiótico.",
+    "Abscesso menor que 4 cm: antibiótico.",
+    "Hartmann: colostomia terminal com coto retal fechado.",
+    "Fístula colovesical: pneumatúria e fecalúria."
+   ],
+   "f": "A fístula mais comum da diverticulite é a colocutânea.",
+   "certo": "A fístula mais comum da diverticulite é a colovesical.",
+   "porque": "Ar na bexiga, pneumatúria e fecalúria são as pistas.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "politrauma-abcde": [
+  {
+   "v": [
+    "Quem fala tem via aérea pérvia.",
+    "Glasgow de 8 ou menos: via aérea definitiva.",
+    "Via aérea definitiva: tubo na traqueia com balonete.",
+    "Confirmar o tubo com capnografia."
+   ],
+   "f": "Pneumotórax hipertensivo se confirma com radiografia antes da descompressão.",
+   "certo": "Pneumotórax hipertensivo é diagnóstico clínico, com descompressão imediata.",
+   "porque": "Esperar a radiografia pode levar à parada.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Sangue no meato contraindica sonda vesical.",
+    "Fratura de base de crânio contraindica sonda gástrica nasal.",
+    "A avaliação secundária só vem após estabilizar.",
+    "Trauma de face que impede a intubação: cricotireoidostomia cirúrgica."
+   ],
+   "f": "A transferência do politraumatizado espera os exames de imagem completos.",
+   "certo": "Não se atrasa a transferência por exames.",
+   "porque": "O tempo até o tratamento definitivo pesa mais.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "queimaduras": [
+  {
+   "v": [
+    "2º grau superficial: bolha, base rósea, úmida e dolorosa.",
+    "3º grau: branco, coriáceo e indolor.",
+    "Regra dos nove no adulto: membro inferior 18%.",
+    "Palma com dedos: cerca de 1%."
+   ],
+   "f": "Queimadura de 1º grau entra no cálculo da superfície queimada.",
+   "certo": "Queimadura de 1º grau não entra na superfície queimada.",
+   "porque": "Só se contam as de 2º e 3º grau para a hidratação.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Na criança, a cabeça vale 18%.",
+    "Débito urinário alvo: 0,5 mL/kg/h no adulto.",
+    "Débito urinário alvo: 1 mL/kg/h na criança.",
+    "Escarotomia: queimadura circunferencial com isquemia."
+   ],
+   "f": "Inalação com SatO2 normal dispensa intubação.",
+   "certo": "Sinais de inalação indicam intubação precoce, mesmo com SatO2 normal.",
+   "porque": "O edema de via aérea progride; o oxímetro engana no CO.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Intoxicação por CO: oxigênio a 100%.",
+    "Sulfadiazina de prata pode causar leucopenia.",
+    "Mafenida pode causar acidose.",
+    "Úlcera de Curling ocorre no grande queimado."
+   ],
+   "f": "Grande queimado recebe antibiótico sistêmico profilático.",
+   "certo": "Queimado não recebe antibiótico sistêmico profilático.",
+   "porque": "Ele seleciona germes resistentes sem reduzir infecção.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "infeccoes-congenitas-gestacao-torch": [
+  {
+   "v": [
+    "Toxoplasmose congênita: coriorretinite e hidrocefalia.",
+    "Rubéola congênita: catarata, surdez e cardiopatia.",
+    "Varicela congênita: cicatrizes em zigue-zague e hipoplasia de membros.",
+    "Parvovírus B19: anemia fetal e hidropisia não imune."
+   ],
+   "f": "No CMV congênito, as calcificações são difusas.",
+   "certo": "No CMV, as calcificações são periventriculares; na toxoplasmose, difusas.",
+   "porque": "É o diferencial clássico na imagem do RN.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Espiramicina reduz a passagem do toxoplasma para o feto.",
+    "O esquema tríplice trata o feto.",
+    "O tríplice não se usa no 1º trimestre.",
+    "Avidez alta antes de 16 semanas indica infecção anterior à gestação."
+   ],
+   "f": "Com a pirimetamina, associa-se ácido fólico.",
+   "certo": "Com a pirimetamina, associa-se ácido folínico.",
+   "porque": "O ácido fólico atrapalha o efeito da pirimetamina.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Parvovírus na gestação: Doppler da artéria cerebral média.",
+    "Herpes genital ativo no trabalho de parto: cesárea.",
+    "A principal sequela do CMV congênito é a surdez.",
+    "Sífilis congênita: rinite serossanguinolenta e pênfigo palmoplantar."
+   ],
+   "f": "A vacina de rubéola é segura na gestação.",
+   "certo": "Rubéola e varicela não se vacinam na gestação.",
+   "porque": "São vacinas de vírus vivo; vacina-se no puerpério.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "transtornos-uso-substancias": [
+  {
+   "v": [
+    "Abstinência alcoólica: tremor em 6 a 24 h.",
+    "Convulsão por abstinência: 24 a 48 h.",
+    "Delirium tremens: 48 a 96 h.",
+    "Abstinência alcoólica: benzodiazepínico."
+   ],
+   "f": "Antipsicótico isolado é o tratamento da abstinência alcoólica.",
+   "certo": "Antipsicótico isolado é erro na abstinência alcoólica.",
+   "porque": "Baixa o limiar convulsivo; a base é o benzodiazepínico.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Hepatopatia: lorazepam.",
+    "Fagerström: o tempo até o 1º cigarro é o item mais importante.",
+    "Contemplação: pensa em parar nos próximos 6 meses.",
+    "Preparação: pretende parar em 30 dias."
+   ],
+   "f": "A abstinência de opioide costuma causar convulsões.",
+   "certo": "A abstinência de opioide não convulsiona; a intoxicação é que mata.",
+   "porque": "A intoxicação causa depressão respiratória.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Dissulfiram previne recaída.",
+    "Lesão do corpo caloso no etilista: Marchiafava-Bignami.",
+    "Lesão da ponte após corrigir sódio: mielinólise.",
+    "Hiperêmese canabinoide: alívio com banho quente."
+   ],
+   "f": "Naltrexona trata a abstinência alcoólica aguda.",
+   "certo": "Naltrexona não trata a abstinência aguda; serve para manutenção.",
+   "porque": "Reduz o desejo e a recaída.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "sepse": [
+  {
+   "v": [
+    "Lactato não faz parte do SOFA.",
+    "O qSOFA não tem FC nem temperatura.",
+    "Hemoculturas antes do antibiótico, sem atrasá-lo.",
+    "Idoso e imunodeprimido podem ter sepse sem febre."
+   ],
+   "f": "O vasopressor só começa depois de toda a reposição volêmica.",
+   "certo": "O vasopressor pode começar junto com o volume.",
+   "porque": "Hipotensão grave não espera o fim da reposição.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Noradrenalina é o vasopressor de 1ª escolha.",
+    "Vasopressina entra associada à noradrenalina.",
+    "Dobutamina na disfunção cardíaca.",
+    "Insulina na sepse se glicemia de 180 ou mais."
+   ],
+   "f": "Dopamina é o vasopressor de 1ª escolha no choque séptico.",
+   "certo": "Noradrenalina é a 1ª escolha; dopamina não.",
+   "porque": "A dopamina causa mais arritmia.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Lactato que não cai: pensar em foco não controlado.",
+    "Estertores após volume: parar fluido e subir vasopressor.",
+    "Petéquias com choque: antibiótico já.",
+    "Choque que não melhora: buscar controle do foco."
+   ],
+   "f": "Amido é boa escolha para a reposição volêmica na sepse.",
+   "certo": "Amido não se usa na sepse; repõe-se com cristaloide.",
+   "porque": "Amido aumenta lesão renal e mortalidade.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "endocardite-infecciosa": [
+  {
+   "v": [
+    "S. aureus: endocardite aguda e usuário de droga.",
+    "Usuário de droga injetável: valva tricúspide.",
+    "Viridans: endocardite subaguda.",
+    "S. gallolyticus: fazer colonoscopia."
+   ],
+   "f": "Nódulos de Osler são indolores e lesões de Janeway, dolorosas.",
+   "certo": "Osler é doloroso e imunológico; Janeway é indolor e embólica.",
+   "porque": "As alternativas costumam trocar os dois.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Duke: 2 maiores, 1 maior e 3 menores, ou 5 menores.",
+    "Hemocultura com S. aureus: ecocardiograma.",
+    "Bloqueio AV novo sugere abscesso perivalvar.",
+    "Déficit focal na endocardite sugere embolia."
+   ],
+   "f": "Na suspeita de endocardite, inicia-se o antibiótico antes das hemoculturas.",
+   "certo": "Colhem-se hemoculturas antes do antibiótico.",
+   "porque": "O antibiótico prévio negativa as culturas.",
+   "fonte": "Resumo: Sinais de alerta"
+  },
+  {
+   "v": [
+    "Profilaxia: alto risco com manipulação gengival.",
+    "Profilaxia: amoxicilina 2 g 1 h antes.",
+    "Cirurgia na endocardite com IC.",
+    "Cirurgia na infecção não controlada."
+   ],
+   "f": "Prolapso mitral e CIA exigem profilaxia antes do dentista.",
+   "certo": "Prolapso mitral, CIA e CIV não recebem profilaxia.",
+   "porque": "A profilaxia é só para alto risco, como prótese e endocardite prévia.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "financiamento-saude": [
+  {
+   "v": [
+    "Municípios aplicam pelo menos 15% em saúde.",
+    "Estados aplicam pelo menos 12%.",
+    "Merenda escolar não conta como gasto em saúde.",
+    "Saúde suplementar: planos de saúde."
+   ],
+   "f": "O ressarcimento ao SUS é pago pelo paciente com plano.",
+   "certo": "O ressarcimento ao SUS é pago pela operadora.",
+   "porque": "O paciente não paga pelo atendimento no SUS.",
+   "fonte": "Resumo: Armadilhas frequentes"
+  },
+  {
+   "v": [
+    "Aposentadorias de servidores não contam como gasto em saúde.",
+    "Assistência social não conta como gasto em saúde.",
+    "Transferência fundo a fundo é regular e automática.",
+    "Participação complementar: privado prestando serviço dentro do SUS."
+   ],
+   "f": "Saúde complementar e suplementar são sinônimos.",
+   "certo": "Complementar é o privado dentro do SUS; suplementar, os planos.",
+   "porque": "São conceitos distintos na lei.",
+   "fonte": "Resumo: Armadilhas frequentes"
+  }
+ ],
+ "saude-trabalhador-doencas-ocupacionais": [
+  {
+   "v": [
+    "Ramazzini: perguntar a ocupação.",
+    "Pott: câncer de escroto em limpadores de chaminé.",
+    "Schilling I: trabalho como causa necessária, como na silicose.",
+    "Schilling III: trabalho como agravante, como na asma."
+   ],
+   "f": "Só o médico do trabalho pode emitir a CAT.",
+   "certo": "Qualquer médico pode emitir a CAT.",
+   "porque": "Qualquer médico também pode estabelecer o nexo.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Silicose: lobos superiores e calcificação em casca de ovo.",
+    "Silicose aumenta o risco de tuberculose.",
+    "Amianto: placas pleurais e mesotelioma.",
+    "Pneumoconiose: padrão restritivo com DLCO baixa."
+   ],
+   "f": "Silicose predomina nos lobos inferiores.",
+   "certo": "Silicose predomina nos lobos superiores.",
+   "porque": "A asbestose é que predomina nas bases.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Chumbo: anemia, cólica e punho caído.",
+    "Mercúrio: tremor, eretismo e gengivite.",
+    "Benzeno: lesão de medula óssea.",
+    "Burnout: exaustão, despersonalização e baixa realização."
+   ],
+   "f": "O exame admissional pode exigir teste de gravidez.",
+   "certo": "O exame admissional não pode exigir teste de gravidez nem de HIV.",
+   "porque": "Seria discriminação.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "diabetes-complicacoes-cronicas": [
+  {
+   "v": [
+    "DM1: rastrear complicações após 5 anos de doença.",
+    "Albuminúria se confirma em 2 de 3 amostras.",
+    "Albuminúria: relação albumina/creatinina.",
+    "IECA ou BRA com albuminúria, mesmo normotenso."
+   ],
+   "f": "No DM2, o rastreio das complicações começa 5 anos após o diagnóstico.",
+   "certo": "No DM2, rastreiam-se as complicações já ao diagnóstico.",
+   "porque": "O DM2 costuma existir anos antes de ser diagnosticado.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Metformina: até 1 g com TFG de 30 a 44.",
+    "iSGLT2 com TFG de 20 ou mais, qualquer que seja a HbA1c.",
+    "Gestante diabética: fundo de olho no 1º trimestre.",
+    "Neuropatia diabética: perda em bota e luva."
+   ],
+   "f": "Metformina se mantém com TFG abaixo de 30.",
+   "certo": "Metformina se suspende com TFG abaixo de 30.",
+   "porque": "Há risco de acidose lática.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Úlcera plantar indolor com calo: neuropática, fazer descarga.",
+    "Dedo frio e doloroso: isquemia, revascularizar.",
+    "Pé quente, inchado, pouco doloroso e sem úlcera: Charcot.",
+    "Neuropatia diabética é diagnóstico de exclusão."
+   ],
+   "f": "Paralisia do III par com midríase sugere mononeuropatia diabética.",
+   "certo": "III par com pupila normal é diabético; com midríase, aneurisma.",
+   "porque": "As fibras pupilares são externas e sofrem com a compressão.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "doencas-desmielinizantes": [
+  {
+   "v": [
+    "Oftalmoplegia internuclear bilateral em jovem sugere esclerose múltipla.",
+    "A oftalmoplegia internuclear vem do fascículo longitudinal medial.",
+    "Black holes em T1 indicam perda axonal.",
+    "McDonald: disseminação no espaço e no tempo."
+   ],
+   "f": "Surto de esclerose múltipla: prednisona oral em dose baixa.",
+   "certo": "Surto: metilprednisolona 1 g EV por 3 a 5 dias.",
+   "porque": "Plasmaférese se refratário.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Natalizumabe tem risco de LEMP.",
+    "Fampridina pode causar convulsão.",
+    "Neuralgia do trigêmeo na esclerose múltipla: carbamazepina.",
+    "NEDA: sem surtos, sem lesões novas e sem progressão."
+   ],
+   "f": "Na neuromielite óptica, a mielite é curta, de 1 segmento.",
+   "certo": "Na neuromielite óptica, a mielite é longa, de 3 ou mais segmentos.",
+   "porque": "Mielite curta é típica da esclerose múltipla.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Neuromielite óptica: anti-AQP4.",
+    "Área postrema: vômitos e soluços incoercíveis.",
+    "ADEM: criança com encefalopatia após infecção viral.",
+    "ADEM: déficits multifocais."
+   ],
+   "f": "A ADEM costuma ser recorrente, como a esclerose múltipla.",
+   "certo": "A ADEM costuma ser monofásica.",
+   "porque": "Surge 2 a 3 semanas após infecção ou vacina e não recorre na maioria.",
+   "fonte": "Resumo: Como cai na prova"
   }
  ]
 }
