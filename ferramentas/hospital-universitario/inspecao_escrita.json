@@ -1540,7 +1540,7 @@
    ],
    "f": "Sangue nas fezes indica antibiótico para toda criança com diarreia.",
    "certo": "Na disenteria, o antibiótico é para quem tem comprometimento do estado geral.",
-   "porque": "A maioria é autolimitada; quando indicado, o antibiótico de escolha na criança é a azitromicina.",
+   "porque": "A maioria é autolimitada; o antibiótico fica para a disenteria com comprometimento do estado geral.",
    "fonte": "Resumo: Sinais de alerta e dicas de prova"
   },
   {
@@ -1749,7 +1749,7 @@
    "v": [
     "Lúpus por fármacos: hidralazina e procainamida são causas clássicas.",
     "No lúpus por fármacos, rim e sistema nervoso costumam ser poupados.",
-    "Contracepção no lúpus: progestagênio isolado, evitando estrogênio.",
+    "Lúpus com antifosfolípide positivo: o DIU de cobre é o contraceptivo mais seguro.",
     "SAF: anticorpo positivo em 2 dosagens com 12 semanas de intervalo."
    ],
    "f": "SAF obstétrica: varfarina durante a gestação.",
@@ -1914,7 +1914,7 @@
   {
    "v": [
     "A conjugata obstétrica, de cerca de 10,5 cm, é o menor diâmetro anteroposterior do estreito superior.",
-    "A conjugata diagonal é a única medida obtida no toque.",
+    "Do estreito superior, só a conjugata diagonal é medida no toque.",
     "Conjugata obstétrica = conjugata diagonal menos 1,5 cm.",
     "O diâmetro biespinha ciática é o menor da pelve e marca o plano 0 de De Lee."
    ],
@@ -1946,6 +1946,766 @@
    "certo": "Na apresentação de fronte, indica-se cesárea.",
    "porque": "Ela tem o maior diâmetro, o occipitomentoniano, que não passa pela pelve.",
    "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "demencias": [
+  {
+   "v": [
+    "Antes de rotular demência, investigam-se causas reversíveis como hipotireoidismo e deficiência de B12.",
+    "Comprometimento cognitivo leve preserva as atividades de vida diária.",
+    "No Alzheimer, a memória episódica é a primeira a falhar.",
+    "Mudança de comportamento com memória preservada sugere demência frontotemporal."
+   ],
+   "f": "Na demência com corpos de Lewy, os antipsicóticos típicos são a escolha para as alucinações.",
+   "certo": "Na demência com corpos de Lewy, evitam-se antipsicóticos.",
+   "porque": "Esses pacientes têm sensibilidade grave aos neurolépticos, com piora motora e risco de morte.",
+   "fonte": "Resumo: Prevenção, sinais de alerta e dicas de prova (atalhos)"
+  },
+  {
+   "v": [
+    "Flutuação cognitiva, alucinações visuais e parkinsonismo sugerem demência com corpos de Lewy.",
+    "Declínio em degraus com sinais focais sugere demência vascular.",
+    "Demência rapidamente progressiva com mioclonia sugere Creutzfeldt-Jakob.",
+    "O tratamento do Alzheimer usa anticolinesterásicos e memantina."
+   ],
+   "f": "Hidrocefalia de pressão normal não tem tratamento específico.",
+   "certo": "Hidrocefalia de pressão normal: tap test e derivação ventriculoperitoneal.",
+   "porque": "É uma das causas tratáveis; a marcha costuma ser a primeira a melhorar.",
+   "fonte": "Resumo: Atalhos; Como cai na prova"
+  },
+  {
+   "v": [
+    "Perda auditiva é fator de risco modificável para demência.",
+    "Aparelho auditivo reduz o declínio cognitivo.",
+    "Sedentarismo, hipertensão e diabetes são fatores de risco modificáveis.",
+    "Isolamento social é fator de risco modificável na idade avançada."
+   ],
+   "f": "Ômega-3, ginkgo biloba e vitamina E previnem demência.",
+   "certo": "Suplementos como ômega-3, ginkgo e vitamina E não previnem demência.",
+   "porque": "A prevenção vem de controlar os fatores de risco, como audição, pressão e atividade física.",
+   "fonte": "Resumo: Prevenção, sinais de alerta e dicas de prova"
+  }
+ ],
+ "testes-diagnosticos-acuracia": [
+  {
+   "v": [
+    "Sensibilidade é a proporção de positivos entre os doentes.",
+    "Especificidade é a proporção de negativos entre os sadios.",
+    "Teste muito sensível, quando negativo, ajuda a excluir a doença.",
+    "Teste muito específico, quando positivo, ajuda a confirmar a doença."
+   ],
+   "f": "A sensibilidade de um teste aumenta quando a prevalência da doença aumenta.",
+   "certo": "Sensibilidade e especificidade não mudam com a prevalência.",
+   "porque": "O que muda são os valores preditivos: com prevalência maior, o VPP sobe e o VPN cai.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Com prevalência maior, o valor preditivo positivo aumenta.",
+    "Subir o ponto de corte torna o teste menos sensível e mais específico.",
+    "Razão de verossimilhança positiva acima de 10 ajuda a confirmar.",
+    "Razões de verossimilhança não dependem da prevalência."
+   ],
+   "f": "Testes em série aumentam a sensibilidade.",
+   "certo": "Testes em série aumentam a especificidade; em paralelo, a sensibilidade.",
+   "porque": "Em série, só é positivo quem passa nos dois testes.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Na curva ROC, quanto maior a área sob a curva, mais acurado o teste.",
+    "A curva ROC ajuda a escolher o ponto de corte.",
+    "O viés de tempo de antecipação faz o rastreio parecer aumentar a sobrevida.",
+    "Para rastrear, o tratamento precoce precisa ser mais eficaz que o tardio."
+   ],
+   "f": "O valor preditivo negativo é a proporção de sadios entre os que testaram positivo.",
+   "certo": "VPN é a proporção de sadios entre os que testaram negativo.",
+   "porque": "VPP é a proporção de doentes entre os que testaram positivo.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "anatomia-fisiologia-semiologia-neurologica": [
+  {
+   "v": [
+    "Lesão de neurônio motor superior: espasticidade, hiperreflexia e Babinski.",
+    "Lesão de neurônio motor inferior: flacidez, atrofia, fasciculações e arreflexia.",
+    "Nervo craniano de um lado e déficit nos membros do outro sugere lesão de tronco.",
+    "Babinski é fisiológico no lactente."
+   ],
+   "f": "Romberg positivo indica lesão cerebelar.",
+   "certo": "Romberg positivo indica perda da sensibilidade profunda.",
+   "porque": "Na lesão cerebelar, o desequilíbrio aparece de olhos abertos e fechados.",
+   "fonte": "Resumo: Sistematização do exame (atalhos de topografia)"
+  },
+  {
+   "v": [
+    "Brown-Séquard: perda da sensibilidade profunda do mesmo lado e da dor do lado oposto.",
+    "Paralisia do VI par pode ser sinal de hipertensão intracraniana.",
+    "Paralisia do IV par dá diplopia ao descer escadas.",
+    "Paralisia facial central poupa a testa."
+   ],
+   "f": "Paralisia do III par com pupila poupada sugere compressão por aneurisma.",
+   "certo": "III par com pupila dilatada sugere compressão; pupila poupada sugere isquemia, como no diabetes.",
+   "porque": "As fibras pupilares ficam na periferia do nervo e são as primeiras atingidas pela compressão.",
+   "fonte": "Resumo: Sistematização do exame (atalhos de topografia)"
+  },
+  {
+   "v": [
+    "Lesão do XII par: a língua desvia para o lado da lesão.",
+    "Adenoma de hipófise pode causar hemianopsia bitemporal.",
+    "Kernig: dor e resistência à extensão do joelho com a coxa fletida a 90°.",
+    "Lasègue positivo entre 30° e 70° sugere radiculopatia L5–S1."
+   ],
+   "f": "Afasia de Wernicke: fala não fluente com compreensão preservada.",
+   "certo": "Afasia de Wernicke: fala fluente, sem sentido, com compreensão prejudicada.",
+   "porque": "Fala não fluente com compreensão preservada é a afasia de Broca.",
+   "fonte": "Resumo: Sistematização do exame; Como cai na prova"
+  }
+ ],
+ "cancer-gastrico": [
+  {
+   "v": [
+    "H. pylori é o principal fator de risco do câncer gástrico.",
+    "O tipo intestinal de Lauren tem lesões precursoras.",
+    "O tipo difuso é mais de jovens, tem células em anel de sinete e pior prognóstico.",
+    "Borrmann IV é a linite plástica."
+   ],
+   "f": "O tipo difuso de Lauren evolui a partir de gastrite atrófica e metaplasia intestinal.",
+   "certo": "As lesões precursoras são do tipo intestinal.",
+   "porque": "O difuso se associa à perda da E-caderina e se espalha por via linfática e peritoneal.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Linfonodo de Virchow e nódulo da irmã Maria José indicam doença avançada.",
+    "Tumor de Krukenberg é metástase ovariana, típica do câncer gástrico.",
+    "Câncer gástrico precoce é o restrito à mucosa e à submucosa.",
+    "Na gastrectomia com D2, avaliam-se pelo menos 15 linfonodos."
+   ],
+   "f": "Borrmann IV é o tipo macroscópico mais comum do câncer gástrico.",
+   "certo": "O Borrmann mais comum é o III.",
+   "porque": "O IV, linite plástica, é infiltrativo difuso e tem o pior prognóstico.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "GIST é CD117 positivo.",
+    "GIST de alto risco recebe imatinibe adjuvante.",
+    "Linfoma MALT localizado com H. pylori: erradicar a bactéria.",
+    "Câncer gástrico HER2 positivo avançado: trastuzumabe."
+   ],
+   "f": "GIST gástrico exige gastrectomia com linfadenectomia D2.",
+   "certo": "GIST se resseca com margem livre, em geral em cunha, sem linfadenectomia.",
+   "porque": "Ele quase não dá metástase linfonodal.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "otites-media-externa": [
+  {
+   "v": [
+    "O critério da otite média aguda é o abaulamento da membrana timpânica.",
+    "O agente mais comum da OMA é o pneumococo.",
+    "OMA: amoxicilina em dose alta, 80 a 90 mg/kg/dia.",
+    "OMA com conjuntivite purulenta sugere H. influenzae: amoxicilina com clavulanato."
+   ],
+   "f": "Membrana timpânica hiperemiada, sem abaulamento, já fecha OMA.",
+   "certo": "Hiperemia isolada da membrana não é OMA.",
+   "porque": "Choro e febre deixam a membrana vermelha; o que define OMA é o abaulamento.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Mastoidite: internar e dar antibiótico venoso.",
+    "Otite média com efusão: sem febre e sem dor, com timpanometria curva B.",
+    "Tubo de ventilação: efusão por 3 meses ou mais com perda auditiva.",
+    "Otorreia fétida e indolor sugere colesteatoma, que é cirúrgico."
+   ],
+   "f": "Otite média com efusão, sem perda auditiva, se trata com antibiótico por 10 dias.",
+   "certo": "Otite média com efusão não se trata com antibiótico; observa-se.",
+   "porque": "A maioria resolve sozinha; o tubo entra se persistir com perda auditiva.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Dor à tração do trago sugere otite externa.",
+    "Otite externa difusa: Pseudomonas é o agente mais comum.",
+    "Furúnculo do conduto auditivo: S. aureus.",
+    "Perfuração traumática da membrana: manter a orelha seca e observar."
+   ],
+   "f": "Otite externa maligna é típica de criança e se trata com gotas otológicas.",
+   "certo": "Otite externa maligna é do idoso diabético e exige antibiótico sistêmico.",
+   "porque": "É osteomielite da base do crânio, em geral por Pseudomonas.",
+   "fonte": "Resumo: Dicas de prova; Divergências (agente da otite externa)"
+  }
+ ],
+ "crise-convulsiva-epilepsia": [
+  {
+   "v": [
+    "Estado de mal epiléptico: crise de 5 minutos ou mais, ou crises sem recuperação entre elas.",
+    "A 1ª droga no estado de mal é um benzodiazepínico.",
+    "Na 2ª linha, fenitoína, valproato e levetiracetam têm eficácia semelhante.",
+    "Estado de mal refratário: anestesia com midazolam, propofol ou tiopental."
+   ],
+   "f": "Estado de mal epiléptico só é definido após 30 minutos de crise.",
+   "certo": "Para a conduta, o estado de mal começa aos 5 minutos de crise.",
+   "porque": "Crises que passam de 5 minutos raramente param sozinhas; esperar 30 minutos aumenta a lesão neuronal.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova"
+  },
+  {
+   "v": [
+    "Crise focal: lamotrigina ou carbamazepina.",
+    "Crise de ausência isolada: etossuximida.",
+    "Epilepsia mioclônica juvenil: valproato.",
+    "Síndrome de West: ACTH ou prednisolona."
+   ],
+   "f": "Na síndrome de Dravet, a carbamazepina é a droga de escolha.",
+   "certo": "Na síndrome de Dravet, evitam-se bloqueadores de canal de sódio, como a carbamazepina.",
+   "porque": "Eles pioram as crises nessa síndrome.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova (atalhos)"
+  },
+  {
+   "v": [
+    "Na gestação, prefere-se lamotrigina ou levetiracetam.",
+    "Recuperação lenta e confusa após o evento sugere crise epiléptica.",
+    "Recuperação rápida após a perda de consciência sugere síncope.",
+    "Olhos fechados durante a crise sugerem crise psicogênica."
+   ],
+   "f": "Na mulher em idade fértil, o valproato é a droga preferida.",
+   "certo": "Na mulher em idade fértil, evita-se o valproato.",
+   "porque": "É o anticrise mais teratogênico e prejudica o neurodesenvolvimento do feto.",
+   "fonte": "Resumo: Atalhos; Divergências (valproato na mulher)"
+  }
+ ],
+ "lra": [
+  {
+   "v": [
+    "KDIGO: aumento de 0,3 mg/dL da creatinina em 48 h define LRA.",
+    "Diurese abaixo de 0,5 mL/kg/h por 6 h define LRA.",
+    "Pré-renal: FENa abaixo de 1% e sódio urinário abaixo de 20.",
+    "Necrose tubular aguda: FENa acima de 2% e cilindros granulosos."
+   ],
+   "f": "Na LRA pré-renal, a urina é diluída, com osmolaridade baixa.",
+   "certo": "Na pré-renal, a urina é concentrada, com osmolaridade acima de 500.",
+   "porque": "O túbulo está íntegro e retém água e sódio.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "AINE contraem a arteríola aferente.",
+    "IECA e BRA dilatam a arteríola eferente.",
+    "Rabdomiólise: CPK alta e fita com sangue sem hemácias no sedimento.",
+    "Rabdomiólise: hidratação vigorosa com soro fisiológico."
+   ],
+   "f": "N-acetilcisteína previne a nefropatia por contraste.",
+   "certo": "A N-acetilcisteína não previne a nefropatia por contraste.",
+   "porque": "A prevenção é a hidratação com soro em quem tem risco.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Nefrite intersticial aguda: betalactâmico, AINE ou IBP, com rash e eosinofilia.",
+    "Ateroembolismo após cateterismo: livedo, eosinofilia e complemento baixo.",
+    "SHU: anemia hemolítica, plaquetopenia e LRA.",
+    "Hipercalemia refratária é indicação de diálise de urgência."
+   ],
+   "f": "Nefrite intersticial aguda por fármaco: manter a droga e dar diurético.",
+   "certo": "Na nefrite intersticial aguda, suspende-se a droga suspeita.",
+   "porque": "A retirada precoce é o que mais recupera a função renal.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "bioestatistica-testes-hipotese": [
+  {
+   "v": [
+    "Erro tipo I é falso positivo; sua probabilidade é o alfa.",
+    "Erro tipo II é falso negativo; sua probabilidade é o beta.",
+    "Poder do estudo = 1 − beta.",
+    "Aumentar a amostra aumenta o poder."
+   ],
+   "f": "O valor de p é a probabilidade de a hipótese nula ser verdadeira.",
+   "certo": "O p é a chance de achar um resultado tão extremo se a hipótese nula for verdadeira.",
+   "porque": "Não é a chance de H₀ ser verdadeira; p ≤ alfa leva a rejeitá-la.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Estadiamento de câncer é variável ordinal.",
+    "Número de filhos é variável quantitativa discreta.",
+    "Mediana e moda não são afetadas por valores extremos.",
+    "Na curva normal, cerca de 95% dos valores ficam em ± 1,96 desvio-padrão."
+   ],
+   "f": "A média é a medida de tendência central mais resistente a valores extremos.",
+   "certo": "A média é a mais afetada por valores extremos.",
+   "porque": "Com valores extremos, a mediana representa melhor o centro.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Comparar proporções entre grupos: qui-quadrado.",
+    "Comparar duas médias: teste t de Student.",
+    "Medidas antes e depois no mesmo grupo: t pareado.",
+    "Comparar curvas de sobrevida: log-rank."
+   ],
+   "f": "Para comparar três ou mais médias, usa-se o teste t de Student.",
+   "certo": "Para comparar três ou mais médias, usa-se ANOVA.",
+   "porque": "O t compara duas médias; repeti-lo várias vezes aumenta o erro tipo I.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "cirurgia-cabeca-pescoco-neoplasias-traqueostomia": [
+  {
+   "v": [
+    "Cisto tireoglosso fica na linha média e sobe com a protrusão da língua.",
+    "Cisto tireoglosso: cirurgia de Sistrunk, com ressecção do corpo do hioide.",
+    "Cisto branquial fica na borda anterior do esternocleidomastóideo.",
+    "Câncer de orofaringe p16 positivo tem melhor prognóstico."
+   ],
+   "f": "Massa cervical suspeita em adulto tabagista: biópsia incisional como 1º passo.",
+   "certo": "Na massa cervical do adulto, faz-se PAAF, não biópsia incisional.",
+   "porque": "A biópsia aberta pode semear o tumor e atrapalhar o tratamento.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Câncer de glote dá disfonia precoce e tem poucos linfáticos.",
+    "Câncer de supraglote dá metástase linfonodal precoce.",
+    "Carcinoma de rinofaringe se associa ao vírus Epstein-Barr.",
+    "Sangramento após traqueostomia pode ser fístula traqueoinominada: hiperinsuflar o cuff."
+   ],
+   "f": "Na obstrução de via aérea na emergência, o acesso cirúrgico de escolha é a traqueostomia.",
+   "certo": "Na emergência, o acesso cirúrgico é a cricotireoidostomia.",
+   "porque": "É mais rápida e segura; a traqueostomia é eletiva ou de urgência.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Adenoma pleomórfico é o tumor de parótida mais comum.",
+    "Tumor de Warthin é de tabagista, cístico e pode ser bilateral.",
+    "Síndrome de Frey se deve à lesão do nervo auriculotemporal.",
+    "Esvaziamento supraomo-hióideo inclui os níveis I a III."
+   ],
+   "f": "Adenoma pleomórfico de parótida: enucleação do nódulo.",
+   "certo": "Adenoma pleomórfico: parotidectomia superficial, não enucleação.",
+   "porque": "A cápsula tem projeções; a enucleação deixa tumor e aumenta a recidiva.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "miomatose-uterina": [
+  {
+   "v": [
+    "Útero aumentado, bocelado e endurecido sugere mioma.",
+    "Útero difuso, regular, amolecido e doloroso sugere adenomiose.",
+    "Mioma submucoso causa sangramento e infertilidade.",
+    "Mioma subseroso costuma não causar sangramento."
+   ],
+   "f": "Tabagismo é fator de risco para mioma.",
+   "certo": "Tabagismo é fator de proteção para mioma.",
+   "porque": "Reduz o estrogênio ativo; idade de 35 a 50 anos, raça negra e obesidade aumentam o risco.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "A degeneração mais comum do mioma é a hialina.",
+    "Degeneração rubra é típica da gestação.",
+    "Mioma assintomático: conduta expectante.",
+    "Mioma submucoso sintomático: miomectomia por histeroscopia."
+   ],
+   "f": "Análogo de GnRH é tratamento definitivo do mioma, pois reduz o volume de forma permanente.",
+   "certo": "O análogo de GnRH reduz o mioma de forma temporária.",
+   "porque": "Serve como preparo para cirurgia ou ponte até a menopausa; o mioma volta ao suspender.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Adenomiose sintomática: SIU de levonorgestrel.",
+    "O tratamento definitivo da adenomiose é a histerectomia.",
+    "Mulher com prole completa e mioma sintomático: histerectomia.",
+    "FIGO 0: mioma totalmente dentro da cavidade."
+   ],
+   "f": "Ulipristal é a primeira escolha no tratamento clínico do mioma.",
+   "certo": "Ulipristal não é primeira linha no mioma.",
+   "porque": "Seu uso foi restringido por lesão hepática grave.",
+   "fonte": "Resumo: Divergências (ulipristal); Dicas de prova"
+  }
+ ],
+ "meningite": [
+  {
+   "v": [
+    "Febre com alteração de comportamento ou convulsão: aciclovir empírico.",
+    "Dexametasona é dada antes ou junto com a 1ª dose de antibiótico.",
+    "Diplococo Gram-positivo no líquor sugere pneumococo.",
+    "Diplococo Gram-negativo no líquor sugere meningococo."
+   ],
+   "f": "Na suspeita de meningite bacteriana grave, o antibiótico espera a tomografia.",
+   "certo": "Na meningite bacteriana grave, o antibiótico não espera a tomografia.",
+   "porque": "Colhe-se hemocultura e dá-se antibiótico; a TC atrasa o tratamento e piora o prognóstico.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova"
+  },
+  {
+   "v": [
+    "Contatos de meningite meningocócica: quimioprofilaxia.",
+    "Rifampicina: 2 dias no meningococo e 4 dias no Hib.",
+    "Na gestante, a quimioprofilaxia é com ceftriaxona.",
+    "Tratado com penicilina, o próprio caso precisa de profilaxia na alta."
+   ],
+   "f": "Contatos de meningite pneumocócica recebem quimioprofilaxia com rifampicina.",
+   "certo": "Meningite pneumocócica não exige quimioprofilaxia dos contatos.",
+   "porque": "A profilaxia é para meningococo e Hib.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Neonatos, idosos e imunodeprimidos: incluir ampicilina para Listeria.",
+    "Encefalite herpética acomete o lobo temporal.",
+    "Surdez é complicação importante da meningite bacteriana.",
+    "Cefaleia que volta durante o tratamento sugere hidrocefalia ou coleção."
+   ],
+   "f": "Todo profissional de saúde que atendeu caso de meningite meningocócica recebe profilaxia.",
+   "certo": "O profissional de saúde só recebe profilaxia se expôs a via aérea sem máscara.",
+   "porque": "A exposição que conta é à secreção respiratória antes de 24 h de antibiótico.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "cirurgia-pediatrica-malformacoes": [
+  {
+   "v": [
+    "Atresia de esôfago: salivação excessiva e sonda que não passa.",
+    "Na atresia de esôfago, o tipo mais comum tem fístula traqueoesofágica distal.",
+    "Dupla bolha no RN sugere atresia duodenal.",
+    "Atresia duodenal se associa a síndrome de Down."
+   ],
+   "f": "Vômito bilioso no recém-nascido é quase sempre refluxo e pode ser observado.",
+   "certo": "Vômito bilioso no RN é má rotação com volvo até prova em contrário.",
+   "porque": "É emergência: o volvo pode necrosar todo o intestino médio.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hérnia diafragmática congênita: evitar ventilação com máscara e intubar.",
+    "Hérnia diafragmática: operar após estabilizar, não de imediato.",
+    "Hirschsprung: mecônio após 48 h e esguicho de fezes ao toque.",
+    "Hirschsprung: diagnóstico por biópsia retal."
+   ],
+   "f": "Gastrosquise tem saco herniário e se associa a cromossomopatias.",
+   "certo": "Gastrosquise fica à direita do umbigo, sem saco e com poucas associações.",
+   "porque": "A onfalocele é que tem saco e se associa a cromossomopatias e Beckwith-Wiedemann.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Divertículo de Meckel com sangramento indolor: cintilografia com tecnécio.",
+    "Hérnia inguinal na criança: operar eletivamente logo.",
+    "Hérnia umbilical na criança: observar até 4 a 5 anos.",
+    "Pneumoperitônio na enterocolite necrosante: cirurgia."
+   ],
+   "f": "Neuroblastoma é liso, não cruza a linha média e não calcifica.",
+   "certo": "O neuroblastoma cruza a linha média e calcifica.",
+   "porque": "Tumor liso que não cruza a linha média é o de Wilms.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "itu-pielonefrite": [
+  {
+   "v": [
+    "Cistite em mulher jovem: tratar sem urocultura.",
+    "Cistite não complicada: nitrofurantoína ou fosfomicina.",
+    "O agente mais comum de ITU é a E. coli.",
+    "S. saprophyticus causa cistite em mulher jovem."
+   ],
+   "f": "Fluoroquinolona é a primeira escolha na cistite não complicada.",
+   "certo": "Fluoroquinolona não é primeira escolha na cistite.",
+   "porque": "Fica reservada pelo risco de efeitos adversos e de resistência.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Bacteriúria assintomática é tratada na gestante.",
+    "Bacteriúria assintomática é tratada antes de procedimento urológico.",
+    "Gestante com febre e dor lombar: internar.",
+    "Gestante tratada para ITU: urocultura de controle."
+   ],
+   "f": "Bacteriúria assintomática em idosa diabética deve ser tratada.",
+   "certo": "Bacteriúria assintomática em idosa diabética não se trata.",
+   "porque": "Tratar não reduz complicações e seleciona resistência.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Pielonefrite com cálculo obstrutivo: desobstruir com duplo J ou nefrostomia.",
+    "Febre após 72 h de antibiótico: pensar em abscesso, obstrução ou necrose papilar.",
+    "Gás no parênquima renal em diabético: pielonefrite enfisematosa.",
+    "Proteus se associa a cálculo coraliforme."
+   ],
+   "f": "Nitrofurantoína é boa opção para tratar pielonefrite.",
+   "certo": "Nitrofurantoína e fosfomicina não tratam pielonefrite.",
+   "porque": "Não atingem nível adequado no rim; usam-se ceftriaxona ou quinolona.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova"
+  }
+ ],
+ "ciclo-menstrual-normal": [
+  {
+   "v": [
+    "A fase lútea é fixa, de cerca de 14 dias; a folicular varia.",
+    "A ovulação ocorre cerca de 10 a 12 h após o pico de LH.",
+    "O pico de LH depende de estradiol alto sustentado, por feedback positivo.",
+    "Inibina B é da fase folicular; inibina A, do corpo lúteo."
+   ],
+   "f": "Em ciclos longos, o que se alonga é a fase lútea.",
+   "certo": "Em ciclos longos, o que se alonga é a fase folicular.",
+   "porque": "A fase lútea dura cerca de 14 dias, pela vida fixa do corpo lúteo.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Na teca, o LH estimula a produção de androstenediona.",
+    "Na granulosa, o FSH estimula a aromatase, que forma estradiol.",
+    "O oócito fica parado na prófase I até perto da ovulação.",
+    "AMH reflete a reserva ovariana."
+   ],
+   "f": "O oócito completa a 2ª meiose na ovulação, mesmo sem fertilização.",
+   "certo": "A 2ª meiose só se completa com a fertilização.",
+   "porque": "Na ovulação, o oócito fica parado na metáfase II.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Endométrio secretor é hiperecogênico.",
+    "Muco filante com cristalização em samambaia indica efeito estrogênico.",
+    "A temperatura basal sobe por ação da progesterona.",
+    "O número de folículos é máximo por volta de 20 semanas de vida fetal."
+   ],
+   "f": "Endométrio trilaminar é típico da fase secretora.",
+   "certo": "Endométrio trilaminar é do fim da fase proliferativa, perto da ovulação.",
+   "porque": "Na fase secretora, o endométrio fica espesso e hiperecogênico.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "climaterio": [
+  {
+   "v": [
+    "Menopausa é diagnosticada após 12 meses sem menstruar.",
+    "O diagnóstico de menopausa é clínico.",
+    "Na transição, a inibina B cai e o FSH sobe.",
+    "Pós-menopausa é hipogonadismo hipergonadotrófico."
+   ],
+   "f": "Na atrofia vaginal da pós-menopausa, o pH vaginal cai.",
+   "certo": "Na atrofia vaginal, o pH sobe, acima de 4,5.",
+   "porque": "Há menos glicogênio e menos lactobacilos produzindo ácido lático.",
+   "fonte": "Resumo: Como cai na prova; Divergências (pH vaginal)"
+  },
+  {
+   "v": [
+    "A principal indicação de terapia hormonal é o fogacho.",
+    "Janela da terapia hormonal: menos de 60 anos e menos de 10 anos de menopausa.",
+    "Com útero, associa-se progestagênio ao estrogênio.",
+    "Risco de trombose ou alteração metabólica: estradiol transdérmico."
+   ],
+   "f": "Mulher histerectomizada sem endometriose deve receber estrogênio com progestagênio.",
+   "certo": "Histerectomizada sem endometriose recebe só estrogênio.",
+   "porque": "O progestagênio serve para proteger o endométrio.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Atrofia vaginal: estrogênio tópico.",
+    "Tromboembolismo venoso contraindica terapia hormonal.",
+    "Sangramento vaginal inexplicado contraindica terapia hormonal até investigar.",
+    "Mulher obesa tende a ter menos fogacho, pela estrona do tecido adiposo."
+   ],
+   "f": "Câncer de mama com fogacho: terapia hormonal com estrogênio em dose baixa.",
+   "certo": "Câncer de mama com fogacho: ISRS ou IRSN.",
+   "porque": "O estrogênio sistêmico é contraindicado por estimular o tumor.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "marcos-legais-sus": [
+  {
+   "v": [
+    "A Lei 8.080 trata de princípios, objetivos, organização e competências do SUS.",
+    "Nos conselhos de saúde, os usuários ocupam metade das vagas.",
+    "O Conselho de Saúde é permanente e deliberativo.",
+    "A Conferência de Saúde se reúne a cada 4 anos."
+   ],
+   "f": "A participação da comunidade no SUS é regulada pela Lei 8.080.",
+   "certo": "A participação da comunidade é regulada pela Lei 8.142.",
+   "porque": "A 8.080 organiza o SUS; a 8.142 trata de conselhos, conferências e repasses.",
+   "fonte": "Resumo: Dicas de prova (resumo para a véspera)"
+  },
+  {
+   "v": [
+    "A Constituição define a saúde como direito de todos e dever do Estado.",
+    "A seguridade social reúne saúde, previdência e assistência social.",
+    "A execução das vigilâncias sanitária e epidemiológica cabe ao município.",
+    "A vigilância sanitária de portos, aeroportos e fronteiras cabe à União."
+   ],
+   "f": "A iniciativa privada participa do SUS de forma substitutiva, com preferência sobre o serviço público.",
+   "certo": "A participação privada no SUS é complementar.",
+   "porque": "Entre os privados, a preferência é das entidades filantrópicas e sem fins lucrativos.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "CIT reúne União, estados e municípios; CIB, estado e municípios.",
+    "Para receber recursos, o município precisa de fundo, conselho e plano de saúde.",
+    "Conass representa os secretários estaduais; Conasems, os municipais.",
+    "A Conferência de Saúde avalia a situação de saúde e propõe diretrizes."
+   ],
+   "f": "O Conselho de Saúde se reúne a cada 4 anos.",
+   "certo": "O Conselho é permanente; quem se reúne a cada 4 anos é a Conferência.",
+   "porque": "O Conselho delibera e fiscaliza a política de saúde de forma contínua.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "sindrome-nefritica": [
+  {
+   "v": [
+    "GNPE: edema, hipertensão e urina escura após faringite ou impetigo.",
+    "Na GNPE, o C3 está baixo e o C4 normal.",
+    "GNPE: furosemida e restrição de sal e água.",
+    "Na GNPE, a hipertensão se deve à expansão de volume."
+   ],
+   "f": "Antibiótico precoce na faringite previne a GNPE.",
+   "certo": "Antibiótico não previne nem modifica a GNPE.",
+   "porque": "Ele previne a febre reumática, não a glomerulonefrite.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "O C3 da GNPE normaliza em 6 a 8 semanas.",
+    "C3 baixo após 8 semanas indica biópsia.",
+    "Hematúria glomerular: dismorfismo eritrocitário e cilindros hemáticos.",
+    "Após impetigo, o anti-DNase B é mais útil que o ASLO."
+   ],
+   "f": "Hematúria microscópica que persiste por 6 meses após a GNPE indica biópsia renal.",
+   "certo": "Hematúria microscópica pode durar 1 a 2 anos após a GNPE sem indicar biópsia.",
+   "porque": "O que indica biópsia é C3 baixo após 8 semanas ou piora da função renal.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Hematúria 1 a 2 dias após infecção de vias aéreas, com complemento normal: nefropatia por IgA.",
+    "GNRP: crescentes em mais de 50% dos glomérulos.",
+    "c-ANCA (anti-PR3): granulomatose com poliangiite.",
+    "Crioglobulinemia com glomerulonefrite membranoproliferativa: pesquisar hepatite C."
+   ],
+   "f": "Na GNRP, imunofluorescência linear sugere vasculite ANCA.",
+   "certo": "Imunofluorescência linear é do anti-MBG; a vasculite ANCA é pauci-imune.",
+   "porque": "Padrão granular sugere doença por imunocomplexos.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "colagenoses-esclerodermia-miopatias": [
+  {
+   "v": [
+    "Esclerose sistêmica limitada: anticentrômero e risco de hipertensão pulmonar.",
+    "Esclerose sistêmica difusa: anti-Scl-70 e doença pulmonar intersticial.",
+    "Raynaud na esclerose sistêmica: nifedipina.",
+    "Na esclerose sistêmica, o esôfago tem aperistalse e esfíncter inferior hipotônico."
+   ],
+   "f": "Crise renal esclerodérmica: suspender o IECA se a creatinina subir.",
+   "certo": "Na crise renal esclerodérmica, usa-se captopril e mantém-se mesmo com a creatinina subindo.",
+   "porque": "O IECA é o que muda a sobrevida; prednisona acima de 15 a 20 mg/dia é fator de risco.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Miopatia inflamatória: fraqueza proximal com CPK alta.",
+    "Gottron e heliotropo são da dermatomiosite.",
+    "Anti-Jo-1: síndrome antissintetase, com doença intersticial e mãos de mecânico.",
+    "Anti-HMGCR: miopatia necrosante associada a estatina."
+   ],
+   "f": "Dermatomiosite no adulto dispensa rastreio de câncer.",
+   "certo": "Dermatomiosite no adulto pede rastreio de câncer.",
+   "porque": "O risco de neoplasia é várias vezes maior.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Miopatia por corticoide tem CPK normal.",
+    "Miosite por corpos de inclusão: homem idoso, fraqueza distal e assimétrica, refratária.",
+    "Sjögren: anti-Ro, teste de Schirmer e biópsia de glândula salivar.",
+    "DMTC: anti-RNP em título alto, mãos edemaciadas e Raynaud."
+   ],
+   "f": "Síndrome de Sjögren tem risco reduzido de linfoma.",
+   "certo": "Síndrome de Sjögren tem risco aumentado de linfoma.",
+   "porque": "Parótida endurecida, púrpura e C4 baixo são sinais de alerta.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "cancer-esofago": [
+  {
+   "v": [
+    "Carcinoma espinocelular de esôfago se associa a tabaco e álcool.",
+    "O CEC predomina nos terços médio e superior.",
+    "Adenocarcinoma de esôfago se associa a DRGE, Barrett e obesidade.",
+    "Acalasia, lesão cáustica e Plummer-Vinson são fatores de risco do CEC."
+   ],
+   "f": "O adenocarcinoma de esôfago predomina no terço médio.",
+   "certo": "O adenocarcinoma predomina no terço distal.",
+   "porque": "Ele nasce do Barrett, junto à transição esofagogástrica.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Ecoendoscopia avalia T e N no câncer de esôfago.",
+    "PET-CT avalia metástase à distância.",
+    "Tumor de terço médio ou superior: broncoscopia.",
+    "No TNM do esôfago, T3 é a invasão da adventícia."
+   ],
+   "f": "Fístula traqueoesofágica por câncer indica esofagectomia de urgência.",
+   "certo": "Fístula traqueoesofágica indica tumor irressecável: prótese esofágica.",
+   "porque": "Tosse ao deglutir é o sinal clássico.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Ivor Lewis: laparotomia e toracotomia direita.",
+    "Esofagectomia trans-hiatal não abre o tórax.",
+    "CROSS: carboplatina, paclitaxel e radioterapia antes da cirurgia.",
+    "Siewert III: gastrectomia total com esofagectomia distal."
+   ],
+   "f": "O tubo gástrico da esofagectomia depende da artéria gástrica esquerda.",
+   "certo": "O tubo gástrico é nutrido pela artéria gastroepiploica direita.",
+   "porque": "A gástrica esquerda é ligada na confecção do tubo.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "cardiopatias-congenitas-comuns": [
+  {
+   "v": [
+    "A cardiopatia congênita mais comum é a CIV.",
+    "Fallot é a cardiopatia cianogênica mais comum.",
+    "Na CIA, a segunda bulha tem desdobramento fixo.",
+    "PCA: sopro em maquinaria."
+   ],
+   "f": "Pulsos femorais amplos sugerem coarctação de aorta.",
+   "certo": "Na coarctação, os pulsos femorais são fracos ou ausentes.",
+   "porque": "A obstrução fica depois da saída dos vasos dos membros superiores.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "RN que piora nos primeiros dias com choque ou cianose: suspeitar de cardiopatia canal-dependente.",
+    "Crise hipoxêmica de Fallot: posição genupeitoral, oxigênio, volume e morfina.",
+    "Down se associa a defeito do septo atrioventricular.",
+    "Turner se associa a coarctação de aorta."
+   ],
+   "f": "Na suspeita de cardiopatia canal-dependente, espera-se o ecocardiograma para iniciar prostaglandina.",
+   "certo": "Na suspeita de cardiopatia canal-dependente, inicia-se prostaglandina E1 antes do eco.",
+   "porque": "O fechamento do canal pode levar a choque ou hipoxemia grave em horas.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova (mais cobrado)"
+  },
+  {
+   "v": [
+    "Sopro de Still é inocente.",
+    "Zumbido venoso é sopro inocente.",
+    "CIV grande não corrigida pode evoluir para Eisenmenger.",
+    "Williams se associa a estenose aórtica supravalvar."
+   ],
+   "f": "Rubéola congênita se associa a transposição das grandes artérias.",
+   "certo": "Rubéola congênita se associa à persistência do canal arterial.",
+   "porque": "Transposição é a cardiopatia cianogênica mais comum no recém-nascido.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova (mais cobrado)"
   }
  ]
 }
