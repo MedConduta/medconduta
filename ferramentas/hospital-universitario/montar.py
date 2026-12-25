@@ -547,11 +547,12 @@ def main():
         # botão Início: volta para a tela de abertura com o hospital inteiro
         ('[["mapa","Mapa"],["busca","Buscar"]', '[["inicio","Início"],["mapa","Mapa"],["busca","Buscar"]'),
         ('#menu button{min-width:44px;padding:7px 5px;font-size:.68em}', '#menu button{min-width:44px;padding:7px 5px;font-size:.68em}@media(max-width:520px){#menu{left:6px;right:6px;justify-content:space-between}#menu button{min-width:0;flex:1;padding:6px 1px;font-size:.6em}#menu svg{width:19px;height:19px}}'),
+        ('function ip(o){te("#capa").style.display="none",', 'function ip(o){document.body.classList.remove("hu-capa"),te("#capa").style.display="none",'),
         ('kE={mapa:', 'kE={inicio:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",mapa:'),
         ('te("#menu").onclick=o=>{let a=o.target.closest("[data-p]");a&&Qi(a.dataset.p)};',
          'te("#menu").onclick=o=>{let a=o.target.closest("[data-p]");a&&(a.dataset.p==="inicio"?window.__huInicio():Qi(a.dataset.p))};'),
         ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));',
-         'te("#cpe").onclick=()=>ip(()=>Qi("eu"));window.__huInicio=()=>{te("#hud").classList.add("off");te("#capa").style.display="";uo="capa";te("#ent").textContent="Voltar ao plantão"};'),
+         'te("#cpe").onclick=()=>ip(()=>Qi("eu"));window.__huInicio=()=>{te("#hud").classList.add("off");ja.fora&&ja.fora();{const x=te("#prox");x&&(x.className="",x.innerHTML="")}if(!te("#hu-capa-css")){const s=document.createElement("style");s.id="hu-capa-css";s.textContent=".hu-capa #vdn-acao,.hu-capa #vdn-miss,.hu-capa #hu-plantao,.hu-capa #chips{display:none!important}";document.head.append(s)}document.body.classList.add("hu-capa");te("#capa").style.display="";uo="capa";te("#ent").textContent="Voltar ao plantão"};'),
     ]:
         assert texto.count(velho) == 1, velho[:70]
         texto = texto.replace(velho, novo)
