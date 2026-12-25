@@ -449,6 +449,42 @@ def main():
     texto = texto.replace("Hoje você será a enfermeira circulante.", "Hoje você participa como residente do campo.")
     texto = texto.replace("Você é a enfermeira circulante: vai acompanhar", "Você participa como residente de cirurgia e vai acompanhar")
 
+    # interior tecnológico: sem leões, estrelas, tijolo azul nem ameias (pedido do Guilherme)
+    a = texto.index("window.__vdnIshtar=(()=>{")
+    b = texto.index("})();", a) + 5
+    texto = texto[:b] + "\n" + open(os.path.join(AQUI, "tecnologico.js"), encoding="utf-8").read() + texto[b:]
+    a = texto.index("med=(x,y,q)=>{for(const[a,c]of[[1,IS.COR.ouro]")
+    b = texto.index("};", a) + 2
+    texto = texto[:a] + ("med=(x,y,q)=>{g.fillStyle=IS.COR.fundo;g.beginPath();g.arc(x,y,q,0,7);g.fill();g.strokeStyle=IS.COR.ouro;g.lineWidth=q*.045;"
+        "for(const a of[.94,.68]){g.beginPath();g.arc(x,y,q*a,0,7);g.stroke()}for(let i=0;i<12;i++){const a=i*PI/6;g.fillStyle=IS.COR.turq;g.beginPath();"
+        "g.arc(x+Math.cos(a)*q*.81,y+Math.sin(a)*q*.81,q*.035,0,7);g.fill()}IS.astro(g,x,y,q*.42,IS.COR.claro)};") + texto[b:]
+    for velho, novo in [
+        ("for(const s of[-1,1])for(let k=-3;k<=3;k++){o.box(k*.5,3.36,s*.72,.3,.18,.2,IS.COR.lapis,{m:'liso'});o.box(k*.5,3.5,s*.72,.15,.12,.2,IS.COR.ouro,{m:'liso'})}",
+         "for(const s of[-1,1]){o.box(0,3.36,s*.72,3.5,.14,.2,'#1b2632',{m:'liso'});o.box(0,3.36,s*.83,3.3,.04,.02,IS.COR.ouro,{m:'luz'})}"),
+        ("for(let k=0;k<4;k++){o.box(d*(3.7+k*2.05),2.77,0,.62,.22,.2,'#1d419c',{m:'liso'});o.box(d*(3.7+k*2.05),2.95,0,.32,.14,.2,'#dba83c',{m:'liso'})}",
+         "o.box(d*6.85,2.76,0,8.1,.1,.18,'#1b2632',{m:'liso'});for(const z of[-1,1])o.box(d*6.85,2.76,z*.1,8.1,.035,.02,cor,{m:'luz'});"),
+        ("g.fillStyle='#122a68';g.fillRect(0,0,W,H);g.strokeStyle='#dba83c';g.lineWidth=8;g.strokeRect(7,7,W-14,H-14);",
+         "g.fillStyle='#0d2338';g.fillRect(0,0,W,H);g.strokeStyle='#38d0e6';g.lineWidth=8;g.strokeRect(7,7,W-14,H-14);"),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+    texto = texto.replace("Desenho nosso, inspirado no Portão de Dr. Luís Silva (tijolo azul esmaltado, leões em relevo, rosetas e estrela de oito pontas).",
+                          "Por fora e por dentro, o visual é de hospital universitário moderno (fachada.js e tecnologico.js).")
+
+    # 4º andar e placas dos andares: textos de medicina (o modelo trazia Cofen/enfermagem) e metais prateados
+    for velho, novo in [
+        ("const cadm=[['Lei 7.498/1986','exercício da enfermagem','livro','#6a2f3c'],['Decreto 94.406/1987','regulamenta a lei','livro','#23365c'],['Lei 5.905/1973','cria o Cofen e os Corens','predio','#1c3f66'],['Código de Ética','Res. Cofen 564/2017','balanca','#4a2d5e'],['Fiscalização','orientar, prevenir e corrigir','lupa','#1f4f6e'],['Processo de Enfermagem','Res. Cofen 736/2024','chapeu','#7c4a34']];",
+         "const cadm=[['Constituição de 1988','saúde, direito de todos e dever do Estado','livro','#1c3f66'],['Lei 8.080/1990','Lei Orgânica da Saúde','livro','#23365c'],['Lei 8.142/1990','participação social e financiamento','predio','#2f5f6e'],['Código de Ética Médica','Resolução CFM 2.217/2018','balanca','#4a2d5e'],['Vigilância','notificar, investigar e controlar','lupa','#1f4f6e'],['Medicina baseada em evidências','pergunta, busca e leitura crítica','chapeu','#2e5f4a']];"),
+        ("const txt={sis:['PLENÁRIO','Sistema Cofen e Corens'],eti:['SALA DE JULGAMENTO','Código de Ética e processo ético'],lei:['BIBLIOTECA DE NORMAS','Leis, decretos e resoluções'],fis:['CENTRAL DE FISCALIZAÇÃO','Da denúncia à inspeção'],adm:['GERÊNCIA DE ENFERMAGEM','Dimensionamento, qualidade e segurança'],epi:['SALA DE SITUAÇÃO','Notificar, investigar e controlar'],esc:['SALA DE AULA','Processo, teorias, história e pesquisa']}[id];",
+         "const txt={sis:['SAÚDE DO TRABALHADOR','Nexo, notificação e prevenção'],eti:['COMISSÃO DE ÉTICA MÉDICA','Código de Ética Médica e bioética'],lei:['BIBLIOTECA DO SUS','Leis 8.080 e 8.142 e a história do SUS'],fis:['MEDICINA LEGAL','Lesões, documentos e perícia'],adm:['GESTÃO DO SUS','Financiamento, regionalização e políticas'],epi:['SALA DE SITUAÇÃO','Notificar, investigar e controlar'],esc:['SALA DE AULA','Estudos, testes diagnósticos e bioestatística']}[id];"),
+        ("s:'Emergência e portas abertas'", "s:" + repr(S.ANDARES[0][1])),
+        ("s:'Internação, UTI e cirurgia'", "s:" + repr(S.ANDARES[2][1])),
+        ("s:'Administração, leis e Conselho'", "s:" + repr(S.ANDARES[3][1])),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+    texto = texto.replace("metal:'#d2a648'", "metal:'#b8c4cc'").replace("metal:'#c9a24b'", "metal:'#aab6bf'")
+
     # editor do personagem: corpo, altura, pele do mais claro ao mais escuro, olhos, cortes masculinos e
     # femininos, barba, bigode, batom, óculos, roupa e acessórios (visual.js monta as peças extras)
     a = texto.index("/* Pessoas do hospital:")
@@ -528,7 +564,7 @@ def main():
     texto = texto.replace(arv, "")  # sem árvores soltas no telhado
 
     # mentor (Dr. Osvaldinho): textos no masculino e boneco masculino
-    texto = texto.replace("const luxBoneco=()=>X._c({npc:1,fem:1,cabelo:'longo',", "const luxBoneco=()=>X._c({npc:1,fem:0,cabelo:'curto',barba:0,")
+    texto = texto.replace("const luxBoneco=()=>X._c({npc:1,fem:1,cabelo:'longo',pele:PELES[1],cab:'#35215a',", "const luxBoneco=()=>X._c({npc:1,fem:0,cabelo:'lateral',barba:0,pele:PELES[1],cab:'#4a2c1c',")
     for velho, novo in [("Sua mentora", "Seu mentor"), ("sua mentora", "seu mentor"), ("A mentora", "O mentor"),
                         ("a mentora", "o mentor"), ("da mentora", "do mentor"), ("com ela,", "com ele,")]:
         texto = texto.replace(velho, novo)
