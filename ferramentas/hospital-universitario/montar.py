@@ -449,19 +449,59 @@ def main():
     texto = texto.replace("Hoje você será a enfermeira circulante.", "Hoje você participa como residente do campo.")
     texto = texto.replace("Você é a enfermeira circulante: vai acompanhar", "Você participa como residente de cirurgia e vai acompanhar")
 
-    # personagem feminino ou masculino (o modelo já monta os dois corpos; faltava a escolha)
+    # editor do personagem: corpo, altura, pele do mais claro ao mais escuro, olhos, cortes masculinos e
+    # femininos, barba, bigode, batom, óculos, roupa e acessórios (visual.js monta as peças extras)
+    a = texto.index("/* Pessoas do hospital:")
+    texto = texto[:a] + open(os.path.join(AQUI, "visual.js"), encoding="utf-8").read() + "\n" + texto[a:]
     for velho, novo in [
-        ('av:{pele:1,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0}', 'av:{pele:1,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0,fem:1,barba:0}'),
-        ('cabelo:Oa.av.cabelo,', 'cabelo:Oa.av.cabelo,fem:Oa.av.fem?1:0,barba:Oa.av.barba||0,'),
-        ('<canvas id="pv" width="1" height="1" hidden></canvas><h3>Pele</h3>',
-         '<canvas id="pv" width="1" height="1" hidden></canvas><h3>Personagem</h3><div class="lin">${i("fem",1,"Feminino","pl")}${i("fem",0,"Masculino","pl")}</div><h3>Pele</h3>'),
-        ('.map(([r,s])=>i("cabelo",r,s,"pl")).join("")}</div><h3>Uniforme</h3>',
-         '.map(([r,s])=>i("cabelo",r,s,"pl")).join("")}</div>${e.fem?"":`<h3>Barba</h3><div class="lin">${i("barba",0,"Sem barba","pl")}${i("barba",1,"Barba cheia","pl")}${i("barba",2,"Barba rala","pl")}</div>`}<h3>Uniforme</h3>'),
-        ('e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,Ho(),zg(),a()',
-         'e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,s==="fem"&&(e.cabelo=e.fem?"longo":"curto"),Ho(),zg(),a()'),
+        ('av:{pele:1,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0}',
+         'av:{pele:3,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0,fem:1,barba:0,bigode:0,batom:0,iris:1,sorriso:1,corpo:1,altura:1,calca:-1,sapato:0,esteto:1,touca:0,armacao:0}'),
+        ("if(c==='careca')c=fem?'afro':'raspado';", "if(c==='careca')c=o.livre?'nada':fem?'afro':'raspado';"),
+        ("if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel';", "if(!o.livre){if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel'}"),
+        ("iris=['#5b3a20'", "iris=o.iris||['#5b3a20'"),
+        ("lab=fem?mistura(pele,'#c2304a',.5):mistura(pele,'#8e3b34',.38);", "lab=o.batom||(fem?mistura(pele,'#c2304a',.5):mistura(pele,'#8e3b34',.38));"),
+        ("if(b===1||b===2)p('barba',mistura(cab,pele,b===1?.14:.5))}", "if(b===1||b===2)p('barba',mistura(cab,pele,b===1?.14:.5));if(o.bigode)p('bigode',mistura(cab,pele,.08))}"),
+        ("else{p(c,cab);", "else{if(c!=='nada')p(c,cab);"),
+        ("par('sapato',visita?['#7a4b32','#2c3444','#8d94a3'][sorte(3)]:'#f5f6f8')", "par('sapato',visita?['#7a4b32','#2c3444','#8d94a3'][sorte(3)]:(o.sapato||'#f5f6f8'))"),
+        ("if(o.oculos)p('oculos','#23293a');", "if(o.oculos)p('oculos',o.armacao||'#23293a');"),
+        ("const ch=JSON.stringify([L,fem]);", "const ch=JSON.stringify([L,fem,o.corpo||1]);"),
+        ("geo=monta(L,forma(fem),true);", "geo=monta(L,window.__huVisual.larg(forma(fem),o.corpo||1),true);"),
+        ("const[,corpo,cabeca,olhos,be,cote,bd,cotd,pe,joe,pd,jod]=bs;", "const[,corpo,cabeca,olhos,be,cote,bd,cotd,pe,joe,pd,jod]=bs;if(o.extra)window.__huVisual.poe(o,cabeca,ga);"),
     ]:
         assert texto.count(velho) == 1, velho
         texto = texto.replace(velho, novo)
+    a = texto.index("gb=()=>({pele:Ne.PELES[Oa.av.pele]")
+    b = texto.index("});", a) + 2
+    texto = texto[:a] + "gb=()=>window.__huVisual.opcoes(Oa.av,Ne)" + texto[b:]
+    a = texto.index('o.innerHTML=`<label><h3>Nome no crachá</h3>')
+    b = texto.index('<div class="lin"><button class="bt o" data-fecha="1">Pronto</button></div>`', a)
+    meio = texto[a:b]
+    fim = meio[meio.index('<p class="meta" style="margin-top:14px">'):]
+    V = "window.__huVisual"
+    cores = lambda k, lista: '${' + V + '.' + lista + '.map((r,s)=>i("' + k + '",s,r,"cor")).join("")}'
+    botoes = lambda k, lista: '${' + V + '.' + lista + '.map(([v,n])=>i("' + k + '",v,n,"pl")).join("")}'
+    h = lambda titulo, corpo: '<h3>' + titulo + '</h3><div class="lin">' + corpo + '</div>'
+    html = ('o.innerHTML=`<label><h3>Nome no crachá</h3><input type="text" maxlength="24" value="${ie(Oa.nome)}"></label><canvas id="pv" width="1" height="1" hidden></canvas>'
+        + h('Personagem', '${i("fem",1,"Feminino","pl")}${i("fem",0,"Masculino","pl")}')
+        + h('Tom de pele', cores('pele', 'PELES'))
+        + h('Corpo', botoes('corpo', 'CORPO')) + h('Altura', botoes('altura', 'ALTURA'))
+        + h('Cor dos olhos', cores('iris', 'IRIS'))
+        + h('Expressão', '${i("sorriso",1,"Sorrindo","pl")}${i("sorriso",0,"Séria","pl")}')
+        + h('Cortes masculinos', botoes('cabelo', 'CORTES_M')) + h('Cortes femininos', botoes('cabelo', 'CORTES_F'))
+        + h('Cor do cabelo', cores('cab', 'CAB'))
+        + '${e.fem?`' + h('Batom', cores('batom', 'BATOM')) + '`:`'
+        + h('Barba e bigode', '${i("barba",0,"Sem barba","pl")}${i("barba",1,"Barba cheia","pl")}${i("barba",2,"Barba rala","pl")}<button class="pl ${e.bigode?"on":""}" data-t="bigode">Bigode</button>') + '`}'
+        + h('Óculos', botoes('oculos', 'OCULOS'))
+        + '${e.oculos?`' + h('Cor da armação', cores('armacao', 'ARM')) + '`:""}'
+        + h('Uniforme', '${Ne.UNI.map((r,s)=>i("uni",s,r,"cor")).join("")}')
+        + h('Calça', '${i("calca",-1,"Igual ao uniforme","pl")}' + cores('calca', 'CALCA'))
+        + h('Sapato', cores('sapato', 'SAPATO'))
+        + h('Acessórios', '<button class="pl ${e.jaleco?"on":""}" data-t="jaleco">Jaleco</button><button class="pl ${e.esteto?"on":""}" data-t="esteto">Estetoscópio</button><button class="pl ${e.touca?"on":""}" data-t="touca">Touca cirúrgica</button>')
+        + fim)
+    texto = texto[:a] + html + texto[b:]
+    velho = 'e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,Ho(),zg(),a()'
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, 'e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,s==="fem"&&(e.cabelo=e.fem?"longo":"social"),s==="fem"&&e.fem&&(e.barba=0,e.bigode=0),Ho(),zg(),a()')
 
     # 5) ponte com a plataforma e plantão de 12 horas
     # parte externa: fachada branca com faixas de janela e marquise azul (pedido do Guilherme)

@@ -98,7 +98,7 @@ async function quadroDoHospital(page) {
   await f.evaluate(() => document.querySelector('button[data-k="fem"][data-v="0"]')?.click());
   await f.waitForTimeout(1500); // o jogo grava o salvo com um pequeno atraso
   const masc = await f.evaluate(() => JSON.parse(localStorage.getItem("medconduta.hu.v1") || "{}").av);
-  ok(masc && masc.fem === 0 && masc.cabelo === "curto", "dá para trocar o personagem para masculino no crachá");
+  ok(masc && masc.fem === 0 && masc.cabelo === "social", "dá para trocar o personagem para masculino no crachá");
   await f.evaluate(() => document.querySelector('[data-fecha="1"]')?.click());
 
   // pontos fracos da plataforma chegaram à mentora
