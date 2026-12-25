@@ -160,6 +160,19 @@ async function quadroDoHospital(page) {
   );
   const sons = await f.evaluate(() => !!(window.__huSons && window.__huSons.cont));
   ok(sons, "sons do ambiente (passos e monitores) carregados");
+  const aus = await f.evaluate(async () => {
+    const D = window.__huAusc && window.__huAusc.dados;
+    if (!D) return null;
+    const falta = [];
+    for (const s of D.sons) { const r = await fetch("ausculta/" + s.arq, { method: "HEAD" }); if (!r.ok) falta.push(s.arq); }
+    const semCredito = D.sons.filter(s => !s.sim && !(s.cred && s.lic && s.fonte)).map(s => s.id);
+    return { n: D.sons.length, reais: D.sons.filter(s => !s.sim).length, temas: Object.keys(D.porTema).length, falta, semCredito,
+      audioCarregado: performance.getEntriesByType("resource").some(e => /\/ausculta\//.test(e.name) && e.initiatorType !== "fetch") };
+  });
+  ok(aus && aus.n >= 20 && aus.reais >= 10 && aus.temas >= 20, `ausculta: ${aus && aus.n} sons, ${aus && aus.reais} reais, em ${aus && aus.temas} temas`);
+  ok(aus && aus.falta.length === 0, `ausculta: todos os arquivos existem${aus && aus.falta.length ? " (faltam " + aus.falta.join(", ") + ")" : ""}`);
+  ok(aus && aus.semCredito.length === 0, "ausculta: toda gravação real tem crédito, licença e fonte");
+  ok(aus && !aus.audioCarregado, "ausculta: nenhum som é baixado antes de a pessoa tocar");
   const imgs = await f.evaluate(() => window.__app.T.reduce((n, t) => n + t.q.filter((q) => q.im).length, 0));
   ok(imgs > 150, `questões com imagem incluídas (${imgs})`);
   const extras = await f.evaluate(() => window.__huExtras || 0);

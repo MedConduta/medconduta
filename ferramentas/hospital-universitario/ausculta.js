@@ -53,7 +53,7 @@ function pratica(){
       const rodada=()=>{para();if(k>=ordem.length){const p=Math.round(100*ok/ordem.length);const S=A.S;if(S&&S.lab){S.lab.ausculta=Math.max(S.lab.ausculta||0,p);A.X&&A.X.Ho&&A.X.Ho()}
           o.innerHTML=`<h2>${ok} de ${ordem.length}</h2><p>Reconhecer o som na hora é o que a prova cobra quando descreve a ausculta no enunciado.</p><div class="lin"><button class="bt o" data-q="1">Jogar de novo</button><button class="bt c" data-v="1">Ver todos os sons</button></div>`;
           o.querySelector('[data-q]').onclick=quiz;o.querySelector('[data-v]').onclick=inicio;return}
-        const s=ordem[k],mesmo=D.sons.filter(x=>x.g===s.g&&x.id!==s.id).sort(()=>Math.random()-.5).slice(0,3),ops=[s,...mesmo].sort(()=>Math.random()-.5);
+        const s=ordem[k],emb=a=>a.sort(()=>Math.random()-.5),mesmo=[...emb(D.sons.filter(x=>x.g===s.g&&x.id!==s.id)),...emb(D.sons.filter(x=>x.g!==s.g))].slice(0,3),ops=[s,...mesmo].sort(()=>Math.random()-.5);
         o.innerHTML=`<div class="meta">Rodada ${k+1} de ${ordem.length} · ${ok} certas · ${ie(s.g)}</div><h2>Que som é este?</h2><div class="au-card"><button class="au-bt" data-au="${s.id}"><b>▶</b><span>Ouvir ${s.sim?'<span class="au-sim">Simulação</span>':''}<small>Toque para ouvir</small></span></button></div><div class="au-op">${ops.map(x=>`<button class="bt c" data-r="${x.id}">${ie(x.n)}</button>`).join('')}</div><div class="au-res"></div>`;
         o.querySelector('[data-au]').onclick=e=>toca(s.id,e.currentTarget);
         o.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const certo=b.dataset.r===s.id;if(certo)ok++;

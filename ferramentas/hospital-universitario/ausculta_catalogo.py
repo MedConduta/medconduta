@@ -6,6 +6,8 @@ de títulos de tema em que ele aparece. Um som só entra no hospital se o arquiv
 """
 
 COMMONS = "https://commons.wikimedia.org/wiki/File:"
+FRAIWAN = "Fraiwan M, Fraiwan L, Khassawneh B, Ibnian A. Lung sounds dataset, Mendeley Data, 2021 (trecho recortado e normalizado)"
+FRAIWAN_URL = "https://data.mendeley.com/datasets/jwyy9np4gv/3"
 
 SONS = [
     # ───────── coração: gravações reais ─────────
@@ -95,6 +97,7 @@ SONS = [
     dict(id="vesicular", n="Murmúrio vesicular normal", g="Pulmão", arq="real-murmurio-vesicular.mp3", sim=0,
          ouvir="Som suave e grave, ouvido em toda a inspiração e só no começo da expiração. A inspiração é mais longa e mais alta que a expiração.",
          prova="É a referência do normal. Murmúrio diminuído ou abolido: derrame pleural, pneumotórax, atelectasia, enfisema.",
+         cred=FRAIWAN + ". Homem de 30 anos, sem doença pulmonar, face posterior do tórax", lic="CC BY 4.0", fonte=FRAIWAN_URL,
          temas=r"Semiologia Respirat|Pneumonia|Asma|DPOC|Derrame Pleural|Pneumot[óo]rax|Bronquiolite|Fibrose C"),
     dict(id="estertores", n="Estertores (crepitações) na pneumonia", g="Pulmão", arq="real-estertores.mp3", sim=0,
          ouvir="Estalidos curtos, descontínuos, principalmente na inspiração, como cabelo esfregado perto do ouvido ou velcro.",
@@ -106,6 +109,21 @@ SONS = [
          prova="Obstrução de vias aéreas de menor calibre: asma, DPOC, bronquiolite. Tórax silencioso na asma grave é sinal de alarme, não de melhora.",
          cred="James Heilman, MD (ruído reduzido por Natural Phi)", lic="CC BY-SA 3.0", fonte=COMMONS + "Wheeze2O_noise_reduced.ogg",
          temas=r"Asma|DPOC|Bronquiolite|Semiologia Respirat|Anafilax"),
+    dict(id="estertores-fibrose", n="Estertores finos em velcro na fibrose pulmonar", g="Pulmão", arq="real-estertores-fibrose.mp3", sim=0,
+         ouvir="Estalidos finos, numerosos, no fim da inspiração, como abrir um velcro. Não mudam com a tosse.",
+         prova="Fibrose pulmonar idiopática e outras doenças intersticiais: estertores em velcro nas bases, baqueteamento digital e padrão restritivo na espirometria.",
+         cred=FRAIWAN + ". Paciente com fibrose pulmonar", lic="CC BY 4.0", fonte=FRAIWAN_URL,
+         temas=r"Semiologia Respirat|Intersticia|Fibrose Pulm"),
+    dict(id="estertores-ic", n="Estertores na insuficiência cardíaca", g="Pulmão", arq="real-estertores-ic.mp3", sim=0,
+         ouvir="Estalidos finos nas bases pulmonares, na inspiração, junto com o murmúrio vesicular.",
+         prova="Congestão pulmonar da IC descompensada: estertores bibasais, B3, turgência jugular e edema. Ausência de estertores não exclui congestão crônica.",
+         cred=FRAIWAN + ". Paciente com insuficiência cardíaca, base direita", lic="CC BY 4.0", fonte=FRAIWAN_URL,
+         temas=r"Insufici[êe]ncia Card|Edema Agudo|Semiologia Respirat"),
+    dict(id="sibilos-asma", n="Sibilos na asma", g="Pulmão", arq="real-sibilos-asma.mp3", sim=0,
+         ouvir="Assobios contínuos na expiração, repetidos a cada ciclo respiratório, numa expiração prolongada.",
+         prova="Asma: sibilos difusos e expiração prolongada; melhoram com broncodilatador. Na crise grave o tórax pode ficar silencioso.",
+         cred=FRAIWAN + ". Paciente com asma", lic="CC BY 4.0", fonte=FRAIWAN_URL,
+         temas=r"Asma|DPOC|Semiologia Respirat"),
     dict(id="roncos", n="Roncos", g="Pulmão", arq="sim-roncos.mp3", sim=1,
          ouvir="Sons contínuos, graves, como um ronco, que mudam ou somem com a tosse.",
          prova="Secreção em brônquios de grande calibre: bronquite, DPOC, pneumonia, bronquiectasia.",
