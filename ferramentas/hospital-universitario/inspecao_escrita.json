@@ -3626,7 +3626,7 @@
     "Escore NRS de 3 ou mais indica risco nutricional.",
     "Idade de 70 anos ou mais soma 1 ponto no escore NRS.",
     "A via enteral é a preferencial.",
-    "Fístula de alto débito contraindica a enteral."
+    "Fístula de alto débito do delgado proximal costuma contraindicar a enteral."
    ],
    "f": "Pancreatite aguda contraindica dieta enteral.",
    "certo": "Pancreatite aguda não contraindica dieta enteral.",
@@ -3756,7 +3756,7 @@
    ],
    "f": "O teste do coraçãozinho é feito logo após o parto.",
    "certo": "O teste do coraçãozinho é feito entre 24 e 48 h de vida.",
-   "porque": "Normal: saturação de 95% ou mais e diferença de até 3% entre braço direito e perna.",
+   "porque": "Normal: saturação de 95% ou mais e diferença de até 3%; acima disso, repete-se o teste.",
    "fonte": "Resumo: Como cai na prova"
   },
   {
@@ -4214,6 +4214,730 @@
    "certo": "DI nefrogênico não responde à desmopressina; usa-se tiazídico.",
    "porque": "O rim não responde ao ADH; a desmopressina funciona no DI central.",
    "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "puerperio-patologico": [
+  {
+   "v": [
+    "Cesárea é o principal fator de risco para endometrite.",
+    "Tríade de Bumm: útero amolecido, doloroso e hipoinvoluído.",
+    "Endometrite: clindamicina com gentamicina.",
+    "Febre persistente com exames normais sugere tromboflebite pélvica: heparina."
+   ],
+   "f": "Febre que persiste após 72 h de antibiótico na endometrite pede só trocar o antibiótico.",
+   "certo": "Febre após 72 h de antibiótico pede investigar restos, abscesso ou tromboflebite.",
+   "porque": "Trocar o antibiótico não resolve uma causa que precisa de outro tratamento.",
+   "fonte": "Resumo: Sinais de alerta"
+  },
+  {
+   "v": [
+    "Mastite: S. aureus é o agente mais comum.",
+    "Mastite: cefalexina.",
+    "Massa mamária flutuante sugere abscesso: drenar.",
+    "Inibir a lactação na mãe com HIV: cabergolina."
+   ],
+   "f": "Na mastite, suspende-se a amamentação na mama afetada.",
+   "certo": "Na mastite, mantém-se a amamentação.",
+   "porque": "A estase láctea perpetua a infecção.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova"
+  },
+  {
+   "v": [
+    "Lóquios: rubro, fusco, flavo e alvo.",
+    "Psicose puerperal com ideia de machucar o bebê é emergência.",
+    "Febre alta com hipotensão nas primeiras 48 h sugere estreptococo do grupo A.",
+    "Dispneia súbita no puerpério sugere TEP."
+   ],
+   "f": "Blues puerperal exige antidepressivo.",
+   "certo": "Blues puerperal exige só apoio e orientação.",
+   "porque": "É transitório; sintomas por mais de 2 semanas sugerem depressão pós-parto.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "dip": [
+  {
+   "v": [
+    "Antes de tratar DIP, pede-se β-hCG.",
+    "DIP tem limiar baixo para tratamento empírico.",
+    "Abscesso tubo-ovariano roto: cirurgia.",
+    "Parceria: ceftriaxona com azitromicina em dose única."
+   ],
+   "f": "Usuária de DIU com DIP deve retirar o DIU antes do antibiótico.",
+   "certo": "Na DIP, trata-se sem retirar o DIU.",
+   "porque": "Retira-se só se o tratamento falhar.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Gestante com DIP: internar.",
+    "Na gestante, doxiciclina é contraindicada.",
+    "DIP aumenta o risco de gravidez ectópica.",
+    "Fitz-Hugh-Curtis: peri-hepatite na DIP."
+   ],
+   "f": "Abscesso tubo-ovariano íntegro pode ser tratado em casa com antibiótico oral.",
+   "certo": "Abscesso tubo-ovariano exige internação e antibiótico venoso.",
+   "porque": "Se romper, vai para cirurgia.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Cada novo episódio de DIP aumenta o risco de infertilidade.",
+    "Clamídia e gonococo são agentes clássicos da DIP.",
+    "Dor à mobilização do colo é critério maior.",
+    "O tratamento ambulatorial da DIP dura 14 dias."
+   ],
+   "f": "DIP só se trata após confirmação laboratorial do agente.",
+   "certo": "DIP se trata de forma empírica, com base na clínica.",
+   "porque": "Atrasar o tratamento aumenta infertilidade e ectópica.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "pneumonia-pediatrica": [
+  {
+   "v": [
+    "O pneumococo é o principal agente da pneumonia na criança, exceto no RN.",
+    "Taquipneia é o sinal mais sensível de pneumonia na criança.",
+    "Taquipneia: 60 irpm abaixo de 2 meses.",
+    "Taquipneia: 50 irpm de 2 a 11 meses e 40 de 1 a 4 anos."
+   ],
+   "f": "Sibilos sugerem pneumonia bacteriana típica.",
+   "certo": "Sibilos afastam pneumonia bacteriana típica.",
+   "porque": "Sugerem vírus ou bactéria atípica.",
+   "fonte": "Resumo: Dicas de prova (para não errar)"
+  },
+  {
+   "v": [
+    "Febre após 48 a 72 h de antibiótico: investigar derrame.",
+    "Derrame com pus, pH abaixo de 7,2 ou glicose abaixo de 40: drenar.",
+    "Abaixo de 2 meses: ampicilina com gentamicina.",
+    "Pneumonia com pneumatocele ou lesão de pele sugere S. aureus."
+   ],
+   "f": "Radiografia de controle é rotina após pneumonia na criança.",
+   "certo": "Radiografia de controle não é rotina.",
+   "porque": "A melhora clínica guia o seguimento.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Lactente afebril, abaixo de 3 meses, com conjuntivite e eosinofilia sugere C. trachomatis.",
+    "C. trachomatis: macrolídeo.",
+    "Escolar com quadro arrastado e cefaleia sugere Mycoplasma.",
+    "Pneumonia leve: não precisa de radiografia."
+   ],
+   "f": "Pneumonia por Mycoplasma se trata com amoxicilina.",
+   "certo": "Pneumonia por Mycoplasma se trata com macrolídeo.",
+   "porque": "Ele não tem parede celular, e os betalactâmicos não agem.",
+   "fonte": "Resumo: Dicas de prova (para não errar)"
+  }
+ ],
+ "anatomia-embriologia-genital-feminino": [
+  {
+   "v": [
+    "A veia ovariana direita drena na veia cava inferior.",
+    "A veia ovariana esquerda drena na veia renal esquerda.",
+    "Levantador do ânus: pubococcígeo, iliococcígeo e puborretal.",
+    "A artéria uterina cruza por cima do ureter."
+   ],
+   "f": "A artéria ovariana é ramo da ilíaca interna.",
+   "certo": "A artéria ovariana é ramo direto da aorta.",
+   "porque": "A artéria uterina é que vem da ilíaca interna.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Sem testosterona, os ductos de Wolff regridem.",
+    "Sem AMH, os ductos de Müller se desenvolvem.",
+    "Müller forma tubas, útero e a parte superior da vagina.",
+    "Cisto de Gartner é resto de Wolff na parede lateral da vagina."
+   ],
+   "f": "Útero didelfo resulta de falha na reabsorção do septo.",
+   "certo": "Útero didelfo resulta da ausência de fusão dos ductos de Müller, com dois colos.",
+   "porque": "Falha na reabsorção do septo forma o útero septado.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "aloimunizacao-doenca-hemolitica-perinatal": [
+  {
+   "v": [
+    "Anti-D: Rh negativo com Coombs indireto negativo.",
+    "Anti-D com 28 semanas.",
+    "Anti-D até 72 h após o parto de RN Rh positivo.",
+    "Anti-D após sangramento ou procedimento invasivo."
+   ],
+   "f": "Gestante já sensibilizada por anti-D deve receber imunoglobulina anti-D.",
+   "certo": "Na gestante já sensibilizada por anti-D, a imunoglobulina não adianta.",
+   "porque": "Segue-se com título de anticorpos e Doppler da ACM.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Título crítico: 1:16; para Kell, 1:8.",
+    "Acima do título crítico: Doppler da ACM a cada 1 a 2 semanas.",
+    "Pico de velocidade na ACM acima de 1,5 MoM sugere anemia fetal.",
+    "Anemia fetal grave: cordocentese e transfusão intravascular."
+   ],
+   "f": "Coombs indireto positivo por anti-Kell dispensa a imunoglobulina anti-D.",
+   "certo": "Coombs positivo por outro anticorpo, como anti-Kell, não dispensa o anti-D.",
+   "porque": "A gestante continua não sensibilizada para o antígeno D.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Pai Rh negativo: sem risco de doença Rh.",
+    "Lewis, P1 e I não causam doença hemolítica perinatal.",
+    "Anti-Kell suprime a medula fetal.",
+    "Hidropisia com Coombs negativo sugere parvovírus B19."
+   ],
+   "f": "Mãe Rh positivo com Coombs indireto positivo tem anticorpo anti-D.",
+   "certo": "Mãe Rh positivo com Coombs positivo tem anticorpo irregular, não anti-D.",
+   "porque": "Quem tem o antígeno D não forma anti-D.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "vigilancia-epidemiologica": [
+  {
+   "v": [
+    "Vigilância passiva depende da notificação espontânea.",
+    "Busca ativa é vigilância ativa.",
+    "Vigilância sentinela usa unidades ou eventos sentinela, como o óbito evitável.",
+    "A vigilância sanitária tem poder de polícia."
+   ],
+   "f": "Na ausência de casos, não se envia notificação.",
+   "certo": "Na ausência de casos, envia-se notificação negativa.",
+   "porque": "Ela mostra que o sistema está atento e é indicador de eficiência.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Sarampo é de notificação imediata.",
+    "Febre amarela é de notificação imediata.",
+    "Raiva humana é de notificação imediata.",
+    "Paralisia flácida aguda é de notificação imediata."
+   ],
+   "f": "Tuberculose é de notificação imediata, em 24 h.",
+   "certo": "Tuberculose é de notificação semanal.",
+   "porque": "Também semanais: hanseníase e sífilis em gestante.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "A notificação se faz já na suspeita.",
+    "Violência contra criança: notificar e comunicar ao Conselho Tutelar.",
+    "A investigação de surto começa confirmando o diagnóstico e o surto.",
+    "Magnitude e transcendência são critérios para incluir doença na lista de notificação."
+   ],
+   "f": "Medidas de controle esperam o fim da investigação do surto.",
+   "certo": "Medidas de controle são precoces, durante a investigação.",
+   "porque": "Esperar o relatório final deixa a transmissão continuar.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "historia-sus": [
+  {
+   "v": [
+    "CAPs eram organizadas por empresa.",
+    "IAPs eram organizados por categoria profissional.",
+    "O INPS unificou os institutos e comprava serviços privados.",
+    "O INAMPS atendia só os contribuintes."
+   ],
+   "f": "Antes do SUS, a assistência médica era integrada à saúde pública.",
+   "certo": "Antes do SUS, a assistência era separada da saúde pública.",
+   "porque": "O SUS unificou as duas redes.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "A 8ª Conferência Nacional de Saúde foi a primeira com a sociedade civil.",
+    "O relatório da 8ª CNS embasou o capítulo da saúde na Constituição.",
+    "O SUDS antecedeu o SUS.",
+    "O SUS herdou e unificou estruturas prévias, como o INAMPS."
+   ],
+   "f": "A 8ª Conferência Nacional de Saúde veio depois da Constituição que criou o SUS.",
+   "certo": "A 8ª CNS veio antes da Constituição.",
+   "porque": "Ordem: CAP, IAP, INPS, INAMPS, AIS, 8ª CNS, SUDS, Constituição e Leis Orgânicas.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Oswaldo Cruz se associa ao modelo campanhista.",
+    "A Revolta da Vacina reagiu à vacinação obrigatória.",
+    "O regime militar consolidou o modelo médico-assistencial privatista.",
+    "O SUS segue o modelo de seguridade social."
+   ],
+   "f": "O INAMPS seguia o modelo de seguridade social, com acesso universal.",
+   "certo": "O INAMPS seguia o modelo de seguro social, para contribuintes.",
+   "porque": "Seguridade, com acesso universal, é o modelo do SUS.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "drc": [
+  {
+   "v": [
+    "DRC: TFG abaixo de 60 ou albuminúria por mais de 3 meses.",
+    "Estadia-se por TFG, de G1 a G5, e albuminúria, de A1 a A3.",
+    "No diabetes, a albuminúria moderada é o 1º sinal da nefropatia.",
+    "Diabético com DRC sem retinopatia sugere outra causa."
+   ],
+   "f": "IECA e BRA juntos dão mais proteção renal.",
+   "certo": "IECA e BRA não se associam.",
+   "porque": "A dupla aumenta hipercalemia e lesão renal sem benefício.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Anemia da DRC: deficiência de eritropoetina.",
+    "Antes da EPO, repõe-se ferro.",
+    "Alvo de hemoglobina com EPO: 10 a 11,5.",
+    "iSGLT2 protege o rim na DRC."
+   ],
+   "f": "Na DRC, a EPO busca normalizar a hemoglobina.",
+   "certo": "Na DRC, a EPO não busca hemoglobina normal.",
+   "porque": "Hemoglobina alta com EPO aumenta AVC e trombose.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Na DRC, fósforo e FGF-23 sobem.",
+    "Na DRC, o calcitriol cai e o PTH sobe.",
+    "Rins policísticos: herança autossômica dominante.",
+    "A principal causa de morte na DRC é cardiovascular."
+   ],
+   "f": "Na DRC, os rins são pequenos em todas as causas.",
+   "certo": "Diabetes, amiloidose, rins policísticos e HIV podem dar DRC com rins grandes.",
+   "porque": "Rim grande não exclui doença crônica nessas causas.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "vasculites": [
+  {
+   "v": [
+    "Arterite de células gigantes: acima de 50 anos, cefaleia temporal e claudicação mandibular.",
+    "ACG e Takayasu são vasculites de grandes vasos.",
+    "VHS normal não exclui ACG.",
+    "Takayasu: mulher jovem com assimetria de pulsos."
+   ],
+   "f": "Na ACG com sintoma visual, espera-se a biópsia para iniciar corticoide.",
+   "certo": "Na ACG com sintoma visual, o corticoide começa antes da biópsia.",
+   "porque": "A perda visual pode ser definitiva em horas.",
+   "fonte": "Resumo: Dicas de prova e sinais de alerta"
+  },
+  {
+   "v": [
+    "PAN: ANCA negativo.",
+    "PAN se associa a hepatite B.",
+    "PAN: mononeurite múltipla, hipertensão e orquite.",
+    "GPA: c-ANCA (anti-PR3)."
+   ],
+   "f": "PAN acomete pulmão e glomérulo.",
+   "certo": "PAN poupa pulmão e glomérulo.",
+   "porque": "É vasculite de médio calibre.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "GEPA: asma grave, eosinofilia e mononeurite.",
+    "GPA: nariz em sela e perfuração septal.",
+    "Behçet: úlceras orais e genitais com uveíte.",
+    "Buerger: parar de fumar é o tratamento."
+   ],
+   "f": "Na GEPA, o ANCA é positivo na grande maioria.",
+   "certo": "Na GEPA, o ANCA é positivo em só 30 a 40%.",
+   "porque": "ANCA negativo não exclui GEPA.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "endometriose": [
+  {
+   "v": [
+    "Menstruação retrógrada, de Sampson, é a teoria mais aceita.",
+    "Menarca precoce e nuliparidade aumentam o risco.",
+    "Dismenorreia progressiva e dispareunia profunda sugerem endometriose.",
+    "A extensão da doença não se correlaciona com a intensidade da dor."
+   ],
+   "f": "CA-125 confirma o diagnóstico de endometriose.",
+   "certo": "CA-125 não diagnostica endometriose.",
+   "porque": "Sobe em várias outras condições.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "1ª linha: AINE com anticoncepcional ou progestagênio.",
+    "Análogo de GnRH com add-back na falha do tratamento.",
+    "Endometrioma não regride com tratamento clínico.",
+    "Hidronefrose por endometriose: cirurgia."
+   ],
+   "f": "Endometrioma sintomático se trata com punção e esvaziamento.",
+   "certo": "Endometrioma se trata com cistectomia, não punção.",
+   "porque": "Após punção, a recidiva é alta.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "diabetes-gestacional": [
+  {
+   "v": [
+    "O rastreio de DMG é universal.",
+    "TOTG 75 g entre 24 e 28 semanas.",
+    "DMG pelo TOTG: jejum 92, 1 h 180 ou 2 h 153.",
+    "Glicemia de jejum de 126 ou mais na gestação indica diabetes franco."
+   ],
+   "f": "No TOTG da gestante, são precisos 2 valores alterados para DMG.",
+   "certo": "No TOTG da gestante, um valor alterado basta para DMG.",
+   "porque": "Basta qualquer um dos três pontos de corte.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Metas: jejum abaixo de 95, 1 h abaixo de 140, 2 h abaixo de 120.",
+    "Insulina é a 1ª escolha quando a dieta falha.",
+    "Insulina não atravessa a placenta.",
+    "Hiperinsulinemia fetal causa macrossomia e hipoglicemia neonatal."
+   ],
+   "f": "Na DMG, indica-se dieta com menos de 1.500 kcal.",
+   "certo": "Dieta muito restritiva não é indicada na DMG.",
+   "porque": "Pode causar cetose e restringir o crescimento fetal.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Fator de risco não muda o algoritmo de rastreio.",
+    "O valor de 1 h do TOTG não diagnostica diabetes franco.",
+    "A puérpera com DMG é reclassificada com TOTG após o parto.",
+    "Hematócrito baixo superestima a glicemia capilar."
+   ],
+   "f": "Após a DMG, a mulher fica liberada de rastrear diabetes.",
+   "certo": "Após a DMG, segue-se rastreando diabetes.",
+   "porque": "O risco de diabetes tipo 2 ao longo da vida é alto.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "constipacao-intestinal-infantil": [
+  {
+   "v": [
+    "Constipação funcional: Roma IV, 2 critérios por 1 mês.",
+    "Comportamento retentivo sugere constipação funcional.",
+    "Desimpactação oral com PEG.",
+    "Manutenção só depois de desimpactar."
+   ],
+   "f": "Óleo mineral é seguro no lactente.",
+   "certo": "Óleo mineral não se usa no lactente.",
+   "porque": "Risco de aspiração e pneumonia lipoide.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Mecônio após 48 h sugere Hirschsprung.",
+    "Hirschsprung: ampola retal vazia.",
+    "Hirschsprung: biópsia retal é o padrão-ouro.",
+    "Enema opaco: segmento distal estreito com dilatação acima."
+   ],
+   "f": "Escape fecal é típico do Hirschsprung.",
+   "certo": "Escape fecal é típico da constipação funcional.",
+   "porque": "No Hirschsprung, a ampola fica vazia e o escape é raro.",
+   "fonte": "Resumo: Dicas de prova (tabela)"
+  },
+  {
+   "v": [
+    "Cisaprida não se usa na constipação infantil.",
+    "Criança que retém no desfralde: voltar à fralda por um tempo.",
+    "Doença celíaca pode causar constipação.",
+    "A constipação funcional costuma começar no desfralde ou na escola."
+   ],
+   "f": "Lactente que faz força, chora e elimina fezes moles precisa de laxante.",
+   "certo": "Isso é disquezia do lactente: só orientar.",
+   "porque": "É falta de coordenação da evacuação, que melhora sozinha.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "hiv-aids": [
+  {
+   "v": [
+    "O diagnóstico de HIV usa dois testes.",
+    "Esquema inicial: TDF, 3TC e DTG.",
+    "Na TB, o DTG é dado em dose dobrada.",
+    "Inibidor de protease não combina com rifampicina."
+   ],
+   "f": "A TARV só começa com CD4 abaixo de 350.",
+   "certo": "A TARV começa ao diagnóstico, com qualquer CD4.",
+   "porque": "Tratar todos reduz doença, morte e transmissão.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "TDF: lesão renal e óssea.",
+    "AZT: anemia.",
+    "Efavirenz: sonhos vívidos.",
+    "Abacavir: testar HLA-B*5701."
+   ],
+   "f": "Zidovudina causa icterícia por bilirrubina indireta.",
+   "certo": "Icterícia por bilirrubina indireta é do atazanavir.",
+   "porque": "A zidovudina causa anemia.",
+   "fonte": "Resumo: Dicas de prova (associações)"
+  },
+  {
+   "v": [
+    "Pneumocistose: SMX-TMP por 21 dias.",
+    "Pneumocistose com PaO2 abaixo de 70: corticoide.",
+    "Neurotoxoplasmose sem melhora em 2 semanas: pensar em linfoma primário do SNC.",
+    "PEP: até 72 h, por 28 dias."
+   ],
+   "f": "Na síndrome inflamatória de reconstituição imune, suspende-se a TARV.",
+   "certo": "Na síndrome de reconstituição imune, mantém-se a TARV.",
+   "porque": "Pode-se dar corticoide para controlar a inflamação.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "leishmaniose": [
+  {
+   "v": [
+    "Calazar: febre longa, esplenomegalia volumosa e pancitopenia.",
+    "Hipergamaglobulinemia é típica do calazar.",
+    "O mielograma ajuda a separar calazar de leucemia.",
+    "O cão é o reservatório urbano."
+   ],
+   "f": "O vetor da leishmaniose visceral é o barbeiro.",
+   "certo": "O vetor é o flebotomíneo, o mosquito-palha.",
+   "porque": "O barbeiro transmite a doença de Chagas.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Aspirado de baço é o exame mais sensível.",
+    "Aspirado de medula é o mais usado e o mais seguro.",
+    "Antimonial: monitorizar ECG pelo QT longo.",
+    "Antimonial pode causar pancreatite."
+   ],
+   "f": "No calazar, o baço é o primeiro a regredir com o tratamento.",
+   "certo": "A febre some primeiro; o baço regride por último.",
+   "porque": "A esplenomegalia pode levar meses para regredir.",
+   "fonte": "Resumo: Atalhos"
+  }
+ ],
+ "tvp": [
+  {
+   "v": [
+    "TVP: Wells com D-dímero para excluir na baixa probabilidade.",
+    "Ultrassom com compressão é o exame de escolha.",
+    "Homans tem baixo valor diagnóstico.",
+    "Tríade de Virchow: estase, lesão endotelial e hipercoagulabilidade."
+   ],
+   "f": "Sinal de Homans negativo exclui TVP.",
+   "certo": "Sinal de Homans negativo não exclui TVP.",
+   "porque": "Os sinais clínicos clássicos têm baixa sensibilidade.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Rivaroxabana e apixabana inibem diretamente o fator Xa.",
+    "Neoplasia é fator de risco para TVP.",
+    "Na ponte, mantém-se a heparina até o INR terapêutico.",
+    "Flegmasia cerúlea dolens indica trombólise ou trombectomia."
+   ],
+   "f": "Dabigatrana é inibidor direto do fator Xa.",
+   "certo": "Dabigatrana é inibidor direto da trombina.",
+   "porque": "Os anti-Xa diretos são rivaroxabana, apixabana e edoxabana.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "TEP vem principalmente de TVP proximal.",
+    "Artroplastia de quadril é procedimento de alto risco no Caprini.",
+    "Profilaxia: enoxaparina 40 mg ao dia.",
+    "Trombose de veia poplítea é TVP proximal."
+   ],
+   "f": "Paget-Schroetter é típica do idoso acamado.",
+   "certo": "Paget-Schroetter é do jovem, após esforço repetido do braço.",
+   "porque": "É trombose da veia subclávia por compressão no desfiladeiro torácico.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "sistemas-informacao-saude": [
+  {
+   "v": [
+    "SIM usa a declaração de óbito.",
+    "SINASC usa a declaração de nascido vivo.",
+    "SINAN usa a ficha de notificação.",
+    "SIH usa a AIH."
+   ],
+   "f": "O SIH é a principal fonte de dados de mortalidade.",
+   "certo": "A fonte de dados de mortalidade é o SIM.",
+   "porque": "O SIH registra internações, para pagamento.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Morte natural assistida: a DO é do médico assistente.",
+    "Morte natural sem assistência: SVO.",
+    "Morte violenta ou suspeita: IML.",
+    "Nascido vivo que morre recebe DNV e DO."
+   ],
+   "f": "Morte violenta tardia no hospital: a DO é do médico assistente.",
+   "certo": "Morte violenta, mesmo tardia, vai ao IML.",
+   "porque": "A causa externa define o fluxo, não o tempo até o óbito.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Na DO, a causa básica fica na última linha da Parte I.",
+    "A linha a da Parte I é a causa imediata.",
+    "A Parte II traz causas contribuintes.",
+    "Nas causas externas, registra-se a circunstância."
+   ],
+   "f": "Óbito fetal de 18 semanas e 300 g exige DO.",
+   "certo": "DO fetal: 20 semanas ou mais, 500 g ou mais, ou 25 cm ou mais.",
+   "porque": "Abaixo disso, a perda não recebe DO.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "anemias-hemoliticas": [
+  {
+   "v": [
+    "Hemólise: LDH alto, bilirrubina indireta alta e haptoglobina baixa.",
+    "Coombs direto separa causas imunes e não imunes.",
+    "Esquizócitos sugerem microangiopatia.",
+    "Howell-Jolly sugere asplenia."
+   ],
+   "f": "Na hemólise, a haptoglobina sobe.",
+   "certo": "Na hemólise, a haptoglobina cai.",
+   "porque": "Ela se liga à hemoglobina livre e é retirada da circulação.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Criança falciforme com febre: internar e dar antibiótico venoso.",
+    "Falciforme: penicilina profilática dos 3 meses aos 5 anos.",
+    "Doppler transcraniano anual dos 2 aos 16 anos.",
+    "AVC na falciforme: exsanguineotransfusão."
+   ],
+   "f": "Na falciforme, as infecções são por bactérias não capsuladas.",
+   "certo": "Na falciforme, as infecções são por bactérias capsuladas.",
+   "porque": "A asplenia funcional favorece pneumococo, Hib e Salmonella.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Sequestro esplênico: baço grande e reticulocitose.",
+    "Traço falciforme não tem anemia.",
+    "PTT e SHU têm coagulograma normal.",
+    "Dapsona com hemácias mordidas: dosar G6PD."
+   ],
+   "f": "Crise aplásica na falciforme cursa com reticulócitos altos.",
+   "certo": "Crise aplásica cursa com reticulócitos baixos.",
+   "porque": "O parvovírus B19 para a eritropoese.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "linfomas": [
+  {
+   "v": [
+    "Jovem com linfonodo cervical indolor, massa mediastinal e prurido sugere Hodgkin.",
+    "Esclerose nodular é o subtipo mais comum de Hodgkin.",
+    "Reed-Sternberg: CD15 e CD30.",
+    "Celularidade mista se associa a EBV e HIV."
+   ],
+   "f": "PAAF basta para diagnosticar linfoma.",
+   "certo": "PAAF não basta; o linfoma exige biópsia de tecido.",
+   "porque": "É preciso ver a arquitetura do linfonodo para classificar.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "t(14;18) e BCL2: linfoma folicular.",
+    "t(11;14) e ciclina D1: linfoma do manto.",
+    "t(8;14) e MYC: Burkitt.",
+    "Difuso de grandes células B: R-CHOP."
+   ],
+   "f": "O linfoma não Hodgkin mais comum é o folicular.",
+   "certo": "O linfoma não Hodgkin mais comum é o difuso de grandes células B.",
+   "porque": "O folicular é o indolente mais comum.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Linfonodo supraclavicular na criança: biopsiar.",
+    "LDH reflete a carga tumoral.",
+    "Massa mediastinal anterior: risco para via aérea e cava superior.",
+    "MALT gástrico com H. pylori: erradicar a bactéria."
+   ],
+   "f": "Massa mediastinal anterior se biopsia sob anestesia geral.",
+   "certo": "Massa mediastinal anterior se biopsia de preferência sob anestesia local.",
+   "porque": "A anestesia geral pode levar ao colapso da via aérea.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "infeccoes-congenitas-torch": [
+  {
+   "v": [
+    "Toxoplasmose congênita: sulfadiazina, pirimetamina e ácido folínico por 12 meses.",
+    "Espiramicina é usada na gestante, não no RN.",
+    "CMV é a principal causa infecciosa de surdez congênita.",
+    "Rubéola congênita: catarata, surdez e cardiopatia."
+   ],
+   "f": "Toxoplasmose congênita tem calcificações periventriculares.",
+   "certo": "Calcificações periventriculares são do CMV; na toxoplasmose, são difusas.",
+   "porque": "A toxoplasmose também cursa com coriorretinite e hidrocefalia.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Sífilis congênita precoce: rinite serossanguinolenta e pênfigo palmoplantar.",
+    "Sífilis congênita tardia: dentes de Hutchinson e tíbia em sabre.",
+    "Mãe adequadamente tratada: benzatina completa iniciada até 30 dias antes do parto.",
+    "Neurossífilis congênita: penicilina cristalina por 10 dias."
+   ],
+   "f": "O tratamento do parceiro entra no critério de mãe adequadamente tratada.",
+   "certo": "O tratamento do parceiro não entra no critério.",
+   "porque": "O critério considera só o tratamento da gestante.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "CMV congênito: PCR em urina ou saliva até 3 semanas de vida.",
+    "CMV sintomático: valganciclovir.",
+    "Herpes neonatal: aciclovir.",
+    "Zika congênita: calcificações subcorticais."
+   ],
+   "f": "Varicela materna 2 semanas antes do parto exige imunoglobulina para o RN.",
+   "certo": "VZIG para o RN se a varicela materna surge de 5 dias antes a 2 dias após o parto.",
+   "porque": "Nesse intervalo, o RN não recebe anticorpos maternos.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "bronquiolite-viral-aguda": [
+  {
+   "v": [
+    "1º episódio de sibilância em lactente com pródromo viral sugere bronquiolite.",
+    "Bronquiolite leve: lavagem nasal e orientação.",
+    "Salina 3% fica para o internado.",
+    "Atelectasia na bronquiolite não pede antibiótico."
+   ],
+   "f": "Bronquiolite se trata com corticoide para reduzir a internação.",
+   "certo": "Bronquiolite não se trata com corticoide.",
+   "porque": "Não reduz internação nem gravidade.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Bronquiolite: internar abaixo de 6 semanas de vida.",
+    "Bronquiolite: internar se houver apneia.",
+    "Bronquiolite: internar se mamar mal ou tiver desconforto moderado.",
+    "Sexo feminino não é fator de risco para bronquiolite grave."
+   ],
+   "f": "O vírus sincicial respiratório é agente raro de bronquiolite.",
+   "certo": "O vírus sincicial respiratório é o agente mais comum.",
+   "porque": "Outros vírus, como rinovírus e adenovírus, vêm depois.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Pneumotórax hipertensivo na ventilação: punção.",
+    "Bronquiolite obliterante: investigar com TC.",
+    "Palivizumabe: 15 mg/kg mensal, até 5 doses.",
+    "Nirsevimabe: dose única."
+   ],
+   "f": "Bronquiolite obliterante é complicação típica do vírus sincicial respiratório.",
+   "certo": "Bronquiolite obliterante é típica do adenovírus.",
+   "porque": "Sibilância e taquipneia que duram meses após adenovírus sugerem o quadro.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
   }
  ]
 }
