@@ -12,13 +12,14 @@ está em `ferramentas/hospital-universitario/pessoas2.js.gz` e entra em `univers
 - **Atlas de texturas**: as texturas de pele do rosto, das íris, do jeans e de partes de roupa trazem a
   marca d'água `www.makehuman.org`, ou seja, saíram dos assets do MakeHuman (CC0 nos assets de sistema).
 
-## Origem ainda a confirmar com o autor
+## Feito pelo autor do jogo de referência
 
-As peças abaixo não trazem nome nem marca que identifique a origem; podem ter sido modeladas pelo próprio
-autor ou adaptadas do MakeHuman. Até a confirmação, não afirmamos licença para elas:
+O autor confirmou (25/12/2026) que as peças abaixo foram feitas por ele e autorizou a publicação neste
+projeto:
 
 - Cabelos `coque`, `cacho` e `franja`.
 - Roupas e acessórios: `camisa`, `gola`, `paleto`, `punho`, `botoes`, `peito`, `saia`, `saiaJ`, `jeans`,
   `calca`, `pijF`, `teeF`, `teeC`, `tenis`, `sapato`, `touca`, `capuz`, `mascara`, `esteto`,
   `campanula`, `oculos`, `cracha`.
-- Corpo e cabeça (`cabeca`, `braco`, `mao`, `perna`, `colo`, `olho`, `cilio`).
+- Corpo e cabeça (`cabeca`, `braco`, `mao`, `perna`, `colo`, `olho`, `cilio`), com as texturas do
+  MakeHuman citadas acima.
