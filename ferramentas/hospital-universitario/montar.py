@@ -122,7 +122,8 @@ def limpa(t):
     t = html.unescape(t or "")
     t = re.sub(r"\s+", " ", t).strip()
     t = re.sub(r"\*\*\s*\*\*", "", t)  # negrito vazio
-    t = re.sub(r"\*\*\s+", "**", t) if t.count("**") % 2 == 0 else t.replace("**", "")
+    # tira só os espaços de dentro do negrito ("** x **" -> "**x**"), sem colar o negrito na palavra seguinte
+    t = re.sub(r"\*\*\s*(.*?)\s*\*\*", lambda m: "**" + m.group(1) + "**", t) if t.count("**") % 2 == 0 else t.replace("**", "")
     return t.strip()
 
 
@@ -166,7 +167,10 @@ def cartoes(tema):
             c["ref"] = 1
             c.pop("g", None)
         lista.append(c)
-    como = [limpa(x) for x in (tema.get("comoCai") or []) if limpa(x)]
+    como = tema.get("comoCai") or []
+    if isinstance(como, str):  # em 5 temas é um texto corrido: vira uma frase por linha, não uma letra por linha
+        como = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ú\"“])", como)
+    como = [limpa(x) for x in como if limpa(x)]
     if como:
         lista.append({"t": "Como cai na prova", "g": "Cai muito", "s": "O que as bancas mais cobram neste tema",
                       "b": como, "f": "Resumo da plataforma MedConduta"})
@@ -844,6 +848,26 @@ def main():
     painel = {"cats": cats, "t": [[cats.index(cat_de.get(tm["n"], "Outros")), len(tm["q"]) + len(EXTRAS.get(tm["n"], []))] for tm in wc]}
     with open(os.path.join(os.path.dirname(SAIDA), "painel.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(painel, f, ensure_ascii=False, separators=(",", ":"))
+    # linhas de título dentro do cartão ("⚖️ Divergência — ...", linha toda em negrito, rótulo curto):
+    # aparecem como subtítulo e nunca entram como item da Inspeção (pedido do Guilherme: ficava truncado)
+    for velho, novo in [
+        ("function tipoLinha(l){return", "const huTit=l=>typeof l==='string'&&(/^\\s*⚖️/.test(l)||/^\\*\\*[^*]+\\*\\*$/.test(l.trim())||(l.length<45&&!/[:\\d=→;,.]/.test(l))||/^[^:→=]{3,45}\\([^)]*\\d{4}\\)$/.test(l.trim()));\nfunction tipoLinha(l){return huTit(l)?' class=\"hu-tit\"':"),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    # Inspeção reescrita (inspecao.js): troca só número exato em negrito curto, com valor plausível e redondo
+    ia = texto.index("/* item adulterado"); ib = texto.index("/* norma e assunto", ia)
+    assert texto.count("/* item adulterado") == 1 and "function adultera(t){" in texto[ia:ib]
+    texto = texto[:ia] + open(os.path.join(AQUI, "inspecao.js"), encoding="utf-8").read().strip() + "\n" + texto[ib:]
+    texto = texto.replace("</style>", ".vcard li.hu-tit{list-style:none;margin:14px 0 4px -18px;font-weight:700;color:#173a6b}.vcard li.hu-tit:first-child{margin-top:4px}</style>", 1)
+    # "Lembre de cabeça" com lacunas curtas e poucas por cartão (pedido do Guilherme: ficavam grandes e era preciso tocar em tudo)
+    velho_cel = ('const cel=s=>{let h=X.Ve(s);if(!lac)return h;\n    if(!temNegrito){const m=h.match(/^(.{6,80}?[:=])(\\s*)(.{3,})$/);return m?m[1]+m[2]+lacuna(m[3]):h.replace(/(\\d[\\d.,]*(?:\\s?(?:%|mg|mL|cm|mmHg|horas?|dias?|minutos?|semanas?|anos?))?)/,x=>lacuna(x))}\n    return h.replace(/<b>(.+?)<\\/b>/g,(_,x)=>lacuna(x))};')
+    assert texto.count(velho_cel) == 1
+    texto = texto.replace(velho_cel, open(os.path.join(AQUI, "lembrar.js"), encoding="utf-8").read().strip())
+    # negrito colado na palavra seguinte ou anterior ("anastomose**na**"): põe um espaço na exibição
+    velho_ve = 'Ve=o=>ie(o).replace(/\\*\\*(.+?)\\*\\*/g,"<b>$1</b>")'
+    assert texto.count(velho_ve) == 1
+    texto = texto.replace(velho_ve, velho_ve + '.replace(/([A-Za-zÀ-ú,;)])<b>([^<]{3,}?)<\\/b>/g,"$1 <b>$2</b>").replace(/<b>([^<]{3,}?)<\\/b>([A-Za-zÀ-ú(])/g,(m,a,d)=>/^[A-ZÀ-Ý0-9 ]+$/.test(a)&&/[a-zà-ú]/.test(d)?m:"<b>"+a+"</b> "+d)')
     MV = "function marcaVolta(a,x,z,ja){S.volta="
     assert texto.count(MV) == 1
     texto = texto.replace(MV, "function marcaVolta(a,x,z,ja){if(window.__huApagando)return;S.volta=")
