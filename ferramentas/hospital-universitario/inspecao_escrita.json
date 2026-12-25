@@ -2787,7 +2787,7 @@
  "assistencia-parto-partograma": [
   {
    "v": [
-    "Fase ativa: a partir de 5 cm com contrações regulares.",
+    "Pela OMS, a fase ativa começa com 5 cm e contrações regulares.",
     "Parada secundária da dilatação com boa dinâmica sugere desproporção: cesárea.",
     "Fase ativa prolongada por hipoatividade: ocitocina ou amniotomia.",
     "Distocia de ombro: McRoberts e pressão suprapúbica."
@@ -2907,7 +2907,7 @@
     "Blumberg: dor à descompressão brusca no ponto de McBurney."
    ],
    "f": "No escore de Alvarado, febre e anorexia valem 2 pontos cada.",
-   "certo": "No Alvarado, valem 2 pontos a defesa na fossa ilíaca direita e a leucocitose.",
+   "certo": "No Alvarado, valem 2 pontos a dor à palpação da fossa ilíaca direita e a leucocitose.",
    "porque": "Os demais itens valem 1 ponto.",
    "fonte": "Resumo: Como cai na prova"
   },
@@ -3147,7 +3147,7 @@
     "Procalcitonina alta sugere infecção bacteriana."
    ],
    "f": "Hemoculturas são positivas na maioria dos pacientes com PAC.",
-   "certo": "Hemoculturas são positivas em cerca de 10 a 20% dos casos.",
+   "certo": "Hemoculturas são positivas em menos de 20% dos casos.",
    "porque": "Por isso a pesquisa etiológica fica para a PAC grave ou quando muda a conduta.",
    "fonte": "Resumo: Dicas de prova; Como cai na prova"
   },
@@ -3422,11 +3422,11 @@
     "Cisto de colédoco aumenta o risco de colangiocarcinoma.",
     "Coledococele, Todani III: papilotomia endoscópica.",
     "Prótese por CPRE é opção de paliação da obstrução maligna.",
-    "Bismuth IV acomete os dois ductos hepáticos."
+    "Bismuth IV se estende aos ductos secundários dos dois lados."
    ],
-   "f": "Após desobstruir a via biliar, o prurido leva cerca de uma semana para melhorar.",
-   "certo": "O prurido melhora em 24 a 48 h após desobstruir.",
-   "porque": "Melhora com a queda dos sais biliares acumulados.",
+   "f": "A tríade de Charcot é febre, icterícia e hipotensão.",
+   "certo": "Charcot é febre, icterícia e dor no hipocôndrio direito; com hipotensão e confusão, vira a pêntade de Reynolds.",
+   "porque": "A pêntade indica colangite grave, com drenagem de urgência.",
    "fonte": "Resumo: Como cai na prova"
   }
  ],
@@ -3466,6 +3466,754 @@
    "certo": "Volvo de ceco é cirúrgico.",
    "porque": "A endoscopia raramente desfaz o volvo de ceco, e há risco de isquemia.",
    "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "isquemia-mesenterica-abdome-vascular": [
+  {
+   "v": [
+    "Dor abdominal intensa com exame físico pobre sugere isquemia mesentérica.",
+    "Fibrilação atrial sugere embolia mesentérica.",
+    "Angina mesentérica com aterosclerose sugere trombose arterial.",
+    "Paciente de UTI em uso de vasopressor sugere isquemia não oclusiva."
+   ],
+   "f": "Isquemia mesentérica venosa se trata de rotina com laparotomia.",
+   "certo": "Isquemia mesentérica venosa se trata com anticoagulação.",
+   "porque": "A cirurgia fica para peritonite ou necrose.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Angio-TC é o exame para diagnosticar isquemia mesentérica.",
+    "Na isquemia mesentérica aguda, todos recebem heparina.",
+    "Pneumatose intestinal ou gás portal indicam laparotomia.",
+    "Isquemia não oclusiva: papaverina intra-arterial."
+   ],
+   "f": "Isquemia não oclusiva se trata com embolectomia de urgência.",
+   "certo": "Isquemia não oclusiva se trata corrigindo o baixo fluxo e com papaverina.",
+   "porque": "Não há êmbolo a retirar: é vasoconstrição por baixo débito ou vasopressor.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Colite isquêmica: idosa com diarreia com sangue.",
+    "Colite isquêmica acomete mais a flexura esplênica.",
+    "A arcada de Riolan liga a cólica média à cólica esquerda.",
+    "Colite isquêmica: diagnóstico por colonoscopia."
+   ],
+   "f": "Colite isquêmica se trata de rotina com colectomia.",
+   "certo": "A maioria das colites isquêmicas se trata com suporte.",
+   "porque": "Cirurgia fica para gangrena, perfuração ou piora.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "politica-saude": [
+  {
+   "v": [
+    "O projeto terapêutico singular é ferramenta da clínica ampliada.",
+    "Clínica ampliada é diretriz da PNH.",
+    "Cogestão é diretriz da PNH.",
+    "Ambiência é diretriz da PNH."
+   ],
+   "f": "Na PNH, acolhimento é a triagem que define quem será atendido.",
+   "certo": "Acolhimento não é triagem: prioriza risco e vulnerabilidade.",
+   "porque": "É escuta qualificada, sem excluir ninguém do atendimento.",
+   "fonte": "Resumo: Dicas de prova (armadilhas)"
+  },
+  {
+   "v": [
+    "Saúde indígena: o DSEI é a unidade de gestão.",
+    "O Polo-Base é a 1ª referência das equipes de saúde indígena.",
+    "A CASAI apoia o indígena referenciado para tratamento.",
+    "A saúde indígena se organiza em subsistema próprio do SUS."
+   ],
+   "f": "A CASAI é a unidade de gestão do distrito sanitário indígena.",
+   "certo": "A gestão é do DSEI; a CASAI é casa de apoio ao indígena referenciado.",
+   "porque": "A sequência é DSEI, Polo-Base e CASAI.",
+   "fonte": "Resumo: Dicas de prova (armadilhas)"
+  },
+  {
+   "v": [
+    "No SUS, o setor privado participa de forma complementar.",
+    "Entre os privados, a preferência é das entidades filantrópicas.",
+    "A saúde do idoso é prioridade do Pacto pela Vida.",
+    "Ciclo de políticas: agenda, formulação, implementação e avaliação."
+   ],
+   "f": "No ciclo de políticas públicas, a avaliação vem antes da implementação.",
+   "certo": "No ciclo de políticas, a avaliação vem depois da implementação.",
+   "porque": "Avalia-se o que foi implementado, e isso alimenta uma nova agenda.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "processo-saude-doenca": [
+  {
+   "v": [
+    "Prevenção primária inclui promoção da saúde e proteção específica.",
+    "Vacina e EPI são proteção específica.",
+    "Rastreamento é prevenção secundária.",
+    "Reabilitação é prevenção terciária."
+   ],
+   "f": "Prevenção quaternária é a reabilitação do paciente com sequela.",
+   "certo": "Prevenção quaternária é evitar intervenções desnecessárias e a sobremedicalização.",
+   "porque": "Reabilitação é prevenção terciária.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Fragilidade de Fried: 3 ou mais critérios.",
+    "Polifarmácia: 5 ou mais fármacos.",
+    "Benzodiazepínico é o fármaco que mais causa queda no idoso.",
+    "Queda prévia é o principal fator de risco de queda."
+   ],
+   "f": "No idoso, a creatinina sobe só pela idade.",
+   "certo": "A creatinina não sobe só pela idade.",
+   "porque": "A massa muscular cai junto com a filtração, e a creatinina pode parecer normal.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Paradoxo da prevenção: grande benefício coletivo traz pouco benefício a cada indivíduo.",
+    "Prevenção primordial evita que os fatores de risco se instalem.",
+    "Exercício multicomponente reduz quedas no idoso.",
+    "No idoso, a febre pode faltar na infecção."
+   ],
+   "f": "Tríplice viral é vacina de rotina no idoso.",
+   "certo": "Tríplice viral não é rotina no idoso.",
+   "porque": "No idoso: influenza anual, pneumocócica, dT e hepatite B.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "antibioticoterapia-principios": [
+  {
+   "v": [
+    "Amicacina não é betalactâmico.",
+    "Macrolídeos não são betalactâmicos.",
+    "Ceftazidima é ativa contra Pseudomonas.",
+    "Ertapenem é dado 1 vez ao dia e não cobre Pseudomonas."
+   ],
+   "f": "Ceftriaxona é ativa contra Pseudomonas.",
+   "certo": "Ceftriaxona não cobre Pseudomonas.",
+   "porque": "Entre as cefalosporinas, ceftazidima e cefepima cobrem.",
+   "fonte": "Resumo: Dicas de prova (associações)"
+  },
+  {
+   "v": [
+    "MRSA: vancomicina.",
+    "MSSA: oxacilina.",
+    "VRE: linezolida ou daptomicina.",
+    "Tigeciclina não trata bacteremia."
+   ],
+   "f": "Daptomicina é boa opção para pneumonia por MRSA.",
+   "certo": "Daptomicina não trata pneumonia.",
+   "porque": "É inativada pelo surfactante pulmonar.",
+   "fonte": "Resumo: Dicas de prova (associações)"
+  },
+  {
+   "v": [
+    "Quinolonas: tendinite e QT longo.",
+    "Aminoglicosídeos: nefrotoxicidade e ototoxicidade.",
+    "Vancomicina: síndrome do homem vermelho.",
+    "Metronidazol: efeito dissulfiram com álcool."
+   ],
+   "f": "Síndrome do homem vermelho é alergia que contraindica a vancomicina.",
+   "certo": "Síndrome do homem vermelho é reação à infusão rápida; reduz-se a velocidade.",
+   "porque": "É liberação de histamina, não alergia verdadeira.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "nutricao-cirurgia-eras": [
+  {
+   "v": [
+    "Escore NRS de 3 ou mais indica risco nutricional.",
+    "Idade de 70 anos ou mais soma 1 ponto no escore NRS.",
+    "A via enteral é a preferencial.",
+    "Fístula de alto débito contraindica a enteral."
+   ],
+   "f": "Pancreatite aguda contraindica dieta enteral.",
+   "certo": "Pancreatite aguda não contraindica dieta enteral.",
+   "porque": "A enteral é preferida também na pancreatite.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Sonda por menos de 4 semanas; mais que isso, gastrostomia.",
+    "Parenteral periférica é só para curto prazo.",
+    "Calorimetria indireta é o padrão-ouro do gasto energético.",
+    "Jejunostomia quando o estômago não pode ser usado."
+   ],
+   "f": "O marco da síndrome de realimentação é a hiperfosfatemia.",
+   "certo": "O marco da síndrome de realimentação é a hipofosfatemia.",
+   "porque": "Inicia-se com baixa oferta calórica e tiamina antes da dieta.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "ERAS: maltodextrina até 2 h antes da cirurgia.",
+    "ERAS: dieta precoce no pós-operatório.",
+    "ERAS: evitar hiper-hidratação.",
+    "ERAS: analgesia multimodal e profilaxia antiemética."
+   ],
+   "f": "ERAS: sonda nasogástrica e dreno de rotina.",
+   "certo": "ERAS evita sonda nasogástrica e dreno de rotina.",
+   "porque": "Atrasam a dieta e a recuperação.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "sindrome-nefrotica": [
+  {
+   "v": [
+    "Criança de 2 a 8 anos com anasarca e complemento normal: lesão mínima.",
+    "Lesão mínima: prednisona.",
+    "Trata-se a estrongiloidíase antes do corticoide.",
+    "Corticorresistente: biópsia."
+   ],
+   "f": "Na criança com quadro típico de lesão mínima, biopsia-se antes do corticoide.",
+   "certo": "No quadro típico, trata-se com prednisona sem biópsia.",
+   "porque": "A biópsia fica para casos atípicos: menos de 1 ano, complemento baixo ou resistência ao corticoide.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Febre com dor abdominal na nefrótica sugere peritonite por pneumococo.",
+    "A trombose se deve à perda de antitrombina III.",
+    "Trombose de veia renal é mais comum na membranosa.",
+    "Membranosa: anticorpo anti-PLA2R."
+   ],
+   "f": "Membranosa no adulto dispensa investigação de neoplasia.",
+   "certo": "Na membranosa do adulto, rastreia-se neoplasia.",
+   "porque": "Câncer é causa secundária importante, junto com hepatite B e lúpus.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "GESF colapsante se associa ao HIV.",
+    "Lesão mínima se associa a AINE e linfoma de Hodgkin.",
+    "Membranoproliferativa com complemento baixo: pensar em hepatite C.",
+    "Amiloidose: vermelho Congo com birrefringência verde-maçã."
+   ],
+   "f": "Na síndrome nefrótica, restringe-se a água, não o sódio.",
+   "certo": "Na síndrome nefrótica, restringe-se o sódio, não a água.",
+   "porque": "O edema depende da retenção de sódio.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "leucemias": [
+  {
+   "v": [
+    "Criança com febre, palidez, petéquias e dor óssea: leucemia até prova em contrário.",
+    "Suspeita de leucemia: mielograma com imunofenotipagem.",
+    "LLA-T e cromossomo Philadelphia pioram o prognóstico.",
+    "Infecção é a 1ª causa de morte na indução."
+   ],
+   "f": "Na LLA, idade abaixo de 1 ano é fator de bom prognóstico.",
+   "certo": "Na LLA, idade abaixo de 1 ano é de mau prognóstico.",
+   "porque": "Bom prognóstico: 1 a 9 anos e leucócitos abaixo de 50.000.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Leucemia promielocítica: t(15;17).",
+    "Promielocítica com sangramento: ATRA imediato, com crioprecipitado, plasma e plaquetas.",
+    "Síndrome de diferenciação pelo ATRA: dexametasona.",
+    "Neutropenia febril: cefepima ou piperacilina-tazobactam em até 1 h."
+   ],
+   "f": "Na suspeita de promielocítica, espera-se a confirmação genética para iniciar o ATRA.",
+   "certo": "Na suspeita de promielocítica, o ATRA começa antes da confirmação.",
+   "porque": "A coagulopatia mata cedo; o ATRA reduz o sangramento.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Lise tumoral: hiperuricemia, hipercalemia e hiperfosfatemia.",
+    "Lise tumoral: prevenir com hidratação e alopurinol.",
+    "Esplenomegalia com basofilia: pesquisar BCR-ABL.",
+    "Prurido após o banho com hematócrito alto e EPO baixa sugere policitemia vera."
+   ],
+   "f": "Hipercalcemia faz parte da síndrome de lise tumoral.",
+   "certo": "Na lise tumoral, há hipocalcemia.",
+   "porque": "O fósforo liberado pelas células se liga ao cálcio.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "cuidados-neonatais-essenciais": [
+  {
+   "v": [
+    "Pré-termo: abaixo de 37 semanas.",
+    "Baixo peso: abaixo de 2.500 g.",
+    "PIG: abaixo do percentil 10.",
+    "Pós-termo: 42 semanas ou mais."
+   ],
+   "f": "O Apgar do 1º minuto decide se o RN será reanimado.",
+   "certo": "O Apgar não decide a reanimação.",
+   "porque": "A reanimação se guia por respiração, tônus e frequência cardíaca, antes do 1º minuto.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Vitamina K 1 mg IM ao nascer.",
+    "Bossa serossanguínea ultrapassa as suturas.",
+    "Cefalo-hematoma respeita as suturas e pode causar icterícia.",
+    "Eritema tóxico tem eosinófilos e surge por volta do 2º dia."
+   ],
+   "f": "O teste do coraçãozinho é feito logo após o parto.",
+   "certo": "O teste do coraçãozinho é feito entre 24 e 48 h de vida.",
+   "porque": "Normal: saturação de 95% ou mais e diferença de até 3% entre braço direito e perna.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Teste do pezinho entre o 3º e o 5º dia.",
+    "Leucocoria no teste do olhinho: encaminhar ao oftalmologista.",
+    "Hipotireoidismo congênito: levotiroxina imediata após confirmar.",
+    "Emissões otoacústicas são o teste da orelhinha."
+   ],
+   "f": "Paralisia de Erb acomete C8–T1 e abole a preensão.",
+   "certo": "Paralisia de Erb acomete C5–C6 e preserva a preensão.",
+   "porque": "A lesão de C8–T1 é a de Klumpke, que afeta a mão.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "disturbios-respiratorios-periodo-neonatal": [
+  {
+   "v": [
+    "Taquipneia transitória: RN a termo, cesárea eletiva sem trabalho de parto.",
+    "Taquipneia transitória: líquido nas cisuras na radiografia.",
+    "Taquipneia transitória melhora em até 72 h.",
+    "Membrana hialina: prematuro ou filho de diabética."
+   ],
+   "f": "Membrana hialina tem radiografia com hiperinsuflação.",
+   "certo": "Membrana hialina: radiografia em vidro moído com volume pulmonar reduzido.",
+   "porque": "Hiperinsuflação com infiltrado grosseiro é da aspiração meconial.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Corticoide antenatal previne a doença da membrana hialina.",
+    "Corticoide antenatal reduz hemorragia intraventricular.",
+    "Membrana hialina: CPAP e surfactante.",
+    "Aspiração meconial pode causar hipertensão pulmonar."
+   ],
+   "f": "Aspiração meconial é típica do prematuro extremo.",
+   "certo": "Aspiração meconial é do RN a termo ou pós-termo.",
+   "porque": "O prematuro raramente elimina mecônio intraútero.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hérnia diafragmática congênita: abdome escavado.",
+    "Sepse precoce: ampicilina com gentamicina.",
+    "Displasia broncopulmonar: oxigênio por 28 dias ou mais.",
+    "Apneia da prematuridade: cafeína."
+   ],
+   "f": "Na sepse neonatal precoce, os estafilococos são os principais agentes.",
+   "certo": "Na sepse precoce, predominam GBS, E. coli e Listeria.",
+   "porque": "Estafilococos predominam na sepse tardia.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "tumores-urologicos": [
+  {
+   "v": [
+    "Câncer de próstata: adenocarcinoma da zona periférica.",
+    "Toque retal alterado indica biópsia, mesmo com PSA normal.",
+    "Gleason 4+3 é ISUP grupo 3.",
+    "Compressão medular por metástase: dexametasona e radioterapia."
+   ],
+   "f": "Gleason 3+4 e 4+3 têm o mesmo prognóstico, pois somam 7.",
+   "certo": "Gleason 3+4 é grupo 2; 4+3 é grupo 3, de pior prognóstico.",
+   "porque": "O padrão predominante, escrito primeiro, pesa mais.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Câncer de bexiga: urotelial, ligado ao tabagismo.",
+    "Hematúria macroscópica indolor: cistoscopia e urotomografia.",
+    "Não músculo-invasivo de alto grau: RTU e BCG.",
+    "Músculo-invasivo: quimioterapia neoadjuvante e cistectomia radical."
+   ],
+   "f": "Episódio único de hematúria macroscópica indolor que cessou dispensa investigação.",
+   "certo": "Mesmo episódio único de hematúria macroscópica indolor se investiga.",
+   "porque": "Pode ser a única pista do câncer de bexiga.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Massa testicular indolor no jovem: ultrassom e marcadores AFP, β-hCG e LDH.",
+    "Seminoma puro tem AFP normal.",
+    "Câncer de testículo metastatiza para o retroperitônio.",
+    "Criptorquidia é fator de risco do câncer de testículo."
+   ],
+   "f": "Massa testicular suspeita: biópsia por via escrotal.",
+   "certo": "Massa testicular suspeita: orquiectomia por via inguinal.",
+   "porque": "A via escrotal altera a drenagem linfática e pode semear o tumor.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "vulvovaginites": [
+  {
+   "v": [
+    "Vaginose: odor fétido sem inflamação.",
+    "Amsel: 3 de 4 critérios.",
+    "Vaginose: clue cells e teste das aminas positivo.",
+    "Vaginose tem pH acima de 4,5."
+   ],
+   "f": "Candidíase tem pH vaginal acima de 4,5.",
+   "certo": "Candidíase tem pH vaginal ácido, abaixo de 4,5.",
+   "porque": "pH alto é da vaginose e da tricomoníase.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Candidíase: prurido e corrimento grumoso.",
+    "Gestante com candidíase: tratamento tópico.",
+    "Tricomoníase: corrimento bolhoso e colo em framboesa.",
+    "Tricomoníase: tratar o parceiro."
+   ],
+   "f": "Tricomoníase se trata com creme vaginal.",
+   "certo": "Tricomoníase se trata por via oral.",
+   "porque": "É IST; o tratamento é sistêmico, com metronidazol, também para o parceiro.",
+   "fonte": "Resumo: Dicas de prova (resumo rápido)"
+  },
+  {
+   "v": [
+    "Vaginose citolítica: pH abaixo de 4 com excesso de lactobacilos.",
+    "Vaginose citolítica: bicarbonato.",
+    "Vaginite atrófica: estrogênio tópico.",
+    "Menina pré-púbere: vulvovaginite inespecífica por higiene."
+   ],
+   "f": "Gardnerella na citologia de mulher assintomática exige tratamento.",
+   "certo": "Na citologia de assintomática, só tricomonas exige tratamento.",
+   "porque": "Gardnerella e cândida sem sintomas não se tratam.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "ultrassom-obstetrico": [
+  {
+   "v": [
+    "Saco gestacional aparece com 4 a 5 semanas.",
+    "Vesícula vitelínica aparece por volta de 5 semanas.",
+    "Embrião com batimento cardíaco aparece por volta de 6 semanas.",
+    "CCN é a melhor medida para datar a gestação."
+   ],
+   "f": "Saco gestacional de 15 mm sem embrião confirma perda gestacional.",
+   "certo": "Perda gestacional: saco de 25 mm sem embrião ou CCN de 7 mm sem batimento.",
+   "porque": "Abaixo disso, repete-se o exame em 7 a 14 dias.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Morfológico de 1º trimestre: 11 semanas a 13 semanas e 6 dias.",
+    "Translucência nucal aumentada sugere cromossomopatia.",
+    "No 1º trimestre, Down tem β-hCG alto e PAPP-A baixo.",
+    "NIPT é rastreio, não diagnóstico."
+   ],
+   "f": "A amniocentese pode ser feita a partir de 10 semanas.",
+   "certo": "Amniocentese a partir de 15 a 16 semanas; biópsia de vilo corial entre 10 e 13.",
+   "porque": "A amniocentese é o procedimento invasivo mais seguro.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Dupla bolha sugere atresia duodenal.",
+    "Sinais do limão e da banana sugerem espinha bífida.",
+    "Agenesia renal causa anidrâmnio e hipoplasia pulmonar.",
+    "Oligoâmnio: maior bolsão abaixo de 2 cm."
+   ],
+   "f": "Polidrâmnio: ILA de 15 ou mais.",
+   "certo": "Polidrâmnio: ILA de 25 ou mais, ou maior bolsão de 8 cm ou mais.",
+   "porque": "Oligoâmnio é ILA de 5 ou menos.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "inducao-parto-pos-datismo": [
+  {
+   "v": [
+    "Pós-termo: 42 semanas ou mais.",
+    "A causa mais comum de pós-datismo é erro de data.",
+    "Pós-datismo com oligoâmnio: interromper.",
+    "Colo desfavorável: preparar o colo antes da ocitocina."
+   ],
+   "f": "Misoprostol é boa opção para induzir o parto de quem tem cesárea anterior.",
+   "certo": "Com cicatriz uterina, não se usa misoprostol; usa-se sonda de Foley.",
+   "porque": "Prostaglandina aumenta o risco de rotura uterina.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Bishop avalia dilatação, apagamento, altura, consistência e posição do colo.",
+    "Ocitocina pode causar taquissistolia.",
+    "Ocitocina em altas doses pode causar intoxicação hídrica.",
+    "Taquissistolia: suspender, decúbito lateral esquerdo e hidratar."
+   ],
+   "f": "Placenta prévia permite indução com ocitocina.",
+   "certo": "Placenta prévia contraindica a indução.",
+   "porque": "Também contraindicam: vasa prévia, situação transversa e herpes ativo.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "alergia-alimentar": [
+  {
+   "v": [
+    "Lactente amamentado, em bom estado, com estrias de sangue nas fezes: proctocolite por APLV.",
+    "Prick e IgE positivos sem sintomas indicam só sensibilização.",
+    "A proctocolite não é mediada por IgE.",
+    "O teste de provocação oral é o padrão-ouro."
+   ],
+   "f": "Na proctocolite alérgica do lactente amamentado, suspende-se o aleitamento.",
+   "certo": "Mantém-se o aleitamento; tira-se leite e derivados da dieta da mãe.",
+   "porque": "A dieta é da mãe, e o leite materno segue protegendo o lactente.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Lactente com fórmula e APLV: fórmula extensamente hidrolisada.",
+    "Fórmula de aminoácidos se houver anafilaxia ou desnutrição grave.",
+    "Leite de cabra tem reação cruzada com o de vaca.",
+    "APLV não é intolerância à lactose."
+   ],
+   "f": "Fórmula sem lactose serve para tratar APLV.",
+   "certo": "Fórmula sem lactose não serve para APLV.",
+   "porque": "Ela mantém a proteína do leite de vaca.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "FPIES: vômitos repetidos 1 a 4 h após o alimento.",
+    "FPIES não tem urticária.",
+    "Urticária e síndrome da alergia oral são mediadas por IgE.",
+    "Angioedema sem urticária refratário à adrenalina sugere bradicinina."
+   ],
+   "f": "FPIES se trata com adrenalina IM.",
+   "certo": "FPIES não se trata com adrenalina.",
+   "porque": "Não é IgE; o tratamento é hidratação e ondansetrona.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "tdah-tea": [
+  {
+   "v": [
+    "Conduta inicial no TDAH: avaliar família e escola.",
+    "TDAH: sintomas antes dos 12 anos.",
+    "Metilfenidato bloqueia o transportador de dopamina.",
+    "Metilfenidato causa anorexia e insônia."
+   ],
+   "f": "TDAH pode ser diagnosticado com sintomas só na escola.",
+   "certo": "TDAH exige sintomas em 2 ou mais ambientes.",
+   "porque": "Sintomas em um só ambiente sugerem outra causa, como problema escolar ou familiar.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "M-CHAT-R/F: entre 16 e 30 meses, de preferência aos 18.",
+    "M-CHAT positivo: encaminhar e iniciar estimulação.",
+    "Perda auditiva é diagnóstico diferencial do TEA.",
+    "Ansiedade de separação intensa não é alarme de TEA."
+   ],
+   "f": "Vacinas e telas são fatores de risco para TEA.",
+   "certo": "Vacinas e telas não são fatores de risco para TEA.",
+   "porque": "Não há associação causal demonstrada.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Tique provisório dura menos de 1 ano.",
+    "Transtorno de conduta precede a personalidade antissocial.",
+    "Rett é diagnóstico diferencial do TEA.",
+    "Dislexia é diagnóstico diferencial do TDAH."
+   ],
+   "f": "Tourette exige apenas tiques motores por mais de 1 ano.",
+   "certo": "Tourette exige tiques motores e pelo menos um vocal, por mais de 1 ano.",
+   "porque": "Só tiques motores crônicos é transtorno de tique motor persistente.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "hepatopatia-cronica-outras-causas": [
+  {
+   "v": [
+    "Hepatite autoimune: antimúsculo liso, IgG alta e hepatite de interface.",
+    "Hepatite autoimune: corticoide com ou sem azatioprina.",
+    "Colangite biliar primária: antimitocôndria e ácido ursodesoxicólico.",
+    "Colangite esclerosante aumenta o risco de colangiocarcinoma."
+   ],
+   "f": "Anticorpos negativos excluem hepatite autoimune.",
+   "certo": "Anticorpo negativo não exclui hepatite autoimune.",
+   "porque": "O diagnóstico combina IgG, histologia e exclusão de outras causas.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hemocromatose: saturação de transferrina é o rastreio mais sensível.",
+    "Hemocromatose: mutação C282Y.",
+    "Hemocromatose: flebotomia.",
+    "Wilson: jovem com doença hepática e neurológica."
+   ],
+   "f": "Na hemocromatose, a flebotomia reverte o hipogonadismo e a artropatia.",
+   "certo": "Na hemocromatose, hipogonadismo e artropatia não regridem com a flebotomia.",
+   "porque": "Por isso o diagnóstico precoce importa.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Wilson: ceruloplasmina baixa e cobre urinário alto.",
+    "Anel de Kayser-Fleischer sugere Wilson.",
+    "Hepatite alcoólica: Maddrey de 32 ou mais indica prednisolona.",
+    "Lille no 7º dia avalia a resposta ao corticoide."
+   ],
+   "f": "Na hepatite alcoólica, a ALT costuma ser maior que a AST.",
+   "certo": "Na hepatite alcoólica, a AST é maior que a ALT, em geral mais que o dobro.",
+   "porque": "O álcool reduz a vitamina B6, de que a ALT depende.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "colecistite-colangite": [
+  {
+   "v": [
+    "Murphy positivo sugere colecistite.",
+    "Tríade de Charcot: dor, febre e icterícia.",
+    "Pêntade de Reynolds: Charcot com hipotensão e confusão.",
+    "Ultrassom é o 1º exame na suspeita de colecistite."
+   ],
+   "f": "Na colangite, antibiótico isolado basta, sem drenagem.",
+   "certo": "Colangite: antibiótico e drenagem da via biliar, em geral por CPRE.",
+   "porque": "Na colangite grave, drena-se nas primeiras 24 h.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Cintilografia com HIDA é o padrão-ouro para colecistite.",
+    "Tóquio: diagnóstico definitivo com sinal local, sinal sistêmico e imagem.",
+    "Colecistite de alto risco cirúrgico: colecistostomia percutânea.",
+    "Grau II de Tóquio inclui leucócitos acima de 18 mil."
+   ],
+   "f": "Disfunção orgânica define colecistite grau II.",
+   "certo": "Disfunção orgânica define colecistite grau III.",
+   "porque": "O grau II tem inflamação local intensa, sem disfunção de órgão.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Colecistite enfisematosa: idoso diabético e gás na parede da vesícula.",
+    "Colecistite enfisematosa se associa a Clostridium.",
+    "Xantogranulomatosa pode imitar câncer.",
+    "Íleo biliar: tríade de Rigler."
+   ],
+   "f": "Colecistite alitiásica é típica do jovem saudável.",
+   "certo": "Colecistite alitiásica é do doente crítico, como queimado, séptico ou em nutrição parenteral.",
+   "porque": "Estase e isquemia da vesícula explicam a inflamação sem cálculo.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "disturbios-sono": [
+  {
+   "v": [
+    "Obeso, roncador, sonolento e com hipertensão resistente: pedir polissonografia.",
+    "Apneia: IAH de 5 ou mais com sintomas.",
+    "IAH de 15 ou mais confirma apneia mesmo sem sintomas.",
+    "Apneia grave: IAH acima de 30."
+   ],
+   "f": "Na apneia central, o esforço respiratório continua durante a pausa.",
+   "certo": "Na apneia central, fluxo e esforço somem juntos.",
+   "porque": "Esforço mantido sem fluxo é da apneia obstrutiva.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "CPAP é o tratamento da apneia moderada e grave.",
+    "Aparelho intraoral é opção na apneia leve.",
+    "Insônia crônica: 3 noites por semana por 3 meses.",
+    "Pernas inquietas: dosar ferritina."
+   ],
+   "f": "Benzodiazepínico é a 1ª linha da insônia crônica.",
+   "certo": "A 1ª linha da insônia crônica é a terapia cognitivo-comportamental.",
+   "porque": "Tem efeito duradouro, sem tolerância nem dependência.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "N2 tem fusos do sono e complexos K.",
+    "N3 tem ondas delta.",
+    "Narcolepsia: cataplexia e hipocretina baixa no liquor.",
+    "Transtorno comportamental do sono REM pode prenunciar Parkinson."
+   ],
+   "f": "Sonambulismo e terror noturno ocorrem no sono REM.",
+   "certo": "Sonambulismo e terror noturno são do sono NREM.",
+   "porque": "Ocorrem no sono profundo, sem lembrança do episódio.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "trauma-choque": [
+  {
+   "v": [
+    "Taquicardia é o sinal mais precoce de choque hemorrágico.",
+    "Hipotensão aparece na classe III.",
+    "Classe II: PA normal com pressão de pulso diminuída.",
+    "Lactato e déficit de bases são bons marcadores de choque."
+   ],
+   "f": "O hematócrito inicial estima bem a perda aguda de sangue.",
+   "certo": "O hematócrito inicial não estima a perda aguda.",
+   "porque": "Perde-se sangue total; a queda só aparece com a reposição ou a reabsorção de líquido.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Reposição: sangue precoce na proporção 1:1:1.",
+    "Hipotensão permissiva, exceto no TCE e no trauma raquimedular.",
+    "Escore ABC de 2 ou mais indica transfusão maciça.",
+    "Ácido tranexâmico: 1 g em 10 min e 1 g em 8 h."
+   ],
+   "f": "Ácido tranexâmico no trauma traz benefício mesmo após 3 h.",
+   "certo": "Ácido tranexâmico no trauma é dado nas primeiras 3 h.",
+   "porque": "Depois de 3 h, o benefício some e pode haver dano.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Tríade letal: hipotermia, acidose e coagulopatia.",
+    "Hipocalcemia piora a coagulopatia no trauma.",
+    "Choque sem resposta ao volume: cirurgia ou choque obstrutivo.",
+    "Pneumotórax hipertensivo e tamponamento causam choque obstrutivo."
+   ],
+   "f": "Choque neurogênico cursa com hipotensão e taquicardia.",
+   "certo": "Choque neurogênico cursa com hipotensão e bradicardia.",
+   "porque": "Perde-se o tônus simpático.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "disturbios-sodio": [
+  {
+   "v": [
+    "SIADH: hiponatremia euvolêmica.",
+    "SIADH: osmolaridade urinária acima de 100.",
+    "SIADH: sódio urinário alto e ácido úrico baixo.",
+    "Carbamazepina e ISRS podem causar SIADH."
+   ],
+   "f": "SIADH se trata com soro fisiológico 0,9%.",
+   "certo": "SIADH se trata com restrição hídrica.",
+   "porque": "Na SIADH, o soro fisiológico pode piorar o sódio.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hiponatremia sintomática grave: NaCl 3% em bolus.",
+    "Meta inicial: subir 4 a 6 mEq/L.",
+    "Limite de correção: 8 a 10 mEq/L em 24 h.",
+    "Correção excessiva: SG 5% e desmopressina."
+   ],
+   "f": "Desmielinização osmótica vem da correção lenta da hiponatremia crônica.",
+   "certo": "Desmielinização osmótica vem da correção rápida da hiponatremia crônica.",
+   "porque": "O cérebro já se adaptou ao sódio baixo e sofre com a subida rápida.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hiperglicemia causa hiponatremia hipertônica.",
+    "Hiponatremia hipovolêmica: soro fisiológico.",
+    "Hipernatremia: repor água livre.",
+    "Lítio causa diabetes insípido nefrogênico."
+   ],
+   "f": "Diabetes insípido nefrogênico responde à desmopressina.",
+   "certo": "DI nefrogênico não responde à desmopressina; usa-se tiazídico.",
+   "porque": "O rim não responde ao ADH; a desmopressina funciona no DI central.",
+   "fonte": "Resumo: Como cai na prova"
   }
  ]
 }
