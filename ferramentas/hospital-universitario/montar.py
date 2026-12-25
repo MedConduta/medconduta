@@ -167,7 +167,10 @@ def cartoes(tema):
             c["ref"] = 1
             c.pop("g", None)
         lista.append(c)
-    como = [limpa(x) for x in (tema.get("comoCai") or []) if limpa(x)]
+    como = tema.get("comoCai") or []
+    if isinstance(como, str):  # em 5 temas é um texto corrido: vira uma frase por linha, não uma letra por linha
+        como = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ú\"“])", como)
+    como = [limpa(x) for x in como if limpa(x)]
     if como:
         lista.append({"t": "Como cai na prova", "g": "Cai muito", "s": "O que as bancas mais cobram neste tema",
                       "b": como, "f": "Resumo da plataforma MedConduta"})
@@ -849,21 +852,13 @@ def main():
     # aparecem como subtítulo e nunca entram como item da Inspeção (pedido do Guilherme: ficava truncado)
     for velho, novo in [
         ("function tipoLinha(l){return", "const huTit=l=>typeof l==='string'&&(/^\\s*⚖️/.test(l)||/^\\*\\*[^*]+\\*\\*$/.test(l.trim())||(l.length<45&&!/[:\\d=→;,.]/.test(l))||/^[^:→=]{3,45}\\([^)]*\\d{4}\\)$/.test(l.trim()));\nfunction tipoLinha(l){return huTit(l)?' class=\"hu-tit\"':"),
-        ("const s=c.b.filter(l=>typeof l==='string'&&l.length<230);", "const s=c.b.filter(l=>typeof l==='string'&&l.length<230&&!huTit(l)&&!/:\\s*(?:\\*\\*)?$/.test(l)&&!/^\\s*(?:\\*\\*)?(?:Provas|Estratégia|Evidência|Na prova)/.test(l));"),
     ]:
         assert texto.count(velho) == 1, velho
         texto = texto.replace(velho, novo)
-    velho_num = "const NUM=/\\*\\*([^*]*?)(?<![\\d.,/])"
-    assert texto.count(velho_num) == 1
-    texto = texto.replace(velho_num, "const NUM=/\\*\\*([^*]*?)(?<![\\d.,/–-])")
-    # Inspeção: o número trocado precisa ser plausível (vizinho do certo), senão o item errado se entrega sozinho
-    velho_cand = "const cand=[n*2,Math.round(n/2),n+(n>=20?10:n>=8?5:2),n-(n>=20?10:n>=8?3:1)].filter(v=>v>0&&v!==n&&!(un==='%'&&v>100)&&!(/^min|^h/.test(un)&&v>240)&&"
-    assert texto.count(velho_cand) == 1
-    texto = texto.replace(velho_cand, "const cand=huViz(n,un).filter(v=>v>0&&v!==n&&!(un==='%'&&v>=100&&n<100)&&!(/^ano/.test(un)&&v>100)&&")
-    texto = texto.replace("function adultera(t){", """const HU_ESC={h:[1,2,3,4,6,8,12,24,36,48,72],dia:[1,2,3,5,7,10,14,21,28,30,60,90],semana:[1,2,4,6,8,12,16,20,22,24,28,32,34,36,37,40,41,42],mes:[1,2,3,4,6,9,12,18,24,36],min:[1,2,3,5,10,15,20,30,45,60,90,120]};
-function huViz(n,un){if(un==='°C')return[n+1,n-1];const k=/^h/.test(un)?'h':/^dia/.test(un)?'dia':/^semana/.test(un)?'semana':/^mes/.test(un)?'mes':/^min/.test(un)?'min':null,e=k&&HU_ESC[k],i=e?e.indexOf(n):-1;
-  if(i>=0)return[e[i-1],e[i+1]].filter(v=>v!=null);const p=n<=5?1:n<=15?2:n<=40?5:n<=100?10:n<=400?50:100;return[n+p,n-p]}
-function adultera(t){""", 1)
+    # Inspeção reescrita (inspecao.js): troca só número exato em negrito curto, com valor plausível e redondo
+    ia = texto.index("/* item adulterado"); ib = texto.index("/* norma e assunto", ia)
+    assert texto.count("/* item adulterado") == 1 and "function adultera(t){" in texto[ia:ib]
+    texto = texto[:ia] + open(os.path.join(AQUI, "inspecao.js"), encoding="utf-8").read().strip() + "\n" + texto[ib:]
     texto = texto.replace("</style>", ".vcard li.hu-tit{list-style:none;margin:14px 0 4px -18px;font-weight:700;color:#173a6b}.vcard li.hu-tit:first-child{margin-top:4px}</style>", 1)
     # "Lembre de cabeça" com lacunas curtas e poucas por cartão (pedido do Guilherme: ficavam grandes e era preciso tocar em tudo)
     velho_cel = ('const cel=s=>{let h=X.Ve(s);if(!lac)return h;\n    if(!temNegrito){const m=h.match(/^(.{6,80}?[:=])(\\s*)(.{3,})$/);return m?m[1]+m[2]+lacuna(m[3]):h.replace(/(\\d[\\d.,]*(?:\\s?(?:%|mg|mL|cm|mmHg|horas?|dias?|minutos?|semanas?|anos?))?)/,x=>lacuna(x))}\n    return h.replace(/<b>(.+?)<\\/b>/g,(_,x)=>lacuna(x))};')
