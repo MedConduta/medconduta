@@ -98,7 +98,12 @@ export function juntarDados(conta, aparelho) {
   // plantão: fica o do dia mais recente e, no mesmo dia, o que atendeu mais pacientes
   const pc = ler(conta, CHAVES_HOSPITAL[1]);
   const pa = ler(aparelho, CHAVES_HOSPITAL[1]);
-  const maisNovo = (x, y) => (x.dia || 0) > (y.dia || 0) || ((x.dia || 0) === (y.dia || 0) && (x.n || 0) > (y.n || 0));
+  // o dia vem como "2026-12-9": compara como data, não como texto
+  const dia = (p) => {
+    const [a, m, d] = String(p.dia || "").split("-").map(Number);
+    return a ? a * 10000 + (m || 0) * 100 + (d || 0) : 0;
+  };
+  const maisNovo = (x, y) => dia(x) > dia(y) || (dia(x) === dia(y) && (x.n || 0) > (y.n || 0));
   const plantao = !pc ? pa : !pa ? pc : maisNovo(pa, pc) ? pa : pc;
   return {
     [CHAVES_HOSPITAL[0]]: salvo ? JSON.stringify(salvo) : null,

@@ -181,7 +181,7 @@ async function quadroDoHospital(page) {
       ts: Date.now() - 60000,
       dados: {
         "medconduta.hu.v1": JSON.stringify({ nome: "Do celular", t: { 7: { v: [1], q: { 0: 1 } } }, erro: { "7.2": 1 }, rev: { 7: { d: 1, n: 1 } }, xp: 30 }),
-        "medconduta.hu.plantao": JSON.stringify({ dia: 1, n: 1, ok: 1, l: [] }),
+        "medconduta.hu.plantao": JSON.stringify({ dia: "2026-12-9", n: 5, ok: 4, l: [] }),
       },
     };
     await ctx.route("https://medconduta-ai.medcondutaa.workers.dev/**", (r) => {
@@ -198,6 +198,7 @@ async function quadroDoHospital(page) {
       sessionStorage.setItem("ja", "1");
       localStorage.setItem("medconduta:auth_token", "token-de-teste");
       localStorage.setItem("medconduta:auth_email", "teste@example.com");
+      localStorage.setItem("medconduta.hu.plantao", JSON.stringify({ dia: "2026-12-25", n: 1, ok: 1, l: [] }));
       localStorage.setItem("medconduta.hu.v1", JSON.stringify({ nome: "Do computador", t: { 5: { v: [1, 2], q: { 1: 0 } } }, erro: { "5.1": 1 }, rev: { 5: { d: 3, n: 2 } }, xp: 10 }));
     });
     const pj = await ctx.newPage();
@@ -207,6 +208,8 @@ async function quadroDoHospital(page) {
     ok(local.t[5] && local.t[7] && local.erro["5.1"] && local.erro["7.2"] && local.rev[5] && local.rev[7],
       "aparelho antigo: temas, erros e revisões dos dois aparelhos ficam juntos");
     ok(local.xp === 30 && local.nome === "Do celular", "aparelho antigo: pontos ficam com o maior e o nome vem da conta");
+    const pl = await pj.evaluate(() => JSON.parse(localStorage.getItem("medconduta.hu.plantao")));
+    ok(pl && pl.dia === "2026-12-25", `aparelho antigo: fica o plantão do dia mais recente (${pl && pl.dia})`);
     const env = enviados[enviados.length - 1];
     const envSalvo = env && JSON.parse(env.dados["medconduta.hu.v1"]);
     ok(envSalvo && envSalvo.t[5] && envSalvo.t[7], "aparelho antigo: a junção é enviada para a conta");

@@ -30,6 +30,7 @@ import setores as S  # noqa: E402
 QUESTOES_POR_TEMA = 10
 BANCAS_ALVO = ("SES-PE", "ENAMED")
 EXTRAS = {}
+REF_AULA = re.compile(r"MEDCURSO|Medcurso|aulas? b[ôo]nus|meio de curso", re.I)
 IMAGEM_FALTANDO = []
 FLASH_POR_TEMA = 8
 CHAVE_SALVO = "medconduta.hu.v1"
@@ -159,14 +160,19 @@ def cartoes(tema):
         c = {"t": titulo, "b": blocos, "f": tema.get("fonteCurta") or "Resumo da plataforma MedConduta"}
         if re.search(r"prova|cai|pegadinha", titulo, re.I):
             c["g"] = "Cai muito"
+        # cartão que só indica onde está a aula do curso: fica como referência, nunca vira pergunta
+        if REF_AULA.search(titulo):
+            c["ref"] = 1
+            c.pop("g", None)
         lista.append(c)
     como = [limpa(x) for x in (tema.get("comoCai") or []) if limpa(x)]
     if como:
         lista.append({"t": "Como cai na prova", "g": "Cai muito", "s": "O que as bancas mais cobram neste tema",
                       "b": como, "f": "Resumo da plataforma MedConduta"})
+    alvos = [c for c in lista if not c.get("ref")]
     for i, m in enumerate(mnem):
-        if lista:
-            alvo = lista[i % len(lista)]
+        if alvos:
+            alvo = alvos[i % len(alvos)]
             if "m" not in alvo:
                 alvo["m"] = f"{limpa(m['palavra'])}: {limpa(m['explicacao'])}"
     return lista
@@ -218,6 +224,8 @@ def melhor_cartao(q, tok_cartoes):
     tq = tokens(q["enunciado"] + " " + q.get("comentario", ""))
     melhor, nota_m = 0, -1
     for i, tc in enumerate(tok_cartoes):
+        if not tc:
+            continue
         n = len(tq & tc)
         if n > nota_m:
             melhor, nota_m = i, n
@@ -275,7 +283,7 @@ def montar_temas():
         cs = cartoes(t)
         if not cs:
             cs = [{"t": t["titulo"], "b": [limpa(t.get("resumo") or "")], "f": "Resumo da plataforma MedConduta"}]
-        tok = [tokens(texto_cartao(c)) for c in cs]
+        tok = [set() if c.get("ref") else tokens(texto_cartao(c)) for c in cs]
         def formato(q):
             alts = [re.sub(r"^\s*[A-E]\s*[\)\.\-]\s+", "", limpa(a)) for a in q["alternativas"]]
             o = {"s": limpa(q["enunciado"]), "a": alts, "g": str(q["gabarito"]).strip(),
@@ -777,6 +785,14 @@ def main():
         ('<button class="pl ${e.voz?"on":""}" data-t="voz">Narração das aulas</button>',
          '<button class="pl ${e.voz?"on":""}" data-t="voz">Narração das aulas</button><button class="pl ${e.amb?"on":""}" data-t="amb">Sons do ambiente</button>'),
         ('<h3>Som e narração</h3>', '<h3>Som e narração</h3><p class="meta">Sons do ambiente: passos, monitores perto da sala vermelha, da UTI e do centro cirúrgico, e o movimento do hospital.</p>'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    # nenhum teste de "qual aula do curso": cartões de referência não viram lacuna, item trocado nem cartão de questão
+    for velho, novo in [
+        ("const nLac=c=>(corpoCartao(c,1)", "const nLac=c=>c.ref?0:(corpoCartao(c,1)"),
+        ("function adultera(t){\n  const usa=[];t.c.forEach((c,ci)=>{", "function adultera(t){\n  const usa=[];t.c.forEach((c,ci)=>{if(c.ref)return;"),
+        ("i=-1,r=2;return o.c.forEach((s,t)=>{let n=0;", "i=-1,r=2;return o.c.forEach((s,t)=>{if(s.ref)return;let n=0;"),
     ]:
         assert texto.count(velho) == 1, velho
         texto = texto.replace(velho, novo)
