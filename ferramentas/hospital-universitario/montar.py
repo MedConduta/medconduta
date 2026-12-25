@@ -535,6 +535,18 @@ def main():
         + h('Acessórios', '<button class="pl ${e.jaleco?"on":""}" data-t="jaleco">Jaleco</button><button class="pl ${e.esteto?"on":""}" data-t="esteto">Estetoscópio</button><button class="pl ${e.touca?"on":""}" data-t="touca">Touca cirúrgica</button>')
         + fim)
     texto = texto[:a] + html + texto[b:]
+    # hospital de referência: nenhum paciente esperando no corredor (maca, leito e cadeira de rodas ocupada saem)
+    for velho, novo in [
+        ("pos(30,0,1.2,.6,0,o=>{gn.maca(o,{cor:'#d8453f'})},.95);pos(33.4,.2,.4,.6,.3,o=>M.cadeiraRodas(o,0));pos(27.3,0,.4,.6,-.3,o=>M.cadeiraRodas(o,1));",
+         "pos(33.4,.2,.4,.6,.3,o=>M.cadeiraRodas(o,0));pos(29,0,.5,.5,0,o=>Pa.planta(o,1.5,1));"),
+        ("pos(-36,0,.5,.6,.4,o=>M.cadeiraRodas(o,1));", "pos(-36,0,.5,.6,.4,o=>M.cadeiraRodas(o,0));"),
+        ("pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,'#d8453f',.5));", "pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,'#d8453f',0));"),
+        ("pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,x<0?'#c25a86':'#7a5bb8',.5));", "pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,x<0?'#c25a86':'#7a5bb8',0));"),
+        ("pos(-28,0,.6,1.2,0,o=>gn.maca(o,{cor:'#2c6fa8'}));pos(28,0,.6,1.2,0,o=>gn.leitoMon(o,{cor:'#2c6fa8'}));",
+         "pos(-28,0,.5,.5,0,o=>Pa.planta(o,1.5,1));pos(28,0,.5,.5,0,o=>Pa.planta(o,1.5,1));"),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
     # rodada "mais humano": cabeça proporcional, rosto masculino, homens com cortes masculinos, cor da barba, sombra no chão
     for velho, novo in [
         ("function monta(L,f,ossos){", "function monta(L,f,ossos,fem){const hv=window.__huVisual.cabeca(fem,peca);"),

@@ -743,8 +743,8 @@ function corredor({r,y,K,ca}){
  if(y===0){
   pos(-11,0,2.7,1.7,0,o=>M.balcao(o,4.4,'#1f8a8c','#d6bd98',2));
   for(const[x,z,ry]of[[-17,-1.1,0],[-17,1.1,PI],[-28,-1.1,0],[-28,1.1,PI]])pos(x,z,1.5,.45,ry,o=>M.longarina(o,5,'#1f8a8c',.45));
-  for(const[x,z,ry]of[[13,-1.1,0],[13,1.1,PI]])pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,'#d8453f',.5));
-  pos(30,0,1.2,.6,0,o=>{gn.maca(o,{cor:'#d8453f'})},.95);pos(33.4,.2,.4,.6,.3,o=>M.cadeiraRodas(o,0));pos(27.3,0,.4,.6,-.3,o=>M.cadeiraRodas(o,1));
+  for(const[x,z,ry]of[[13,-1.1,0],[13,1.1,PI]])pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,'#d8453f',0));
+  pos(33.4,.2,.4,.6,.3,o=>M.cadeiraRodas(o,0));pos(29,0,.5,.5,0,o=>Pa.planta(o,1.5,1));
   pos(-36,0,.5,.3,PI/2,o=>{o.box(0,.7,0,.9,1.4,.4,'#17324d',{r:.05,m:'liso'});o.box(0,1.1,.21,.62,.42,.02,'#3fd0e0',{m:'luz'})});
   const s=folha.area('senha',520,300,(g,w,h)=>{g.fillStyle='#0c1c2b';g.fillRect(0,0,w,h);g.fillStyle='#ffd25a';g.textAlign='center';g.textBaseline='middle';g.font=`600 44px ${F}`;g.fillText('SENHA',w*.3,50);g.fillText('SALA',w*.75,50);g.fillStyle='#fff';g.font=`800 128px ${F}`;g.fillText('A047',w*.3,140);g.fillText('02',w*.75,140);g.fillStyle='#1f8a8c';g.fillRect(0,220,w,80);g.fillStyle='#fff';g.font=`600 36px ${F}`;g.fillText('Prioridade é pelo risco, não pela chegada',w/2,260)});
   pos(-22.4,0,.2,.2,0,o=>{o.cyl(0,.9,0,.04,1.8,'#aeb9c2',{m:'metal'});o.cyl(0,.03,0,.3,.05,'#59636e',{m:'metal'});o.box(0,1.95,0,1.6,.95,.1,'#111a24',{r:.03,m:'liso'})});
@@ -753,11 +753,11 @@ function corredor({r,y,K,ca}){
   pos(-11,0,3.6,1.1,0,o=>M.berçario(o));
   pos(11,0,2.4,1.6,0,o=>M.balcao(o,3.8,'#c25a86','#e0c49c',2));
   pos(29,0,2.1,1.7,0,o=>{o.cyl(0,.012,0,2.3,.02,'#fff2c9',{s:40});X.BE.brinquedos(o)});
-  for(const[x,z,ry]of[[-28,-1.1,0],[-28,1.1,PI],[19,-1.1,0]])pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,x<0?'#c25a86':'#7a5bb8',.5));
-  pos(-36,0,.5,.6,.4,o=>M.cadeiraRodas(o,1));pos(16,1.6,.4,.3,0,o=>M.carrinho(o,'#c25a86'))}
+  for(const[x,z,ry]of[[-28,-1.1,0],[-28,1.1,PI],[19,-1.1,0]])pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,x<0?'#c25a86':'#7a5bb8',0));
+  pos(-36,0,.5,.6,.4,o=>M.cadeiraRodas(o,0));pos(16,1.6,.4,.3,0,o=>M.carrinho(o,'#c25a86'))}
  if(y===2){
   for(const[x,c]of[[-12,'#2c6fa8'],[12,'#2f8a72']])pos(x,0,2.7,1.8,0,o=>{M.balcao(o,4.4,c,'#cdb593',3)});
-  pos(-28,0,.6,1.2,0,o=>gn.maca(o,{cor:'#2c6fa8'}));pos(28,0,.6,1.2,0,o=>gn.leitoMon(o,{cor:'#2c6fa8'}));
+  pos(-28,0,.5,.5,0,o=>Pa.planta(o,1.5,1));pos(28,0,.5,.5,0,o=>Pa.planta(o,1.5,1));
   for(const[x,z]of[[-18,1.5],[-18.9,1.5],[18,-1.5],[31,.6]])pos(x,z,.36,.28,0,o=>M.carrinho(o,z>0?'#2c6fa8':'#c8453f'));
   pos(-32,0,.4,.6,.5,o=>M.cadeiraRodas(o,0));pos(24.6,.4,.3,.3,0,o=>X.Pa.desfib(o))}
  if(y===3){
