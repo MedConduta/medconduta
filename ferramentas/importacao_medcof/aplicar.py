@@ -331,6 +331,8 @@ for q in fila:
         res["cópia de excluída (fica fora)"] += 1
 
 # 3) ids, códigos, imagens
+ids_banco = {x["id"] for x in banco} | {a for x in banco for a in (x.get("aliases") or [])}
+ids_dados = set()
 pend_img = []
 saida = []
 for k, n in final.items():
@@ -338,8 +340,13 @@ for k, n in final.items():
         avisos.append(f"{k}: código {n['codigo']} já existe ({codigos[n['codigo']]})")
         res["código repetido (fica fora)"] += 1
         continue
-    n["id"] = f"q{prox}"
-    prox += 1
+    fixo = (dec.get(k) or {}).get("id_fixo")  # questão removida que volta: reaproveita o id antigo, se livre
+    if fixo and fixo not in ids_banco and fixo not in ids_dados:
+        n["id"] = fixo
+    else:
+        n["id"] = f"q{prox}"
+        prox += 1
+    ids_dados.add(n["id"])
     codigos[n["codigo"]] = n["id"]
     id_de[k] = n["id"]
     saida.append((k, n))
