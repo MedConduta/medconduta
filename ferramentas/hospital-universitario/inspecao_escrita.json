@@ -5276,7 +5276,7 @@
     "Tratamento para sífilis iniciado menos de 30 dias antes do parto é inadequado.",
     "Sífilis recente: penicilina benzatina 2,4 milhões UI em dose única.",
     "Sífilis tardia ou de duração ignorada: 3 doses semanais.",
-    "Atraso de mais de 9 dias entre as doses reinicia o esquema."
+    "Na gestante, intervalo de mais de 9 dias entre as doses de benzatina reinicia o esquema."
    ],
    "f": "Gestante com teste rápido reagente para sífilis espera o VDRL para tratar.",
    "certo": "Com o primeiro teste reagente na gestante, trata-se já.",
@@ -5674,6 +5674,640 @@
    "certo": "Sulfas e SMX-TMP não erradicam o estreptococo.",
    "porque": "Não servem para erradicação nem para profilaxia primária.",
    "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "artrite-reumatoide": [
+  {
+   "v": [
+    "AR: poliartrite simétrica de MCF, IFP e punhos.",
+    "Rigidez matinal de 1 h ou mais sugere AR.",
+    "Anti-CCP é o anticorpo mais específico da AR.",
+    "Radiografia precoce da AR: osteopenia periarticular."
+   ],
+   "f": "A AR acomete tipicamente as interfalangianas distais.",
+   "certo": "A AR poupa as interfalangianas distais.",
+   "porque": "IFD sugere osteoartrite ou artrite psoriásica.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Metotrexato com ácido fólico é a 1ª escolha.",
+    "Falha com mau prognóstico: biológico ou JAK.",
+    "Antes do anti-TNF: rastrear TB latente e hepatite B.",
+    "Rituximabe pode reativar hepatite B."
+   ],
+   "f": "Ao iniciar o anti-TNF, suspende-se o metotrexato.",
+   "certo": "Mantém-se o metotrexato junto com o biológico.",
+   "porque": "A associação é mais eficaz.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Felty: AR com esplenomegalia e neutropenia.",
+    "O derrame pleural da AR tem glicose baixa.",
+    "Nódulos reumatoides se associam a FR positivo.",
+    "Pescoço de cisne: IFP em hiperextensão."
+   ],
+   "f": "A principal causa de morte na AR é a infecção.",
+   "certo": "A principal causa de morte na AR é a doença cardiovascular.",
+   "porque": "A inflamação crônica acelera a aterosclerose.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "sindrome-disfagica": [
+  {
+   "v": [
+    "Acalasia: aperistalse e EEI que não relaxa.",
+    "No Brasil, a causa mais comum de acalasia é Chagas.",
+    "Esofagograma na acalasia: bico de pássaro.",
+    "Manometria é o padrão-ouro da acalasia."
+   ],
+   "f": "Na suspeita de acalasia, a endoscopia é dispensável.",
+   "certo": "A endoscopia vem primeiro, para excluir pseudoacalasia por câncer.",
+   "porque": "Tumor da cárdia pode imitar a acalasia.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Disfagia mecânica: progressiva, de sólidos para líquidos.",
+    "Disfagia motora: sólidos e líquidos desde o início.",
+    "Schatzki: disfagia intermitente para carne, sem emagrecimento.",
+    "Espasmo esofagiano: imagem em saca-rolhas."
+   ],
+   "f": "Na esclerodermia, o EEI fica hipertônico, como na acalasia.",
+   "certo": "Na esclerodermia, o EEI é hipotônico, com aperistalse distal.",
+   "porque": "Por isso há refluxo grave, e não obstrução.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Zenker: idoso com halitose e regurgitação de alimento não digerido.",
+    "O Zenker nasce no trígono de Killian.",
+    "Zenker: miotomia do cricofaríngeo.",
+    "Divertículo epifrênico se associa a distúrbio motor."
+   ],
+   "f": "Na suspeita de Boerhaave, faz-se esofagograma com bário.",
+   "certo": "Na suspeita de Boerhaave, usa-se contraste hidrossolúvel.",
+   "porque": "Bário no mediastino causa mediastinite grave.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "cirurgia-cabeca-pescoco-tireoide": [
+  {
+   "v": [
+    "Primeiro exame do nódulo de tireoide: TSH.",
+    "Nódulo mais alto que largo e hipoecoico é suspeito.",
+    "Microcalcificações são achado suspeito.",
+    "Bethesda IV: lobectomia diagnóstica."
+   ],
+   "f": "Nódulo de tireoide com TSH baixo vai direto à PAAF.",
+   "certo": "Com TSH baixo, faz-se cintilografia antes da PAAF.",
+   "porque": "Nódulo hiperfuncionante raramente é maligno.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Papilífero é o câncer de tireoide mais comum.",
+    "Papilífero se dissemina por via linfática.",
+    "Folicular se dissemina por via hematogênica.",
+    "Medular: calcitonina, CEA e RET."
+   ],
+   "f": "O carcinoma folicular se diagnostica pela PAAF.",
+   "certo": "O carcinoma folicular só se diagnostica na peça.",
+   "porque": "Exige ver invasão capsular ou vascular.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Medular: descartar feocromocitoma antes da cirurgia.",
+    "Hipocalcemia é a complicação mais comum da tireoidectomia.",
+    "Perda dos agudos: lesão do laríngeo superior.",
+    "Estridor após extubação: lesão bilateral do recorrente."
+   ],
+   "f": "Hematoma cervical com dispneia após tireoidectomia: levar à tomografia.",
+   "certo": "Hematoma com dispneia: abrir a ferida no leito.",
+   "porque": "A compressão da via aérea não espera exame.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "acidentes-animais-peconhentos": [
+  {
+   "v": [
+    "Fácies miastênica sugere acidente crotálico.",
+    "Urina escura no crotálico vem de rabdomiólise.",
+    "Fosseta loreal com guizo: cascavel.",
+    "Acidente botrópico: dor e edema local intensos."
+   ],
+   "f": "A dose do soro antiofídico é calculada pelo peso.",
+   "certo": "A dose do soro antiofídico depende da gravidade, não do peso.",
+   "porque": "Neutraliza-se a quantidade de veneno, igual na criança e no adulto.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Escorpião com só dor e parestesia: sem soro.",
+    "Criança com vômitos após picada de escorpião: caso moderado ou grave.",
+    "Loxosceles: placa marmórea.",
+    "Lonomia: síndrome hemorrágica e soro antilonômico."
+   ],
+   "f": "O soro antiofídico se aplica por via intramuscular.",
+   "certo": "O soro antiofídico se aplica por via venosa.",
+   "porque": "A via venosa neutraliza o veneno mais rápido.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Cão ou gato observável: observar por 10 dias.",
+    "Mordedura de morcego: soro e vacina.",
+    "Mordedura de sagui: soro e vacina.",
+    "Acidente elapídico: fraqueza e ptose."
+   ],
+   "f": "Na picada de abelha, retira-se o ferrão com pinça.",
+   "certo": "Na picada de abelha, raspa-se o ferrão.",
+   "porque": "A pinça espreme a glândula e injeta mais veneno.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "resposta-endocrino-metabolica-trauma": [
+  {
+   "v": [
+    "Fase ebb: curta, instável e hipometabólica.",
+    "Fase flow: hipermetabólica e catabólica.",
+    "Na fase flow, o balanço nitrogenado é negativo.",
+    "Hiperglicemia do trauma: catecolaminas e cortisol com resistência à insulina."
+   ],
+   "f": "No trauma, a insulina sobe e o cortisol cai.",
+   "certo": "No trauma, o cortisol sobe e a insulina fica relativamente baixa.",
+   "porque": "Os hormônios contrarreguladores predominam.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "ADH no trauma: hiponatremia dilucional e oligúria.",
+    "Aldosterona retém sódio e perde potássio.",
+    "O cortisol é o principal estímulo da proteólise.",
+    "Laparoscopia gera menos resposta que laparotomia."
+   ],
+   "f": "O ciclo de Felig converte lactato em glicose.",
+   "certo": "O ciclo de Felig converte alanina em glicose.",
+   "porque": "Lactato em glicose é o ciclo de Cori.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "IL-6 estimula as proteínas de fase aguda.",
+    "Na fase aguda, sobem PCR, fibrinogênio e ferritina.",
+    "O neutrófilo é a primeira célula a chegar.",
+    "IL-10 é anti-inflamatória."
+   ],
+   "f": "Na resposta de fase aguda, albumina e transferrina sobem.",
+   "certo": "Na resposta de fase aguda, albumina e transferrina caem.",
+   "porque": "São proteínas de fase aguda negativas.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "sindromes-respiratorias-virais": [
+  {
+   "v": [
+    "Gestante com gripe: oseltamivir já, sem esperar PCR.",
+    "O oseltamivir funciona melhor nas primeiras 48 h.",
+    "Profilaxia: oseltamivir 1 vez ao dia por 10 dias.",
+    "Tratamento: oseltamivir 2 vezes ao dia por 5 dias."
+   ],
+   "f": "Em SRAG com mais de 48 h de sintomas, o oseltamivir não está indicado.",
+   "certo": "Na SRAG, dá-se oseltamivir mesmo após 48 h.",
+   "porque": "No paciente grave, ainda há benefício.",
+   "fonte": "Resumo: Dicas de prova (fechando questões)"
+  },
+  {
+   "v": [
+    "COVID-19 internado: anticoagulação profilática.",
+    "COVID-19 ambulatorial de risco: nirmatrelvir com ritonavir.",
+    "Cloroquina e ivermectina não têm benefício.",
+    "Antibiótico não é rotina na COVID-19."
+   ],
+   "f": "Dexametasona é benéfica na COVID-19 leve, sem oxigênio.",
+   "certo": "Na COVID-19, dexametasona só para quem usa oxigênio.",
+   "porque": "Sem oxigênio, não há benefício e pode haver dano.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "SIM-P: imunoglobulina e corticoide.",
+    "Influenza aviária H5N1 é zoonose com transmissão interpessoal pouco eficiente.",
+    "TC na COVID-19: vidro fosco periférico.",
+    "Precaução para aerossol em procedimentos que geram aerossol."
+   ],
+   "f": "Na SDRA viral, usa-se volume corrente de 10 a 12 mL/kg.",
+   "certo": "Na SDRA, ventilação protetora: 4 a 8 mL/kg e platô abaixo de 30.",
+   "porque": "Volumes altos causam lesão pulmonar pelo ventilador.",
+   "fonte": "Resumo: Dicas de prova (fechando questões)"
+  }
+ ],
+ "hipertensao-arterial-infancia": [
+  {
+   "v": [
+    "PA de P90 ou mais na oscilometria se confirma por ausculta.",
+    "Mede-se PA a partir dos 3 anos, anualmente.",
+    "Antes dos 3 anos, mede-se só com fator de risco.",
+    "Quanto menor a criança, maior a chance de HAS secundária."
+   ],
+   "f": "A tabela de PA da criança usa idade, sexo e peso.",
+   "certo": "A tabela de PA da criança usa idade, sexo e estatura.",
+   "porque": "A estatura reflete melhor o tamanho corporal.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Estágio 2: reavaliar em até 1 semana.",
+    "Diagnóstico de HAS na criança: 3 ocasiões.",
+    "PA elevada: retorno em 6 meses.",
+    "A partir de 13 anos, cortes de 120/80 e 130/80."
+   ],
+   "f": "Manguito: largura de 80 a 100% e comprimento de 40% da circunferência do braço.",
+   "certo": "Manguito: largura de 40% e comprimento de 80 a 100% da circunferência do braço.",
+   "porque": "As alternativas costumam trocar esses números.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Prematuridade abaixo de 32 semanas indica medir PA antes dos 3 anos.",
+    "Coarctação: PA do braço maior que a da perna.",
+    "IECA ou BRA na criança com proteinúria ou diabetes.",
+    "IECA e BRA exigem cuidado na adolescente pelo risco na gestação."
+   ],
+   "f": "No lactente hipertenso, a causa mais provável é HAS primária.",
+   "certo": "No lactente hipertenso, pensa-se primeiro em rim e coarctação.",
+   "porque": "Quanto menor a criança, maior a chance de causa secundária.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "osteoporose-doenca-paget": [
+  {
+   "v": [
+    "T-score de −2,5 ou menos: osteoporose.",
+    "Na densitometria, vale o pior sítio.",
+    "Usa-se Z-score em jovens e na pré-menopausa.",
+    "FRAX intermediário: densitometria."
+   ],
+   "f": "Fratura de quadril por fragilidade com T-score de −1,8 não é osteoporose.",
+   "certo": "Fratura por fragilidade de quadril ou vértebra já é osteoporose, qualquer que seja o T-score.",
+   "porque": "A fratura é o desfecho que a densitometria tenta prever.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Bisfosfonato é a 1ª linha.",
+    "TFG baixa: denosumabe.",
+    "Denosumabe não se suspende sem transição.",
+    "Raloxifeno: risco de TEV e proteção só vertebral."
+   ],
+   "f": "Teriparatida é segura na doença de Paget.",
+   "certo": "Teriparatida é contraindicada na doença de Paget.",
+   "porque": "Há risco de osteossarcoma.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Corticoide de 5 mg ou mais por 3 meses: prevenir já.",
+    "Bisfosfonato pode causar osteonecrose de mandíbula.",
+    "Bisfosfonato pode causar fratura atípica de fêmur.",
+    "Investiga-se causa secundária de osteoporose."
+   ],
+   "f": "Na doença de Paget, cálcio e fósforo estão alterados.",
+   "certo": "Na doença de Paget, a FA é alta, com cálcio e fósforo normais.",
+   "porque": "O remodelamento acelerado eleva a FA sem desequilibrar o cálcio.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "farmacologia-anestesicos-locais-gerais": [
+  {
+   "v": [
+    "Hipertermia maligna: CO2 subindo, taquicardia e rigidez de masseter.",
+    "Hipertermia maligna: dantroleno.",
+    "Gatilhos: halogenados e succinilcolina.",
+    "Toxicidade por anestésico local: emulsão lipídica a 20%."
+   ],
+   "f": "Na toxicidade por anestésico local, o coração é atingido antes do SNC.",
+   "certo": "Na toxicidade por anestésico local, o SNC é atingido antes do coração.",
+   "porque": "Sintomas neurológicos, como gosto metálico e convulsão, avisam antes da arritmia.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Choque e asma: cetamina.",
+    "Propofol: hipotensão e queda da PIC.",
+    "Etomidato: supressão adrenal e mioclonia.",
+    "Coronariopata com FE baixa: etomidato."
+   ],
+   "f": "Cetamina é boa escolha no coronariopata hipertenso.",
+   "certo": "Evita-se cetamina no coronariopata hipertenso.",
+   "porque": "Ela eleva PA, frequência cardíaca e consumo de oxigênio.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Succinilcolina: hipercalemia em queimado e esmagamento.",
+    "Cisatracúrio: eliminação de Hofmann.",
+    "Bupivacaína é a mais cardiotóxica.",
+    "Abscesso com pH ácido faz o anestésico local falhar."
+   ],
+   "f": "A succinilcolina tem reversor específico, o sugamadex.",
+   "certo": "A succinilcolina não tem reversor; o sugamadex reverte o rocurônio.",
+   "porque": "O sugamadex encapsula bloqueadores esteroides.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "cicatrizacao-feridas": [
+  {
+   "v": [
+    "Neutrófilos chegam primeiro à ferida.",
+    "Macrófagos são essenciais à cicatrização.",
+    "A vitamina C hidroxila a prolina.",
+    "Glicina se repete a cada 3 aminoácidos do colágeno."
+   ],
+   "f": "A cicatriz recupera 100% da força tênsil da pele original.",
+   "certo": "A cicatriz chega a cerca de 80% da força tênsil original.",
+   "porque": "O colágeno da cicatriz nunca se organiza como o da pele íntegra.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "1ª intenção: sutura primária.",
+    "2ª intenção: granulação e contração.",
+    "3ª intenção: fechamento primário retardado.",
+    "Infecção é o principal fator local que prejudica a cicatrização."
+   ],
+   "f": "O atraso da cicatrização por corticoide é revertido pela vitamina C.",
+   "certo": "O atraso por corticoide é revertido pela vitamina A.",
+   "porque": "A vitamina A restaura a fase inflamatória inibida pelo corticoide.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Queloide ultrapassa os limites da ferida.",
+    "Queloide não regride e recidiva.",
+    "Cicatriz hipertrófica fica nos limites e pode regredir.",
+    "Queloide: silicone e triancinolona."
+   ],
+   "f": "Queloide se trata com excisão isolada.",
+   "certo": "No queloide, a excisão só se faz com adjuvante.",
+   "porque": "A excisão isolada tem recidiva alta.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "principios-sus": [
+  {
+   "v": [
+    "Universalidade: acesso a todos, sem exceção.",
+    "Integralidade: cuidado em todos os níveis.",
+    "Regionalização e hierarquização organizam o fluxo entre níveis.",
+    "Descentralização: direção única em cada esfera de governo."
+   ],
+   "f": "Universalidade significa tratamento idêntico para todos.",
+   "certo": "Universalidade é acesso garantido a todos.",
+   "porque": "Tratamento idêntico, sem olhar a necessidade, seria uniformidade.",
+   "fonte": "Resumo: Armadilhas e dicas de prova"
+  },
+  {
+   "v": [
+    "Paciente barrado por endereço ou documento fere a universalidade.",
+    "Conselhos e conferências expressam a participação da comunidade.",
+    "A APS é ordenadora da rede de atenção.",
+    "O Decreto 7.508 define região de saúde e portas de entrada."
+   ],
+   "f": "Longitudinalidade é princípio do SUS.",
+   "certo": "Longitudinalidade é atributo da APS, não princípio do SUS.",
+   "porque": "É um dos atributos essenciais da atenção primária.",
+   "fonte": "Resumo: Armadilhas e dicas de prova"
+  }
+ ],
+ "transplante-hepatico": [
+  {
+   "v": [
+    "MELD usa bilirrubina, INR e creatinina.",
+    "PELD é usado abaixo de 12 anos.",
+    "Na criança, a principal indicação é atresia biliar.",
+    "Milão: 1 nódulo até 5 cm ou até 3 nódulos até 3 cm."
+   ],
+   "f": "Os critérios de Milão admitem invasão vascular.",
+   "certo": "Milão exige ausência de invasão vascular e de metástase.",
+   "porque": "Invasão vascular aumenta muito a recidiva após o transplante.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hepatite fulminante: encefalopatia com INR de 1,5 ou mais.",
+    "Na hepatite fulminante, a morte costuma ser por edema cerebral.",
+    "Fulminante com critérios do King's College tem prioridade.",
+    "Trombose da artéria hepática precoce tem prioridade."
+   ],
+   "f": "O fígado é o órgão que mais rejeita.",
+   "certo": "O fígado é o órgão que menos rejeita; o intestino, o que mais.",
+   "porque": "O fígado tem tolerância imunológica relativa.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Rejeição aguda: infiltrado portal, lesão ductal e endotelite.",
+    "Rejeição aguda: pulso de corticoide.",
+    "Rejeição crônica: ductopenia.",
+    "Abuso ativo de substâncias contraindica o transplante."
+   ],
+   "f": "Neoplasia extra-hepática ativa não contraindica o transplante hepático.",
+   "certo": "Neoplasia extra-hepática ativa é contraindicação absoluta.",
+   "porque": "A imunossupressão aceleraria o tumor.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "hiperplasia-adrenal-congenita": [
+  {
+   "v": [
+    "HAC por 21-hidroxilase: 17-OHP alta.",
+    "HAC perdedora de sal: renina alta e aldosterona baixa.",
+    "Menina com 21-hidroxilase nasce virilizada.",
+    "Menino com 21-hidroxilase não tem genitália ambígua."
+   ],
+   "f": "HAC perdedora de sal cursa com hipernatremia e hipocalemia.",
+   "certo": "HAC perdedora de sal cursa com hiponatremia e hipercalemia.",
+   "porque": "Falta aldosterona.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Deficiência de 11β-hidroxilase cursa com hipertensão.",
+    "Deficiência de 17α-hidroxilase cursa com hipertensão e hipocalemia.",
+    "Crise adrenal: volume e hidrocortisona.",
+    "No estresse, dobra-se a hidrocortisona."
+   ],
+   "f": "No estresse, dobra-se também a fludrocortisona.",
+   "certo": "No estresse, só o glicocorticoide é dobrado.",
+   "porque": "A necessidade de mineralocorticoide não muda.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Genitália ambígua: cariótipo e 17-OHP.",
+    "Não se registra o sexo antes da investigação.",
+    "A forma não clássica pode simular SOP.",
+    "A forma não clássica pode dar pubarca precoce."
+   ],
+   "f": "HAC e estenose de piloro cursam com alcalose hipocalêmica.",
+   "certo": "HAC tem potássio alto e acidose; estenose de piloro, potássio baixo e alcalose.",
+   "porque": "É o diferencial clássico do lactente que vomita.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "cancer-endometrio": [
+  {
+   "v": [
+    "Sangramento pós-menopausa é sinal de alarme.",
+    "Primeiro exame: ultrassom transvaginal.",
+    "Padrão-ouro diagnóstico: histeroscopia com biópsia.",
+    "Usuária de tamoxifeno com sangramento: histeroscopia."
+   ],
+   "f": "A causa mais comum de sangramento pós-menopausa é o câncer de endométrio.",
+   "certo": "A causa mais comum de sangramento pós-menopausa é a atrofia.",
+   "porque": "Mesmo assim, o sangramento se investiga, pelo risco de câncer.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Hiperplasia sem atipia: SIU de levonorgestrel.",
+    "Hiperplasia com atipia: histerectomia.",
+    "Atipia com desejo de gestar: progestagênio e biópsia a cada 3 meses.",
+    "MMR deficiente: investigar Lynch."
+   ],
+   "f": "Múltiplos parceiros e IST são fatores de risco do câncer de endométrio.",
+   "certo": "Múltiplos parceiros e IST não são fatores de risco do câncer de endométrio.",
+   "porque": "Isso é do câncer de colo, ligado ao HPV.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Fatores de risco do tipo I: obesidade, anovulação e estrogênio isolado.",
+    "Tamoxifeno aumenta o risco de câncer de endométrio.",
+    "O estadiamento do câncer de endométrio é cirúrgico.",
+    "RM é o melhor exame pré-operatório."
+   ],
+   "f": "O carcinoma seroso de endométrio dispensa omentectomia.",
+   "certo": "O carcinoma seroso se opera como o de ovário, com omentectomia.",
+   "porque": "Ele se dissemina pelo peritônio, como o ovariano.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "hemorragia-digestiva-baixa": [
+  {
+   "v": [
+    "Angiodisplasia predomina no cólon direito.",
+    "Na criança, Meckel é causa importante de HDB.",
+    "Meckel: cintilografia com pertecnetato.",
+    "Colite isquêmica: idoso com dor e diarreia com sangue."
+   ],
+   "f": "A causa mais comum de HDB no adulto é o câncer colorretal.",
+   "certo": "A causa mais comum de HDB no adulto é a diverticulose.",
+   "porque": "A angiodisplasia vem em seguida.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hematoquezia com instabilidade: excluir HDA com endoscopia.",
+    "Ureia alta sugere fonte alta.",
+    "HDB estável: colonoscopia.",
+    "Cintilografia detecta sangramento a partir de 0,1 mL/min."
+   ],
+   "f": "A cintilografia trata o sangramento que detecta.",
+   "certo": "Entre os exames de imagem, só a arteriografia trata o sangramento.",
+   "porque": "Permite embolizar o vaso.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Colite isquêmica acomete a flexura esplênica.",
+    "Colite isquêmica: suporte clínico.",
+    "Sangramento do delgado: cápsula no paciente estável.",
+    "Enteroscopia permite tratar lesões do delgado."
+   ],
+   "f": "HDB refratária sem foco localizado: hemicolectomia direita.",
+   "certo": "HDB refratária sem foco localizado: colectomia subtotal.",
+   "porque": "Sem saber o local, a ressecção parcial pode deixar a lesão.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "iam": [
+  {
+   "v": [
+    "Não se espera troponina para reperfundir o IAM com supra.",
+    "Infarto inferior com hipotensão: pedir V4R.",
+    "Cocaína: sem betabloqueador.",
+    "Fondaparinux não serve para angioplastia primária."
+   ],
+   "f": "Infarto de VD com hipotensão: nitrato para aliviar a dor.",
+   "certo": "No infarto de VD, dá-se volume e evita-se nitrato.",
+   "porque": "O VD depende da pré-carga, que o nitrato reduz.",
+   "fonte": "Resumo: Pegadinhas"
+  },
+  {
+   "v": [
+    "Fibrinolítico: associar clopidogrel.",
+    "Acima de 75 anos, clopidogrel sem dose de ataque.",
+    "AVC isquêmico há menos de 3 meses contraindica fibrinólise.",
+    "Troponina é o marcador de escolha."
+   ],
+   "f": "Ritmo idioventricular acelerado após fibrinólise exige antiarrítmico.",
+   "certo": "RIVA após fibrinólise é sinal de reperfusão e não se trata.",
+   "porque": "É arritmia benigna e transitória.",
+   "fonte": "Resumo: Pegadinhas"
+  },
+  {
+   "v": [
+    "Edema agudo súbito no 3º a 5º dia de infarto inferior sugere ruptura de músculo papilar.",
+    "Supra persistente semanas depois sugere aneurisma de VE.",
+    "Na alta: dupla antiagregação por 12 meses.",
+    "Na alta: estatina de alta intensidade."
+   ],
+   "f": "Na alta pós-IAM, o nitrato reduz a mortalidade.",
+   "certo": "Nitrato não reduz mortalidade após IAM; é só para sintomas.",
+   "porque": "Os que reduzem são antiagregantes, estatina, IECA e, em casos selecionados, antagonista da aldosterona.",
+   "fonte": "Resumo: Alta e prevenção secundária"
+  }
+ ],
+ "dislipidemias": [
+  {
+   "v": [
+    "Prevenção secundária: estatina de alta intensidade.",
+    "Estatina de alta intensidade reduz o LDL em 50% ou mais.",
+    "Lp(a) se dosa uma vez na vida.",
+    "Dosar TSH antes de tratar hipercolesterolemia."
+   ],
+   "f": "Sinvastatina 20 mg é estatina de alta intensidade.",
+   "certo": "Alta intensidade: atorvastatina 40 a 80 ou rosuvastatina 20 a 40.",
+   "porque": "Sinvastatina 20 mg é de baixa a moderada intensidade.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Triglicerídeos de 500 ou mais: fibrato primeiro.",
+    "Ezetimiba reduz a absorção intestinal de colesterol.",
+    "Estatina com fenofibrato: pode.",
+    "Lipidograma sem jejum é aceito."
+   ],
+   "f": "A genfibrozila é o fibrato preferido para associar à estatina.",
+   "certo": "Com estatina, associa-se fenofibrato, não genfibrozila.",
+   "porque": "Genfibrozila com estatina aumenta muito o risco de miopatia.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Xantoma tendíneo sugere hipercolesterolemia familiar.",
+    "Xantoma eruptivo sugere quilomicronemia.",
+    "Xantoma palmar estriado sugere disbetalipoproteinemia, tipo III.",
+    "Anti-PCSK9 reduz muito o LDL."
+   ],
+   "f": "Ômega-3 é a 1ª escolha para baixar o LDL.",
+   "certo": "Estatina é a 1ª escolha para baixar o LDL.",
+   "porque": "Ômega-3 atua nos triglicerídeos, não no LDL.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
   }
  ]
 }
