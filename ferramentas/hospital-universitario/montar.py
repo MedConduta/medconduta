@@ -798,7 +798,7 @@ def main():
     # a queixa aparece no rótulo do tema mais próximo
     HU_PAC = ('function huBalao(b,x,y,z){b.sph(x,y,z,.17,"#ffffff",{ry2:.125,s:16});b.cone(x-.07,y-.13,z,.045,.1,"#ffffff",{rz:2.7});'
               'for(let i=-1;i<=1;i++)for(let k of[-1,1])b.sph(x+i*.065,y,z+k*.118,.021,"#2b3a55",{s:6})}'
-              'function huPaciente(b,sa){let h=0;for(const c of sa.n)h=(h*31+c.charCodeAt(0))>>>0;const r=n=>(h=(h*1103515245+12345)>>>0)%n;'
+              'function huPaciente(b,sa){let h=7;for(const c of sa.n)h=Math.imul(h^c.charCodeAt(0),16777619);const r=n=>{h=Math.imul(h^(h>>>13),1597334677);return(h>>>0)%n};'
               'Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,Ns[r(Ns.length)],["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"][r(6)],yu[r(yu.length)]));'
               'huBalao(b,.12,1.68,0)}')
     for velho, novo in [
@@ -818,6 +818,26 @@ def main():
         assert texto.count(velho) == 1, velho[:60]
         texto = texto.replace(velho, novo)
     texto = texto.replace("</style>", ".chip .huq{display:block;margin-top:4px;font-weight:500;font-style:italic;font-size:.9em;line-height:1.25;color:#fdf3d6}.chip:has(.huq){max-width:300px}</style>", 1)
+
+    # proporção mais humana: cabeça menor (o boneco do modelo tem cabeça de desenho animado)
+    HU_CAB = 0.84
+    for velho, novo in [
+        ("const[,corpo,cabeca,olhos,be,cote,bd,cotd,pe,joe,pd,jod]=bs;",
+         "const[,corpo,cabeca,olhos,be,cote,bd,cotd,pe,joe,pd,jod]=bs;cabeca.scale.setScalar(%s);" % HU_CAB),
+        ("const m=new ga.Matrix4().makeRotationFromEuler(new ga.Euler(...(pose[n]||[0,0,0])));if(n==='olhos'&&f.dorme)",
+         "const m=new ga.Matrix4().makeRotationFromEuler(new ga.Euler(...(pose[n]||[0,0,0])));if(n==='cabeca')m.scale(new ga.Vector3(%s,%s,%s));if(n==='olhos'&&f.dorme)" % (HU_CAB, HU_CAB, HU_CAB)),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+
+    # etiquetas da equipe não se sobrepõem: fica a de quem está mais perto
+    for velho, novo in [
+        ("n.tag.style.display='';n.tag.style.left=((vp.x+1)/2*innerWidth)+'px';n.tag.style.top=((1-vp.y)/2*innerHeight)+'px'}\n  const perto=",
+         "n.sx=(vp.x+1)/2*innerWidth;n.sy=(1-vp.y)/2*innerHeight;n.tag.style.display='';n.tag.style.left=n.sx+'px';n.tag.style.top=n.sy+'px'}\n"
+         "  {const u=[];for(const n of eqAtivos.filter(n=>n.tag.style.display!=='none').sort((a,b)=>a.d-b.d)){if(u.some(m=>Math.abs(m.sx-n.sx)<150&&Math.abs(m.sy-n.sy)<46))n.tag.style.display='none';else u.push(n)}}\n  const perto="),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
 
     # revisão geral: textos de celular, busca, contagem da capa e chip da missão longe do controle
     for velho, novo in [
