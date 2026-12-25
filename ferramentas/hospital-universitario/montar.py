@@ -399,6 +399,28 @@ def main():
     L = base.split("\n")
     temas_por_id = {t["id"]: t for t in json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))}
     wc = montar_temas()
+    # objeto 3D de cada tema (simbolos.py): o modelo escolhia por palavra do título e errava
+    from simbolos import SIMBOLOS
+    faltam = [t["n"] for t in wc if t["n"] not in SIMBOLOS]
+    assert not faltam, f"tema sem objeto em simbolos.py: {faltam}"
+    for t in wc:
+        t["simb"] = SIMBOLOS[t["n"]]
+    _ei = base[base.index("Ei={"):base.index("RP=Object.keys(Ei)")]
+    _vazios = {"dna", "onda", "xicara", "escova"}
+    for nome in set(SIMBOLOS.values()):
+        assert re.search(r"[{,}]\s*" + nome + r"\(o[,)]", _ei) and nome not in _vazios, f"objeto inexistente ou vazio: {nome}"
+    # paciente com a queixa típica (queixas.py) no lugar do objeto, nos temas clínicos
+    from queixas import QUEIXAS
+    ids = {t["n"] for t in wc}
+    assert not set(QUEIXAS) - ids, f"queixa de tema inexistente: {set(QUEIXAS) - ids}"
+    for t in wc:
+        if t["n"] in QUEIXAS:
+            t["pq"] = QUEIXAS[t["n"]]
+            q = QUEIXAS[t["n"]]
+            if re.match(r"(Meu|Minha) bebê", q):
+                t["pk"] = "bb"  # acompanhante com o bebê no colo
+            elif re.match(r"(Meu filho|Minha filha|Ela caiu do sofá)", q):
+                t["pk"] = "cri"  # criança sentada ao lado de quem fala
 
     # 1) título
     L[1] = re.sub(r"<title>.*?</title>", f"<title>{S.NOME_LONGO} · MedConduta</title>", L[1], count=1)
@@ -776,6 +798,61 @@ def main():
     assert texto.count(ESTRELA) >= 1
     texto = texto.replace(ESTRELA, "%3Crect x='-9' y='-9' width='18' height='18' rx='4' fill='%23ffffff'/%3E%3Cpath fill='%23e04848' d='M-2.6-6.5h5.2v3.9h3.9v5.2h-3.9v3.9h-5.2v-3.9h-3.9v-5.2h3.9z'/%3E")
     texto = texto.replace("</style>", ".hu-reset .bt.perigo{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}</style>", 1)
+
+    # pacientes nos temas: sentado diante do móvel do tema (ou deitado no leito), com balão de fala;
+    # a queixa aparece no cartão "E" do tema (sempre visível, embaixo)
+    HU_PAC = ('function huBalao(b,x,y,z){b.sph(x,y,z,.17,"#ffffff",{ry2:.125,s:16});b.cone(x-.07,y-.13,z,.045,.1,"#ffffff",{rz:2.7});'
+              'for(let i=-1;i<=1;i++)for(let k of[-1,1])b.sph(x+i*.065,y,z+k*.118,.021,"#2b3a55",{s:6})}'
+              'function huPaciente(b,sa){let h=7;for(const c of sa.n)h=Math.imul(h^c.charCodeAt(0),16777619);const r=n=>{h=Math.imul(h^(h>>>13),1597334677);return(h>>>0)%n};'
+              'const ROU=["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"],pele=Ns[r(Ns.length)],cab=yu[r(yu.length)];'
+              'if(sa.pk==="cri"){b.at(-.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,{fem:1}))});'
+              'b.at(.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],yu[r(yu.length)],{idade:"cri",fem:r(2)}))});huBalao(b,-.22,1.68,0);return}'
+              'Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,sa.pk==="bb"?{fem:1}:{}));'
+              'if(sa.pk==="bb")b.at(0,.68,.2,0,()=>gente().bebe(b,pele,["#f3d6e0","#cfe3f3","#f6f0d8"][r(3)],1));'
+              'huBalao(b,.12,1.68,0)}')
+    for velho, novo in [
+        ('function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}',
+         'function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}' + HU_PAC),
+        ('ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let ha=da.L==="I"?.95:O[1]+.75,',
+         'ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let huDt=/leito|maca|parto|uti|iso|gest|berco/i.test(Ba),huPq=sa.pq&&!huDt,huD=O[1]+.45,huX=da.u+Math.sin(da.r)*huD,huZ=da.w+Math.cos(da.r)*huD;'
+         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));ea.obst.push([huX,huZ,sa.pk==="cri"?.7:.32,.32])}else if(sa.pq)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,.35,1.4,-.7));'
+         'let ha=(da.L==="I"?.95:O[1]+.75)+(huPq?.95:0),'),
+        ('Ua.obj=b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)',
+         'Ua.obj=sa.pq?null:b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)'),
+        ('<small>${f.tm.c.length} cartões · ${f.tm.q.length} questões</small></span>`',
+         '<small>${f.tm.c.length} cartões · ${f.tm.q.length} questões</small>${f.tm.pq?`<em class="huqa">“${ie(f.tm.pq)}”</em>`:""}</span>`'),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+    texto = texto.replace("</style>", "#acao .huqa{display:block;margin-top:5px;font-weight:500;font-style:italic;font-size:.86em;line-height:1.3;color:#fdf3d6}</style>", 1)
+
+    # etiquetas da equipe não se sobrepõem: fica a de quem está mais perto
+    for velho, novo in [
+        ("n.tag.style.display='';n.tag.style.left=((vp.x+1)/2*innerWidth)+'px';n.tag.style.top=((1-vp.y)/2*innerHeight)+'px'}\n  const perto=",
+         "n.sx=(vp.x+1)/2*innerWidth;n.sy=(1-vp.y)/2*innerHeight;n.tag.style.display='';n.tag.style.left=n.sx+'px';n.tag.style.top=n.sy+'px'}\n"
+         "  {const u=[];for(const n of eqAtivos.filter(n=>n.tag.style.display!=='none').sort((a,b)=>a.d-b.d)){if(u.some(m=>Math.abs(m.sx-n.sx)<150&&Math.abs(m.sy-n.sy)<46))n.tag.style.display='none';else u.push(n)}}\n  const perto="),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+
+    # personagens novos (versão atual do jogo de referência): peças com rosto, cabelo, roupas e mãos realistas,
+    # texturas do MakeHuman (CC0). Troca o bloco antigo de pessoas inteiro; a interface é a mesma.
+    novo = gzip.open(os.path.join(AQUI, "pessoas2.js.gz"), "rt", encoding="utf-8").read()
+    a = texto.index("window.__vdnPecas=")
+    b = texto.index("\n", a)
+    texto = texto[:a] + "/* peças das pessoas: ver ferramentas/hospital-universitario/pessoas2.js.gz */" + texto[b:]
+    a = texto.index("window.__vdnPessoas=")
+    fim = "return{limpa,avatar,anda,paciente,sentada,mae,estatica,bebe,SENTA,mat,cache,mistura}};"
+    b = texto.index(fim, a) + len(fim)
+    texto = texto[:a] + novo + texto[b:]
+    # o crachá continua com as mesmas opções: traduz para os nomes do boneco novo
+    velho = "gb=()=>window.__huVisual.opcoes(Oa.av,Ne)"
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, "gb=()=>{const a=Oa.av,o=window.__huVisual.opcoes(a,Ne),c=a.corpo||1;"
+        "o.cabelo=a.touca?'curto':({militar:'raspado',social:'social',lateral:'lateral',topete:'topete',degrade:'social',crespo:'afro',cachom:'cacho',curto:'curto',careca:'raspado',"
+        "longo:'longo',chanel:'chanel',rabo:'rabo',coque:'coque',cacho:'cacho',afro:'afro',trancas:'tranca',pixie:'franja'})[a.cabelo]||(o.fem?'longo':'social');"
+        "delete o.extra;delete o.livre;delete o.iris;delete o.batom;o.oculos=a.oculos?1:0;o.barba=o.fem?0:a.barba===1?1:a.barba===2?2:a.bigode?3:0;"
+        "if(c<1)o.peso=-.6;else if(c>1.2)o.peso=.5;else if(c>1)o.forca=.6;delete o.corpo;return o}")
 
     # revisão geral: textos de celular, busca, contagem da capa e chip da missão longe do controle
     for velho, novo in [
