@@ -144,6 +144,51 @@ export function criarPessoa(opcoes = {}) {
 
   let fase = Math.random() * 10;
   let respira = Math.random() * 10;
+  // gestos: acenar, sim (acena com a cabeça), nao, festa, compressao (cena de RCP), apontar
+  let gesto = null;
+  let olharAlvo = 0; // giro da cabeça (radianos, relativo ao corpo)
+  function fazerGesto(tipo, duracao = 1.6) {
+    gesto = { tipo, t: 0, duracao };
+  }
+  function olhar(angulo) {
+    olharAlvo = THREE.MathUtils.clamp(angulo, -1.1, 1.1);
+  }
+  function animarGesto(dt) {
+    cabeca.rotation.y = THREE.MathUtils.lerp(cabeca.rotation.y, olharAlvo, Math.min(1, dt * 6));
+    if (!gesto) {
+      cabeca.rotation.x = THREE.MathUtils.lerp(cabeca.rotation.x, 0, 0.2);
+      return false;
+    }
+    gesto.t += dt;
+    const k = gesto.t;
+    const fim = gesto.duracao !== Infinity && k > gesto.duracao;
+    if (gesto.tipo === "acenar") {
+      bracos[1].rotation.z = THREE.MathUtils.lerp(bracos[1].rotation.z, 2.6, 0.25);
+      bracos[1].rotation.x = Math.sin(k * 12) * 0.3;
+    } else if (gesto.tipo === "sim") {
+      cabeca.rotation.x = Math.sin(k * 14) * 0.22;
+    } else if (gesto.tipo === "nao") {
+      cabeca.rotation.y = olharAlvo + Math.sin(k * 14) * 0.35;
+    } else if (gesto.tipo === "festa") {
+      bracos[0].rotation.z = THREE.MathUtils.lerp(bracos[0].rotation.z, -2.7, 0.3);
+      bracos[1].rotation.z = THREE.MathUtils.lerp(bracos[1].rotation.z, 2.7, 0.3);
+      corpo.position.y = Math.abs(Math.sin(k * 7)) * 0.12;
+    } else if (gesto.tipo === "compressao") {
+      bracos.forEach((b) => (b.rotation.x = -1.25));
+      corpo.rotation.x = 0.35 + Math.max(0, Math.sin(k * 11.5)) * 0.12; // ~110 por minuto
+    } else if (gesto.tipo === "apontar") {
+      bracos[1].rotation.x = THREE.MathUtils.lerp(bracos[1].rotation.x, -1.4, 0.25);
+    }
+    if (fim) {
+      gesto = null;
+      bracos[0].rotation.z = -0.08;
+      bracos[1].rotation.z = 0.08;
+      corpo.rotation.x = 0;
+      corpo.position.y = 0;
+      cabeca.rotation.x = 0;
+    }
+    return true;
+  }
   function animar(dt, velocidade) {
     respira += dt;
     const andando = velocidade > 0.05;
@@ -157,9 +202,10 @@ export function criarPessoa(opcoes = {}) {
     corpo.position.y = andando ? Math.abs(Math.cos(fase)) * 0.025 : 0;
     const r = 1 + Math.sin(respira * 1.6) * 0.012;
     tronco.scale.set(1.12 * r, 1, 0.72 * r);
+    animarGesto(dt);
   }
 
-  return { grupo: raiz, cabeca, animar };
+  return { grupo: raiz, cabeca, animar, fazerGesto, olhar };
 }
 
 // ---------- Personagem do jogador (editável) ----------

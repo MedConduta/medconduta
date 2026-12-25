@@ -464,6 +464,220 @@ const MONTAGEM = {
     a.caixa(0.3, 0.03, 0.2, "#e8ecf0", -2.9, 1.7, 3.35);
     a.planta(-3.4, -3.4);
   },
+
+  isolamento(a, sala) {
+    // objeto central: antecâmara de vidro com EPIs (porta do quarto de isolamento)
+    const vidro = new THREE.MeshLambertMaterial({ color: "#cfeedd", transparent: true, opacity: 0.45 });
+    a.caixa(0.06, 2.3, 3.2, "#cfeedd", 0.6, 0, -1.2, { material: vidro, reto: true, colide: true });
+    a.caixa(2.6, 2.3, 0.06, "#cfeedd", 1.9, 0, 0.4, { material: vidro, reto: true, colide: true });
+    a.caixa(2.6, 0.12, 0.08, "#5e8f2f", 1.9, 2.3, 0.4, { reto: true });
+    // placa de precaução na porta
+    const placa = textura(256, 160, (g, w, h) => {
+      g.fillStyle = "#ffe27a";
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#13203a";
+      g.lineWidth = 8;
+      g.strokeRect(6, 6, w - 12, h - 12);
+      g.fillStyle = "#13203a";
+      g.font = "800 40px 'Bricolage Grotesque', sans-serif";
+      g.textAlign = "center";
+      g.fillText("PRECAUÇÃO", w / 2, 72);
+      g.font = "700 30px 'Atkinson Hyperlegible', sans-serif";
+      g.fillText("use EPI", w / 2, 118);
+    });
+    a.quadro(placa, 0.6, 0.38, 0.56, 1.6, -1.2, -Math.PI / 2);
+    cama(a, 2.6, -2.4, sala.cor);
+    suporteSoro(a, 3.4, -1.2);
+    monitorPedestal(a, 3.55, -3.5, -Math.PI / 4);
+    // carrinho de EPIs: aventais, luvas e máscaras N95
+    a.caixa(1.2, 0.9, 0.5, "#eef1f5", -1.4, 0, -3.5, { colide: true });
+    [["#f2c230", -1.8], ["#7fb7e6", -1.4], ["#ffffff", -1.0]].forEach(([cor, x]) => a.caixa(0.32, 0.18, 0.32, cor, x, 0.9, -3.5, { raio: 0.04 }));
+    // pia com álcool em gel
+    a.caixa(0.8, 0.9, 0.5, "#c4ccd5", -1.0, 0, 3.5, { colide: true });
+    a.caixa(0.12, 0.25, 0.1, "#5e8f2f", -0.6, 1.3, 3.72);
+    // microscópio na bancada
+    a.mesaComComputador(1.8, 3.35, 1.6, 0.7, Math.PI);
+    a.cilindro(0.06, 0.08, 0.3, "#2c3440", 2.4, 0.78, 3.4);
+    a.esfera(0.06, "#2c3440", 2.4, 1.12, 3.4);
+    a.planta(-3.4, 0.6);
+  },
+
+  recuperacao(a, sala) {
+    // sala de recuperação pós-anestésica: duas macas monitoradas
+    [-2.4, 2.2].forEach((z) => {
+      maca(a, 2.2, z, sala.cor);
+      monitorPedestal(a, 3.5, z - 0.95, -Math.PI / 2);
+      cilindroOxigenio(a, 3.55, z + 0.8);
+    });
+    // objeto central: carrinho de via aérea difícil com laringoscópio e máscara laríngea
+    a.caixa(0.9, 0.95, 0.6, "#3b7dd8", -0.6, 0.08, -0.2, { colide: true, folga: 0.05 });
+    [0.25, 0.5, 0.75].forEach((y) => a.caixa(0.84, 0.03, 0.02, "#2a5ea8", -0.6, 0.08 + y, 0.105, { reto: true, sombra: false }));
+    a.cilindro(0.03, 0.03, 0.26, "#c0c7cf", -0.8, 1.03, -0.2).rotation.z = 1.2;
+    const mascara = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.03, 8, 16), material("#7fd4ff"));
+    mascara.rotation.x = Math.PI / 2;
+    mascara.position.set(-0.4, 1.07, -0.2);
+    a.grupo.add(mascara);
+    // aparelho de anestesia
+    a.caixa(0.7, 1.25, 0.6, "#e4e8ee", 0.6, 0.05, 3.3, { colide: true });
+    a.quadro(telaMonitor(), 0.42, 0.3, 0.6, 1.55, 3.0, Math.PI);
+    a.esfera(0.12, "#3b6fd1", 0.3, 1.0, 3.0);
+    // bomba de infusão e escala de dor na parede
+    const dor = textura(512, 128, (g, w, h) => {
+      const cores = ["#3fa34d", "#7cbf3a", "#c7c93a", "#f2b233", "#f07a2e", "#d63a3a"];
+      cores.forEach((c, i) => {
+        g.fillStyle = c;
+        g.fillRect((i * w) / 6, 0, w / 6, h);
+      });
+      g.fillStyle = "#fff";
+      g.font = "800 36px 'Bricolage Grotesque', sans-serif";
+      g.fillText("Escala de dor", 140, 78);
+    });
+    a.quadro(dor, 1.6, 0.4, -1.8, 1.7, -3.88, 0);
+    a.mesaComComputador(-2.4, 3.35, 1.4, 0.7, Math.PI);
+    a.cadeira(-2.4, 2.6, sala.cor, Math.PI);
+  },
+
+  gesso(a, sala) {
+    // objeto central: negatoscópio com raio-X de fratura
+    const rx = textura(256, 320, (g, w, h) => {
+      g.fillStyle = "#0b1118";
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = "#e9eef3";
+      g.beginPath();
+      g.roundRect(100, 20, 46, 130, 20);
+      g.fill();
+      g.beginPath();
+      g.roundRect(106, 160, 40, 140, 20);
+      g.fill();
+      g.strokeStyle = "#0b1118";
+      g.lineWidth = 6;
+      g.beginPath();
+      g.moveTo(96, 150);
+      g.lineTo(150, 162);
+      g.stroke();
+    });
+    a.caixa(1.5, 1.1, 0.1, "#dfe4ea", 1.0, 1.0, -3.85);
+    a.quadro(rx, 0.6, 0.8, 0.7, 1.55, -3.79, 0);
+    a.quadro(rx, 0.6, 0.8, 1.35, 1.55, -3.79, 0);
+    // maca de procedimento com perna engessada
+    maca(a, 2.0, -1.2, sala.cor);
+    a.cilindro(0.11, 0.11, 0.7, "#fafafa", 1.3, 0.86, -1.2).rotation.z = Math.PI / 2;
+    // bancada com rolos de gesso e balde
+    a.caixa(1.6, 0.9, 0.55, "#e9e4da", 2.9, 0, 2.8, { colide: true });
+    [2.4, 2.8, 3.2].forEach((x) => a.cilindro(0.07, 0.07, 0.18, "#ffffff", x, 0.9, 2.8));
+    a.cilindro(0.2, 0.17, 0.35, "#2f6fe0", 1.6, 0, 3.2, { colide: true });
+    // muletas e tipoias penduradas
+    [-0.2, 0.15].forEach((dz) => a.cilindro(0.025, 0.025, 1.3, "#b8c0c9", -3.7, 0, 2.6 + dz).rotation.x = 0.12);
+    a.caixa(0.5, 0.35, 0.05, "#2f6fe0", -3.85, 1.4, 1.4).rotation.y = Math.PI / 2;
+    // esqueleto de estudo
+    a.cilindro(0.1, 0.12, 0.05, "#7d8794", -0.6, 0, 3.4, { colide: true });
+    a.cilindro(0.02, 0.02, 1.5, "#7d8794", -0.6, 0.05, 3.4);
+    a.esfera(0.12, "#f4efe2", -0.6, 1.62, 3.4);
+    a.caixa(0.32, 0.4, 0.14, "#f4efe2", -0.6, 1.05, 3.4, { raio: 0.06 });
+    a.mesaComComputador(-2.4, -3.35, 1.4, 0.7, 0);
+  },
+
+  oftalmo(a, sala) {
+    // objeto central: lâmpada de fenda na mesa, com a cadeira do paciente
+    a.caixa(1.2, 0.75, 0.7, "#e9ecf0", 0.8, 0, 0, { colide: true });
+    a.cilindro(0.05, 0.05, 0.45, "#2c3440", 0.6, 0.75, 0);
+    a.caixa(0.12, 0.14, 0.4, "#2c3440", 0.6, 1.2, 0).rotation.y = 0.3;
+    a.caixa(0.06, 0.35, 0.45, "#c0c7cf", 1.2, 0.75, 0);
+    a.cadeira(1.75, 0, sala.cor, -Math.PI / 2);
+    a.cadeira(-0.2, 0, "#2c3440", Math.PI / 2);
+    // tabela de Snellen na parede do fundo
+    const tabela = textura(256, 384, (g, w, h) => {
+      g.fillStyle = "#ffffff";
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = "#13203a";
+      g.textAlign = "center";
+      ["E", "F P", "T O Z", "L P E D", "P E C F D", "E D F C Z P"].forEach((l, i) => {
+        g.font = `800 ${86 - i * 13}px Arial, sans-serif`;
+        g.fillText(l, w / 2, 80 + i * 56);
+      });
+    });
+    a.quadro(tabela, 0.6, 0.9, 3.88, 1.5, 2.4, -Math.PI / 2);
+    // refrator, oftalmoscópio e caixa de lentes
+    a.caixa(0.7, 0.9, 0.5, "#dfe4ea", 3.4, 0, -2.8, { colide: true });
+    a.caixa(0.5, 0.12, 0.35, "#2c3440", 3.4, 0.9, -2.8);
+    a.cilindro(0.05, 0.05, 0.2, "#2c3440", 3.1, 1.02, -2.7);
+    // modelo de olho gigante
+    a.esfera(0.32, "#f4f6fa", -2.4, 1.2, -3.5);
+    a.esfera(0.16, "#0f8fb3", -2.4, 1.2, -3.22);
+    a.esfera(0.07, "#0b1118", -2.4, 1.2, -3.12);
+    a.caixa(0.8, 0.9, 0.5, "#e9e4da", -2.4, 0, -3.55, { colide: true });
+    a.mesaComComputador(-2.4, 3.35, 1.4, 0.7, Math.PI);
+    a.planta(-3.4, -1.6);
+  },
+
+  otorrino(a, sala) {
+    // objeto central: cadeira de exame otorrino com a unidade de atendimento
+    a.cilindro(0.25, 0.3, 0.5, "#7d8794", 1.0, 0, 0, { colide: true });
+    a.caixa(0.7, 0.18, 0.7, sala.cor, 1.0, 0.5, 0, { raio: 0.08 });
+    a.caixa(0.7, 0.85, 0.16, sala.cor, 1.3, 0.62, 0, { raio: 0.08 }).rotation.y = Math.PI / 2;
+    a.caixa(0.8, 1.05, 0.55, "#e9ecf0", 1.0, 0, 1.3, { colide: true });
+    a.caixa(0.6, 0.05, 0.4, "#cfd6de", 1.0, 1.05, 1.3);
+    [0.8, 0.95, 1.1, 1.25].forEach((x) => a.cilindro(0.015, 0.015, 0.25, "#2c3440", x, 1.08, 1.45));
+    // cabine de audiometria
+    a.caixa(1.6, 2.1, 1.6, "#cfd6de", 2.9, 0, -2.8, { colide: true, raio: 0.08 });
+    a.caixa(0.05, 0.6, 0.6, "#a9d6f2", 2.08, 1.1, -2.8, {
+      material: new THREE.MeshLambertMaterial({ color: "#a9d6f2", transparent: true, opacity: 0.6 }),
+      reto: true,
+    });
+    // fone de ouvido grande e espelho frontal
+    const fone = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.03, 8, 20, Math.PI), material("#2c3440"));
+    fone.position.set(-0.6, 1.3, -3.6);
+    a.grupo.add(fone);
+    a.caixa(0.8, 0.9, 0.5, "#e9e4da", -0.6, 0, -3.55, { colide: true });
+    // nasofibroscópio na torre de vídeo
+    a.caixa(0.6, 1.3, 0.5, "#dfe4ea", 3.3, 0, 2.6, { colide: true });
+    a.quadro(telaMonitor("#ffb26b"), 0.45, 0.3, 3.03, 1.5, 2.6, -Math.PI / 2);
+    a.mesaComComputador(-2.4, 3.35, 1.4, 0.7, Math.PI);
+    a.cadeira(-0.3, 0, "#2c3440", Math.PI / 2);
+    a.planta(-3.4, -3.4);
+  },
+
+  dermato(a, sala) {
+    // objeto central: maca de exame sob a lâmpada de aumento com dermatoscópio
+    maca(a, 1.6, 0, sala.cor);
+    a.cilindro(0.18, 0.18, 0.04, "#6b7480", 0.4, 0, 0.9, { colide: true });
+    a.cilindro(0.02, 0.02, 1.5, "#9aa4b0", 0.4, 0.04, 0.9);
+    a.cilindro(0.02, 0.02, 0.7, "#9aa4b0", 0.75, 1.5, 0.6).rotation.z = 1.1;
+    const lupa = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.035, 10, 24), material("#e9ecf0"));
+    lupa.rotation.x = Math.PI / 2;
+    lupa.position.set(1.1, 1.55, 0.35);
+    a.grupo.add(lupa);
+    const lente = new THREE.Mesh(new THREE.CircleGeometry(0.15, 24), new THREE.MeshBasicMaterial({ color: "#fffbe6" }));
+    lente.rotation.x = Math.PI / 2;
+    lente.position.set(1.1, 1.545, 0.35);
+    a.grupo.add(lente);
+    // atlas de lesões elementares na parede (só formas e cores)
+    const atlas = textura(512, 320, (g, w, h) => {
+      g.fillStyle = "#fff8f4";
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = sala.cor;
+      g.fillRect(0, 0, w, 60);
+      g.fillStyle = "#fff";
+      g.font = "800 32px 'Bricolage Grotesque', sans-serif";
+      g.fillText("Lesões elementares", 20, 42);
+      const cores = ["#e7a58f", "#c96b5a", "#8f4a3a", "#f2c9a0", "#d98f7a", "#b45a5a"];
+      for (let i = 0; i < 6; i++) {
+        g.fillStyle = cores[i];
+        g.beginPath();
+        g.arc(70 + (i % 3) * 170, 130 + Math.floor(i / 3) * 110, 26 + (i % 2) * 12, 0, Math.PI * 2);
+        g.fill();
+      }
+    });
+    a.quadro(atlas, 2.0, 1.25, 3.88, 1.6, -1.4, -Math.PI / 2);
+    // crioterapia (botijão de nitrogênio) e bancada
+    a.cilindro(0.17, 0.17, 0.7, "#c0c7cf", 3.3, 0, 2.9, { colide: true });
+    a.cilindro(0.05, 0.05, 0.15, "#2f6fe0", 3.3, 0.7, 2.9);
+    a.caixa(1.4, 0.9, 0.5, "#e9e4da", -1.2, 0, -3.55, { colide: true });
+    a.caixa(0.3, 0.15, 0.2, "#c2557a", -1.5, 0.9, -3.55);
+    a.mesaComComputador(-2.4, 3.35, 1.4, 0.7, Math.PI);
+    a.cadeira(-2.4, 2.6, sala.cor, Math.PI);
+    a.planta(-3.4, -1.6);
+  },
 };
 
 /**

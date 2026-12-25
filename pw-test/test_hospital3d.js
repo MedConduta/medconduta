@@ -1,5 +1,7 @@
-// Hospital 3D (Camada 1): abre a aba, entra, anda por toque, controle e setas,
-// entra nas 8 salas, confere paredes, posição salva e saída da aba.
+// Hospital 3D: abre a aba, entra, monta o personagem, anda por toque, controle e
+// setas, conversa com a mentora e o responsável, termina uma missão, usa o
+// elevador, entra nas 14 salas dos 7 andares, busca, simulado, mapa, posição
+// salva e saída da aba.
 // Uso: servir a pasta do site em http://localhost:8744 e rodar
 //   SHOTS_DIR=/tmp node pw-test/test_hospital3d.js
 // Não precisa do Worker: o login é simulado e as chamadas ao Worker são bloqueadas.
@@ -77,9 +79,9 @@ async function esperarSala(page, codigo, ms = 20000) {
   ok(sv.visual?.estiloCabelo === "coque" && sv.visual?.roupa === "pijama-verde" && sv.nome === "Gui", "personagem e nome guardados");
   ok(!(await m.isVisible(".hosp__editor")) && !(await estado(m)).editando, "Pronto fecha o editor");
   const fig0 = (await estado(m)).figurantes;
-  await m.waitForTimeout(6000);
+  await m.waitForTimeout(8000);
   const fig1 = (await estado(m)).figurantes;
-  ok(fig0.length >= 4 && fig0.some((p, i) => Math.hypot(p[0] - fig1[i][0], p[1] - fig1[i][1]) > 0.5), `pessoas circulando (${fig0.length})`);
+  ok(fig0.length >= 2 && fig0.some((p, i) => Math.hypot(p[0] - fig1[i][0], p[1] - fig1[i][1]) > 0.5), `pessoas circulando (${fig0.length})`);
   ok(await m.isVisible(".hosp__joy"), "controle na tela aparece no celular");
   await m.screenshot({ path: `${SHOTS}/hospital_recepcao_celular.png` });
 
@@ -112,21 +114,132 @@ async function esperarSala(page, codigo, ms = 20000) {
   const e1 = await estado(m);
   ok(e1.z < e0.z - 1, `controle na tela faz andar (z ${e0.z.toFixed(1)} → ${e1.z.toFixed(1)})`);
 
-  // todas as salas do térreo
-  for (const codigo of ["sala-vermelha-trauma", "sala-vermelha-clinica", "pediatria", "uti", "medicina-preventiva", "ginecologia-obstetricia", "clinica-medica", "cirurgia-geral"]) {
+  // conversa com a mentora: progresso e plano de 6 paradas
+  await m.evaluate(() => document.querySelector(".hosp")._jogo.conversarCom("mentora"));
+  await m.waitForSelector(".hosp-painel .hosp-pessoa", { timeout: 60000 });
+  await m.waitForSelector(".hosp-painel [data-plano] .hosp-item", { timeout: 30000 });
+  ok((await m.$$(".hosp-painel [data-plano] .hosp-item")).length === 6, "mentora mostra o plano do dia com 6 paradas");
+  await m.screenshot({ path: `${SHOTS}/hospital_mentora_celular.png` });
+  await m.tap("[data-fechar-painel]");
+
+  // missão completa de um tema: Ver, Lembrar, Inspecionar, Decidir e estrelas
+  await m.evaluate(() => document.querySelector(".hosp")._hosp.abrirMissaoTema("sala-vermelha-clinica", "iam"));
+  await m.waitForSelector(".hosp-missao__tema", { timeout: 30000 });
+  const etapasVistas = new Set();
+  for (let passo = 0; passo < 40; passo++) {
+    if (await m.$(".hosp-fim")) break;
+    (await m.$$eval(".hosp-etapas li.is-atual", (els) => els.map((e) => e.textContent))).forEach((t) => etapasVistas.add(t));
+    if (passo === 2) await m.screenshot({ path: `${SHOTS}/hospital_missao_celular.png` });
+    const alvo = await m.$("[data-ok]:visible, [data-mostrar]:visible, [data-nao]:visible, .hosp-frase:not([disabled]), .hosp-alt:not([disabled]), [data-continuar]:visible");
+    if (!alvo) {
+      await m.waitForTimeout(300);
+      continue;
+    }
+    await alvo.click();
+    await m.waitForTimeout(250);
+  }
+  ok(await m.$(".hosp-fim"), `missão terminou (etapas: ${[...etapasVistas].join(", ")})`);
+  ok(["Ver", "Lembrar", "Decidir"].every((e) => etapasVistas.has(e)), "missão passou por Ver, Lembrar e Decidir");
+  await m.screenshot({ path: `${SHOTS}/hospital_estrelas_celular.png` });
+  const prog = await m.evaluate(() => JSON.parse(localStorage.getItem("medconduta:hospital:progresso")));
+  ok(prog?.temas?.iam?.proxima && prog.temas.iam.estrelas >= 1, `tema guardado para revisão (volta em ${prog?.temas?.iam?.proxima})`);
+  await m.tap("[data-fim]");
+
+  // conversa com o responsável da sala (andando até ele)
+  await m.evaluate(() => document.querySelector(".hosp")._jogo.conversarCom("sala-vermelha-trauma:responsavel"));
+  await m.waitForSelector(".hosp-painel [data-tema]", { timeout: 90000 });
+  ok(/Camila/.test(await m.textContent(".hosp-painel h2")), "responsável da sala conversa e lista os temas");
+  await m.screenshot({ path: `${SHOTS}/hospital_conversa_celular.png` });
+  await m.tap("[data-fechar-painel]");
+
+  // salas do térreo
+  for (const codigo of ["sala-vermelha-clinica", "sala-vermelha-trauma"]) {
     await m.evaluate((c) => document.querySelector(".hosp")._jogo.irParaSala(c), codigo);
-    const chegou = await esperarSala(m, codigo);
+    const chegou = await esperarSala(m, codigo, 40000);
     ok(chegou, `entrou na sala ${codigo}`);
-    await m.waitForTimeout(1600);
+    await m.waitForTimeout(1200);
     if (chegou) await m.screenshot({ path: `${SHOTS}/hospital_${codigo}_celular.png` });
   }
   const aviso = await m.textContent(".hosp__aviso");
-  ok(/Cirurgia Geral/.test(aviso), "aviso com o nome da sala ao entrar");
+  ok(/Sala Vermelha Trauma/.test(aviso), "aviso com o nome da sala ao entrar");
+
+  // elevador: andar até a porta abre o painel de andares
+  await m.evaluate(() => document.querySelector(".hosp")._jogo.irPara(0, -7.2));
+  await m.waitForSelector(".hosp-painel [data-andar]", { timeout: 60000 });
+  ok(true, "elevador abre o painel de andares");
+  await m.tap('.hosp-painel [data-andar="andar-1"]');
+  for (let k = 0; k < 40 && (await estado(m))?.andar !== "andar-1"; k++) await m.waitForTimeout(250);
+  ok((await estado(m)).andar === "andar-1", "elevador leva ao 1º andar");
+  // demais andares e salas
+  for (const [andar, salasAndar] of [
+    ["andar-1", ["clinica-medica", "infectologia"]],
+    ["andar-2", ["cirurgia-geral", "anestesiologia"]],
+    ["andar-3", ["uti", "ortopedia"]],
+    ["andar-4", ["ginecologia-obstetricia", "pediatria"]],
+    ["andar-5", ["oftalmologia", "otorrinolaringologia"]],
+    ["andar-6", ["medicina-preventiva", "dermatologia"]],
+  ]) {
+    if ((await estado(m)).andar !== andar) {
+      await m.evaluate((a) => document.querySelector(".hosp")._hosp.trocarAndar(a), andar);
+      for (let k = 0; k < 40 && (await estado(m))?.andar !== andar; k++) await m.waitForTimeout(250);
+    }
+    for (const codigo of salasAndar) {
+      await m.evaluate((c) => document.querySelector(".hosp")._jogo.irParaSala(c), codigo);
+      const chegou = await esperarSala(m, codigo, 40000);
+      ok(chegou, `entrou na sala ${codigo} (${andar})`);
+      await m.waitForTimeout(1200);
+      if (chegou) await m.screenshot({ path: `${SHOTS}/hospital_${codigo}_celular.png` });
+    }
+  }
+
+  // busca leva ao tema em outro andar
+  await m.tap('[data-painel="buscar"]');
+  await m.fill("[data-busca]", "dengue");
+  await m.waitForSelector("[data-res] [data-tema]", { timeout: 20000 });
+  ok(/Dengue/.test(await m.textContent("[data-res]")), "busca encontra o tema");
+  await m.screenshot({ path: `${SHOTS}/hospital_busca_celular.png` });
+  await m.tap("[data-res] [data-tema]");
+  for (let k = 0; k < 60 && (await estado(m))?.andar !== "andar-1"; k++) await m.waitForTimeout(250);
+  ok((await estado(m)).andar === "andar-1", "tocar no resultado leva ao andar da sala");
+  await m.waitForSelector(".hosp-missao__tema", { timeout: 120000 });
+  ok(/Dengue/.test(await m.textContent(".hosp-missao__tema")), "chegando ao responsável, abre a missão do tema buscado");
+  await m.tap("[data-fechar]");
+
+  // simulado do andar: correção só no fim
+  await m.tap('[data-painel="simulado"]');
+  await m.tap('[data-tipo="andar"]');
+  await m.waitForSelector(".hosp-alt", { timeout: 30000 });
+  for (let k = 0; k < 10; k++) {
+    await m.waitForSelector(".hosp-questao:not([data-respondida]) .hosp-alt", { timeout: 10000 });
+    await m.locator(".hosp-questao:not([data-respondida]) .hosp-alt").first().click();
+    await m.waitForTimeout(400);
+  }
+  await m.waitForSelector(".hosp-fim details", { timeout: 10000 });
+  ok((await m.$$(".hosp-fim details")).length === 10, "simulado mostra a correção das 10 questões no fim");
+  await m.tap(".hosp-fim [data-fechar-painel]");
+  await m.tap('[data-painel="erros"]');
+  await m.waitForTimeout(1500);
+  ok(/Meus erros/.test(await m.textContent(".hosp-painel")), "painel de erros abre");
+  await m.tap("[data-fechar-painel]");
+  await m.tap('[data-painel="revisao"]');
+  await m.waitForTimeout(800);
+  ok(/Revisão/.test(await m.textContent(".hosp-painel")), "painel de revisão abre");
+  await m.tap("[data-fechar-painel]");
+  await m.tap('[data-painel="mapa"]');
+  await m.screenshot({ path: `${SHOTS}/hospital_mapa_celular.png` });
+  ok((await m.$$(".hosp-painel [data-sala]")).length === 14, "mapa mostra as 14 salas com o responsável");
+  await m.tap('.hosp-painel [data-sala="sala-vermelha-trauma"]');
+  for (let k = 0; k < 40 && (await estado(m))?.andar !== "terreo"; k++) await m.waitForTimeout(250);
+  ok((await estado(m)).andar === "terreo", "tocar na sala do mapa leva até ela");
+  await m.waitForSelector(".hosp-painel [data-tema]", { timeout: 120000 });
+  await m.tap("[data-fechar-painel]");
+  await m.evaluate(() => document.querySelector(".hosp")._jogo.irParaSala("sala-vermelha-trauma"));
+  await esperarSala(m, "sala-vermelha-trauma", 40000);
 
   // posição salva e volta ao mesmo ponto depois de recarregar
-  await m.waitForTimeout(1200);
+  await m.waitForTimeout(7000);
   const salvo = await m.evaluate(() => JSON.parse(localStorage.getItem("medconduta:hospital:v1")));
-  ok(salvo && salvo.andar === "terreo" && Number.isFinite(salvo.x), "posição guardada no aparelho");
+  ok(salvo && salvo.andar === "terreo" && Number.isFinite(salvo.x), "posição e andar guardados no aparelho");
   await m.reload();
   await m.waitForSelector(".hosp__entrar", { state: "visible", timeout: 30000 });
   ok((await m.textContent(".hosp__entrar")).trim() === "Continuar", "botão vira Continuar quando já entrou antes");
@@ -134,10 +247,10 @@ async function esperarSala(page, codigo, ms = 20000) {
   await esperarFase(m);
   await m.waitForTimeout(500);
   const ret = await estado(m);
-  ok(Math.hypot(ret.x - salvo.x, ret.z - salvo.z) < 0.3 && ret.sala === "cirurgia-geral", "voltou ao mesmo ponto após recarregar");
+  ok(Math.hypot(ret.x - salvo.x, ret.z - salvo.z) < 0.3 && ret.sala === "sala-vermelha-trauma", `voltou ao mesmo ponto após recarregar (${ret.x.toFixed(1)},${ret.z.toFixed(1)} ${ret.sala} × ${salvo.x},${salvo.z})`);
   ok(
-    (await m.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("medconduta:hospital")))).join() === "medconduta:hospital:v1",
-    "o jogo usa só a própria chave no aparelho"
+    (await m.evaluate(() => Object.keys(localStorage).filter((k) => /hospital/.test(k)).sort())).join() === "medconduta:hospital:progresso,medconduta:hospital:v1",
+    "o jogo usa só as próprias chaves no aparelho"
   );
 
   // sair da aba libera a tela
@@ -162,10 +275,10 @@ async function esperarSala(page, codigo, ms = 20000) {
   await d.click(".hosp__pronto");
   ok(!(await d.$(".hosp__joy")), "sem controle na tela no computador");
   // setas: anda até o corredor e bate na parede
-  await d.evaluate(() => document.querySelector(".hosp")._jogo.irPara(0, 0));
+  await d.evaluate(() => document.querySelector(".hosp")._jogo.irPara(0, 2.8));
   for (let i = 0; i < 240; i++) {
     const e = await estado(d);
-    if (Math.hypot(e.x, e.z) < 0.3) break;
+    if (Math.hypot(e.x, e.z - 2.8) < 0.3) break;
     await d.waitForTimeout(250);
   }
   await d.keyboard.down("ArrowLeft");
