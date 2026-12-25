@@ -416,6 +416,11 @@ def main():
     for t in wc:
         if t["n"] in QUEIXAS:
             t["pq"] = QUEIXAS[t["n"]]
+            q = QUEIXAS[t["n"]]
+            if re.match(r"(Meu|Minha) bebê", q):
+                t["pk"] = "bb"  # acompanhante com o bebê no colo
+            elif re.match(r"(Meu filho|Minha filha|Ela caiu do sofá)", q):
+                t["pk"] = "cri"  # criança sentada ao lado de quem fala
 
     # 1) título
     L[1] = re.sub(r"<title>.*?</title>", f"<title>{S.NOME_LONGO} · MedConduta</title>", L[1], count=1)
@@ -795,29 +800,31 @@ def main():
     texto = texto.replace("</style>", ".hu-reset .bt.perigo{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}</style>", 1)
 
     # pacientes nos temas: sentado diante do móvel do tema (ou deitado no leito), com balão de fala;
-    # a queixa aparece no rótulo do tema mais próximo
+    # a queixa aparece no cartão "E" do tema (sempre visível, embaixo)
     HU_PAC = ('function huBalao(b,x,y,z){b.sph(x,y,z,.17,"#ffffff",{ry2:.125,s:16});b.cone(x-.07,y-.13,z,.045,.1,"#ffffff",{rz:2.7});'
               'for(let i=-1;i<=1;i++)for(let k of[-1,1])b.sph(x+i*.065,y,z+k*.118,.021,"#2b3a55",{s:6})}'
               'function huPaciente(b,sa){let h=7;for(const c of sa.n)h=Math.imul(h^c.charCodeAt(0),16777619);const r=n=>{h=Math.imul(h^(h>>>13),1597334677);return(h>>>0)%n};'
-              'Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,Ns[r(Ns.length)],["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"][r(6)],yu[r(yu.length)]));'
+              'const ROU=["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"],pele=Ns[r(Ns.length)],cab=yu[r(yu.length)];'
+              'if(sa.pk==="cri"){b.at(-.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,{fem:1}))});'
+              'b.at(.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],yu[r(yu.length)],{idade:"cri",fem:r(2)}))});huBalao(b,-.22,1.68,0);return}'
+              'Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,sa.pk==="bb"?{fem:1}:{}));'
+              'if(sa.pk==="bb")b.at(0,.68,.2,0,()=>gente().bebe(b,pele,["#f3d6e0","#cfe3f3","#f6f0d8"][r(3)],1));'
               'huBalao(b,.12,1.68,0)}')
     for velho, novo in [
         ('function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}',
          'function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}' + HU_PAC),
         ('ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let ha=da.L==="I"?.95:O[1]+.75,',
          'ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let huDt=/leito|maca|parto|uti|iso|gest|berco/i.test(Ba),huPq=sa.pq&&!huDt,huD=O[1]+.45,huX=da.u+Math.sin(da.r)*huD,huZ=da.w+Math.cos(da.r)*huD;'
-         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));ea.obst.push([huX,huZ,.32,.32])}else if(sa.pq)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,.35,1.4,-.7));'
+         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));ea.obst.push([huX,huZ,sa.pk==="cri"?.7:.32,.32])}else if(sa.pq)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,.35,1.4,-.7));'
          'let ha=(da.L==="I"?.95:O[1]+.75)+(huPq?.95:0),'),
         ('Ua.obj=b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)',
          'Ua.obj=sa.pq?null:b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)'),
-        (',i=[],r=0;for(let[s]of e){let t=zb(s.x,3.15,s.z);',
-         ',i=[],r=0,hn=e.filter(x=>x[0].tm.pq&&x[2]<6.5).sort((x,y)=>x[2]-y[2])[0];hn=hn&&hn[0];for(let[s]of e){let t=zb(s.x,3.15,s.z);'),
-        ('n.e!==s&&(n.e=s,n.textContent=s.tm.t,n.style.setProperty("--c",s.cor))',
-         '(n.e!==s||n.hq!==(s===hn))&&(n.e=s,n.hq=s===hn,n.innerHTML=ie(s.tm.t)+(n.hq?`<small class="huq">“${ie(s.tm.pq)}”</small>`:""),n.style.setProperty("--c",s.cor))'),
+        ('<small>${f.tm.c.length} cartões · ${f.tm.q.length} questões</small></span>`',
+         '<small>${f.tm.c.length} cartões · ${f.tm.q.length} questões</small>${f.tm.pq?`<em class="huqa">“${ie(f.tm.pq)}”</em>`:""}</span>`'),
     ]:
         assert texto.count(velho) == 1, velho[:60]
         texto = texto.replace(velho, novo)
-    texto = texto.replace("</style>", ".chip .huq{display:block;margin-top:4px;font-weight:500;font-style:italic;font-size:.9em;line-height:1.25;color:#fdf3d6}.chip:has(.huq){max-width:300px}</style>", 1)
+    texto = texto.replace("</style>", "#acao .huqa{display:block;margin-top:5px;font-weight:500;font-style:italic;font-size:.86em;line-height:1.3;color:#fdf3d6}</style>", 1)
 
     # etiquetas da equipe não se sobrepõem: fica a de quem está mais perto
     for velho, novo in [
