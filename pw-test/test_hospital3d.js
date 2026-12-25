@@ -1,5 +1,5 @@
 // Hospital 3D (Camada 1): abre a aba, entra, anda por toque, controle e setas,
-// entra nas 4 salas, confere paredes, posição salva e saída da aba.
+// entra nas 8 salas, confere paredes, posição salva e saída da aba.
 // Uso: servir a pasta do site em http://localhost:8744 e rodar
 //   SHOTS_DIR=/tmp node pw-test/test_hospital3d.js
 // Não precisa do Worker: o login é simulado e as chamadas ao Worker são bloqueadas.
@@ -96,8 +96,8 @@ async function esperarSala(page, codigo, ms = 20000) {
   const e1 = await estado(m);
   ok(e1.z < e0.z - 1, `controle na tela faz andar (z ${e0.z.toFixed(1)} → ${e1.z.toFixed(1)})`);
 
-  // as quatro salas
-  for (const codigo of ["medicina-preventiva", "ginecologia-obstetricia", "clinica-medica", "cirurgia-geral"]) {
+  // todas as salas do térreo
+  for (const codigo of ["sala-vermelha-trauma", "sala-vermelha-clinica", "pediatria", "uti", "medicina-preventiva", "ginecologia-obstetricia", "clinica-medica", "cirurgia-geral"]) {
     await m.evaluate((c) => document.querySelector(".hosp")._jogo.irParaSala(c), codigo);
     const chegou = await esperarSala(m, codigo);
     ok(chegou, `entrou na sala ${codigo}`);
@@ -146,7 +146,7 @@ async function esperarSala(page, codigo, ms = 20000) {
   ok(!(await d.$(".hosp__joy")), "sem controle na tela no computador");
   // setas: anda até o corredor e bate na parede
   await d.evaluate(() => document.querySelector(".hosp")._jogo.irPara(0, 0));
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 240; i++) {
     const e = await estado(d);
     if (Math.hypot(e.x, e.z) < 0.3) break;
     await d.waitForTimeout(250);
@@ -155,7 +155,7 @@ async function esperarSala(page, codigo, ms = 20000) {
   await d.waitForTimeout(3000);
   await d.keyboard.up("ArrowLeft");
   const parede = await estado(d);
-  ok(parede.x > -2.2 && parede.x < -1.5, `parede do corredor segura o personagem (x = ${parede.x.toFixed(2)})`);
+  ok(parede.x > -2.2 && parede.x < -1.5, `parede do corredor segura o personagem (x = ${parede.x.toFixed(2)}, z = ${parede.z.toFixed(2)})`);
   await d.keyboard.down("ArrowUp");
   await d.waitForTimeout(3000);
   await d.keyboard.up("ArrowUp");

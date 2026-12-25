@@ -247,7 +247,7 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
     interior.add(teto);
 
     // faixa no chão da recepção até a porta
-    const xFaixa = sala.lado * (0.55 + sala.vaga * 0.5);
+    const xFaixa = sala.lado * (0.35 + sala.vaga * 0.42);
     const zIni = zSalas1 + 1.2;
     const comp = zIni - cz;
     const matFaixa = new THREE.MeshBasicMaterial({ color: sala.cor });
@@ -416,7 +416,7 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
         }
       }
     });
-  const matLateral = new THREE.MeshLambertMaterial({ map: texJanelas(12) });
+  const matLateral = new THREE.MeshLambertMaterial({ map: texJanelas(Math.round(profP / 2.2)) });
   const matFrente = new THREE.MeshLambertMaterial({ map: texJanelas(10) });
   const matTopo = material("#d9d2c4");
   const casca = new THREE.Mesh(new THREE.BoxGeometry(larguraP, alturaPredio, profP), [
@@ -754,7 +754,7 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
   let emPe = false;
   function camAbertura(dt) {
     anguloAbertura += dt * 0.12;
-    const raio = emPe ? 58 : 38;
+    const raio = emPe ? Math.max(58, profP * 1.45) : Math.max(38, profP * 1.05);
     posCam.set(Math.sin(anguloAbertura) * raio, emPe ? 20 : 15, zCentro + Math.cos(anguloAbertura) * raio);
     // no celular em pé o prédio fica na metade de cima, acima do botão Entrar
     alvoCam.set(0, emPe ? -5 : 2, zCentro);

@@ -5,7 +5,7 @@
  * guardado no aparelho aponta para esses códigos, então dá para acrescentar
  * salas e andares depois sem perder nada.
  *
- * Camada 1: só o térreo, com as quatro grandes áreas. As outras
+ * Camada 1: só o térreo, com as grandes áreas, a UTI e as salas vermelhas. As outras
  * especialidades (infecto, anestesio, dermato, otorrino, oftalmo, ortopedia
  * etc.) entram nos próximos andares, na Camada 6.
  */
@@ -31,7 +31,7 @@ export const ANDARES = [
   {
     codigo: "terreo",
     nome: "Térreo",
-    subtitulo: "Grandes áreas",
+    subtitulo: "Grandes áreas e urgência",
     piso: "#efe6d6",
     parede: "#f7f2e8",
     salas: [
@@ -71,6 +71,42 @@ export const ANDARES = [
         lado: 1,
         vaga: 1,
       },
+      {
+        codigo: "uti",
+        area: "UTI",
+        local: "Terapia Intensiva Adulto",
+        tipo: "uti",
+        cor: "#6a4bc4",
+        lado: -1,
+        vaga: 2,
+      },
+      {
+        codigo: "pediatria",
+        area: "Pediatria",
+        local: "Enfermaria Pediátrica",
+        tipo: "pediatria",
+        cor: "#ec8a12",
+        lado: 1,
+        vaga: 2,
+      },
+      {
+        codigo: "sala-vermelha-clinica",
+        area: "Sala Vermelha Clínica",
+        local: "Pronto-Socorro",
+        tipo: "vermelha-clinica",
+        cor: "#a8233a",
+        lado: -1,
+        vaga: 3,
+      },
+      {
+        codigo: "sala-vermelha-trauma",
+        area: "Sala Vermelha Trauma",
+        local: "Pronto-Socorro",
+        tipo: "vermelha-trauma",
+        cor: "#e0392f",
+        lado: 1,
+        vaga: 3,
+      },
     ],
   },
 ];
@@ -80,7 +116,7 @@ export const MEDIDAS = {
   larguraCorredor: 4.4,
   larguraSala: 8, // eixo x
   profundidadeSala: 8, // eixo z
-  vagasPorLado: 2,
+  vagasPorLado: 4,
   halElevador: 3.2,
   recepcao: 6,
   alturaParede: 2.9,

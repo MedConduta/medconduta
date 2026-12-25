@@ -167,6 +167,38 @@ function monitorPedestal(a, x, z, rotY) {
   return tela;
 }
 
+/** Maca de pronto-socorro (com rodas e grades), cabeceira para +x. */
+function maca(a, x, z, cor) {
+  a.caixa(1.95, 0.12, 0.7, "#8e99a6", x, 0.55, z, { colide: true });
+  a.caixa(1.85, 0.12, 0.64, "#f4f6fa", x, 0.67, z);
+  a.caixa(0.6, 0.12, 0.64, cor, x + 0.55, 0.79, z, { raio: 0.05 }).rotation.z = 0.35;
+  [-0.36, 0.36].forEach((dz) => a.caixa(1.2, 0.18, 0.03, "#b8c0c9", x - 0.1, 0.8, z + dz, { reto: true, sombra: false }));
+  a.cilindro(0.05, 0.05, 0.5, "#9aa4b0", x, 0.05, z);
+  [-0.8, 0.8].forEach((dx) => [-0.28, 0.28].forEach((dz) => a.esfera(0.06, "#333b45", x + dx, 0.06, z + dz)));
+}
+
+function cilindroOxigenio(a, x, z) {
+  a.cilindro(0.11, 0.11, 1.2, "#2f9e5b", x, 0, z, { colide: true });
+  a.esfera(0.11, "#2f9e5b", x, 1.2, z);
+  a.cilindro(0.03, 0.03, 0.12, "#c0c7cf", x, 1.28, z);
+}
+
+function carrinhoParada(a, x, z) {
+  a.caixa(0.85, 0.95, 0.55, "#d63a3a", x, 0.08, z, { colide: true, folga: 0.05 });
+  [0.25, 0.5, 0.75].forEach((y) => a.caixa(0.8, 0.03, 0.02, "#a82424", x, 0.08 + y, z + 0.28, { reto: true, sombra: false }));
+  a.caixa(0.45, 0.24, 0.36, "#f2c230", x, 1.03, z);
+  a.quadro(telaMonitor("#ffe066"), 0.28, 0.15, x, 1.17, z + 0.185);
+}
+
+function ventilador(a, x, z, rotY = 0) {
+  a.cilindro(0.22, 0.22, 0.05, "#6b7480", x, 0, z, { colide: true });
+  a.cilindro(0.03, 0.03, 0.75, "#9aa4b0", x, 0.05, z);
+  a.caixa(0.42, 0.5, 0.32, "#eef1f5", x, 0.8, z);
+  const tela = telaMonitor("#7fd4ff");
+  a.quadro(tela, 0.32, 0.22, x + Math.sin(rotY) * 0.17, 1.12, z + Math.cos(rotY) * 0.17, rotY);
+  a.cilindro(0.02, 0.02, 0.6, "#4fa3e0", x, 1.3, z).rotation.z = 0.9;
+}
+
 const MONTAGEM = {
   enfermaria(a, sala) {
     cama(a, 2.4, -2.6, sala.cor);
@@ -252,6 +284,116 @@ const MONTAGEM = {
     a.caixa(0.85, 0.6, 0.18, "#b9415f", 2.9, 0.45, -3.35, { raio: 0.08 });
     a.planta(-3.4, 3.4);
     a.planta(-3.4, -3.4);
+  },
+
+  uti(a, sala) {
+    // três leitos de terapia intensiva, cada um com monitor e ventilador
+    [-2.85, 0, 2.85].forEach((z, i) => {
+      cama(a, 2.4, z, sala.cor);
+      a.quadro(telaMonitor(), 0.7, 0.44, 3.88, 1.75, z, -Math.PI / 2);
+      if (i < 2) ventilador(a, 3.45, z + 1.42, -Math.PI / 2);
+    });
+    suporteSoro(a, 1.0, -1.7);
+    suporteSoro(a, 1.0, 1.2);
+    // objeto central: posto de enfermagem em L com a central de monitores
+    a.caixa(2.2, 1.05, 0.6, sala.cor, -1.6, 0, -3.5, { colide: true, raio: 0.1 });
+    a.caixa(0.6, 1.05, 1.6, sala.cor, -3.5, 0, -2.4, { colide: true, raio: 0.1 });
+    a.caixa(2.3, 0.05, 0.7, "#f2e6cf", -1.6, 1.05, -3.5);
+    [-2.2, -1.0].forEach((x) => {
+      a.caixa(0.55, 0.36, 0.05, "#1f2a36", x, 1.12, -3.55);
+      a.quadro(telaMonitor(), 0.5, 0.3, x, 1.3, -3.52);
+    });
+    a.cadeira(-1.6, -2.7, "#2f6fe0");
+    a.planta(-3.4, 3.4);
+  },
+
+  pediatria(a, sala) {
+    // berços com grade e leito infantil
+    [-2.6, -0.2].forEach((z) => {
+      a.caixa(1.2, 0.08, 0.7, "#ffffff", 2.9, 0.6, z, { colide: true });
+      a.caixa(1.1, 0.1, 0.6, "#fff3e0", 2.9, 0.68, z, { raio: 0.03 });
+      [-0.36, 0.36].forEach((dz) => a.caixa(1.2, 0.45, 0.03, "#ffd08a", 2.9, 0.68, z + dz, { reto: true, sombra: false }));
+      [-0.6, 0.6].forEach((dx) => a.caixa(0.04, 1.15, 0.7, "#ffd08a", 2.9 + dx, 0, z, { reto: true }));
+    });
+    cama(a, 2.6, 2.6, sala.cor);
+    a.caixa(0.85, 0.45, 0.8, "#7a5cd6", 0.9, 0, 3.2, { colide: true, raio: 0.12 }); // poltrona da mãe
+    a.caixa(0.85, 0.6, 0.18, "#6649c0", 0.9, 0.45, 3.55, { raio: 0.08 });
+    // objeto central: tapete de brincar com blocos coloridos
+    const tapete = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), material("#8fd3c7"));
+    tapete.rotation.x = -Math.PI / 2;
+    tapete.position.set(0, 0.015, -0.9);
+    a.grupo.add(tapete);
+    [["#e0392f", -0.4, -1.2], ["#2f6fe0", 0.2, -1.4], ["#f2c230", 0.4, -0.6], ["#4c9a2a", -0.3, -0.5]].forEach(([cor, x, z], i) =>
+      a.caixa(0.26, 0.26, 0.26, cor, x, i === 3 ? 0.26 : 0, z, { raio: 0.04 })
+    );
+    a.caixa(0.26, 0.26, 0.26, "#ec8a12", -0.3, 0, -0.5, { raio: 0.04 });
+    // balança pediátrica e régua de altura de girafa na parede
+    a.caixa(0.9, 0.85, 0.5, "#e9e4da", -1.4, 0, -3.55, { colide: true });
+    a.caixa(0.5, 0.1, 0.32, "#f2f2f2", -1.4, 0.85, -3.55);
+    a.caixa(0.5, 0.08, 0.3, "#bfe3ff", -1.4, 0.95, -3.55, { raio: 0.04 });
+    const girafa = textura(128, 512, (g, w, h) => {
+      g.fillStyle = "#f6c453";
+      g.beginPath();
+      g.roundRect(34, 60, 60, h - 70, 24);
+      g.fill();
+      g.beginPath();
+      g.ellipse(64, 54, 40, 30, 0, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = "#b86b18";
+      for (let y = 110; y < h - 20; y += 60) g.fillRect(48 + ((y / 60) % 2) * 14, y, 18, 18);
+      g.fillStyle = "#13203a";
+      for (let y = 100; y < h; y += 40) g.fillRect(94, y, 16, 4);
+    });
+    a.quadro(girafa, 0.4, 1.6, 0.6, 1.0, -3.88, 0);
+    a.planta(-3.4, 3.4);
+  },
+
+  "vermelha-clinica"(a, sala) {
+    // dois boxes de emergência clínica
+    [-2.2, 1.6].forEach((z) => {
+      maca(a, 1.9, z, sala.cor);
+      monitorPedestal(a, 3.45, z - 0.9, -Math.PI / 2);
+      cilindroOxigenio(a, 3.55, z + 0.75);
+    });
+    // objeto central: carrinho de parada com desfibrilador
+    carrinhoParada(a, -0.6, -0.3);
+    // carrinho de via aérea
+    a.caixa(0.6, 0.9, 0.45, "#2f6fe0", -0.7, 0.08, 1.4, { colide: true });
+    a.caixa(0.5, 0.1, 0.36, "#e9ecef", -0.7, 0.98, 1.4);
+    a.cilindro(0.06, 0.06, 0.25, "#f2c230", -0.85, 1.08, 1.4);
+    // faixa vermelha no chão marcando a sala
+    const faixa = new THREE.Mesh(new THREE.RingGeometry(1.2, 1.35, 4, 1), new THREE.MeshBasicMaterial({ color: sala.cor }));
+    faixa.rotation.x = -Math.PI / 2;
+    faixa.rotation.z = Math.PI / 4;
+    faixa.position.set(-0.6, 0.014, -0.3);
+    a.grupo.add(faixa);
+    a.caixa(1.6, 0.9, 0.5, "#dfe4ea", -2.4, 0, 3.55, { colide: true }); // bancada de medicamentos
+    a.caixa(1.6, 0.6, 0.35, "#f4f6fa", -2.4, 1.4, 3.7);
+  },
+
+  "vermelha-trauma"(a, sala) {
+    // objeto central: maca de trauma sob o foco, com prancha rígida e colar cervical
+    maca(a, 0.9, 0, sala.cor);
+    a.caixa(1.8, 0.05, 0.42, "#f28c28", 0.85, 0.8, 0, { raio: 0.02 });
+    const colar = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.035, 8, 16), material("#f2c230"));
+    colar.rotation.y = Math.PI / 2;
+    colar.position.set(1.55, 0.92, 0);
+    a.grupo.add(colar);
+    a.cilindro(0.03, 0.03, 0.8, "#c8ced6", 0.9, 2.1, 0);
+    const foco = a.cilindro(0.42, 0.3, 0.13, "#e8edf2", 0.9, 1.97, 0);
+    foco.castShadow = false;
+    // monitor, aparelho de raio-X portátil e oxigênio
+    monitorPedestal(a, 2.5, -1.2, -Math.PI / 2);
+    a.caixa(0.6, 1.0, 0.8, "#e4e8ee", 3.2, 0, 2.4, { colide: true });
+    a.cilindro(0.03, 0.03, 1.1, "#9aa4b0", 3.2, 1.0, 2.4);
+    a.caixa(0.9, 0.06, 0.06, "#9aa4b0", 2.8, 2.05, 2.4, { reto: true });
+    a.caixa(0.32, 0.32, 0.32, "#cfd6de", 2.4, 1.75, 2.4);
+    cilindroOxigenio(a, 3.55, -3.4);
+    carrinhoParada(a, 2.8, -3.2);
+    // prateleira de imobilização (talas coloridas) e hamper
+    a.caixa(1.8, 1.6, 0.4, "#d3d9e0", -1.7, 0, -3.6, { colide: true });
+    [["#f28c28", 0.4], ["#2f6fe0", 0.85], ["#f2c230", 1.3]].forEach(([cor, y]) => a.caixa(1.5, 0.12, 0.3, cor, -1.7, y, -3.5, { raio: 0.03 }));
+    a.cilindro(0.25, 0.25, 0.8, "#4b88c6", -2.8, 0, 3.4, { colide: true });
   },
 
   "sala-vacina"(a, sala) {

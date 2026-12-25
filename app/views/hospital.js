@@ -115,7 +115,7 @@ export async function renderHospital(container) {
       </div>
       <div class="hosp__hud" hidden>
         <div class="hosp__topo">
-          <div class="hosp__andar">${simboloSVG(26)} <span>Térreo <small>· Grandes áreas</small></span></div>
+          <div class="hosp__andar">${simboloSVG(26)} <span>Térreo <small>· 8 salas</small></span></div>
           <div class="hosp__espaco"></div>
           <button class="hosp__btn" type="button" data-acao="leve" aria-pressed="false" title="Modo leve: menos efeitos, mais rápido">Leve</button>
           <button class="hosp__btn" type="button" data-acao="sair" aria-label="Sair do hospital">✕</button>
