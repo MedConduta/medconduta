@@ -15,7 +15,7 @@ const cel0=s=>X.Ve(s);
     if(bs.length){const a=bs[Math.floor(Math.random()*bs.length)];const k=corpo.indexOf('<b>'+a+'</b>');return ini+corpo.slice(0,k)+lacuna(a)+corpo.slice(k+a.length+7)}
     const sem=corpo.replace(/<\/?b>/g,'');const sl=sem.split(/\s*(?:→|=&gt;)\s*/);
     if(sl.length>1){const antes=sl[0].split(/:\s*/).pop();if(bom(antes)&&antes.length<sl[0].length+1){const r=(()=>{corpo=sem;return poe(antes)})();if(r)return r}}
-    const ns=(sem.match(NUM)||[]).map(x=>x.trim()).filter(bom);if(ns.length){corpo=sem;return poe(ns[Math.floor(Math.random()*ns.length)])}
+    const ns=[...sem.matchAll(NUM)].filter(m=>!/^\s*(?:&[lg]t;|[<>≥≤=:])/.test(sem.slice(m.index+m[0].length))).map(m=>m[0].trim()).filter(bom);if(ns.length){corpo=sem;return poe(ns[Math.floor(Math.random()*ns.length)])}
     return null};
   const linhas=[];c.b.forEach(l=>{if(typeof l==='string')linhas.push(l);else l.r.forEach(r=>r.forEach((x,k)=>{if(k)linhas.push(x)}))});
   const podem=lac?linhas.filter(l=>gap(X.Ve(l))):[];const usar=new Set(podem.slice().sort(()=>Math.random()-.5).slice(0,3));

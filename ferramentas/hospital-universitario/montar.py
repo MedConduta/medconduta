@@ -852,7 +852,7 @@ def main():
     # negrito colado na palavra seguinte ou anterior ("anastomose**na**"): põe um espaço na exibição
     velho_ve = 'Ve=o=>ie(o).replace(/\\*\\*(.+?)\\*\\*/g,"<b>$1</b>")'
     assert texto.count(velho_ve) == 1
-    texto = texto.replace(velho_ve, velho_ve + '.replace(/([A-Za-zÀ-ú,;)])<b>([^<]{3,}?)<\\/b>/g,"$1 <b>$2</b>").replace(/<b>([^<]{3,}?)<\\/b>([A-Za-zÀ-ú(])/g,"<b>$1</b> $2")')
+    texto = texto.replace(velho_ve, velho_ve + '.replace(/([A-Za-zÀ-ú,;)])<b>([^<]{3,}?)<\\/b>/g,"$1 <b>$2</b>").replace(/<b>([^<]{3,}?)<\\/b>([A-Za-zÀ-ú(])/g,(m,a,d)=>/^[A-ZÀ-Ý0-9 ]+$/.test(a)&&/[a-zà-ú]/.test(d)?m:"<b>"+a+"</b> "+d)')
     MV = "function marcaVolta(a,x,z,ja){S.volta="
     assert texto.count(MV) == 1
     texto = texto.replace(MV, "function marcaVolta(a,x,z,ja){if(window.__huApagando)return;S.volta=")
