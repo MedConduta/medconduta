@@ -55,7 +55,7 @@ SONS = [
          prova="Sopro inocente mais comum da infância (2 a 7 anos). Inocente: sistólico, suave (até 2+/6), sem frêmito, B2 normal, muda com a posição e diminui ao ficar em pé.",
          cred="Lars Erickson, MD", lic="CC BY-SA 3.0", fonte=COMMONS + "Stills_Murmur_in_a_Toddler.ogg",
          temas=r"Cardiopatias Cong|Semiologia Card"),
-    dict(id="sopro-carotideo", n="Sopro carotídeo", g="Coração", arq="real-sopro-carotideo.mp3", sim=0,
+    dict(id="sopro-carotideo", n="Sopro carotídeo", g="Vascular", arq="real-sopro-carotideo.mp3", sim=0,
          ouvir="Sopro sobre a artéria carótida, a cada batimento, causado pelo fluxo turbulento numa estenose.",
          prova="Gravação de um paciente com estenose de 70% da carótida esquerda. A estenose carotídea sintomática de 70 a 99% tem indicação de endarterectomia.",
          cred="James Heilman, MD", lic="CC BY-SA 3.0", fonte=COMMONS + "MurmurO.ogg",
@@ -107,7 +107,7 @@ SONS = [
     dict(id="sibilos", n="Sibilos", g="Pulmão", arq="real-sibilos.mp3", sim=0,
          ouvir="Sons contínuos, agudos e musicais, como um assobio, sobretudo na expiração.",
          prova="Obstrução de vias aéreas de menor calibre: asma, DPOC, bronquiolite. Tórax silencioso na asma grave é sinal de alarme, não de melhora.",
-         cred="James Heilman, MD (ruído reduzido por Natural Phi)", lic="CC BY-SA 3.0", fonte=COMMONS + "Wheeze2O_noise_reduced.ogg",
+         cred="James Heilman, MD (ruído reduzido por Natural Philo)", lic="CC BY-SA 3.0", fonte=COMMONS + "Wheeze2O_noise_reduced.ogg",
          temas=r"Asma|DPOC|Bronquiolite|Semiologia Respirat|Anafilax"),
     dict(id="estertores-fibrose", n="Estertores finos em velcro na fibrose pulmonar", g="Pulmão", arq="real-estertores-fibrose.mp3", sim=0,
          ouvir="Estalidos finos, numerosos, no fim da inspiração, como abrir um velcro. Não mudam com a tosse.",
@@ -143,3 +143,35 @@ SONS = [
          cred="James Heilman, MD", lic="CC BY-SA 3.0", fonte=COMMONS + "SBOOgg.ogg",
          temas=r"Obstru[çc][ãa]o Intestinal|Abdome Agudo"),
 ]
+
+LICENCAS = {
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/deed.pt-br",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br",
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+}
+
+
+def creditos_md(sons):
+    """Nota de licenças e créditos que acompanha os arquivos em app/hospital/ausculta/."""
+    l = ["# Sons de ausculta: licenças e créditos", "",
+         "Arquivos usados na aba Ausculta e no treino \"Que som é este?\" do Hospital Universitário Dr. Luís Silva.",
+         "", "## Gravações reais", "",
+         "Alterações feitas em todas: conversão para MP3 mono, ajuste de volume e, em algumas, recorte de um trecho ou repetição "
+         "de um ciclo curto para tocar em sequência. Cada trecho derivado de um arquivo CC BY-SA é distribuído sob a mesma licença "
+         "do original (CC BY-SA, compartilhamento pela mesma licença).", ""]
+    for s in sons:
+        if s["sim"]:
+            continue
+        l.append(f"- `{s['arq']}`: {s['n']}. Autoria: {s['cred']}. Licença: [{s['lic']}]({LICENCAS[s['lic']]}). Fonte: {s['fonte']}")
+    l += ["", "## Simulações", "",
+          "Gerados por computador com `ferramentas/hospital-universitario/ausculta_sintetica.py`, a partir da descrição dos livros de "
+          "semiologia; não são gravações de pacientes e aparecem na tela com o selo \"Simulação\". Feitos para a plataforma MedConduta.", ""]
+    for s in sons:
+        if s["sim"]:
+            l.append(f"- `{s['arq']}`: {s['n']}")
+    l += ["", "Banco de Fraiwan et al.: Fraiwan M, Fraiwan L, Khassawneh B, Ibnian A. A dataset of lung sounds recorded from the chest "
+          "wall using an electronic stethoscope. Mendeley Data, v3, 2021. doi:10.17632/jwyy9np4gv.3. Os rótulos (som e diagnóstico) de "
+          "cada trecho foram conferidos na planilha de anotação do banco.", ""]
+    return "\n".join(l)

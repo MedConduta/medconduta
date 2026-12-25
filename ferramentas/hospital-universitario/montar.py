@@ -807,6 +807,8 @@ def main():
             if re.search(s["temas"], tm["t"]):
                 por_tema.setdefault(tm["n"], []).append(s["id"])
     dados = {"sons": [{k: v for k, v in s.items() if k != "temas"} for s in sons], "porTema": por_tema}
+    with open(os.path.join(pasta_aus, "CREDITOS.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(AC.creditos_md(sons))
     AUSC_INFO.update(sons=len(sons), reais=sum(1 for s in sons if not s["sim"]), temas=len(por_tema))
     for velho, novo in [
         ('let i=o.q.length,r=[["aula","Aula"],', 'let i=o.q.length,r=[["aula","Aula"],...(window.__huAusc&&window.__huAusc.dados.porTema[o.n]?[["aus","Ausculta"]]:[]),'),

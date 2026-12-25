@@ -47,7 +47,7 @@ function pratica(){
   const A=window.__app;if(!A||!A.modal)return;css();
   A.modal('Ausculta: bulhas, sopros e ruídos',o=>{
     const inicio=()=>{para();o.innerHTML=`<p>Ouça os achados de ausculta que mais caem na SES-PE e no ENAMED. Os marcados como Simulação foram gerados no computador, porque não há gravação livre confiável deles.</p>${DICA}<div class="lin"><button class="bt o" data-q="1">Que som é este? (10 rodadas)</button></div>`
-      +['Coração','Pulmão','Abdome'].map(g=>{const l=D.sons.filter(s=>s.g===g);return l.length?`<h3>${g}</h3>`+l.map(s=>cartao(s,0)).join(''):''}).join('');
+      +['Coração','Vascular','Pulmão','Abdome'].map(g=>{const l=D.sons.filter(s=>s.g===g);return l.length?`<h3>${g}</h3>`+l.map(s=>cartao(s,0)).join(''):''}).join('');
       liga(o);o.querySelector('[data-q]').onclick=quiz};
     const quiz=()=>{let k=0,ok=0;const ordem=[...D.sons].sort(()=>Math.random()-.5).slice(0,Math.min(10,D.sons.length));
       const rodada=()=>{para();if(k>=ordem.length){const p=Math.round(100*ok/ordem.length);const S=A.S;if(S&&S.lab){S.lab.ausculta=Math.max(S.lab.ausculta||0,p);A.X&&A.X.Ho&&A.X.Ho()}
