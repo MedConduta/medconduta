@@ -1,0 +1,465 @@
+# -*- coding: utf-8 -*-
+"""
+Monta o Hospital Universitário Semíramis da Babilônia (app/hospital/universitario.html).
+
+Parte do modelo 3D que o Guilherme mandou (Hospital Universitário Ishtar, feito para
+enfermagem) e troca os assuntos pelos da plataforma: os 343 temas, com as seções do
+resumo virando cartões de aula, os flashcards virando "Pense antes" e as questões
+comentadas (de provas reais primeiro, SES-PE e ENAMED na frente) virando os casos dos
+pacientes. Nada de conteúdo médico é escrito aqui: tudo vem de data/.
+
+Uso:  python ferramentas/hospital-universitario/montar.py
+(rodar de novo quando temas, flashcards ou questões mudarem)
+"""
+import gzip
+import html
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+from html.parser import HTMLParser
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+DATA = os.path.join(RAIZ, "data")
+SAIDA = os.path.join(RAIZ, "app", "hospital", "universitario.html")
+sys.path.insert(0, AQUI)
+import setores as S  # noqa: E402
+
+QUESTOES_POR_TEMA = 10
+FLASH_POR_TEMA = 8
+CHAVE_SALVO = "medconduta.hu.v1"
+
+
+# ───────────────────────── HTML das seções → cartões ─────────────────────────
+class Conversor(HTMLParser):
+    """Transforma o HTML de uma seção em linhas (**negrito** mantido) e tabelas {h, r}."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.blocos = []
+        self.buf = []
+        self.tabela = None
+        self.linha = None
+        self.celula = None
+        self.cabeca = False
+
+    def _alvo(self):
+        return self.celula if self.celula is not None else self.buf
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("b", "strong"):
+            self._alvo().append("**")
+        elif tag == "br":
+            self._alvo().append(" ")
+        elif tag in ("p", "li", "h4", "ul", "ol") and self.tabela is None:
+            self._fecha()
+            if tag == "h4":
+                self.buf.append("**")
+        elif tag == "table":
+            self._fecha()
+            self.tabela = {"h": [], "r": []}
+        elif tag == "tr" and self.tabela is not None:
+            self.linha = []
+        elif tag in ("td", "th") and self.tabela is not None:
+            self.celula = []
+            self.cabeca = tag == "th"
+
+    def handle_endtag(self, tag):
+        if tag in ("b", "strong"):
+            self._alvo().append("**")
+        elif tag == "h4" and self.tabela is None:
+            self.buf.append("**")
+            self._fecha()
+        elif tag in ("p", "li") and self.tabela is None:
+            self._fecha()
+        elif tag in ("td", "th") and self.tabela is not None and self.celula is not None:
+            txt = limpa("".join(self.celula))
+            if self.cabeca and not self.tabela["r"] and self.linha is not None and not self.tabela.get("_corpo"):
+                self.tabela["h"].append(txt)
+            elif self.linha is not None:
+                self.linha.append(txt)
+            self.celula = None
+        elif tag == "tr" and self.tabela is not None:
+            if self.linha:
+                self.tabela["r"].append(self.linha)
+            self.linha = None
+        elif tag == "thead" and self.tabela is not None:
+            self.tabela["_corpo"] = True
+        elif tag == "table" and self.tabela is not None:
+            t = self.tabela
+            t.pop("_corpo", None)
+            if not t["h"] and t["r"]:
+                t["h"] = t["r"].pop(0)
+            if t["h"] and t["r"]:
+                n = len(t["h"])
+                t["r"] = [(r + [""] * n)[:n] for r in t["r"]]
+                self.blocos.append(t)
+            self.tabela = None
+
+    def handle_data(self, data):
+        self._alvo().append(data)
+
+    def _fecha(self):
+        txt = limpa("".join(self.buf))
+        self.buf = []
+        if txt and txt != "****":
+            self.blocos.append(txt)
+
+    def close(self):
+        super().close()
+        self._fecha()
+        return self.blocos
+
+
+def limpa(t):
+    t = html.unescape(t or "")
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\*\*\s*\*\*", "", t)  # negrito vazio
+    t = re.sub(r"\*\*\s+", "**", t) if t.count("**") % 2 == 0 else t.replace("**", "")
+    return t.strip()
+
+
+def quebra_paragrafo(p, limite=520):
+    """Parágrafos muito longos viram pedaços de frases inteiras (para caber no celular)."""
+    if len(p) <= limite:
+        return [p]
+    frases = re.split(r"(?<=[.!?;])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9(*])", p)
+    partes, atual = [], ""
+    for f in frases:
+        if atual and len(atual) + len(f) > limite:
+            partes.append(atual.strip())
+            atual = ""
+        atual += f + " "
+    if atual.strip():
+        partes.append(atual.strip())
+    # negrito aberto de um pedaço para o outro: tira o negrito do pedaço
+    return [x if x.count("**") % 2 == 0 else x.replace("**", "") for x in partes]
+
+
+def cartoes(tema):
+    mnem = [m for m in (tema.get("mnemonicos") or []) if m.get("palavra") and m.get("explicacao")]
+    lista = []
+    for sec in tema.get("secoes") or []:
+        conv = Conversor()
+        conv.feed(sec.get("conteudo") or "")
+        blocos = []
+        for b in conv.close():
+            if isinstance(b, str):
+                blocos.extend(quebra_paragrafo(b))
+            else:
+                blocos.append(b)
+        if not blocos:
+            continue
+        titulo = limpa(sec.get("titulo") or "") or tema["titulo"]
+        c = {"t": titulo, "b": blocos, "f": tema.get("fonteCurta") or "Resumo da plataforma MedConduta"}
+        if re.search(r"prova|cai|pegadinha", titulo, re.I):
+            c["g"] = "Cai muito"
+        lista.append(c)
+    como = [limpa(x) for x in (tema.get("comoCai") or []) if limpa(x)]
+    if como:
+        lista.append({"t": "Como cai na prova", "g": "Cai muito", "s": "O que as bancas mais cobram neste tema",
+                      "b": como, "f": "Resumo da plataforma MedConduta"})
+    for i, m in enumerate(mnem):
+        if lista:
+            alvo = lista[i % len(lista)]
+            if "m" not in alvo:
+                alvo["m"] = f"{limpa(m['palavra'])}: {limpa(m['explicacao'])}"
+    return lista
+
+
+# ───────────────────────── questões ─────────────────────────
+def eh_prova_real(q):
+    return bool(q.get("instituicao")) and bool(q.get("ano")) and q.get("origem") != "MedGustavo"
+
+
+def nota(q):
+    inst = q.get("instituicao") or ""
+    return (
+        0 if eh_prova_real(q) else 1,
+        0 if inst in ("SES-PE", "ENAMED") else (1 if inst in ("ENARE", "Revalida") else 2),
+        -int(str(q.get("ano") or 0)[:4] or 0) if str(q.get("ano") or "0")[:4].isdigit() else 0,
+    )
+
+
+def rotulo(q):
+    if eh_prova_real(q):
+        prova = (q.get("prova") or "").split("—")[0].strip()
+        base = f"{q['instituicao']} {str(q['ano'])[:4]}"
+        return f"{base} · {prova}" if prova and prova not in base else base
+    return "Questão comentada da plataforma (não é de prova)"
+
+
+PALAVRA = re.compile(r"[a-zà-ú0-9]{5,}")
+
+
+def tokens(t):
+    t = re.sub(r"\*\*", "", t.lower())
+    return set(PALAVRA.findall(t))
+
+
+def texto_cartao(c):
+    partes = [c["t"]]
+    for b in c["b"]:
+        if isinstance(b, str):
+            partes.append(b)
+        else:
+            partes.extend(b["h"])
+            for r in b["r"]:
+                partes.extend(r)
+    return " ".join(partes)
+
+
+def melhor_cartao(q, tok_cartoes):
+    tq = tokens(q["enunciado"] + " " + q.get("comentario", ""))
+    melhor, nota_m = 0, -1
+    for i, tc in enumerate(tok_cartoes):
+        n = len(tq & tc)
+        if n > nota_m:
+            melhor, nota_m = i, n
+    return melhor
+
+
+def carregar_questoes(ids):
+    pasta = os.path.join(DATA, "questoes")
+    por_tema = defaultdict(list)
+    for nome in sorted(os.listdir(pasta)):
+        if nome == "indice.json" or not nome.endswith(".json"):
+            continue
+        for q in json.load(open(os.path.join(pasta, nome), encoding="utf-8")):
+            if not isinstance(q, dict) or q.get("temaId") not in ids:
+                continue
+            if q.get("anulada") or q.get("imagens") or q.get("repetidaDe") or q.get("soNaProva"):
+                continue
+            alts = q.get("alternativas") or []
+            if not q.get("comentario") or not q.get("gabarito") or len(alts) < 2:
+                continue
+            if len(q["enunciado"]) > 1400 or not re.fullmatch(r"[A-E]", str(q["gabarito"]).strip()):
+                continue
+            if ord(str(q["gabarito"]).strip()) - 65 >= len(alts):
+                continue
+            por_tema[q["temaId"]].append(q)
+    return por_tema
+
+
+# ───────────────────────── temas → formato do modelo ─────────────────────────
+def montar_temas():
+    temas = json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))
+    por_id = {t["id"]: t for t in temas}
+    flash = defaultdict(list)
+    for c in json.load(open(os.path.join(DATA, "flashcards.json"), encoding="utf-8")):
+        flash[c["temaId"]].append(c)
+    setor_de = {}
+    for sid, (_, _, ids, _) in S.SETORES.items():
+        for i in ids:
+            setor_de[i] = sid
+    for andar in S.FACULDADE:
+        for sala in andar[4]:
+            for i in sala[5]:
+                setor_de[i] = sala[0]
+    questoes = carregar_questoes(set(setor_de))
+    wc = []
+    ordem = [i for v in S.SETORES.values() for i in v[2]] + [i for a in S.FACULDADE for s in a[4] for i in s[5]]
+    for tid in ordem:
+        t = por_id[tid]
+        cs = cartoes(t)
+        if not cs:
+            cs = [{"t": t["titulo"], "b": [limpa(t.get("resumo") or "")], "f": "Resumo da plataforma MedConduta"}]
+        tok = [tokens(texto_cartao(c)) for c in cs]
+        qs = []
+        for q in sorted(questoes[tid], key=nota)[:QUESTOES_POR_TEMA]:
+            alts = [re.sub(r"^\s*[A-E]\s*[\)\.\-]\s+", "", limpa(a)) for a in q["alternativas"]]
+            qs.append({"s": limpa(q["enunciado"]), "a": alts, "g": str(q["gabarito"]).strip(),
+                       "e": limpa(q["comentario"]), "f": rotulo(q), "c": melhor_cartao(q, tok), "id": q.get("id")})
+        titulos = [c["t"] for c in cs]
+        d = " · ".join(titulos[:3]) + (f" e mais {len(titulos) - 3}" if len(titulos) > 3 else "")
+        tema = {"n": tid, "sec": setor_de[tid], "t": t["titulo"], "d": d, "c": cs, "q": qs,
+                "op": [[limpa(f["frente"]), limpa(f["verso"])] for f in flash[tid] if f.get("frente") and f.get("verso")][:FLASH_POR_TEMA],
+                "cat": t.get("categoria")}
+        resumo = limpa(t.get("resumo") or "")
+        if resumo:
+            frases = re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9(*])", resumo)
+            eye = ""
+            for f in frases:
+                if eye and len(eye) + len(f) > 420:
+                    break
+                eye += f + " "
+            tema["eye"] = eye.strip()
+        wc.append(tema)
+    return wc
+
+
+# ───────────────────────── equipe, faculdade ─────────────────────────
+def pessoa(p, dica=None):
+    n, papel, cor, extra = p
+    o = {"n": n, "p": papel, "u": cor}
+    o.update(extra)
+    if dica:
+        o["dica"] = dica
+    return o
+
+
+def dicas_do_setor(ids, temas_por_id):
+    """Mnemônicos dos próprios temas viram as dicas dos colegas (conteúdo da plataforma)."""
+    out = []
+    for i in ids:
+        for m in temas_por_id[i].get("mnemonicos") or []:
+            if m.get("palavra") and m.get("explicacao"):
+                txt = f"{limpa(m['palavra'])}: {limpa(m['explicacao'])}"
+                if len(txt) <= 260:
+                    out.append(txt)
+    return out
+
+
+def js(o):
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def lousa(dicas, nome):
+    """Texto do quadro-negro: um mnemônico do setor em até 5 linhas curtas."""
+    if not dicas:
+        return nome.upper(), ["Bem-vinda à aula!"]
+    dica = min(dicas, key=len)
+    titulo, _, resto = dica.partition(": ")
+    palavras, linhas, atual = resto.split(), [], ""
+    for p in palavras:
+        if len(atual) + len(p) + 1 > 30:
+            linhas.append(atual.strip())
+            atual = ""
+        atual += p + " "
+    if atual.strip():
+        linhas.append(atual.strip())
+    if len(linhas) > 5:
+        linhas = linhas[:5]
+        linhas[-1] = linhas[-1].rstrip(".,;") + "…"
+    return titulo.upper()[:34], linhas
+
+
+# ───────────────────────── montagem ─────────────────────────
+def main():
+    modelo = os.path.join(AQUI, "modelo.html.gz")
+    base = gzip.open(modelo, "rt", encoding="utf-8").read()
+    L = base.split("\n")
+    temas_por_id = {t["id"]: t for t in json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))}
+    wc = montar_temas()
+
+    # 1) título
+    L[1] = re.sub(r"<title>.*?</title>", f"<title>{S.NOME_LONGO} · MedConduta</title>", L[1], count=1)
+
+    # 2) faculdade: mantém o bloco UNI (ícones, móveis e lousas) e troca os dois andares
+    i_uni = next(i for i, l in enumerate(L) if l.startswith("const UNI=(()=>{"))
+    i_fim_uni = next(i for i in range(i_uni, len(L)) if L[i].startswith("return{icones,simbolos,moveis,tamanhos,centros}})();"))
+    L[i_fim_uni] = "return{icones,simbolos,moveis,tamanhos,centros,turma}})();"
+    i_corr = next(i for i, l in enumerate(L) if l.startswith("window.__vdnCorr="))
+    andares_js = []
+    for nome, sub, cor, cor2, salas in S.FACULDADE:
+        centros, setores_js = [], []
+        for k, (sid, sn, sd, scor, icone, ids, eq) in enumerate(salas):
+            dicas = dicas_do_setor(ids, temas_por_id)
+            tit, linhas = lousa(dicas, sn)
+            centros.append(f"c{sid}:UNI.turma('c{sid}',{js(tit)},{js(linhas)},null,4,2)")
+            resp, fala, cols = eq
+            setores_js.append({
+                "id": sid, "n": sn, "d": sd, "cor": scor, "icone": icone,
+                "piso": ["madeira", "vinil", "tapete"][k % 3],
+                "A": [["uCarteira", "uCavalete", "uEstudo"], ["uCavalete", "uEstudo", "uCarteira"], ["uEstudo", "uCarteira", "uMural"]][k % 3],
+                "I": ["uCarteira"], "centro": f"c{sid}",
+                "equipe": {"m": pessoa(resp), "fala": fala,
+                           "eq": [pessoa(c, dicas[(j + 1) % len(dicas)] if dicas else None) for j, c in enumerate(cols)]},
+            })
+        cartazes = []
+        for sid, sn, sd, scor, icone, ids, eq in salas[:6]:
+            cartazes.append([sn, sd.split(",")[0][:34], icone, scor])
+        tema = {"cor": cor, "cor2": cor2, "piso": "#ece7da", "pinta": "#d8cfba", "parede": "#fbf9f2", "barra": "#d9e8dc",
+                "metal": "#c3ccd4", "mad": "#c9a274", "navy": "#173a2c" if cor == "#2f7d5b" else "#3a1620", "adm": 0, "uni": 1}
+        andares_js.append(
+            f"__vdnAndares.push({{nome:{js(nome)},sub:{js(sub)},tema:{js(tema)},icones:{{...UNI.icones,relogioU:(g,s)=>{{g.lineWidth=s*.09;g.strokeStyle=g.fillStyle;g.beginPath();g.arc(0,0,s*.38,0,7);g.stroke();g.beginPath();g.moveTo(0,-s*.22);g.lineTo(0,0);g.lineTo(s*.17,s*.1);g.stroke()}}}},simbolos:UNI.simbolos,moveis:UNI.moveis,tamanhos:UNI.tamanhos,\n"
+            f"centros:{{...UNI.centros,{','.join(centros)}}},corredor:(o,{{pos,M,X}})=>{{pos(-11,0,2.7,1.7,0,o=>M.balcao(o,4.4,{js(cor)},'#c9a274',2));\n"
+            " for(const[x,z,r]of[[-28,-1.1,0],[-28,1.1,Math.PI]])pos(x,z,1.5,.45,r,o=>M.longarina(o,5,'#c77a1f',.5));\n"
+            " for(const x of[-18.5,18.5])pos(x,0,1.2,.3,Math.PI/2,o=>{M.estante(o,2.3,1.7,x>0?3:0);o.at(0,0,-.36,Math.PI,()=>M.estante(o,2.3,1.7,5))});\n"
+            " for(const s of[-1,1])pos(29,s*1.05,1.4,.5,s>0?Math.PI:0,o=>X.Pa.sofa(o,'#3f74b8',2.4))},"
+            f"cartazes:{js(cartazes)},falas:{js(S.FALAS_FACULDADE)},\nsetores:{js(setores_js)},\ntemas:[]}});\n"
+        )
+    L[i_fim_uni + 1:i_corr] = ["/* andares da Faculdade de Medicina (gerado por ferramentas/hospital-universitario/montar.py) */"] + andares_js
+    # extensões do conteúdo de enfermagem: vazias
+    for i, l in enumerate(L):
+        for nome in ("__vdnCorr", "__vdnMais", "__vdnNovos", "__vdnLimpa", "__vdnDica"):
+            if l.startswith(f"window.{nome}="):
+                L[i] = f"window.{nome}=[];"
+
+    texto = "\n".join(L)
+
+    # 3) app: temas, setores, nomes dos andares, chave do salvo, capa
+    a = texto.index("var wc=[")
+    b = texto.index(";var wo=[", a)
+    texto = texto[:a] + "var wc=" + js(wc) + texto[b:]
+    a = texto.index("var wo=[")
+    b = texto.index("];var ke=Array.isArray", a) + 1
+    wo = []
+    andar_de = {}
+    ordem_ids = list(S.SETORES)
+    for k, sid in enumerate(ordem_ids):
+        andar_de[sid] = 0 if k < 8 else 1 if k < 16 else 2 if k < 24 else 3
+    for sid, (n, d, ids, _) in S.SETORES.items():
+        wo.append({"id": sid, "n": n, "a": andar_de[sid], "d": d, "f": ids})
+    texto = texto[:a] + "var wo=" + js(wo) + texto[b:]
+    velhos = '["1º andar · Emergência e portas abertas","2º andar · Mulher, criança e infecções","3º andar · Internação, UTI e cirurgia","4º andar · Administração, leis e Conselho"]'
+    assert velhos in texto
+    texto = texto.replace(velhos, js([f"{a} · {b}" for a, b in S.ANDARES]), 1)
+    texto = texto.replace('$u="hospital3d.v1"', f'$u="{CHAVE_SALVO}"').replace("'hospital3d.v1'", f"'{CHAVE_SALVO}'")
+    capa_velha = 'questões para as provas do Cofen e do Coren-SP. No alto fica a Casa de Nabu, a nossa universidade.'
+    assert capa_velha in texto
+    texto = texto.replace(capa_velha, "questões da sua plataforma, para a SES-PE e o ENAMED. Os pacientes vão te procurar, a madrinha sabe o que você precisa estudar hoje e, no alto, fica a Casa de Nabu, a nossa Faculdade de Medicina. Entra, diva, que o plantão é babilônico.")
+    texto = texto.replace("Atravesse o portão e aprenda em cada sala.", "Bem-vinda ao seu hospital universitário.")
+    texto = texto.replace("`<span>Chamado em ${ie(Vo[a.tm.sec].n)}: ${ie(a.tm.t)}</span>",
+                          "`<span>Paciente te procurando em ${ie(Vo[a.tm.sec].n)}: ${ie(a.tm.t)}</span>")
+    texto = texto.replace('"Certo ou Errado (estilo Quadrix)"', '"Certo ou Errado"').replace("É assim que a Quadrix conta.", "")
+    # prática de dimensionamento de enfermagem sai dos setores
+    texto = texto.replace('{id:"dim",n:"Quantas pessoas no plantão?",sec:["adm","uti","cli"]',
+                          '{id:"dim",n:"Quantas pessoas no plantão?",sec:[]')
+    texto = texto.replace('{id:"gotas",n:"Gotejamento na câmara",sec:["far","pro","cli"]',
+                          '{id:"gotas",n:"Gotejamento na câmara",sec:[]')
+    texto = texto.replace('{id:"lixo",n:"Cada resíduo no seu lugar",sec:["tra","cme","vac"]',
+                          '{id:"lixo",n:"Cada resíduo no seu lugar",sec:["sci"]')
+    # CME vira sala de anestesia: tira as autoclaves
+    texto = re.sub(r'cme:\{cor:"#4c7f94",piso:"epoxi",A:\[[^\]]*\]', 'cme:{cor:"#4c7f94",piso:"epoxi",A:["maca","carro","leitoMon","painel"]', texto, count=1)
+    # nome do hospital (sem mexer no identificador __vdnIshtar)
+    texto = texto.replace('<p class="fonte">Folha de origem: ${ie(a.n)}</p>', '<p class="fonte">Da sua plataforma MedConduta · ${ie(a.cat||"")}</p>')
+    texto = texto.replace("ISHTAR DA BABILÔNIA", "SEMÍRAMIS DA BABILÔNIA")
+    texto = re.sub(r"(?<!__vdn)Ishtar da Babilônia", S.NOME, texto)
+    texto = re.sub(r"(?<!__vdn)(?<![A-Za-z_])Ishtar\b", "Semíramis", texto)
+
+    # 4) camada de jogo: equipe, mentora, falas
+    equipe = {}
+    for sid, (n, d, ids, (resp, fala, cols)) in S.SETORES.items():
+        dicas = dicas_do_setor(ids, temas_por_id)
+        equipe[sid] = {"m": pessoa(resp), "fala": fala,
+                       "eq": [pessoa(c, dicas[j % len(dicas)] if dicas else "Bora estudar junto!") for j, c in enumerate(cols)]}
+    a = texto.index("const EQ={\n")
+    b = texto.index("\n};\nconst PELES=", a) + 3
+    texto = texto[:a] + "const EQ=" + js(equipe) + ";" + texto[b:]
+    texto = texto.replace("const LUX={n:'Madrinha Pablo Vittar',p:'Sua mentora',u:'#8b5cf6'};", "const LUX=" + js(S.MENTORA) + ";")
+    texto = re.sub(r"const FESTA=\[[^\]]*\];", "const FESTA=" + js(S.FESTA) + ";", texto, count=1)
+    texto = re.sub(r"const COLO=\[[^\]]*\];", "const COLO=" + js(S.COLO) + ";", texto, count=1)
+    texto = re.sub(r"const OI=\[[^\]]*\];", "const OI=" + js(S.OI) + ";", texto, count=1)
+    texto = re.sub(r"const OI4=\[[^\]]*\],OIV=\[[^\]]*\];", "const OI4=" + js(S.OI4) + ",OIV=" + js(S.OIV) + ";", texto, count=1)
+    texto = texto.replace("Pablo Vittar", "Dra. Esplêndida")
+    texto = texto.replace("Hoje você será a enfermeira circulante.", "Hoje você é a residente do campo.")
+
+    # 5) ponte com a plataforma e plantão de 12 horas
+    extra = open(os.path.join(AQUI, "plantao.js"), encoding="utf-8").read()
+    i = texto.rindex("</body>") if "</body>" in texto else len(texto)
+    texto = texto[:i] + "<script>\n" + extra + "\n</script>\n" + texto[i:]
+
+    os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
+    with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
+        f.write(texto)
+    nq = sum(len(t["q"]) for t in wc)
+    nr = sum(1 for t in wc for q in t["q"] if not q["f"].startswith("Questão comentada"))
+    print(f"ok: {len(wc)} temas, {sum(len(t['c']) for t in wc)} cartões, {nq} questões ({nr} de prova real), "
+          f"{os.path.getsize(SAIDA) / 1e6:.1f} MB -> {os.path.relpath(SAIDA, RAIZ)}")
+
+
+if __name__ == "__main__":
+    main()
