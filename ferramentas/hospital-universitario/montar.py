@@ -491,7 +491,7 @@ def main():
     texto = texto[:a] + open(os.path.join(AQUI, "visual.js"), encoding="utf-8").read() + "\n" + texto[a:]
     for velho, novo in [
         ('av:{pele:1,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0}',
-         'av:{pele:3,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0,fem:1,barba:0,bigode:0,batom:0,iris:1,sorriso:1,corpo:1,altura:1,calca:-1,sapato:0,esteto:1,touca:0,armacao:0}'),
+         'av:{pele:3,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0,fem:1,barba:0,bigode:0,batom:0,iris:1,sorriso:1,corpo:1,altura:1,calca:-1,cbarba:-1,sapato:0,esteto:1,touca:0,armacao:0}'),
         ("if(c==='careca')c=fem?'afro':'raspado';", "if(c==='careca')c=o.livre?'nada':fem?'afro':'raspado';"),
         ("if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel';", "if(!o.livre){if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel'}"),
         ("iris=['#5b3a20'", "iris=o.iris||['#5b3a20'"),
@@ -535,6 +535,25 @@ def main():
         + h('Acessórios', '<button class="pl ${e.jaleco?"on":""}" data-t="jaleco">Jaleco</button><button class="pl ${e.esteto?"on":""}" data-t="esteto">Estetoscópio</button><button class="pl ${e.touca?"on":""}" data-t="touca">Touca cirúrgica</button>')
         + fim)
     texto = texto[:a] + html + texto[b:]
+    # rodada "mais humano": cabeça proporcional, rosto masculino, homens com cortes masculinos, cor da barba, sombra no chão
+    for velho, novo in [
+        ("function monta(L,f,ossos){", "function monta(L,f,ossos,fem){const hv=window.__huVisual.cabeca(fem,peca);"),
+        ("const xy=f(p.pos[i*3]/1e4*sg,p.pos[i*3+1]/1e4);P[o*3]=xy[0];P[o*3+1]=xy[1];P[o*3+2]=p.pos[i*3+2]/1e4;",
+         "let X0=p.pos[i*3]/1e4*sg,Y0=p.pos[i*3+1]/1e4,Z0=p.pos[i*3+2]/1e4;{const b1=p.ex[i*5+2],b2=p.ex[i*5+3],w2=p.ex[i*5+4],hw=((b1===2||b1===3)?255-w2:0)/255+((b2===2||b2===3)?w2:0)/255;if(hw>0)[X0,Y0,Z0]=hv(n,X0,Y0,Z0,Math.min(1,hw))}const xy=f(X0,Y0);P[o*3]=xy[0];P[o*3+1]=xy[1];P[o*3+2]=Z0;"),
+        ("geo=monta(L,window.__huVisual.larg(forma(fem),o.corpo||1),true);", "geo=monta(L,window.__huVisual.larg(forma(fem),o.corpo||1),true,fem);"),
+        ("if(!o.livre){if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel'}",
+         "if(!o.livre){if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel'}"
+         "if(!fem&&!o.livre&&!o.capuz&&!o.touca&&/^(curto|lateral|cacho|afro|longo|chanel|rabo|coque)$/.test(c)){const k=o.corteM||(/^(cacho|afro)$/.test(c)?'crespon':['social','degrade','militar','topete','social'][sorte(5)]);o.extra={corte:k==='militar'?'':k,cab:k==='degrade'?mistura(cab,pele,.5):cab,pele,oculos:0};c='raspado'}"),
+        ("if(b===1||b===2)p('barba',mistura(cab,pele,b===1?.14:.5));if(o.bigode)p('bigode',mistura(cab,pele,.08))",
+         "const cb=o.corbarba||cab;if(b===1||b===2)p('barba',mistura(cb,pele,b===1?.14:.5));if(o.bigode)p('bigode',mistura(cb,pele,.08))"),
+        ("i.environmentIntensity=.36,", "i.environmentIntensity=.46,"),
+        ("m.castShadow=m.receiveShadow=false;g.add(m);",
+         "m.castShadow=m.receiveShadow=false;g.add(m);g.add(window.__huVisual.sombra(ga));"),
+        ("<button class=\"pl ${e.bigode?\"on\":\"\"}\" data-t=\"bigode\">Bigode</button></div>",
+         "<button class=\"pl ${e.bigode?\"on\":\"\"}\" data-t=\"bigode\">Bigode</button></div>${e.barba||e.bigode?`<h3>Cor da barba</h3><div class=\"lin\">${i(\"cbarba\",-1,\"Igual ao cabelo\",\"pl\")}${window.__huVisual.CAB.map((r,s)=>i(\"cbarba\",s,r,\"cor\")).join(\"\")}</div>`:\"\"}"),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
     velho = 'e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,Ho(),zg(),a()'
     assert texto.count(velho) == 1
     texto = texto.replace(velho, 'e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,s==="fem"&&(e.cabelo=e.fem?"longo":"social"),s==="fem"&&e.fem&&(e.barba=0,e.bigode=0),Ho(),zg(),a()')
@@ -564,7 +583,7 @@ def main():
     texto = texto.replace(arv, "")  # sem árvores soltas no telhado
 
     # mentor (Dr. Osvaldinho): textos no masculino e boneco masculino
-    texto = texto.replace("const luxBoneco=()=>X._c({npc:1,fem:1,cabelo:'longo',pele:PELES[1],cab:'#35215a',", "const luxBoneco=()=>X._c({npc:1,fem:0,cabelo:'lateral',barba:0,pele:PELES[1],cab:'#4a2c1c',")
+    texto = texto.replace("const luxBoneco=()=>X._c({npc:1,fem:1,cabelo:'longo',pele:PELES[1],cab:'#35215a',", "const luxBoneco=()=>X._c({npc:1,fem:0,cabelo:'lateral',corteM:'social',barba:0,pele:PELES[1],cab:'#4a2c1c',")
     for velho, novo in [("Sua mentora", "Seu mentor"), ("sua mentora", "seu mentor"), ("A mentora", "O mentor"),
                         ("a mentora", "o mentor"), ("da mentora", "do mentor"), ("com ela,", "com ele,")]:
         texto = texto.replace(velho, novo)

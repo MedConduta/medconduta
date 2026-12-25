@@ -19,11 +19,21 @@ const BASE={militar:'raspado',social:'raspado',topete:'raspado',degrade:'raspado
 function opcoes(a,Ne){
   const fem=a.fem?1:0,cab=CAB[a.cab]||CAB[0],pele=PELES[a.pele]??PELES[3],c=BASE[a.cabelo]?a.cabelo:(fem?'longo':'social');
   const mix=(x,y,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(x.substr(i,2),16)*(1-k)+parseInt(y.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
-  return{pele,cab:c==='degrade'?mix(cab,pele,.5):cab,cabelo:a.touca?'curto':BASE[c],fem,livre:1,barba:fem?0:(a.barba||0),bigode:!fem&&a.bigode?1:0,uni:Ne.UNI[a.uni]||Ne.UNI[0],
+  return{pele,cab:c==='degrade'?mix(cab,pele,.5):cab,cabelo:a.touca?'curto':BASE[c],fem,livre:1,barba:fem?0:(a.barba||0),corbarba:a.cbarba>=0?CAB[a.cbarba]:undefined,bigode:!fem&&a.bigode?1:0,uni:Ne.UNI[a.uni]||Ne.UNI[0],
     jaleco:!!a.jaleco,oculos:a.oculos===1?1:0,armacao:ARM[a.armacao]||ARM[0],iris:IRIS[a.iris]??IRIS[1],sorriso:a.sorriso===0?0:1,
     batom:fem&&a.batom?BATOM[a.batom]:undefined,calca:a.calca>=0?CALCA[a.calca]:undefined,sapato:SAPATO[a.sapato]||SAPATO[0],
     esteto:a.esteto===0?0:1,touca:a.touca?'#7cc4b4':0,corpo:a.corpo||1,h:a.altura||1,
     extra:{corte:a.touca?'':c,cab,pele,oculos:a.oculos||0,arm:ARM[a.armacao]||ARM[0]}}}
+
+/* cabeça mais proporcional (menos "cabeção") e rosto masculino com mandíbula mais larga e olhos menores */
+const HS=.86,PIV=1.40,OLHO=/^(olho_b|iris|iris2|pupila|brilho|cilio_m|cilio_f)$/;let EYE=null;
+function cabeca(fem,peca){
+  if(!EYE){const q=peca('olho_b');let sx=0,sy=0;for(let i=0;i<q.nv;i++){sx+=Math.abs(q.pos[i*3]);sy+=q.pos[i*3+1]}EYE=[sx/q.nv/1e4,sy/q.nv/1e4]}
+  const ko=fem?.9:.8,G=(x,c,l)=>Math.exp(-(((x-c)/l)**2));
+  return (n,x,y,z,hw)=>{
+    if(OLHO.test(n)){const cx=Math.sign(x)*EYE[0];x=cx+(x-cx)*ko;y=EYE[1]+(y-EYE[1])*ko}
+    if(!fem&&n==='cabeca'){x*=1+.075*G(y,1.33,.09);z*=1+.03*G(y,1.30,.08)}
+    const s=1-(1-HS)*hw;return[x*s,PIV+(y-PIV)*s,z*s]}}
 /* ---- peças extras ---- */
 const mats=new Map();
 const mat=(ga,c,r=.85,m=0)=>{const k=c+r+m;if(!mats.has(k))mats.set(k,new ga.MeshStandardMaterial({color:c,roughness:r,metalness:m}));return mats.get(k)};
@@ -39,12 +49,13 @@ function cachos(ga,g,c,n,r,folga,ang,seed){let s=seed;const rd=()=>{s=(s*9301+49
     bola(ga,g,c,Math.sin(v)*Math.cos(u)*(CR.rx+folga),CR.y+Math.cos(v)*(CR.ry+folga),Math.sin(v)*Math.sin(u)*(CR.rz+folga),r,r*.8,r)}}
 const escuro=(ga,c,t)=>{const a=new ga.Color(c);a.lerp(new ga.Color('#000000'),t);return'#'+a.getHexString()};
 function poe(o,osso,ga){
-  const e=o.extra;if(!e)return;const g=new ga.Group();g.position.set(0,0,.005);osso.add(g);api.ultimo={osso,g};
+  const e=o.extra;if(!e)return;const g=new ga.Group();g.position.set(0,0,.005);g.scale.setScalar(HS);osso.add(g);api.ultimo={osso,g};
   const c=e.cab,Y=.08; // Y: altura do centro do crânio em relação ao osso da cabeça
   switch(e.corte){
     case'social':calota(ga,g,c,.011,.003,.98);break;
     case'topete':calota(ga,g,c,.012,0,1.0);{const m=calota(ga,g,c,.017,.012,.78);m.position.z=.022;m.rotation.x=.14}break;
     case'degrade':calota(ga,g,c,.014,.004,.78);break;
+    case'crespon':calota(ga,g,c,.022,.004,1.08);break;
     case'crespo':calota(ga,g,c,.014,0,1.08);cachos(ga,g,c,70,.018,.018,1.0,7);break;
     case'cachom':calota(ga,g,c,.016,.004,1.12);cachos(ga,g,c,40,.03,.02,.95,3);break;
     case'trancas':calota(ga,g,c,.01,0,1.05);for(const s of[-1,1])for(let k=0;k<10;k++)bola(ga,g,c,s*(.1+k*.003),CR.y-.04-k*.042,-.1-k*.004,.03,.028,.03);
@@ -63,4 +74,8 @@ function poe(o,osso,ga){
 }
 /* corpo mais largo ou mais estreito do pescoço para baixo */
 const larg=(f,w)=>w===1?f:(x,y)=>{const r=f(x,y),k=y<1.36?w:y<1.44?1+(w-1)*(1.44-y)/.08:1;return[r[0]*k,r[1]]};
-const api={PELES,CAB,IRIS,BATOM,ARM,CALCA,SAPATO,CORPO,ALTURA,CORTES_M,CORTES_F,OCULOS,opcoes,poe,larg};return api})();
+const api={HS,cabeca,PELES,CAB,IRIS,BATOM,ARM,CALCA,SAPATO,CORPO,ALTURA,CORTES_M,CORTES_F,OCULOS,opcoes,poe,larg};return api})();
+/* sombra macia de contato sob cada pessoa: barata e tira o efeito de "flutuar" */
+window.__huVisual.sombra=(()=>{let geo,mat;return ga=>{if(!geo){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(.55,'rgba(0,0,0,.22)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
+  geo=new ga.PlaneGeometry(.95,.75);geo.rotateX(-Math.PI/2);mat=new ga.MeshBasicMaterial({map:new ga.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2})}
+  const m=new ga.Mesh(geo,mat);m.position.y=.012;m.renderOrder=2;m.raycast=()=>{};return m}})();
