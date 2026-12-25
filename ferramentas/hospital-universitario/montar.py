@@ -31,6 +31,22 @@ QUESTOES_POR_TEMA = 10
 BANCAS_ALVO = ("SES-PE", "ENAMED")
 EXTRAS = {}
 AUSC_INFO = {}
+NOVO_CEL = r'''const cel0=s=>X.Ve(s);
+  /* "Lembre de cabeça": esconde só um pedaço curto de cada linha (o número, o diagnóstico antes da seta ou o termo-chave), no máximo 4 por cartão */
+  const ALVO=(x)=>{const tx=x.replace(/<[^>]+>/g,'');if(tx.length<=32)return x;
+    const seta=x.split(/\s*(?:→|=&gt;|->)\s*/);if(seta.length>1&&seta[0].replace(/<[^>]+>/g,'').length>=3&&seta[0].replace(/<[^>]+>/g,'').length<=40)return seta[0];
+    const nums=x.match(/(?:[≥≤]|&[lg]t;)?\s?\d[\d.,]*\s?[°º]?(?:\s?[–-]\s?\d[\d.,]*\s?[°º]?)?(?:\s?(?:mg\/kg|mL\/kg\/h|mL\/h|mmHg|g\/dL|mEq\/L|%|mg|mL|cm|mm|kg|UI|h\b|horas?|dias?|min(?:utos)?|semanas?|meses|anos?|EIC|[a-zà-ú]{3,}))?/gi);
+    if(nums&&nums.length)return nums[Math.floor(Math.random()*nums.length)].trim();
+    const seg=x.split(/,\s|(?<!&[a-z#0-9]{1,6});\s|\s\(|\s—\s/)[0];if(seg.replace(/<[^>]+>/g,'').length<=40)return seg;
+    return x.split(/\s+/).slice(0,4).join(' ')};
+  const esconde=(h,x)=>{const a=ALVO(x),k=h.indexOf(a);return k<0?h.replace(x,lacuna(x)):h.slice(0,k)+lacuna(a)+h.slice(k+a.length)};
+  const gap=h=>{if(temNegrito){const m=h.match(/<b>(.+?)<\/b>/);if(!m)return null;const resto=h.replace(m[0],m[1]).replace(/<\/?b>/g,'');return esconde(resto,m[1])}
+    const m=h.match(/^(.{6,80}?[:=])(\s*)(.{3,})$/);if(m)return m[1]+m[2]+esconde(m[3],m[3]);
+    const n=h.match(/\d[\d.,]*(?:\s?(?:%|mg|mL|cm|mmHg|horas?|dias?|minutos?|semanas?|anos?))?/);return n?h.replace(n[0],lacuna(n[0])):null};
+  const linhas=[];c.b.forEach(l=>{if(typeof l==='string')linhas.push(l);else l.r.forEach(r=>r.forEach((x,k)=>{if(k)linhas.push(x)}))});
+  const podem=lac?linhas.filter(l=>gap(X.Ve(l))):[];const usar=new Set(podem.slice().sort(()=>Math.random()-.5).slice(0,4));
+  const cel=s=>{let h=X.Ve(s);if(!lac)return h;if(!usar.has(s))return h.replace(/<\/?b>/g,m=>m);const g=gap(h);return g==null?h:g};
+'''
 REF_AULA = re.compile(r"MEDCURSO|Medcurso|aulas? b[ôo]nus|meio de curso", re.I)
 IMAGEM_FALTANDO = []
 FLASH_POR_TEMA = 8
@@ -844,6 +860,10 @@ def main():
     painel = {"cats": cats, "t": [[cats.index(cat_de.get(tm["n"], "Outros")), len(tm["q"]) + len(EXTRAS.get(tm["n"], []))] for tm in wc]}
     with open(os.path.join(os.path.dirname(SAIDA), "painel.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(painel, f, ensure_ascii=False, separators=(",", ":"))
+    # "Lembre de cabeça" com lacunas curtas e poucas por cartão (pedido do Guilherme: ficavam grandes e era preciso tocar em tudo)
+    velho_cel = ('const cel=s=>{let h=X.Ve(s);if(!lac)return h;\n    if(!temNegrito){const m=h.match(/^(.{6,80}?[:=])(\\s*)(.{3,})$/);return m?m[1]+m[2]+lacuna(m[3]):h.replace(/(\\d[\\d.,]*(?:\\s?(?:%|mg|mL|cm|mmHg|horas?|dias?|minutos?|semanas?|anos?))?)/,x=>lacuna(x))}\n    return h.replace(/<b>(.+?)<\\/b>/g,(_,x)=>lacuna(x))};')
+    assert texto.count(velho_cel) == 1
+    texto = texto.replace(velho_cel, NOVO_CEL)
     MV = "function marcaVolta(a,x,z,ja){S.volta="
     assert texto.count(MV) == 1
     texto = texto.replace(MV, "function marcaVolta(a,x,z,ja){if(window.__huApagando)return;S.volta=")

@@ -5546,9 +5546,22 @@ const ops=['Vamos olhar isso com calma. Ele volta antes do fim.','Errar aqui é 
 // texto do cartão; em modo lacuna, o que está em negrito vira um botão que revela ao toque
 function corpoCartao(c,lac){
   const temNegrito=/\*\*/.test(JSON.stringify(c.b));
-  const cel=s=>{let h=X.Ve(s);if(!lac)return h;
-    if(!temNegrito){const m=h.match(/^(.{6,80}?[:=])(\s*)(.{3,})$/);return m?m[1]+m[2]+lacuna(m[3]):h.replace(/(\d[\d.,]*(?:\s?(?:%|mg|mL|cm|mmHg|horas?|dias?|minutos?|semanas?|anos?))?)/,x=>lacuna(x))}
-    return h.replace(/<b>(.+?)<\/b>/g,(_,x)=>lacuna(x))};
+  const cel0=s=>X.Ve(s);
+  /* "Lembre de cabeça": esconde só um pedaço curto de cada linha (o número, o diagnóstico antes da seta ou o termo-chave), no máximo 4 por cartão */
+  const ALVO=(x)=>{const tx=x.replace(/<[^>]+>/g,'');if(tx.length<=32)return x;
+    const seta=x.split(/\s*(?:→|=&gt;|->)\s*/);if(seta.length>1&&seta[0].replace(/<[^>]+>/g,'').length>=3&&seta[0].replace(/<[^>]+>/g,'').length<=40)return seta[0];
+    const nums=x.match(/(?:[≥≤]|&[lg]t;)?\s?\d[\d.,]*\s?[°º]?(?:\s?[–-]\s?\d[\d.,]*\s?[°º]?)?(?:\s?(?:mg\/kg|mL\/kg\/h|mL\/h|mmHg|g\/dL|mEq\/L|%|mg|mL|cm|mm|kg|UI|h\b|horas?|dias?|min(?:utos)?|semanas?|meses|anos?|EIC|[a-zà-ú]{3,}))?/gi);
+    if(nums&&nums.length)return nums[Math.floor(Math.random()*nums.length)].trim();
+    const seg=x.split(/,\s|(?<!&[a-z#0-9]{1,6});\s|\s\(|\s—\s/)[0];if(seg.replace(/<[^>]+>/g,'').length<=40)return seg;
+    return x.split(/\s+/).slice(0,4).join(' ')};
+  const esconde=(h,x)=>{const a=ALVO(x),k=h.indexOf(a);return k<0?h.replace(x,lacuna(x)):h.slice(0,k)+lacuna(a)+h.slice(k+a.length)};
+  const gap=h=>{if(temNegrito){const m=h.match(/<b>(.+?)<\/b>/);if(!m)return null;const resto=h.replace(m[0],m[1]).replace(/<\/?b>/g,'');return esconde(resto,m[1])}
+    const m=h.match(/^(.{6,80}?[:=])(\s*)(.{3,})$/);if(m)return m[1]+m[2]+esconde(m[3],m[3]);
+    const n=h.match(/\d[\d.,]*(?:\s?(?:%|mg|mL|cm|mmHg|horas?|dias?|minutos?|semanas?|anos?))?/);return n?h.replace(n[0],lacuna(n[0])):null};
+  const linhas=[];c.b.forEach(l=>{if(typeof l==='string')linhas.push(l);else l.r.forEach(r=>r.forEach((x,k)=>{if(k)linhas.push(x)}))});
+  const podem=lac?linhas.filter(l=>gap(X.Ve(l))):[];const usar=new Set(podem.slice().sort(()=>Math.random()-.5).slice(0,4));
+  const cel=s=>{let h=X.Ve(s);if(!lac)return h;if(!usar.has(s))return h.replace(/<\/?b>/g,m=>m);const g=gap(h);return g==null?h:g};
+
   const li=[],ou=[];c.b.forEach(l=>{if(typeof l==='string')li.push(`<li${tipoLinha(l)}>${cel(l)}</li>`);else ou.push(`<table class="vt"><tr>${l.h.map(x=>`<th>${X.Ve(x)}</th>`).join('')}</tr>${l.r.map(r=>`<tr>${r.map((x,k)=>`<td>${k?cel(x):X.Ve(x)}</td>`).join('')}</tr>`).join('')}</table>`)});
   return `<div class="vcard"><h3>${X.Ve(c.t)}</h3>${c.s?`<small>${X.ie(X.ze(c.s))}</small>`:''}${li.length?`<ul>${li.join('')}</ul>`:''}${ou.join('')}${c.m&&!lac?`<p class="vmac">💡 ${X.Ve(c.m)}</p>`:''}</div>`}
 const lacuna=x=>`<button class="lac" data-lac="1" aria-label="Tocar para conferir"><span>${x}</span></button>`;
