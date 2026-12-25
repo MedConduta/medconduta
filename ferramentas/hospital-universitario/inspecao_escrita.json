@@ -6268,7 +6268,7 @@
    ],
    "f": "Na alta pós-IAM, o nitrato reduz a mortalidade.",
    "certo": "Nitrato não reduz mortalidade após IAM; é só para sintomas.",
-   "porque": "Os que reduzem são antiagregantes, estatina, IECA e, em casos selecionados, antagonista da aldosterona.",
+   "porque": "Os que reduzem são antiagregantes, estatina, betabloqueador (sobretudo na FE reduzida), IECA e, em casos selecionados, antagonista da aldosterona.",
    "fonte": "Resumo: Alta e prevenção secundária"
   }
  ],
@@ -6308,6 +6308,566 @@
    "certo": "Estatina é a 1ª escolha para baixar o LDL.",
    "porque": "Ômega-3 atua nos triglicerídeos, não no LDL.",
    "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "desnutricao-deficiencias-vitaminicas": [
+  {
+   "v": [
+    "Kwashiorkor: edema, apatia e hepatomegalia.",
+    "Kwashiorkor: sinal da bandeira no cabelo.",
+    "Marasmo: magreza extrema e fácies senil.",
+    "Edema nutricional indica desnutrição grave."
+   ],
+   "f": "O marasmo cursa com edema.",
+   "certo": "O marasmo não tem edema; o edema é do kwashiorkor.",
+   "porque": "No marasmo falta caloria; no kwashiorkor, sobretudo proteína.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Fase inicial: pesquisar hipoglicemia, hipotermia e hiponatremia.",
+    "Ferro só entra na fase de reabilitação.",
+    "Realimentação pode causar hipofosfatemia em 24 a 48 h.",
+    "Waterlow: só estatura baixa indica desnutrição pregressa."
+   ],
+   "f": "O desnutrido grave retém potássio e perde sódio.",
+   "certo": "O desnutrido grave retém sódio e perde potássio.",
+   "porque": "Por isso tem edema e hipocalemia, não hipercalemia.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Pelagra: dermatite, diarreia e demência.",
+    "Isoniazida: associar piridoxina.",
+    "Escorbuto vem da falta de vitamina C.",
+    "Wernicke vem da falta de tiamina."
+   ],
+   "f": "Suspeita de Wernicke: glicose antes da tiamina.",
+   "certo": "Na suspeita de Wernicke, tiamina antes da glicose.",
+   "porque": "Glicose sem tiamina piora a encefalopatia.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "hanseniase": [
+  {
+   "v": [
+    "Caso de hanseníase: lesão de pele com alteração de sensibilidade.",
+    "Espessamento neural é sinal cardinal.",
+    "Ordem de perda da sensibilidade: calor, dor e tato.",
+    "PQT-U para todos: PB 6 doses e MB 12 doses."
+   ],
+   "f": "Na reação hansênica, suspende-se a PQT.",
+   "certo": "A reação hansênica não suspende a PQT.",
+   "porque": "Reação tipo 1: corticoide; tipo 2: talidomida.",
+   "fonte": "Resumo: Dicas de prova (para fixar)"
+  },
+  {
+   "v": [
+    "Dapsona causa hemólise e metemoglobinemia.",
+    "Intolerância à dapsona: trocar por ofloxacino.",
+    "Fenômeno de Lúcio: vasculite necrotizante na virchowiana sem tratamento.",
+    "Contatos: exame e BCG."
+   ],
+   "f": "O teste de Mitsuda faz o diagnóstico de hanseníase.",
+   "certo": "Mitsuda é prognóstico, não diagnóstico.",
+   "porque": "Mostra a resposta imune celular, que define o polo da doença.",
+   "fonte": "Resumo: Dicas de prova (para fixar)"
+  }
+ ],
+ "fa": [
+  {
+   "v": [
+    "FA no ECG: RR irregular sem onda P.",
+    "Flutter 2:1: ondas em serrote e FC perto de 150.",
+    "FA instável: cardioversão elétrica sincronizada imediata.",
+    "Após cardioversão, anticoagular por pelo menos 4 semanas."
+   ],
+   "f": "HAS-BLED alto contraindica a anticoagulação na FA.",
+   "certo": "HAS-BLED alto não contraindica a anticoagulação.",
+   "porque": "Serve para corrigir fatores de sangramento e vigiar mais de perto.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "DOAC é preferido à varfarina na FA não valvar.",
+    "Estenose mitral moderada ou grave: varfarina.",
+    "Prótese valvar mecânica: varfarina.",
+    "Propafenona só sem cardiopatia estrutural."
+   ],
+   "f": "Diltiazem é boa escolha para controlar a FC na FA com FE reduzida.",
+   "certo": "Diltiazem e verapamil se evitam na FE reduzida.",
+   "porque": "São inotrópicos negativos e pioram a IC.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "FA pré-excitada: não usar bloqueador do nó AV.",
+    "Ablação costuma curar o flutter típico.",
+    "Amiodarona pode alterar a tireoide.",
+    "Alternativa à anticoagulação prévia de 3 semanas: ETE antes de cardioverter."
+   ],
+   "f": "A ablação cura a FA na grande maioria dos casos, como no flutter.",
+   "certo": "A ablação cura o flutter típico; na FA, a recorrência é maior.",
+   "porque": "O flutter tem um circuito único no istmo cavotricuspídeo.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "doenca-parkinson": [
+  {
+   "v": [
+    "Parkinson: bradicinesia com tremor de repouso ou rigidez.",
+    "O quadro do Parkinson costuma ser assimétrico.",
+    "O tremor de repouso melhora com o movimento.",
+    "Falta de resposta à levodopa é sinal de alerta."
+   ],
+   "f": "Quedas no 1º ano e paralisia do olhar vertical sugerem Parkinson idiopático.",
+   "certo": "Quedas precoces e olhar vertical sugerem PSP.",
+   "porque": "No Parkinson, as quedas são tardias.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Disautonomia grave precoce com ataxia sugere AMS.",
+    "Demência antes ou até 1 ano do quadro motor sugere DCL.",
+    "TRODAT normal sugere droga, causa vascular ou tremor essencial.",
+    "Agonista dopaminérgico pode causar transtorno de controle de impulsos."
+   ],
+   "f": "Discinesia de pico de dose se trata aumentando a levodopa.",
+   "certo": "Discinesia de pico de dose: amantadina.",
+   "porque": "Mais levodopa piora a discinesia.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Wearing-off: encurtar o intervalo da levodopa.",
+    "Tremor essencial é de ação.",
+    "Tremor essencial costuma ser familiar.",
+    "Tremor essencial: propranolol."
+   ],
+   "f": "O tremor essencial piora com álcool.",
+   "certo": "O tremor essencial melhora com álcool.",
+   "porque": "É dica clínica clássica para o diferencial.",
+   "fonte": "Resumo: Atalhos"
+  }
+ ],
+ "sindromes-disabsortivas": [
+  {
+   "v": [
+    "Ferro é absorvido no duodeno.",
+    "Folato é absorvido no jejuno.",
+    "B12 e sais biliares são absorvidos no íleo.",
+    "Gordura fecal acima de 7 g/dia indica esteatorreia."
+   ],
+   "f": "Na investigação da celíaca, retira-se o glúten antes da sorologia.",
+   "certo": "O glúten se mantém durante toda a investigação.",
+   "porque": "Sem glúten, sorologia e biópsia podem negativar.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Celíaca: anti-tTG IgA com IgA total.",
+    "Ausência de HLA-DQ2 e DQ8 exclui celíaca.",
+    "Dermatite herpetiforme é a celíaca da pele.",
+    "Celíaca: dieta sem trigo, centeio e cevada."
+   ],
+   "f": "A doença celíaca causa hiperesplenismo.",
+   "certo": "A doença celíaca causa hipoesplenismo.",
+   "porque": "Por isso, há risco de infecção por germes encapsulados.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "SIBO: B12 baixa e folato alto.",
+    "Whipple: artrite migratória, diarreia e sintomas neurológicos.",
+    "Whipple: PAS positivo na biópsia.",
+    "Whipple: ceftriaxona e depois SMX-TMP."
+   ],
+   "f": "D-xilose normal indica doença da mucosa.",
+   "certo": "D-xilose baixa indica mucosa; normal sugere causa pancreática.",
+   "porque": "A D-xilose é absorvida sem precisar de enzimas do pâncreas.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "abdome-agudo-classificacao": [
+  {
+   "v": [
+    "Dor visceral vem da distensão da víscera oca.",
+    "Dor súbita com abdome tenso sugere abdome perfurativo.",
+    "Distensão, timpanismo e ruídos metálicos sugerem obstrução.",
+    "A dor inflamatória piora com o movimento."
+   ],
+   "f": "A dor parietal é difusa e mal localizada.",
+   "certo": "A dor parietal é bem localizada.",
+   "porque": "Segue os nervos do peritônio parietal; a dor visceral é a difusa.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Anticoagulada descorada com abdome distendido sugere abdome hemorrágico.",
+    "Fothergill sugere hematoma da bainha do reto.",
+    "Obesidade reduz a percepção da dor abdominal.",
+    "Toque retal com crepitação sugere perfuração retroperitoneal."
+   ],
+   "f": "No abdome agudo inflamatório, a febre alta com calafrios aparece já no início.",
+   "certo": "No inflamatório, a febre falta no início e depois é baixa.",
+   "porque": "Febre alta precoce com calafrios sugere outra causa, como colangite.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "iras-infeccao-sitio-cirurgico": [
+  {
+   "v": [
+    "Profilaxia: cefazolina na indução, até 60 min antes da incisão.",
+    "Repique da cefazolina em cirurgia longa: a cada 4 h.",
+    "Colorretal: cefazolina com metronidazol, ou cefoxitina.",
+    "Alérgico a betalactâmico: clindamicina ou vancomicina."
+   ],
+   "f": "A profilaxia antibiótica deve ser mantida por 7 dias após a cirurgia.",
+   "certo": "A profilaxia não se mantém por dias após a cirurgia.",
+   "porque": "Prolongar não reduz infecção e aumenta resistência e C. difficile.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "ISC se classifica pelo plano mais profundo.",
+    "ISC superficial: abrir, drenar e fazer curativo.",
+    "Febre nas primeiras 48 h raramente é ISC.",
+    "Exceção: infecção necrosante, com dor intensa e crepitação."
+   ],
+   "f": "Na ISC superficial, o antibiótico é sempre indicado.",
+   "certo": "Na ISC superficial, o antibiótico só entra com celulite, sinais sistêmicos ou implante.",
+   "porque": "Abrir e drenar costuma resolver.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Empiema de vesícula: ferida infectada.",
+    "Gastrectomia eletiva: ferida potencialmente contaminada.",
+    "Cateter com pus no óstio: retirar e colher hemocultura.",
+    "Biofilme: bactérias sésseis aderidas."
+   ],
+   "f": "Tuberculose e varicela exigem precaução de gotículas.",
+   "certo": "Tuberculose e varicela exigem precaução para aerossóis.",
+   "porque": "Exigem máscara N95 e quarto privativo.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "trauma-raquimedular-politrauma-ortopedico": [
+  {
+   "v": [
+    "TC é o exame de escolha na suspeita de lesão cervical.",
+    "A radiografia cervical deve incluir C7 a T1.",
+    "Dermátomos: T4 no mamilo e T10 no umbigo.",
+    "Sensibilidade perianal preservada indica lesão incompleta."
+   ],
+   "f": "Choque neurogênico cursa com hipotensão e taquicardia.",
+   "certo": "Choque neurogênico cursa com hipotensão e bradicardia.",
+   "porque": "Perde-se o simpático, se a lesão é acima de T6.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Síndrome central: idoso com hiperextensão.",
+    "Síndrome central: braços mais fracos que pernas.",
+    "Síndrome anterior: paraplegia com perda termoalgésica.",
+    "Síndrome anterior: propriocepção preservada."
+   ],
+   "f": "Brown-Séquard: perda motora e termoalgésica do mesmo lado.",
+   "certo": "Brown-Séquard: perda motora ipsilateral e termoalgésica contralateral.",
+   "porque": "A via termoalgésica cruza logo ao entrar na medula.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Jefferson: fratura de C1 por carga axial.",
+    "Fratura do enforcado: elementos posteriores de C2.",
+    "Chance: cinto abdominal e lesão de víscera oca.",
+    "Síndrome compartimental: dor à extensão passiva e fasciotomia."
+   ],
+   "f": "Metilprednisolona é rotina no trauma raquimedular.",
+   "certo": "Metilprednisolona não é rotina no trauma raquimedular.",
+   "porque": "O benefício é incerto e aumenta complicações.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "doencas-neuromusculares": [
+  {
+   "v": [
+    "Miopatia: fraqueza proximal, sem alteração sensitiva e com CK alta.",
+    "ELA: neurônio motor superior e inferior, sem déficit sensitivo.",
+    "Na ELA, VNI prolonga a vida.",
+    "Lactente hipotônico com fasciculação de língua: AME."
+   ],
+   "f": "No Lambert-Eaton, a força piora com o esforço repetido.",
+   "certo": "No Lambert-Eaton, a força melhora com o esforço repetido.",
+   "porque": "Na miastenia, a força piora com o esforço.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Duchenne: sinal de Gowers e panturrilha grande.",
+    "Duchenne: CPK muito alta.",
+    "Duchenne: corticoide.",
+    "Charcot-Marie-Tooth 1A é a neuropatia hereditária mais comum."
+   ],
+   "f": "Duchenne tem herança autossômica dominante.",
+   "certo": "Duchenne é ligada ao X.",
+   "porque": "Por isso, acomete meninos.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "convulsao-febril": [
+  {
+   "v": [
+    "Convulsão febril: de 6 meses a 5 anos.",
+    "Simples: generalizada e com menos de 15 minutos.",
+    "Simples: uma só em 24 h, com recuperação completa.",
+    "Na simples, não se pede EEG nem imagem."
+   ],
+   "f": "Antitérmico previne a próxima convulsão febril.",
+   "certo": "Antitérmico não previne a próxima convulsão febril.",
+   "porque": "Serve para o conforto, não para a prevenção.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Complexa: focal, prolongada ou repetida em 24 h.",
+    "Meningismo: punção lombar.",
+    "O risco de epilepsia depois da crise febril simples é baixo.",
+    "Na convulsão febril simples, não se faz profilaxia."
+   ],
+   "f": "Convulsão febril com 2 crises em 24 h é simples.",
+   "certo": "Mais de uma crise em 24 h torna a convulsão febril complexa.",
+   "porque": "A simples é única no episódio de 24 h.",
+   "fonte": "Resumo: Atalhos; Sinais de alerta"
+  }
+ ],
+ "doenca-kawasaki": [
+  {
+   "v": [
+    "Kawasaki: febre de 5 dias ou mais com 4 de 5 critérios.",
+    "Critério: conjuntivite não purulenta.",
+    "Critério: linfonodo cervical unilateral de 1,5 cm ou mais.",
+    "Tratamento: IgIV 2 g/kg em dose única, com AAS."
+   ],
+   "f": "No Kawasaki, espera-se o ecocardiograma para iniciar a IgIV.",
+   "certo": "Não se espera o eco para tratar o Kawasaki.",
+   "porque": "A IgIV até o 10º dia reduz o risco de aneurisma.",
+   "fonte": "Resumo: Dicas de prova (revisão rápida)"
+  },
+  {
+   "v": [
+    "Febre que volta 36 h ou mais após a IgIV: resistência.",
+    "Lactente abaixo de 6 meses tem mais risco de aneurisma.",
+    "Plaquetose aparece na 2ª semana.",
+    "Após IgIV, adiam-se vacinas de vírus vivo por 11 meses."
+   ],
+   "f": "Conjuntivite purulenta e aftas são critérios de Kawasaki.",
+   "certo": "Conjuntivite purulenta e aftas não são critérios de Kawasaki.",
+   "porque": "A conjuntivite é não purulenta, e a mucosite é sem úlceras.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "MIS-C: criança maior, com dor abdominal e choque.",
+    "MIS-C: disfunção miocárdica.",
+    "MIS-C: ferritina alta.",
+    "MIS-C: sorologia para SARS-CoV-2 positiva."
+   ],
+   "f": "Plaquetose é típica da MIS-C.",
+   "certo": "A MIS-C cursa com plaquetopenia e linfopenia.",
+   "porque": "A plaquetose da 2ª semana é do Kawasaki.",
+   "fonte": "Resumo: Dicas de prova (revisão rápida)"
+  }
+ ],
+ "perda-auditiva": [
+  {
+   "v": [
+    "Rinne negativo indica perda condutiva.",
+    "Gap aéreo-ósseo indica componente condutivo.",
+    "Vias juntas e rebaixadas indicam perda neurossensorial.",
+    "Na perda condutiva, o Weber lateraliza para o lado afetado."
+   ],
+   "f": "Na perda neurossensorial, o Weber lateraliza para o lado afetado.",
+   "certo": "Na neurossensorial, o Weber lateraliza para o lado bom.",
+   "porque": "O ouvido lesado capta menos o som ósseo.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Presbiacusia: neurossensorial, bilateral e nos agudos.",
+    "Presbiacusia: aparelho auditivo.",
+    "PAIR: entalhe entre 3 e 6 kHz.",
+    "Perda neurossensorial assimétrica: RM para afastar schwannoma."
+   ],
+   "f": "A PAIR continua progredindo depois que cessa o ruído.",
+   "certo": "A PAIR para de progredir quando cessa a exposição.",
+   "porque": "A lesão depende da exposição contínua ao ruído.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Otosclerose: perda condutiva com membrana timpânica normal.",
+    "Otosclerose: reflexos estapedianos ausentes.",
+    "Massa vermelha retrotimpânica com zumbido pulsátil: glomus.",
+    "Massa branca atrás de membrana íntegra na criança: colesteatoma congênito."
+   ],
+   "f": "Implante coclear é indicado na perda leve com bom benefício do aparelho.",
+   "certo": "Implante coclear: perda severa a profunda sem benefício do aparelho.",
+   "porque": "Na perda leve, o aparelho auditivo resolve.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "parasitoses-intestinais": [
+  {
+   "v": [
+    "Enterobius: método de Graham, a fita adesiva.",
+    "Enterobius vive no ceco e no apêndice.",
+    "Ascaris pode causar suboclusão na criança.",
+    "Trichuris pode causar prolapso retal."
+   ],
+   "f": "Trichuris e Enterobius têm ciclo pulmonar.",
+   "certo": "Ciclo pulmonar: Necator, Ascaris, Strongyloides e Ancylostoma.",
+   "porque": "Trichuris e Enterobius não passam pelo pulmão.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Ancilostomíase causa anemia ferropriva.",
+    "Giardia causa esteatorreia.",
+    "Abscesso amebiano: metronidazol com amebicida luminal.",
+    "Crise convulsiva nova em adulto de área rural sugere neurocisticercose."
+   ],
+   "f": "A cisticercose vem da ingestão de carne de porco malcozida.",
+   "certo": "A cisticercose vem do ovo; a teníase, da carne.",
+   "porque": "A carne traz o cisticerco, que vira verme adulto no intestino.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Hiperinfecção por Strongyloides: corticoide ou HTLV-1.",
+    "Hiperinfecção: bacteremia por gram-negativo.",
+    "Ivermectina não trata ancilostomíase.",
+    "Loeffler: tosse, infiltrado e eosinofilia."
+   ],
+   "f": "Na síndrome de Loeffler, dá-se anti-helmíntico na fase pulmonar.",
+   "certo": "Na fase pulmonar de Loeffler, não se dá anti-helmíntico.",
+   "porque": "As larvas no pulmão não respondem; trata-se depois.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "guillain-barre": [
+  {
+   "v": [
+    "SGB: infecção 1 a 4 semanas antes.",
+    "SGB: fraqueza ascendente com arreflexia.",
+    "Líquor: proteína alta com células normais.",
+    "O líquor pode ser normal na 1ª semana."
+   ],
+   "f": "Corticoide é tratamento eficaz na SGB.",
+   "certo": "Corticoide não funciona na SGB.",
+   "porque": "Tratam-se com IgIV ou plasmaférese.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "IgIV e plasmaférese têm eficácia semelhante.",
+    "CVF abaixo de 20 mL/kg: intubar.",
+    "Miller Fisher: oftalmoplegia, ataxia e arreflexia.",
+    "Miller Fisher: anti-GQ1b."
+   ],
+   "f": "Na SGB grave, associa-se plasmaférese à IgIV.",
+   "certo": "Na SGB, não se associam IgIV e plasmaférese.",
+   "porque": "A plasmaférese remove a imunoglobulina dada.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Disfagia e disartria indicam risco respiratório.",
+    "Monitorizar CVF.",
+    "Intubar antes da falência respiratória.",
+    "A SGB pode ter disautonomia."
+   ],
+   "f": "Quadro com mais de 8 semanas de progressão é SGB típica.",
+   "certo": "Mais de 8 semanas de progressão sugere CIDP.",
+   "porque": "A CIDP, ao contrário da SGB, responde a corticoide.",
+   "fonte": "Resumo: Atalhos"
+  }
+ ],
+ "reanimacao-neonatal": [
+  {
+   "v": [
+    "RN de 34 semanas ou mais, respirando e com bom tônus: fica com a mãe.",
+    "Nesse RN, clampeamento do cordão após 60 s ou mais.",
+    "Passos iniciais em cerca de 30 s.",
+    "Abaixo de 34 semanas: saco plástico para evitar hipotermia."
+   ],
+   "f": "No RN de termo, a VPP começa com oxigênio a 100%.",
+   "certo": "No RN de 34 semanas ou mais, a VPP começa em ar ambiente.",
+   "porque": "Abaixo de 34 semanas, começa-se com 30%.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "VPP: FC abaixo de 100 ou apneia.",
+    "A FC é o principal parâmetro da reanimação.",
+    "O monitor cardíaco é o método mais preciso para a FC.",
+    "Antes de intubar, checar a técnica da VPP."
+   ],
+   "f": "Na massagem cardíaca neonatal, a relação é 15:2.",
+   "certo": "Na massagem neonatal, a relação é 3:1.",
+   "porque": "No RN, a causa é quase sempre respiratória.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Massagem: FC abaixo de 60 após VPP por cânula.",
+    "Massagem com dois polegares no terço inferior do esterno.",
+    "Adrenalina pela veia umbilical.",
+    "Hipotermia terapêutica até 6 h de vida."
+   ],
+   "f": "Na hérnia diafragmática, faz-se VPP com máscara.",
+   "certo": "Na hérnia diafragmática, intuba-se sem ventilar por máscara.",
+   "porque": "A máscara distende o intestino no tórax.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "disturbios-metabolicos-neonatais": [
+  {
+   "v": [
+    "RN sintomático com glicemia baixa: SG 10% 2 mL/kg.",
+    "Depois do push, manter soro com glicose.",
+    "Tríade de Whipple: sintomas, glicose baixa e melhora com glicose.",
+    "Policitemia: hematócrito venoso acima de 65%."
+   ],
+   "f": "RN hiperglicêmico em soro: iniciar insulina como primeira medida.",
+   "certo": "RN hiperglicêmico em soro: reduzir a VIG primeiro.",
+   "porque": "A hiperglicemia costuma vir do excesso de glicose.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Filho de mãe diabética: hipoglicemia.",
+    "Filho de mãe diabética: policitemia e hipocalcemia.",
+    "Filho de mãe diabética: cardiomiopatia septal.",
+    "Gluconato de cálcio se faz com monitor."
+   ],
+   "f": "Filho de mãe com sulfato de magnésio tende a hipomagnesemia.",
+   "certo": "Filho de mãe que usou sulfato tende a hipermagnesemia.",
+   "porque": "O magnésio atravessa a placenta.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hipotermia terapêutica: iniciar até 6 h de vida.",
+    "Hipotermia terapêutica: 33 a 34 °C por 72 h.",
+    "Na asfixia, evitam-se hiperóxia e hipocapnia.",
+    "Fenobarbital é 1ª linha na convulsão neonatal."
+   ],
+   "f": "No filho de mãe diabética, a hipoglicemia se deve à falta de insulina.",
+   "certo": "No filho de mãe diabética, a hipoglicemia vem do hiperinsulinismo.",
+   "porque": "O pâncreas fetal se adaptou à hiperglicemia materna.",
+   "fonte": "Resumo: Dicas de prova"
   }
  ]
 }
