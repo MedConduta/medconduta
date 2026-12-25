@@ -2080,7 +2080,7 @@
     "Linfonodo de Virchow e nódulo da irmã Maria José indicam doença avançada.",
     "Tumor de Krukenberg é metástase ovariana, típica do câncer gástrico.",
     "Câncer gástrico precoce é o restrito à mucosa e à submucosa.",
-    "Na gastrectomia com D2, avaliam-se pelo menos 15 linfonodos."
+    "Na gastrectomia com D2, avaliam-se pelo menos 15 a 16 linfonodos."
    ],
    "f": "Borrmann IV é o tipo macroscópico mais comum do câncer gástrico.",
    "certo": "O Borrmann mais comum é o III.",
@@ -2510,7 +2510,7 @@
     "Atrofia vaginal: estrogênio tópico.",
     "Tromboembolismo venoso contraindica terapia hormonal.",
     "Sangramento vaginal inexplicado contraindica terapia hormonal até investigar.",
-    "Mulher obesa tende a ter menos fogacho, pela estrona do tecido adiposo."
+    "O tabagismo antecipa a menopausa."
    ],
    "f": "Câncer de mama com fogacho: terapia hormonal com estrogênio em dose baixa.",
    "certo": "Câncer de mama com fogacho: ISRS ou IRSN.",
@@ -2706,6 +2706,766 @@
    "certo": "Rubéola congênita se associa à persistência do canal arterial.",
    "porque": "Transposição é a cardiopatia cianogênica mais comum no recém-nascido.",
    "fonte": "Resumo: Sinais de alerta e dicas de prova (mais cobrado)"
+  }
+ ],
+ "tep": [
+  {
+   "v": [
+    "TEP vem principalmente de TVP proximal dos membros inferiores.",
+    "D-dímero tem alta sensibilidade e baixa especificidade.",
+    "Angiotomografia é o exame de escolha no TEP estável.",
+    "Cintilografia V/Q é alternativa na alergia ao contraste ou na doença renal."
+   ],
+   "f": "S1Q3T3 no ECG é sensível e, se ausente, exclui TEP.",
+   "certo": "S1Q3T3 é pouco sensível; sua ausência não exclui TEP.",
+   "porque": "O achado mais comum no ECG do TEP é a taquicardia sinusal.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "PERC só se aplica na baixa probabilidade clínica.",
+    "D-dímero é pouco útil em pacientes internados.",
+    "Ultrassom de membros inferiores negativo não exclui TEP.",
+    "Troponina e BNP têm valor prognóstico no TEP."
+   ],
+   "f": "Na alta probabilidade de TEP, D-dímero negativo exclui o diagnóstico.",
+   "certo": "Na alta probabilidade, vai-se direto à angiotomografia; o D-dímero não exclui.",
+   "porque": "O valor preditivo negativo do D-dímero só é confiável na baixa probabilidade.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Gestante com TEP: heparina de baixo peso molecular.",
+    "Trombólise está indicada no TEP de alto risco, com hipotensão.",
+    "Na transição para varfarina, mantém-se a heparina até o INR terapêutico.",
+    "TEP instável sem condição de ir à tomografia: eco à beira do leito."
+   ],
+   "f": "TEP com troponina alta e pressão normal tem indicação de trombólise imediata.",
+   "certo": "TEP com pressão normal não recebe trombólise de rotina, mesmo com troponina alta.",
+   "porque": "Trombólise é para o alto risco ou para quem deteriora; nos demais, o sangramento supera o benefício.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "doencas-exantematicas": [
+  {
+   "v": [
+    "Exantema que surge quando a febre cede sugere exantema súbito, por HHV-6.",
+    "Face esbofeteada sugere eritema infeccioso, por parvovírus B19.",
+    "Parvovírus B19 pode causar crise aplásica no falciforme.",
+    "Manchas de Koplik são do sarampo."
+   ],
+   "f": "Na varicela, as lesões de uma mesma região estão no mesmo estágio de evolução.",
+   "certo": "Na varicela, as lesões de uma mesma região estão em estágios diferentes.",
+   "porque": "Mácula, pápula, vesícula e crosta convivem: é o polimorfismo regional.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Sarampo: notificação imediata e precaução para aerossol.",
+    "Sarampo: dar vitamina A.",
+    "Varicela: precaução para aerossol e contato.",
+    "Mão-pé-boca: úlceras orais e lesões em mãos e pés, por coxsackie."
+   ],
+   "f": "Rubéola exige precaução para aerossol.",
+   "certo": "Rubéola exige precaução para gotículas.",
+   "porque": "Precaução para aerossol é para sarampo e varicela.",
+   "fonte": "Resumo: Sinais de alerta (notificação e isolamento)"
+  },
+  {
+   "v": [
+    "Escarlatina: língua em framboesa, sinal de Pastia e de Filatov.",
+    "Escarlatina: exantema áspero, em lixa.",
+    "Escarlatina é causada pelo estreptococo do grupo A.",
+    "Sarampo: tosse, coriza e conjuntivite antes do exantema."
+   ],
+   "f": "Escarlatina é viral e dispensa antibiótico.",
+   "certo": "Escarlatina é bacteriana e se trata com antibiótico.",
+   "porque": "Tratar previne a febre reumática; a penicilina é a escolha.",
+   "fonte": "Resumo: Atalhos; Como cai na prova"
+  }
+ ],
+ "assistencia-parto-partograma": [
+  {
+   "v": [
+    "Fase ativa: a partir de 5 cm com contrações regulares.",
+    "Parada secundária da dilatação com boa dinâmica sugere desproporção: cesárea.",
+    "Fase ativa prolongada por hipoatividade: ocitocina ou amniotomia.",
+    "Distocia de ombro: McRoberts e pressão suprapúbica."
+   ],
+   "f": "Na distocia de ombro, a pressão no fundo uterino ajuda o desprendimento.",
+   "certo": "Na distocia de ombro, não se faz pressão no fundo uterino.",
+   "porque": "A manobra de Kristeller impacta ainda mais o ombro.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Manejo ativo do 3º período: ocitocina 10 UI IM.",
+    "Schultze: a placenta sai pela face fetal.",
+    "Calafrios no 4º período são fisiológicos.",
+    "Laceração de 3º grau atinge o esfíncter anal."
+   ],
+   "f": "Laceração de 4º grau atinge só a pele e a mucosa vaginal.",
+   "certo": "Laceração de 4º grau atinge a mucosa retal.",
+   "porque": "1º grau: pele e mucosa; 2º: músculos do períneo; 3º: esfíncter anal.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Fórcipe exige dilatação completa, bolsa rota e cabeça insinuada.",
+    "Kielland é o fórcipe de rotação, para variedades transversas.",
+    "Piper é o fórcipe da cabeça derradeira no parto pélvico.",
+    "Analgesia regional não aumenta a taxa de cesárea."
+   ],
+   "f": "Episiotomia de rotina reduz lacerações graves e deve ser feita em toda primípara.",
+   "certo": "Episiotomia é seletiva, não de rotina.",
+   "porque": "De rotina, não reduz lacerações graves e aumenta dor e sangramento.",
+   "fonte": "Resumo: Como cai na prova (boas práticas)"
+  }
+ ],
+ "puberdade-normal-disturbios": [
+  {
+   "v": [
+    "O 1º sinal da puberdade na menina é a telarca.",
+    "O 1º sinal no menino é o volume testicular de 4 mL ou mais.",
+    "A menarca costuma vir 2 a 3 anos após a telarca.",
+    "Puberdade precoce: antes de 8 anos na menina e de 9 no menino."
+   ],
+   "f": "No menino, o estirão ocorre no início da puberdade, como na menina.",
+   "certo": "No menino, o estirão é tardio, em G3–G4; na menina, é precoce, em M2–M3.",
+   "porque": "Por isso a menina cresce pouco após a menarca, cerca de 7,5 cm.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Puberdade precoce central na menina costuma ser idiopática.",
+    "No menino, a puberdade precoce central costuma ter causa no SNC: ressonância.",
+    "Puberdade precoce com idade óssea atrasada sugere hipotireoidismo.",
+    "Assimetria testicular com precocidade sugere tumor de Leydig."
+   ],
+   "f": "Puberdade precoce periférica tem LH alto e responde ao estímulo com GnRH.",
+   "certo": "Na periférica, o LH fica suprimido; a resposta ao GnRH é da central.",
+   "porque": "Na periférica, os hormônios sexuais vêm de fonte independente do eixo, como ovário, adrenal ou testículo.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Anosmia com hipogonadismo sugere síndrome de Kallmann.",
+    "Atraso puberal na menina: sem broto mamário aos 13 anos.",
+    "Ginecomastia puberal costuma regredir sozinha.",
+    "Manchas café com leite com puberdade precoce periférica sugerem McCune-Albright."
+   ],
+   "f": "Telarca precoce isolada é indicação de análogo de GnRH.",
+   "certo": "Telarca precoce isolada se acompanha, sem tratamento.",
+   "porque": "É variante benigna; trata-se só se progredir para puberdade precoce central.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "dengue": [
+  {
+   "v": [
+    "A fase crítica coincide com a queda da febre, entre o 3º e o 7º dia.",
+    "Grupo B: hemograma e hidratação oral enquanto aguarda.",
+    "Sinal de alarme: grupo C, internar.",
+    "Choque: grupo D, soro 20 mL/kg em 20 minutos."
+   ],
+   "f": "Plaquetopenia isolada é sinal de alarme da dengue.",
+   "certo": "Plaquetopenia isolada não é sinal de alarme.",
+   "porque": "Os alarmes incluem dor abdominal intensa, vômitos persistentes, sangramento de mucosa, letargia e hematócrito subindo.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "NS1 é útil até o 5º dia de doença.",
+    "IgM é útil a partir do 6º dia.",
+    "Gestante com dengue é, no mínimo, grupo B.",
+    "Prova do laço positiva: 20 petéquias no adulto, 10 na criança."
+   ],
+   "f": "Na dengue, AINE é a melhor opção para febre e dor.",
+   "certo": "Na dengue, evitam-se AAS e AINE; usa-se dipirona ou paracetamol.",
+   "porque": "AAS e AINE aumentam o risco de sangramento.",
+   "fonte": "Resumo: Dicas de prova (véspera)"
+  },
+  {
+   "v": [
+    "Na dengue, plaqueta não se transfunde de forma profilática.",
+    "Qdenga: 2 doses com 3 meses de intervalo.",
+    "Dengvaxia é só para quem já teve dengue.",
+    "Hidratação oral do adulto: 60 mL/kg/dia."
+   ],
+   "f": "Na dengue, todo paciente do grupo A recebe hidratação venosa.",
+   "certo": "O grupo A se hidrata por via oral, em casa.",
+   "porque": "Hidratação venosa é para os grupos C e D.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "abdome-agudo": [
+  {
+   "v": [
+    "Rovsing: dor na fossa ilíaca direita ao comprimir a esquerda.",
+    "Sinal do psoas sugere apêndice retrocecal.",
+    "Sinal do obturador sugere apêndice pélvico.",
+    "Blumberg: dor à descompressão brusca no ponto de McBurney."
+   ],
+   "f": "No escore de Alvarado, febre e anorexia valem 2 pontos cada.",
+   "certo": "No Alvarado, valem 2 pontos a defesa na fossa ilíaca direita e a leucocitose.",
+   "porque": "Os demais itens valem 1 ponto.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Gestante com apendicite: apendicectomia laparoscópica sem demora.",
+    "Na gestante, a dor da apendicite pode subir para o flanco direito.",
+    "Plastrão apendicular: antibiótico e colonoscopia depois.",
+    "Carnett positivo sugere dor da parede abdominal."
+   ],
+   "f": "Gestante com suspeita de apendicite: tomografia como 1º exame.",
+   "certo": "Na gestante, o 1º exame é o ultrassom; se inconclusivo, ressonância.",
+   "porque": "Evita radiação no feto, sem adiar a cirurgia.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Dunphy: dor na fossa ilíaca direita ao tossir.",
+    "Apendicite é a causa mais comum de abdome agudo cirúrgico.",
+    "Antibiótico isolado na apendicite tem recorrência de cerca de 30%.",
+    "Antibiótico isolado não é opção na gestante, no imunossuprimido e na peritonite."
+   ],
+   "f": "Peritonite difusa por apendicite perfurada pode ser tratada só com antibiótico.",
+   "certo": "Peritonite difusa por apendicite exige cirurgia.",
+   "porque": "Antibiótico isolado é opção apenas na apendicite não complicada selecionada.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "etica-medica-bioetica": [
+  {
+   "v": [
+    "Imperícia é falta de técnica.",
+    "Imprudência é agir com precipitação.",
+    "Negligência é omissão.",
+    "Paciente capaz pode recusar tratamento."
+   ],
+   "f": "Risco iminente de morte não autoriza intervir sem consentimento.",
+   "certo": "Em risco iminente de morte, o médico pode intervir sem consentimento.",
+   "porque": "O Código de Ética abre essa exceção à autonomia do paciente.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Adolescente com discernimento tem sigilo, inclusive perante os pais, salvo risco de dano.",
+    "O sigilo continua após a morte do paciente.",
+    "O sigilo vale mesmo se o fato é público.",
+    "Maus-tratos e doenças de notificação são exceções ao sigilo."
+   ],
+   "f": "Intimado como testemunha, o médico deve revelar o segredo ao juiz.",
+   "certo": "Intimado, o médico comparece e declara seu impedimento de revelar o segredo.",
+   "porque": "O sigilo médico vale também em depoimento.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Ortotanásia é permitida.",
+    "Eutanásia é proibida.",
+    "Diretivas antecipadas prevalecem sobre a vontade dos familiares.",
+    "Cuidados paliativos cabem em todos os níveis, inclusive na atenção primária."
+   ],
+   "f": "Para o aborto legal em caso de estupro, exige-se boletim de ocorrência.",
+   "certo": "O aborto legal por estupro dispensa boletim de ocorrência.",
+   "porque": "Segue as fases da portaria própria, com termos assinados no serviço de saúde.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "ictericia-neonatal": [
+  {
+   "v": [
+    "A icterícia fisiológica tem pico entre o 3º e o 5º dia.",
+    "Bilirrubina direta de 1 mg/dL ou mais é patológica.",
+    "Icterícia por mais de 14 dias pede investigação.",
+    "Icterícia com subida rápida da bilirrubina é patológica."
+   ],
+   "f": "Icterícia nas primeiras 24 h é fisiológica se o RN mama bem.",
+   "certo": "Icterícia nas primeiras 24 h é hemólise até prova em contrário.",
+   "porque": "Pede tipagem da mãe e do RN, Coombs direto, hemograma e reticulócitos.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Incompatibilidade ABO: mãe O e RN A ou B.",
+    "A doença ABO pode ocorrer já no primeiro filho.",
+    "Na ABO, o Coombs direto pode ser fraco ou negativo.",
+    "A doença Rh é mais grave e pode causar hidropsia."
+   ],
+   "f": "A doença Rh costuma acometer o primeiro filho.",
+   "certo": "A doença Rh acomete em geral a partir da 2ª gestação, após sensibilização.",
+   "porque": "A mãe Rh negativo forma anticorpos após exposição a sangue Rh positivo.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Fototerapia funciona melhor com maior superfície de pele exposta.",
+    "Colestase com acolia e colúria sugere atresia biliar.",
+    "Atresia biliar: cirurgia de Kasai antes de 45 a 60 dias.",
+    "Kernicterus deixa paralisia cerebral discinética e surdez."
+   ],
+   "f": "Na icterícia do aleitamento, suspende-se o leite materno.",
+   "certo": "Na icterícia do aleitamento, aumenta-se a frequência das mamadas.",
+   "porque": "Ela se deve a ingestão insuficiente na 1ª semana.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "emergencias-toxicologicas-anafilaxia": [
+  {
+   "v": [
+    "Adrenalina IM na anafilaxia: 0,01 mg/kg da solução 1:1.000, na coxa.",
+    "Urticária isolada: anti-H1 de 2ª geração.",
+    "Anafilaxia pode ser só hipotensão após alérgeno conhecido.",
+    "Anafilaxia refratária em uso de betabloqueador: glucagon."
+   ],
+   "f": "Na anafilaxia, o anti-histamínico venoso é a primeira medida.",
+   "certo": "Na anafilaxia, a primeira medida é adrenalina IM.",
+   "porque": "Anti-H1 alivia pele e prurido, mas não reverte choque nem obstrução de via aérea.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova"
+  },
+  {
+   "v": [
+    "Midríase com pele seca sugere anticolinérgico.",
+    "Midríase com sudorese sugere adrenérgico.",
+    "Miose, coma e bradipneia sugerem opioide: naloxona.",
+    "QRS largo na intoxicação por tricíclico: bicarbonato."
+   ],
+   "f": "Miose com sudorese e broncorreia sugere anticolinérgico: fisostigmina.",
+   "certo": "Miose com secreções sugere organofosforado: atropina.",
+   "porque": "O organofosforado inibe a acetilcolinesterase e causa excesso colinérgico.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Paracetamol: N-acetilcisteína.",
+    "Metanol: visão turva e acidose com ânion gap alto; fomepizol.",
+    "Vítima de incêndio com lactato alto sugere cianeto: hidroxocobalamina.",
+    "Clônus após ISRS com tramadol sugere síndrome serotoninérgica."
+   ],
+   "f": "Síndrome neuroléptica maligna tem clônus e hiperreflexia e se instala em horas.",
+   "certo": "Neuroléptica maligna tem rigidez em cano de chumbo e se instala em dias.",
+   "porque": "Clônus e início em horas são da síndrome serotoninérgica.",
+   "fonte": "Resumo: Atalhos; Como cai na prova"
+  }
+ ],
+ "dpoc-exacerbado": [
+  {
+   "v": [
+    "Diagnóstico de DPOC: VEF1/CVF abaixo de 0,70 após broncodilatador.",
+    "Cessar o tabagismo é a medida que muda o declínio do VEF1.",
+    "Corticoide inalatório isolado não se usa na DPOC.",
+    "Eosinófilos abaixo de 100 predizem pouco benefício do corticoide inalatório."
+   ],
+   "f": "O tratamento inicial da DPOC é definido pelo VEF1.",
+   "certo": "O tratamento inicial é definido pelo grupo A, B ou E.",
+   "porque": "O VEF1 define a gravidade da obstrução, não a escolha do remédio.",
+   "fonte": "Resumo: Dicas de prova (para não errar)"
+  },
+  {
+   "v": [
+    "Grupo B: LABA com LAMA.",
+    "Oxigênio domiciliar: PaO2 de 55 ou menos, ou SpO2 de 88% ou menos.",
+    "Oxigênio domiciliar com PaO2 até 59 se houver cor pulmonale ou policitemia.",
+    "Agente bacteriano mais comum na exacerbação: H. influenzae."
+   ],
+   "f": "Na exacerbação com retenção de CO2, nebuliza-se com oxigênio em alto fluxo.",
+   "certo": "Na exacerbação com retenção de CO2, nebuliza-se com ar comprimido.",
+   "porque": "Oxigênio em excesso piora a hipercapnia.",
+   "fonte": "Resumo: Dicas de prova (para não errar)"
+  },
+  {
+   "v": [
+    "Exacerbação: prednisona 40 mg por 5 dias.",
+    "pH de 7,35 ou menos com PaCO2 de 45 ou mais: VNI.",
+    "A VNI reduz a mortalidade na exacerbação com acidose.",
+    "Auto-PEEP: reduzir a frequência e aumentar o tempo expiratório."
+   ],
+   "f": "Na exacerbação da DPOC, o corticoide sistêmico deve durar 14 dias.",
+   "certo": "Na exacerbação, 5 dias de corticoide bastam.",
+   "porque": "Cursos longos não melhoram o desfecho e aumentam os efeitos adversos.",
+   "fonte": "Resumo: Dicas de prova (para não errar)"
+  }
+ ],
+ "sop": [
+  {
+   "v": [
+    "Rotterdam: 2 de 3 critérios, após excluir outras causas.",
+    "Os critérios são anovulação, hiperandrogenismo e ovários policísticos.",
+    "Na adolescente, não se usa o ultrassom para o diagnóstico.",
+    "Acantose nigricans indica resistência insulínica."
+   ],
+   "f": "Ovários policísticos ao ultrassom são obrigatórios para o diagnóstico de SOP.",
+   "certo": "O ultrassom não é obrigatório; bastam 2 dos 3 critérios.",
+   "porque": "Anovulação com hiperandrogenismo já fecha o diagnóstico, excluídas outras causas.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Exclusão: β-hCG, TSH, prolactina e 17-OH-progesterona.",
+    "Virilização rápida sugere tumor.",
+    "Testosterona muito alta sugere tumor ovariano; SDHEA muito alto, adrenal.",
+    "Na SOP, a SHBG está baixa."
+   ],
+   "f": "Na SOP, o FSH está alto e o LH baixo.",
+   "certo": "Na SOP, o LH está alto e o FSH normal ou baixo.",
+   "porque": "A relação LH/FSH costuma ficar aumentada.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "SOP sem desejo de gestar: anticoncepcional combinado.",
+    "Antiandrogênio só com contracepção eficaz.",
+    "Metformina se houver intolerância à glicose.",
+    "SOP aumenta o risco de câncer de endométrio."
+   ],
+   "f": "Para induzir a ovulação na SOP, o clomifeno é superior ao letrozol.",
+   "certo": "Letrozol é 1ª linha, com mais nascidos vivos que o clomifeno.",
+   "porque": "Por isso é a escolha atual para induzir ovulação na SOP.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "pac": [
+  {
+   "v": [
+    "O agente mais comum da PAC é o pneumococo.",
+    "Hiponatremia, diarreia e bradicardia relativa sugerem Legionella.",
+    "Anemia hemolítica com crioaglutininas sugere Mycoplasma.",
+    "Pneumatocele após influenza sugere S. aureus."
+   ],
+   "f": "Na PAC grave, em UTI, o agente mais comum é a Legionella.",
+   "certo": "Em qualquer cenário, inclusive na UTI, o agente mais comum é o pneumococo.",
+   "porque": "Mudam os agentes associados, mas o pneumococo segue em primeiro.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "CURB-65: confusão, ureia, FR de 30 ou mais, PA baixa e idade de 65 ou mais.",
+    "CURB-65 de 0 a 1: em geral, tratamento ambulatorial.",
+    "Hipoxemia indica internação mesmo com escore baixo.",
+    "Procalcitonina alta sugere infecção bacteriana."
+   ],
+   "f": "Hemoculturas são positivas na maioria dos pacientes com PAC.",
+   "certo": "Hemoculturas são positivas em cerca de 10 a 20% dos casos.",
+   "porque": "Por isso a pesquisa etiológica fica para a PAC grave ou quando muda a conduta.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Etilista com escarro em geleia de groselha sugere Klebsiella.",
+    "Internado não grave: betalactâmico com macrolídeo, ou quinolona respiratória isolada.",
+    "Abscesso pulmonar: anaeróbios orais e nível hidroaéreo.",
+    "Abscesso pulmonar raramente precisa de cirurgia."
+   ],
+   "f": "Na PAC grave em UTI, um antibiótico isolado é suficiente.",
+   "certo": "Na PAC grave em UTI, usam-se dois antibióticos.",
+   "porque": "Betalactâmico com macrolídeo ou com quinolona respiratória cobre também os atípicos.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "tce-avaliacao-neurologica": [
+  {
+   "v": [
+    "Glasgow de 8 ou menos: TCE grave, intubar.",
+    "TCE moderado: Glasgow de 9 a 12.",
+    "PPC = PAM − PIC.",
+    "Hipóxia e hipotensão pioram a lesão secundária."
+   ],
+   "f": "No TCE grave, corticoide reduz o edema e melhora o prognóstico.",
+   "certo": "Corticoide não se usa no TCE.",
+   "porque": "Aumenta a mortalidade e não controla a hipertensão intracraniana.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hematoma extradural: artéria meníngea média, intervalo lúcido, lente biconvexa.",
+    "Hematoma subdural: veias-ponte; idoso, etilista ou anticoagulado.",
+    "O subdural tem forma de crescente na tomografia.",
+    "Herniação uncal: midríase do lado da lesão e hemiparesia do lado oposto."
+   ],
+   "f": "O hematoma extradural cruza as linhas de sutura do crânio.",
+   "certo": "O extradural respeita as suturas; o subdural as cruza.",
+   "porque": "A dura está presa às suturas, o que limita o extradural e lhe dá a forma biconvexa.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Coma com tomografia normal sugere lesão axonal difusa.",
+    "Guaxinim, Battle e otoliquorreia sugerem fratura de base de crânio.",
+    "Fratura de base de crânio: nada pelo nariz.",
+    "Cushing: hipertensão, bradicardia e alteração respiratória."
+   ],
+   "f": "Na hipertensão intracraniana, a hiperventilação prolongada é o tratamento de escolha.",
+   "certo": "Na hipertensão intracraniana, a hiperventilação é só breve, como ponte.",
+   "porque": "Prolongada, causa vasoconstrição e isquemia; usam-se cabeceira a 30°, sedação e osmoterapia.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "modificacoes-fisiologicas-gestacao": [
+  {
+   "v": [
+    "Na gestação, o volume plasmático e o débito cardíaco aumentam.",
+    "A resistência vascular periférica cai.",
+    "A PA tem seu menor valor no 2º trimestre.",
+    "A taxa de filtração glomerular aumenta."
+   ],
+   "f": "Na gestação, creatinina e ureia sobem.",
+   "certo": "Na gestação, creatinina e ureia caem.",
+   "porque": "A filtração glomerular aumenta.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Na gestação, volume corrente e ventilação-minuto aumentam.",
+    "A capacidade residual funcional diminui.",
+    "A gestante tem alcalose respiratória compensada.",
+    "A anemia da gestação é dilucional."
+   ],
+   "f": "Na gestação, a frequência respiratória dobra e o volume corrente cai.",
+   "certo": "Na gestação, o que aumenta é o volume corrente; a frequência pouco muda.",
+   "porque": "A progesterona estimula o centro respiratório.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Útero palpável no abdome com 12 semanas e na cicatriz umbilical com 20.",
+    "A gestação é um estado de hipercoagulabilidade.",
+    "A proteína S cai na gestação.",
+    "O período embrionário, da 3ª à 8ª semana, é o mais sensível a teratógenos."
+   ],
+   "f": "Batimentos cardíacos fetais são sinal de probabilidade de gestação.",
+   "certo": "Batimentos cardíacos fetais são sinal de certeza.",
+   "porque": "Hegar, Piskacek e Chadwick são sinais de probabilidade.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "ulceras-genitais": [
+  {
+   "v": [
+    "Úlcera única, indolor e de bordas regulares sugere sífilis.",
+    "Úlceras múltiplas, dolorosas e de fundo sujo sugerem cancro mole.",
+    "Vesículas que viram úlceras dolorosas sugerem herpes.",
+    "Úlcera indolor, vermelho-viva, que sangra fácil e sem linfonodo sugere donovanose."
+   ],
+   "f": "O bubão do cancro mole fistuliza por múltiplos orifícios.",
+   "certo": "O bubão do cancro mole fistuliza por orifício único.",
+   "porque": "Múltiplos orifícios, em bico de regador, são do linfogranuloma venéreo.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Sífilis primária: penicilina benzatina 2,4 milhões UI.",
+    "Cancro mole: azitromicina 1 g em dose única.",
+    "Herpes genital: aciclovir 400 mg de 8/8 h.",
+    "Elefantíase vulvar, ou estiomene, é complicação tardia do LGV."
+   ],
+   "f": "O linfogranuloma venéreo é causado pelo H. ducreyi.",
+   "certo": "O linfogranuloma venéreo é causado pela Chlamydia trachomatis L1–L3.",
+   "porque": "O H. ducreyi causa o cancro mole.",
+   "fonte": "Resumo: Atalhos; Como cai na prova"
+  },
+  {
+   "v": [
+    "Úlcera oral, úlcera genital e artralgia sugerem Behçet.",
+    "Adolescente sem vida sexual com úlcera necrótica e febre sugere úlcera de Lipschütz.",
+    "Corpúsculos de Donovan aparecem na donovanose.",
+    "Células de Tzanck sugerem herpes."
+   ],
+   "f": "Cancro misto de Rollet é a associação de sífilis com herpes.",
+   "certo": "Cancro misto de Rollet é a associação de sífilis com cancro mole.",
+   "porque": "As duas infecções coexistem na mesma úlcera.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "hepatites-virais": [
+  {
+   "v": [
+    "Hepatites B, C e D podem cronificar.",
+    "Hepatites A e E têm transmissão fecal-oral.",
+    "Na hepatite B, a cronificação é maior quanto menor a idade.",
+    "A hepatite B pode causar carcinoma hepatocelular sem cirrose."
+   ],
+   "f": "A hepatite A cronifica em cerca de 10% dos adultos.",
+   "certo": "A hepatite A não cronifica.",
+   "porque": "Cronificam B, C e D; a E, só no imunossuprimido.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "HBsAg positivo indica presença do vírus B.",
+    "Anti-HBc IgM indica infecção aguda.",
+    "Anti-HBs isolado indica vacinação.",
+    "HBeAg positivo indica replicação alta."
+   ],
+   "f": "Anti-HBc IgG positivo isolado indica vacinação prévia.",
+   "certo": "Anti-HBc indica contato com o vírus; a vacina gera só anti-HBs.",
+   "porque": "A vacina contém apenas o antígeno de superfície.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "RN de mãe HBsAg positiva: vacina e imunoglobulina nas primeiras 12 h.",
+    "Mãe com hepatite B pode amamentar.",
+    "Anti-HCV positivo: confirmar com HCV-RNA.",
+    "Todo infectado pelo HCV recebe antiviral de ação direta."
+   ],
+   "f": "Na hepatite delta, a coinfecção com a B é mais grave que a superinfecção.",
+   "certo": "A superinfecção delta, em quem já tem hepatite B crônica, é a mais grave.",
+   "porque": "Leva mais à hepatite fulminante e à cronificação.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "doenca-ulcerosa-peptica": [
+  {
+   "v": [
+    "H. pylori está presente na maioria das úlceras duodenais.",
+    "AINE causa mais úlcera gástrica.",
+    "Úlcera gástrica pede biópsia e controle endoscópico.",
+    "Controle de cura do H. pylori: teste respiratório com ureia marcada."
+   ],
+   "f": "Úlcera duodenal exige biópsia de rotina, como a gástrica.",
+   "certo": "Úlcera duodenal não exige biópsia de rotina.",
+   "porque": "Malignidade no duodeno é rara; na úlcera gástrica, biopsia-se para excluir câncer.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Johnson I: na incisura angular, com secreção ácida baixa.",
+    "Johnson II e III cursam com hipersecreção ácida.",
+    "Johnson V é a úlcera por AINE.",
+    "Perfuração: pneumoperitônio e sinal de Jobert."
+   ],
+   "f": "Úlcera da parede anterior do duodeno tende a sangrar; a da posterior, a perfurar.",
+   "certo": "A úlcera anterior tende a perfurar; a posterior, a sangrar.",
+   "porque": "Atrás do bulbo passa a artéria gastroduodenal.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Zollinger-Ellison: úlceras múltiplas e distais com diarreia.",
+    "Gastrinoma: gastrina acima de 1.000 e teste da secretina.",
+    "Obstrução pilórica causa alcalose hipoclorêmica e hipocalêmica.",
+    "Dumping tardio causa hipoglicemia."
+   ],
+   "f": "A sorologia é o melhor exame para o controle de cura do H. pylori.",
+   "certo": "A sorologia não serve para o controle de cura.",
+   "porque": "Os anticorpos persistem após a erradicação; usa-se teste respiratório ou antígeno fecal.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  }
+ ],
+ "introducao-hepatologia": [
+  {
+   "v": [
+    "Couinaud: segmentos II a IV formam o fígado esquerdo.",
+    "A linha de Cantlie passa pela veia hepática média.",
+    "ALT é mais específica do fígado que AST.",
+    "AST/ALT acima de 2 sugere álcool."
+   ],
+   "f": "Transaminases acima de 1.000 sugerem hepatite alcoólica.",
+   "certo": "Transaminases acima de 1.000 sugerem vírus, droga ou isquemia.",
+   "porque": "Na hepatite alcoólica, a AST raramente passa de 300 a 400.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Albumina reflete a função hepática crônica.",
+    "INR e fator V refletem a função aguda.",
+    "A ureia cai na insuficiência hepática.",
+    "Choque com AST de 10.000 sugere hepatite isquêmica."
+   ],
+   "f": "Albumina baixa é o melhor marcador de insuficiência hepática aguda.",
+   "certo": "Na insuficiência hepática aguda, o marcador é o INR ou o fator V.",
+   "porque": "A albumina tem meia-vida longa, de cerca de 20 dias.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Gilbert: bilirrubina indireta abaixo de 3, que sobe com jejum.",
+    "Gilbert: só tranquilizar.",
+    "Dubin-Johnson: bilirrubina direta e fígado escuro.",
+    "Colúria indica aumento de bilirrubina direta."
+   ],
+   "f": "Crigler-Najjar tipo I responde bem ao fenobarbital.",
+   "certo": "Crigler-Najjar tipo I não responde ao fenobarbital; o tipo II responde.",
+   "porque": "No tipo I, falta por completo a enzima de conjugação.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "sindrome-ictericia-colestase": [
+  {
+   "v": [
+    "Vesícula palpável e indolor em ictérico sugere tumor abaixo do cístico.",
+    "Tumor de Klatskin deixa a vesícula murcha.",
+    "1º exame na icterícia colestática: ultrassom de abdome.",
+    "Via biliar dilatada sugere obstrução extra-hepática."
+   ],
+   "f": "Colúria aparece na hiperbilirrubinemia indireta.",
+   "certo": "Colúria só ocorre com aumento de bilirrubina direta.",
+   "porque": "A indireta circula ligada à albumina e não é filtrada.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Mulher com FA alta e via biliar normal: pedir antimitocôndria.",
+    "Colangite biliar primária: ácido ursodesoxicólico.",
+    "Colangite esclerosante: vias em contas de rosário na colangiorressonância.",
+    "Icterícia indolor com perda de peso: TC trifásica de abdome."
+   ],
+   "f": "A colangite esclerosante primária se associa mais à doença de Crohn.",
+   "certo": "A colangite esclerosante primária se associa mais à retocolite ulcerativa.",
+   "porque": "O caso típico é o homem jovem com retocolite e FA alta.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Cisto de colédoco aumenta o risco de colangiocarcinoma.",
+    "Coledococele, Todani III: papilotomia endoscópica.",
+    "Prótese por CPRE é opção de paliação da obstrução maligna.",
+    "Bismuth IV acomete os dois ductos hepáticos."
+   ],
+   "f": "Após desobstruir a via biliar, o prurido leva cerca de uma semana para melhorar.",
+   "certo": "O prurido melhora em 24 a 48 h após desobstruir.",
+   "porque": "Melhora com a queda dos sais biliares acumulados.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "obstrucao-intestinal": [
+  {
+   "v": [
+    "Brida é a causa mais comum de obstrução de delgado.",
+    "No cólon, a causa mais comum de obstrução é o câncer.",
+    "Obstrução alta: vômito precoce e bilioso.",
+    "Com válvula ileocecal competente, o ceco pode perfurar."
+   ],
+   "f": "Obstrução intestinal com vômitos causa acidose metabólica hipoclorêmica.",
+   "certo": "Vômitos causam alcalose metabólica hipoclorêmica e hipocalêmica.",
+   "porque": "Perde-se ácido e potássio pelo conteúdo gástrico.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
+  },
+  {
+   "v": [
+    "Brida sem sinais de isquemia: sonda nasogástrica, hidratação e observação.",
+    "Febre, dor contínua e leucocitose sugerem estrangulamento.",
+    "Tomografia com aerobilia e cálculo no íleo sugere íleo biliar.",
+    "Íleo biliar: enterolitotomia."
+   ],
+   "f": "Obstrução com sinais de estrangulamento: tratamento conservador por 48 h.",
+   "certo": "Obstrução com estrangulamento exige cirurgia de urgência.",
+   "porque": "A demora leva a necrose e perfuração.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Volvo de sigmoide: imagem em grão de café na radiografia.",
+    "Volvo de sigmoide estável: descompressão endoscópica.",
+    "Após descomprimir o volvo de sigmoide, faz-se sigmoidectomia na mesma internação.",
+    "Ogilvie: neostigmina com monitorização."
+   ],
+   "f": "Volvo de ceco se trata com descompressão endoscópica.",
+   "certo": "Volvo de ceco é cirúrgico.",
+   "porque": "A endoscopia raramente desfaz o volvo de ceco, e há risco de isquemia.",
+   "fonte": "Resumo: Dicas de prova (o que mais cai)"
   }
  ]
 }
