@@ -347,6 +347,27 @@ def dicas_do_setor(ids, temas_por_id):
     return out
 
 
+def escrita_inspecao(temas):
+    """Lê e confere inspecao_escrita.json: 4 ou 5 afirmações curtas por inspeção, uma errada, sem ano nem banca."""
+    d = json.load(open(os.path.join(AQUI, "inspecao_escrita.json"), encoding="utf-8"))
+    proibido = re.compile(r"\b(?:19|20)\d{2}\b|\b(?:SES-PE|ENAMED|ENARE|USP|UNICAMP|MEDCURSO)\b|\b[Aa]ulas?\b")
+    out = {}
+    for tid, lista in d.items():
+        if tid.startswith("_"):
+            continue
+        assert tid in temas, f"inspeção escrita para tema inexistente: {tid}"
+        for s in lista:
+            frases = s["v"] + [s["f"]]
+            assert 3 <= len(s["v"]) <= 4, (tid, s["f"])
+            assert len(set(frases)) == len(frases), (tid, s["f"])
+            for x in frases + [s["certo"], s["porque"]]:
+                assert x.strip() and len(x) <= 190, (tid, x)
+                assert not proibido.search(x), (tid, x)
+            assert s["certo"] not in s["v"], (tid, s["certo"])
+        out[tid] = [{k: s[k] for k in ("v", "f", "certo", "porque")} for s in lista]
+    return out
+
+
 def js(o):
     return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -859,6 +880,21 @@ def main():
     ia = texto.index("/* item adulterado"); ib = texto.index("/* norma e assunto", ia)
     assert texto.count("/* item adulterado") == 1 and "function adultera(t){" in texto[ia:ib]
     texto = texto[:ia] + open(os.path.join(AQUI, "inspecao.js"), encoding="utf-8").read().strip() + "\n" + texto[ib:]
+    # Inspeção escrita à mão (inspecao_escrita.json): onde existe, substitui a troca automática de número
+    insp = escrita_inspecao({t["n"] for t in wc})
+    velho = "function adultera(t){\n"
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, "const HU_INSP=" + js(insp) + ";\n" + velho +
+                          "  const w=HU_INSP[t.n];if(w&&w.length){const s=um(w);return{t,c:{t:t.t},ci:-1,esc:1,"
+                          "it:emb([{l:s.f,ruim:true},...s.v.map(l=>({l,ruim:false}))]),certo:s.certo+' '+s.porque}}\n", 1)
+    velho = "Um destes itens de <b>${X.ie(X.ze(a.c.t))}</b> foi adulterado: alguém trocou um número."
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, "${a.esc?`Um destes itens sobre <b>${X.ie(a.t.t)}</b> está errado, do jeito que a banca costuma trocar.`:`" + velho + "`}")
+    # gancho para o teste automático abrir uma Inspeção direto
+    velho = "function reforco(tm){"
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, "window.__huInsp={a:t=>adultera(t),abre:t=>{const a=adultera(t);if(!a)return 0;falaOn=true;miniChave='';atualizaAcao();"
+                          "roteiro(LUX,'Inspeção',[{tipo:'inspecao',t,a}],()=>fechaFala(),()=>{});return 1}};\n" + velho)
     texto = texto.replace("</style>", ".vcard li.hu-tit{list-style:none;margin:14px 0 4px -18px;font-weight:700;color:#173a6b}.vcard li.hu-tit:first-child{margin-top:4px}</style>", 1)
     # "Lembre de cabeça" com lacunas curtas e poucas por cartão (pedido do Guilherme: ficavam grandes e era preciso tocar em tudo)
     velho_cel = ('const cel=s=>{let h=X.Ve(s);if(!lac)return h;\n    if(!temNegrito){const m=h.match(/^(.{6,80}?[:=])(\\s*)(.{3,})$/);return m?m[1]+m[2]+lacuna(m[3]):h.replace(/(\\d[\\d.,]*(?:\\s?(?:%|mg|mL|cm|mmHg|horas?|dias?|minutos?|semanas?|anos?))?)/,x=>lacuna(x))}\n    return h.replace(/<b>(.+?)<\\/b>/g,(_,x)=>lacuna(x))};')

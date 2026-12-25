@@ -19,11 +19,12 @@ const um=a=>a[Math.floor(Math.random()*a.length)],emb=a=>a.slice().sort(()=>Math
 """ + h[a:b] + "\n" + h[i:j] + r"""
 const T=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'));
 const LIM=/(?:≥|≤|&lt;|&gt;|<|>|~|≈|\bat[ée]|\bmais de|\bmenos de|\bpelo menos|\bacima de|\babaixo de|\bcerca de)\s*$/i;
-const R={inspecoes:0,temas_sem:0,titulo:0,sem_contexto:0,fora_negrito:0,limite:0,intervalo:0,entrega:0,comocai:0},A=[];
+const R={inspecoes:0,escritas:0,escrita_ruim:0,temas_sem:0,titulo:0,sem_contexto:0,fora_negrito:0,limite:0,intervalo:0,entrega:0,comocai:0},A=[];
 for(const t of T){
   for(const c of t.c)if(c.t==='Como cai na prova'&&c.b.some(l=>typeof l==='string'&&l.length<3))R.comocai++;
   let teve=0;
   for(let r=0;r<6;r++){const x=adultera(t);if(!x)continue;teve=1;R.inspecoes++;
+    if(x.esc){R.escritas++;if(x.it.filter(i=>i.ruim).length!==1||!x.certo||x.it.some(i=>i.l===x.certo))R.escrita_ruim++;continue}
     for(const it of x.it){const s=it.l.trim();
       if(huTit(s)||/:\s*(?:\*\*)?$/.test(s))R.titulo++;
       else if(!/[:=→]|\s—\s/.test(s)&&s.length<60)R.sem_contexto++}
@@ -46,5 +47,5 @@ with tempfile.TemporaryDirectory() as d:
     r = subprocess.run(["node", f, g, str(amostra)], capture_output=True, text=True, encoding="utf-8")
 print(r.stdout, r.stderr)
 res = json.loads(r.stdout.splitlines()[0])
-ruins = sum(res[x] for x in ("titulo", "sem_contexto", "fora_negrito", "limite", "intervalo", "entrega", "comocai"))
+ruins = sum(res[x] for x in ("escrita_ruim", "titulo", "sem_contexto", "fora_negrito", "limite", "intervalo", "entrega", "comocai"))
 sys.exit(1 if ruins else 0)

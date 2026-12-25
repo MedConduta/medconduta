@@ -184,6 +184,24 @@ async function quadroDoHospital(page) {
   ok(imgs > 150, `questões com imagem incluídas (${imgs})`);
   const extras = await f.evaluate(() => window.__huExtras || 0);
   ok(extras > 2400, `todas as questões da SES-PE e do ENAMED chegaram (${extras} a mais)`);
+
+  // Inspeção escrita à mão: 4 ou 5 afirmações, uma errada, e a correção aparece depois
+  const insp = await f.evaluate(() => {
+    const A = window.__app, ids = ["medicina-familia-comunidade", "imunizacoes", "pre-pos-operatorio", "estudos-epidemiologicos", "aps-esf"];
+    return ids.map((n) => { const a = window.__huInsp.a(A.T.find((t) => t.n === n)); return a && a.esc && a.it.length >= 4 && a.it.length <= 5 && a.it.filter((x) => x.ruim).length === 1; });
+  });
+  ok(insp.every(Boolean), `Inspeção escrita: 4–5 itens e um só errado (${insp.join(", ")})`);
+  await f.evaluate(() => { document.querySelector("#aula .x, #aula [data-fecha]")?.click(); });
+  await f.evaluate(() => window.__huInsp.abre(window.__app.T.find((t) => t.n === "imunizacoes")));
+  await f.waitForTimeout(800);
+  const enunInsp = await f.evaluate(() => [...document.querySelectorAll(".enun")].map((e) => e.innerText).join(" "));
+  ok(/está errado, do jeito que a banca costuma trocar/.test(enunInsp), "Inspeção escrita explica que um item está errado");
+  await p.screenshot({ path: `${SHOTS}/hu_inspecao.png` });
+  await f.evaluate(() => [...document.querySelectorAll(".ops [data-k]")].find((b) => !b.disabled)?.click());
+  await f.waitForTimeout(600);
+  const resInsp = await f.evaluate(() => [...document.querySelectorAll(".res")].map((e) => e.parentElement.innerText).join(" "));
+  ok(/O certo é: .{20,}/.test(resInsp), "Inspeção mostra o certo e o porquê");
+  await p.screenshot({ path: `${SHOTS}/hu_inspecao_resposta.png` });
   ok(p.erros.length === 0, `sem erros na página${p.erros.length ? ": " + p.erros.slice(0, 3).join(" | ") : ""}`);
 
   // sair da aba
