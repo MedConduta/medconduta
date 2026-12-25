@@ -28,9 +28,15 @@ const RESPOSTAS = [
 async function abrir(browser, contexto) {
   const ctx = await browser.newContext({ ...contexto, serviceWorkers: "block" });
   const gravacoes = [];
+  const salvos = [];
   await ctx.route("https://medconduta-ai.medcondutaa.workers.dev/**", (r) => {
     const req = r.request();
     // o backup diário é da própria plataforma (acontece em qualquer aba), não do jogo
+    // o progresso do hospital vai para um store próprio da conta ("hospital"), nunca para as respostas
+    if (req.method() === "PUT" && /\/data\/hospital\/estado$/.test(req.url())) {
+      salvos.push(req.postDataJSON());
+      return r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
+    }
     if (req.method() !== "GET" && !/\/data\/backups\//.test(req.url())) gravacoes.push(req.url());
     if (/respostas/.test(req.url()) && req.method() === "GET")
       return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(RESPOSTAS) });
@@ -43,6 +49,7 @@ async function abrir(browser, contexto) {
   const page = await ctx.newPage();
   page.erros = [];
   page.gravacoes = gravacoes;
+  page.salvos = salvos;
   page.on("pageerror", (e) => page.erros.push(e.message));
   return page;
 }
@@ -144,7 +151,19 @@ async function quadroDoHospital(page) {
   ok(/09:00/.test(relogio), "o relógio do plantão anda uma hora por paciente");
   await p.screenshot({ path: `${SHOTS}/hu_questao.png` });
 
-  ok(p.gravacoes.length === 0, `o jogo não gravou nada na plataforma (${p.gravacoes.join(", ")})`);
+  ok(p.gravacoes.length === 0, `o jogo não gravou nada nas respostas da plataforma (${p.gravacoes.join(", ")})`);
+  await p.waitForTimeout(3500);
+  const ultimo = p.salvos[p.salvos.length - 1];
+  ok(
+    ultimo && ultimo.dados && /"erro"/.test(ultimo.dados["medconduta.hu.v1"] || "") && ultimo.dados["medconduta.hu.plantao"],
+    `o progresso do hospital foi salvo sozinho na conta (${p.salvos.length} envios)`
+  );
+  const sons = await f.evaluate(() => !!(window.__huSons && window.__huSons.cont));
+  ok(sons, "sons do ambiente (passos e monitores) carregados");
+  const imgs = await f.evaluate(() => window.__app.T.reduce((n, t) => n + t.q.filter((q) => q.im).length, 0));
+  ok(imgs > 150, `questões com imagem incluídas (${imgs})`);
+  const extras = await f.evaluate(() => window.__huExtras || 0);
+  ok(extras > 2400, `todas as questões da SES-PE e do ENAMED chegaram (${extras} a mais)`);
   ok(p.erros.length === 0, `sem erros na página${p.erros.length ? ": " + p.erros.slice(0, 3).join(" | ") : ""}`);
 
   // sair da aba
@@ -152,6 +171,50 @@ async function quadroDoHospital(page) {
   await p.waitForTimeout(800);
   ok(!(await p.$(".hu")), "Voltar sai do hospital");
   await p.context().close();
+
+  // ---------- Aparelho antigo (progresso sem sincronizar) + conta com progresso de outro aparelho: junta ----------
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1000, height: 700 }, serviceWorkers: "block" });
+    const enviados = [];
+    const conta = {
+      id: "estado",
+      ts: Date.now() - 60000,
+      dados: {
+        "medconduta.hu.v1": JSON.stringify({ nome: "Do celular", t: { 7: { v: [1], q: { 0: 1 } } }, erro: { "7.2": 1 }, rev: { 7: { d: 1, n: 1 } }, xp: 30 }),
+        "medconduta.hu.plantao": JSON.stringify({ dia: "2026-12-9", n: 5, ok: 4, l: [] }),
+      },
+    };
+    await ctx.route("https://medconduta-ai.medcondutaa.workers.dev/**", (r) => {
+      const req = r.request();
+      if (/\/data\/hospital\/estado$/.test(req.url())) {
+        if (req.method() === "PUT") enviados.push(req.postDataJSON());
+        return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(req.method() === "PUT" ? { ok: true } : conta) });
+      }
+      if (/respostas/.test(req.url())) return r.fulfill({ status: 200, contentType: "application/json", body: "[]" });
+      return r.abort();
+    });
+    await ctx.addInitScript(() => {
+      if (sessionStorage.getItem("ja")) return;
+      sessionStorage.setItem("ja", "1");
+      localStorage.setItem("medconduta:auth_token", "token-de-teste");
+      localStorage.setItem("medconduta:auth_email", "teste@example.com");
+      localStorage.setItem("medconduta.hu.plantao", JSON.stringify({ dia: "2026-12-25", n: 1, ok: 1, l: [] }));
+      localStorage.setItem("medconduta.hu.v1", JSON.stringify({ nome: "Do computador", t: { 5: { v: [1, 2], q: { 1: 0 } } }, erro: { "5.1": 1 }, rev: { 5: { d: 3, n: 2 } }, xp: 10 }));
+    });
+    const pj = await ctx.newPage();
+    await pj.goto(`${BASE}/#/residencia/hospital`);
+    await quadroDoHospital(pj);
+    const local = await pj.evaluate(() => JSON.parse(localStorage.getItem("medconduta.hu.v1")));
+    ok(local.t[5] && local.t[7] && local.erro["5.1"] && local.erro["7.2"] && local.rev[5] && local.rev[7],
+      "aparelho antigo: temas, erros e revisões dos dois aparelhos ficam juntos");
+    ok(local.xp === 30 && local.nome === "Do celular", "aparelho antigo: pontos ficam com o maior e o nome vem da conta");
+    const pl = await pj.evaluate(() => JSON.parse(localStorage.getItem("medconduta.hu.plantao")));
+    ok(pl && pl.dia === "2026-12-25", `aparelho antigo: fica o plantão do dia mais recente (${pl && pl.dia})`);
+    const env = enviados[enviados.length - 1];
+    const envSalvo = env && JSON.parse(env.dados["medconduta.hu.v1"]);
+    ok(envSalvo && envSalvo.t[5] && envSalvo.t[7], "aparelho antigo: a junção é enviada para a conta");
+    await ctx.close();
+  }
 
   // ---------- Celular ----------
   const m = await abrir(browser, { ...devices["Pixel 7"] });

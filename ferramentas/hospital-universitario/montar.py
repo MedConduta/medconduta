@@ -28,6 +28,10 @@ sys.path.insert(0, AQUI)
 import setores as S  # noqa: E402
 
 QUESTOES_POR_TEMA = 10
+BANCAS_ALVO = ("SES-PE", "ENAMED")
+EXTRAS = {}
+REF_AULA = re.compile(r"MEDCURSO|Medcurso|aulas? b[ôo]nus|meio de curso", re.I)
+IMAGEM_FALTANDO = []
 FLASH_POR_TEMA = 8
 CHAVE_SALVO = "medconduta.hu.v1"
 
@@ -156,14 +160,19 @@ def cartoes(tema):
         c = {"t": titulo, "b": blocos, "f": tema.get("fonteCurta") or "Resumo da plataforma MedConduta"}
         if re.search(r"prova|cai|pegadinha", titulo, re.I):
             c["g"] = "Cai muito"
+        # cartão que só indica onde está a aula do curso: fica como referência, nunca vira pergunta
+        if REF_AULA.search(titulo):
+            c["ref"] = 1
+            c.pop("g", None)
         lista.append(c)
     como = [limpa(x) for x in (tema.get("comoCai") or []) if limpa(x)]
     if como:
         lista.append({"t": "Como cai na prova", "g": "Cai muito", "s": "O que as bancas mais cobram neste tema",
                       "b": como, "f": "Resumo da plataforma MedConduta"})
+    alvos = [c for c in lista if not c.get("ref")]
     for i, m in enumerate(mnem):
-        if lista:
-            alvo = lista[i % len(lista)]
+        if alvos:
+            alvo = alvos[i % len(alvos)]
             if "m" not in alvo:
                 alvo["m"] = f"{limpa(m['palavra'])}: {limpa(m['explicacao'])}"
     return lista
@@ -215,6 +224,8 @@ def melhor_cartao(q, tok_cartoes):
     tq = tokens(q["enunciado"] + " " + q.get("comentario", ""))
     melhor, nota_m = 0, -1
     for i, tc in enumerate(tok_cartoes):
+        if not tc:
+            continue
         n = len(tq & tc)
         if n > nota_m:
             melhor, nota_m = i, n
@@ -230,12 +241,18 @@ def carregar_questoes(ids):
         for q in json.load(open(os.path.join(pasta, nome), encoding="utf-8")):
             if not isinstance(q, dict) or q.get("temaId") not in ids:
                 continue
-            if q.get("anulada") or q.get("imagens") or q.get("repetidaDe") or q.get("soNaProva"):
+            if q.get("anulada") or q.get("repetidaDe") or q.get("soNaProva"):
                 continue
+            imgs = q.get("imagens") or []
+            if imgs and not all(os.path.exists(os.path.join(RAIZ, i)) for i in imgs):
+                IMAGEM_FALTANDO.append(q.get("id"))
+                continue
+            # com imagem ou enunciado longo: só no arquivo extra (as 10 primeiras de cada tema não mudam)
+            q["_extra"] = bool(imgs) or len(q["enunciado"]) > 1400
             alts = q.get("alternativas") or []
             if not q.get("comentario") or not q.get("gabarito") or len(alts) < 2:
                 continue
-            if len(q["enunciado"]) > 1400 or not re.fullmatch(r"[A-E]", str(q["gabarito"]).strip()):
+            if not re.fullmatch(r"[A-E]", str(q["gabarito"]).strip()):
                 continue
             if ord(str(q["gabarito"]).strip()) - 65 >= len(alts):
                 continue
@@ -266,17 +283,30 @@ def montar_temas():
         cs = cartoes(t)
         if not cs:
             cs = [{"t": t["titulo"], "b": [limpa(t.get("resumo") or "")], "f": "Resumo da plataforma MedConduta"}]
-        tok = [tokens(texto_cartao(c)) for c in cs]
-        qs = []
-        for q in sorted(questoes[tid], key=nota)[:QUESTOES_POR_TEMA]:
+        tok = [set() if c.get("ref") else tokens(texto_cartao(c)) for c in cs]
+        def formato(q):
             alts = [re.sub(r"^\s*[A-E]\s*[\)\.\-]\s+", "", limpa(a)) for a in q["alternativas"]]
-            qs.append({"s": limpa(q["enunciado"]), "a": alts, "g": str(q["gabarito"]).strip(),
-                       "e": limpa(q["comentario"]), "f": rotulo(q), "c": melhor_cartao(q, tok), "id": q.get("id")})
+            o = {"s": limpa(q["enunciado"]), "a": alts, "g": str(q["gabarito"]).strip(),
+                 "e": limpa(q["comentario"]), "f": rotulo(q), "c": melhor_cartao(q, tok), "id": q.get("id")}
+            if q.get("imagens"):
+                o["im"] = q["imagens"]
+            return o
+        ordenadas = sorted(questoes[tid], key=nota)
+        # as 10 primeiras ficam no arquivo do hospital (a ordem não muda, o progresso salvo usa a posição);
+        # todas as outras da SES-PE e do ENAMED vão para questoes-extra.json, carregado depois, e entram no fim
+        base = [q for q in ordenadas if not q["_extra"]][:QUESTOES_POR_TEMA]
+        qs = [formato(q) for q in base]
+        ids_base = {id(q) for q in base}
+        resto = sorted((q for q in ordenadas if id(q) not in ids_base and q.get("instituicao") in BANCAS_ALVO),
+                       key=lambda q: str(q.get("id")))
+        if resto:
+            EXTRAS[tid] = [formato(q) for q in resto]
         titulos = [c["t"] for c in cs]
         d = " · ".join(titulos[:3]) + (f" e mais {len(titulos) - 3}" if len(titulos) > 3 else "")
         tema = {"n": tid, "sec": setor_de[tid], "t": t["titulo"], "d": d, "c": cs, "q": qs,
                 "op": [[limpa(f["frente"]), limpa(f["verso"])] for f in flash[tid] if f.get("frente") and f.get("verso")][:FLASH_POR_TEMA],
-                "cat": t.get("categoria")}
+                "cat": t.get("categoria"),
+                "ns": sum(1 for q in questoes[tid] if q.get("instituicao") in BANCAS_ALVO)}
         resumo = limpa(t.get("resumo") or "")
         if resumo:
             frases = re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9(*])", resumo)
@@ -552,7 +582,7 @@ def main():
         ('te("#menu").onclick=o=>{let a=o.target.closest("[data-p]");a&&Qi(a.dataset.p)};',
          'te("#menu").onclick=o=>{let a=o.target.closest("[data-p]");a&&(a.dataset.p==="inicio"?window.__huInicio():Qi(a.dataset.p))};'),
         ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));',
-         'te("#cpe").onclick=()=>ip(()=>Qi("eu"));window.__huInicio=()=>{te("#hud").classList.add("off");ja.fora&&ja.fora();{const x=te("#prox");x&&(x.className="",x.innerHTML="")}if(!te("#hu-capa-css")){const s=document.createElement("style");s.id="hu-capa-css";s.textContent=".hu-capa #vdn-acao,.hu-capa #vdn-miss,.hu-capa #hu-plantao,.hu-capa #chips{display:none!important}";document.head.append(s)}document.body.classList.add("hu-capa");te("#capa").style.display="";uo="capa";te("#ent").textContent="Voltar ao plantão"};'),
+         'te("#cpe").onclick=()=>ip(()=>Qi("eu"));window.__huInicio=()=>{te("#hud").classList.add("off");ja.fora&&ja.fora();{const x=te("#prox");x&&(x.className="",x.innerHTML="")}if(!te("#hu-capa-css")){const s=document.createElement("style");s.id="hu-capa-css";s.textContent=".hu-capa #vdn-acao,.hu-capa #vdn-miss,.hu-capa #hu-plantao,.hu-capa #chips{display:none!important}";document.head.append(s)}document.body.classList.add("hu-capa"),document.body.classList.remove("hu-aula");te("#capa").style.display="";uo="capa";te("#ent").textContent="Voltar ao plantão"};'),
     ]:
         assert texto.count(velho) == 1, velho[:70]
         texto = texto.replace(velho, novo)
@@ -623,6 +653,9 @@ def main():
     extra = open(os.path.join(AQUI, "plantao.js"), encoding="utf-8").read()
     i = texto.rindex("</body>") if "</body>" in texto else len(texto)
     texto = texto[:i] + "<script>\n" + extra + "\n</script>\n" + texto[i:]
+    sons = open(os.path.join(AQUI, "sons.js"), encoding="utf-8").read()
+    i = texto.rindex("</body>") if "</body>" in texto else len(texto)
+    texto = texto[:i] + "<script>\n" + sons + "\n</script>\n" + texto[i:]
 
     # aprendizado para a prova: filtro por banca, sessão do dia, "acertei no chute", ritmo e temas para revisar no simulado
     SESSAO = ('window.__huSessaoDia=()=>{const Q=[],vis=new Set(),poe=x=>{if(x&&!vis.has(x.k)){vis.add(x.k);Q.push(x)}},qs=t=>t.q.map((q,c)=>({t,q,k:t.i+"."+c}));'
@@ -673,9 +706,108 @@ def main():
         assert texto.count(velho) == 1, velho[:70]
         texto = texto.replace(velho, novo)
 
+    # todas as questões da SES-PE e do ENAMED: as que passam de 10 por tema chegam depois, num arquivo à parte
+    texto = texto.replace(
+        'const n=huInc.m.v[o.i]||0;', 'const n=o.ns||0;', 1)
+    texto = texto.replace(
+        'const v=ke.map(t=>t.q.filter(q=>/^(SES-PE|ENAMED)/.test(q.f||"")).length)', 'const v=ke.map(t=>t.ns||0)', 1)
+    assert 'const v=ke.map(t=>t.ns||0)' in texto and 'const n=o.ns||0;' in texto
+    EXTRA = ('fetch("questoes-extra.json").then(r=>r.ok?r.json():{}).then(d=>{ke.forEach(t=>{const x=d[t.n];'
+             'x&&!t.qx&&(t.qx=x.length,t.q.push(...x))});window.__huExtras=ke.reduce((s,t)=>s+(t.qx||0),0)}).catch(()=>{});')
+
+    # opções de resetar (com confirmação) e progresso salvo na conta
+    VELHO_OA = ';try{let o=JSON.parse(localStorage.getItem($u));'
+    assert texto.count(VELHO_OA) == 1
+    texto = texto.replace(VELHO_OA, ';var huPadrao=JSON.parse(JSON.stringify(Oa));try{let o=JSON.parse(localStorage.getItem($u));')
+    RESET = ('var huReset=s=>{if(!s.dataset.ok){document.querySelectorAll("[data-rs]").forEach(b=>{b.dataset.ok&&(b.dataset.ok="",b.textContent=b.dataset.n,b.classList.remove("perigo"))});'
+             's.dataset.n=s.textContent,s.dataset.ok=1,s.textContent="Toque de novo para confirmar",s.classList.add("perigo");return}'
+             'const k=s.dataset.rs,cl=x=>x===void 0?x:JSON.parse(JSON.stringify(x));clearTimeout(Ju);window.__huApagando=1;'
+             'try{if(k==="pl"||k==="tu")localStorage.removeItem("medconduta.hu.plantao");if(k==="tu")localStorage.removeItem($u);else if(k!=="pl"){'
+             'if(k==="er")Oa.erro={},Oa.rev={};if(k==="av")Oa.av=cl(huPadrao.av);'
+             'if(k==="es")for(const x of Object.keys(Oa))["nome","av","cfg","erro","rev"].includes(x)||(x in huPadrao?Oa[x]=cl(huPadrao[x]):delete Oa[x]);'
+             'localStorage.setItem($u,JSON.stringify(Oa))}}catch{}location.reload()};')
+    ini = texto.index('o.querySelector("[data-ex]").onclick=')
+    fim = texto.index('location.reload()}};a()},680)', ini) + len('location.reload()}};a()},680)')
+    texto = texto[:ini] + 'o.querySelectorAll("[data-rs]").forEach(s=>s.onclick=()=>huReset(s))};a()},680)' + texto[fim:]
+    AJ_V = ('<h3>Como andar</h3><p>Setas ou W, A, S, D para caminhar, Shift para correr. Clique no chão ou em um leito para ir até ele. Arraste para girar a câmera, role para aproximar. Tecla E abre a aula; M abre o mapa; B abre a busca.</p>'
+            '<h3>Meu progresso</h3><div class="lin"><button class="bt c" data-ex="1">Salvar uma cópia</button><button class="bt c" data-im="1">Carregar uma cópia</button><button class="bt c" data-ze="1">Recomeçar do zero</button></div><p class="meta">O progresso fica neste navegador. A cópia serve para levar a outro aparelho.</p>')
+    AJ_N = ('<h3>Como andar</h3><p>${matchMedia("(pointer:coarse)").matches'
+            '?"Use o controle redondo no canto da tela para caminhar. Toque no chão ou em um leito para ir até ele. Arraste com um dedo para girar a câmera e afaste dois dedos para aproximar. O menu no alto abre o mapa, a busca, o treino e o simulado."'
+            ':"Setas ou W, A, S, D para caminhar e Shift para correr. Clique no chão ou em um leito para ir até ele. Arraste para girar a câmera e role para aproximar. A tecla E abre a aula, M abre o mapa e B abre a busca."}</p>'
+            '<h3>Meu progresso</h3><p class="meta">Seu progresso é salvo sozinho na sua conta e vale em qualquer aparelho em que você entrar. Apagar algo aqui não mexe nas respostas e estatísticas da plataforma.</p>'
+            '<div class="lin hu-reset">${[["pl","Recomeçar o plantão de hoje"],["er","Apagar erros e revisões"],["es","Apagar temas estudados e missões"],["av","Voltar o personagem ao padrão"],["tu","Apagar tudo do hospital"]]'
+            '.map(([k,n])=>`<button class="bt c" data-rs="${k}">${n}</button>`).join("")}</div>')
+    assert texto.count(AJ_V) == 1
+    texto = texto.replace(AJ_V, AJ_N)
+    assert texto.count('var tP=o=>{let a=lr(o),ic=huInc(o);') == 1
+    texto = texto.replace('var tP=o=>{let a=lr(o),ic=huInc(o);', EXTRA + RESET + 'var tP=o=>{let a=lr(o),ic=huInc(o);')
+
+    # janelas sem a estrela de oito pontas e sem a faixa colorida (decoração antiga): cruz médica e linha simples
+    FAIXA = "border-bottom:7px solid;border-image:repeating-linear-gradient(90deg,#dba83c 0 7px,#2ea9b5 7px 15px,#fbf0d2 15px 18px,#2ea9b5 18px 26px) 7"
+    assert texto.count(FAIXA) >= 1
+    texto = texto.replace(FAIXA, "border-bottom:3px solid #2ea9b5")
+    ESTRELA = "%3Cpath fill='%23f2cf78' d='M0-10 1.6-3.9 7.1-7.1 3.9-1.6 10 0 3.9 1.6 7.1 7.1 1.6 3.9 0 10-1.6 3.9-7.1 7.1-3.9 1.6-10 0-3.9-1.6-7.1-7.1-1.6-3.9z'/%3E"
+    assert texto.count(ESTRELA) >= 1
+    texto = texto.replace(ESTRELA, "%3Crect x='-9' y='-9' width='18' height='18' rx='4' fill='%23ffffff'/%3E%3Cpath fill='%23e04848' d='M-2.6-6.5h5.2v3.9h3.9v5.2h-3.9v3.9h-5.2v-3.9h-3.9v-5.2h3.9z'/%3E")
+    texto = texto.replace("</style>", ".hu-reset .bt.perigo{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}</style>", 1)
+
+    # revisão geral: textos de celular, busca, contagem da capa e chip da missão longe do controle
+    for velho, novo in [
+        ('Ws("Toque em um leito ou use as setas para andar. A tecla E abre a aula.")',
+         'Ws(matchMedia("(pointer:coarse)").matches?"Use o controle redondo para andar ou toque em um leito para ir até ele.":"Clique em um leito ou use as setas para andar. A tecla E abre a aula.")'),
+        ('placeholder="Digite um assunto: sífilis, gotejamento, NR-32, morfina…"',
+         'placeholder="Digite um assunto: sífilis, IAM, pré-eclâmpsia, SUS…"'),
+        ('${mP.toLocaleString("pt-BR")} questões da sua plataforma',
+         '${(mP+%d).toLocaleString("pt-BR")} questões da sua plataforma' % sum(len(v) for v in EXTRAS.values())),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+    for velho, novo in [
+        ('function Br(o,a,e){ks(),uo="aula",', 'function Br(o,a,e){ks(),uo="aula",document.body.classList.add("hu-aula"),'),
+        ('function Jc(){ks(),clearTimeout(Wu),', 'function Jc(){ks(),document.body.classList.remove("hu-aula"),clearTimeout(Wu),'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    texto = texto.replace("</style>", ".hu-aula #vdn-miss,.hu-aula #vdn-acao,.hu-aula #hu-plantao{display:none!important}</style>", 1)
+    IMG = 'var huIm=q=>q&&q.im?q.im.map(s=>`<a href="../../${s}" target="_blank" rel="noopener"><img class="hu-qim" src="../../${s}" loading="lazy" alt="Imagem da questão"></a>`).join(""):"";'
+    for velho, novo in [
+        ('<p class="enun">${Ve(d.s).replace(/\\n/g,"<br>")}</p>', '<p class="enun">${Ve(d.s).replace(/\\n/g,"<br>")}</p>${huIm(d)}'),
+        ('<p class="enun">${Ve(m.s).replace(/\\n/g,"<br>")}</p>', '<p class="enun">${Ve(m.s).replace(/\\n/g,"<br>")}</p>${huIm(m)}'),
+        ('<p class="enun">${Ve(f.q.s)}</p>', '<p class="enun">${Ve(f.q.s)}</p>${huIm(f.q)}'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    texto = texto.replace('var tP=o=>{let a=lr(o),ic=huInc(o);', IMG + 'var tP=o=>{let a=lr(o),ic=huInc(o);', 1)
+    texto = texto.replace("</style>", ".hu-qim{display:block;max-width:100%;max-height:62vh;margin:10px auto;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}</style>", 1)
+    # sons do ambiente: opção própria em Ajustes, ligada por padrão
+    for velho, novo in [
+        ('cfg:{q:"m",voz:0,fs:1,som:1}', 'cfg:{q:"m",voz:0,fs:1,som:1,amb:1}'),
+        ('<button class="pl ${e.voz?"on":""}" data-t="voz">Narração das aulas</button>',
+         '<button class="pl ${e.voz?"on":""}" data-t="voz">Narração das aulas</button><button class="pl ${e.amb?"on":""}" data-t="amb">Sons do ambiente</button>'),
+        ('<h3>Som e narração</h3>', '<h3>Som e narração</h3><p class="meta">Sons do ambiente: passos, monitores perto da sala vermelha, da UTI e do centro cirúrgico, e o movimento do hospital.</p>'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    # nenhum teste de "qual aula do curso": cartões de referência não viram lacuna, item trocado nem cartão de questão
+    for velho, novo in [
+        ("const nLac=c=>(corpoCartao(c,1)", "const nLac=c=>c.ref?0:(corpoCartao(c,1)"),
+        ("function adultera(t){\n  const usa=[];t.c.forEach((c,ci)=>{", "function adultera(t){\n  const usa=[];t.c.forEach((c,ci)=>{if(c.ref)return;"),
+        ("i=-1,r=2;return o.c.forEach((s,t)=>{let n=0;", "i=-1,r=2;return o.c.forEach((s,t)=>{if(s.ref)return;let n=0;"),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    MV = "function marcaVolta(a,x,z,ja){S.volta="
+    assert texto.count(MV) == 1
+    texto = texto.replace(MV, "function marcaVolta(a,x,z,ja){if(window.__huApagando)return;S.volta=")
+    texto = texto.replace("</style>", "@media(pointer:coarse) and (max-width:620px){#vdn-acao{left:152px;right:8px;transform:none;bottom:112px;padding:9px 12px;font-size:.9em}}</style>", 1)
+
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
+    with open(os.path.join(os.path.dirname(SAIDA), "questoes-extra.json"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(js(EXTRAS))
+    print(f"extra: {sum(len(v) for v in EXTRAS.values())} questões da SES-PE e do ENAMED em questoes-extra.json "
+          f"({sum(1 for v in EXTRAS.values() for q in v if q.get('im'))} com imagem; {len(IMAGEM_FALTANDO)} sem o arquivo da imagem)")
     nq = sum(len(t["q"]) for t in wc)
     nr = sum(1 for t in wc for q in t["q"] if not q["f"].startswith("Questão comentada"))
     print(f"ok: {len(wc)} temas, {sum(len(t['c']) for t in wc)} cartões, {nq} questões ({nr} de prova real), "

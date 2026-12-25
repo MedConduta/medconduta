@@ -6,11 +6,13 @@
  * temas, flashcards e questões da plataforma. Ela só é baixada quando a aba é aberta.
  *
  * A plataforma conversa com o hospital só num sentido: lê (sem gravar nada) as respostas
- * já dadas nas questões e manda para a mentora os temas em que a pessoa mais erra. O
- * progresso do jogo fica guardado no aparelho e nunca mexe nas respostas e estatísticas.
+ * já dadas nas questões e manda para o mentor os temas em que a pessoa mais erra. O
+ * progresso do jogo é salvo sozinho na conta, num store próprio (app/hospitalSalvo.js),
+ * e nunca mexe nas respostas e estatísticas.
  */
 import { getAll } from "../db.js";
 import { fetchJsonCached } from "../utils.js";
+import { prepararSalvo, vigiarSalvo } from "../hospitalSalvo.js";
 
 const PAGINA = "app/hospital/universitario.html";
 
@@ -121,7 +123,15 @@ export async function renderHospital(container) {
       /* sem foco: segue */
     }
   });
-  quadro.src = PAGINA;
+  // traz da conta o progresso mais novo antes de o jogo ler o salvo do aparelho
+  let pararSalvo = null;
+  prepararSalvo()
+    .catch(() => {})
+    .finally(() => {
+      if (!raiz.isConnected) return;
+      pararSalvo = vigiarSalvo();
+      quadro.src = PAGINA;
+    });
 
   raiz.querySelector('[data-acao="voltar"]').addEventListener("click", sair);
   raiz.querySelector('[data-acao="tela"]').addEventListener("click", () => {
@@ -134,6 +144,7 @@ export async function renderHospital(container) {
     document.documentElement.style.overflow = overflowAntes;
     window.removeEventListener("hashchange", aoSairDaRota);
     window.removeEventListener("message", aoMensagem);
+    if (pararSalvo) pararSalvo();
     if (document.fullscreenElement) document.exitFullscreen?.();
     quadro.src = "about:blank";
   }
