@@ -399,6 +399,16 @@ def main():
     L = base.split("\n")
     temas_por_id = {t["id"]: t for t in json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))}
     wc = montar_temas()
+    # objeto 3D de cada tema (simbolos.py): o modelo escolhia por palavra do título e errava
+    from simbolos import SIMBOLOS
+    faltam = [t["n"] for t in wc if t["n"] not in SIMBOLOS]
+    assert not faltam, f"tema sem objeto em simbolos.py: {faltam}"
+    for t in wc:
+        t["simb"] = SIMBOLOS[t["n"]]
+    _ei = base[base.index("Ei={"):base.index("RP=Object.keys(Ei)")]
+    _vazios = {"dna", "onda", "xicara", "escova"}
+    for nome in set(SIMBOLOS.values()):
+        assert re.search(r"[{,}]\s*" + nome + r"\(o[,)]", _ei) and nome not in _vazios, f"objeto inexistente ou vazio: {nome}"
 
     # 1) título
     L[1] = re.sub(r"<title>.*?</title>", f"<title>{S.NOME_LONGO} · MedConduta</title>", L[1], count=1)
