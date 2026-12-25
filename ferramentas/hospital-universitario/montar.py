@@ -1,0 +1,686 @@
+# -*- coding: utf-8 -*-
+"""
+Monta o Hospital Universitário Dr. Luís Silva (app/hospital/universitario.html).
+
+Parte do modelo 3D que o Guilherme mandou (Hospital Universitário Ishtar, feito para
+enfermagem) e troca os assuntos pelos da plataforma: os 343 temas, com as seções do
+resumo virando cartões de aula, os flashcards virando "Pense antes" e as questões
+comentadas (de provas reais primeiro, SES-PE e ENAMED na frente) virando os casos dos
+pacientes. Nada de conteúdo médico é escrito aqui: tudo vem de data/.
+
+Uso:  python ferramentas/hospital-universitario/montar.py
+(rodar de novo quando temas, flashcards ou questões mudarem)
+"""
+import gzip
+import html
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+from html.parser import HTMLParser
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+DATA = os.path.join(RAIZ, "data")
+SAIDA = os.path.join(RAIZ, "app", "hospital", "universitario.html")
+sys.path.insert(0, AQUI)
+import setores as S  # noqa: E402
+
+QUESTOES_POR_TEMA = 10
+FLASH_POR_TEMA = 8
+CHAVE_SALVO = "medconduta.hu.v1"
+
+
+# ───────────────────────── HTML das seções → cartões ─────────────────────────
+class Conversor(HTMLParser):
+    """Transforma o HTML de uma seção em linhas (**negrito** mantido) e tabelas {h, r}."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.blocos = []
+        self.buf = []
+        self.tabela = None
+        self.linha = None
+        self.celula = None
+        self.cabeca = False
+
+    def _alvo(self):
+        return self.celula if self.celula is not None else self.buf
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("b", "strong"):
+            self._alvo().append("**")
+        elif tag == "br":
+            self._alvo().append(" ")
+        elif tag in ("p", "li", "h4", "ul", "ol") and self.tabela is None:
+            self._fecha()
+            if tag == "h4":
+                self.buf.append("**")
+        elif tag == "table":
+            self._fecha()
+            self.tabela = {"h": [], "r": []}
+        elif tag == "tr" and self.tabela is not None:
+            self.linha = []
+        elif tag in ("td", "th") and self.tabela is not None:
+            self.celula = []
+            self.cabeca = tag == "th"
+
+    def handle_endtag(self, tag):
+        if tag in ("b", "strong"):
+            self._alvo().append("**")
+        elif tag == "h4" and self.tabela is None:
+            self.buf.append("**")
+            self._fecha()
+        elif tag in ("p", "li") and self.tabela is None:
+            self._fecha()
+        elif tag in ("td", "th") and self.tabela is not None and self.celula is not None:
+            txt = limpa("".join(self.celula))
+            if self.cabeca and not self.tabela["r"] and self.linha is not None and not self.tabela.get("_corpo"):
+                self.tabela["h"].append(txt)
+            elif self.linha is not None:
+                self.linha.append(txt)
+            self.celula = None
+        elif tag == "tr" and self.tabela is not None:
+            if self.linha:
+                self.tabela["r"].append(self.linha)
+            self.linha = None
+        elif tag == "thead" and self.tabela is not None:
+            self.tabela["_corpo"] = True
+        elif tag == "table" and self.tabela is not None:
+            t = self.tabela
+            t.pop("_corpo", None)
+            if not t["h"] and t["r"]:
+                t["h"] = t["r"].pop(0)
+            if t["h"] and t["r"]:
+                n = len(t["h"])
+                t["r"] = [(r + [""] * n)[:n] for r in t["r"]]
+                self.blocos.append(t)
+            self.tabela = None
+
+    def handle_data(self, data):
+        self._alvo().append(data)
+
+    def _fecha(self):
+        txt = limpa("".join(self.buf))
+        self.buf = []
+        if txt and txt != "****":
+            self.blocos.append(txt)
+
+    def close(self):
+        super().close()
+        self._fecha()
+        return self.blocos
+
+
+def limpa(t):
+    t = html.unescape(t or "")
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\*\*\s*\*\*", "", t)  # negrito vazio
+    t = re.sub(r"\*\*\s+", "**", t) if t.count("**") % 2 == 0 else t.replace("**", "")
+    return t.strip()
+
+
+def quebra_paragrafo(p, limite=520):
+    """Parágrafos muito longos viram pedaços de frases inteiras (para caber no celular)."""
+    if len(p) <= limite:
+        return [p]
+    frases = re.split(r"(?<=[.!?;])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9(*])", p)
+    partes, atual = [], ""
+    for f in frases:
+        if atual and len(atual) + len(f) > limite:
+            partes.append(atual.strip())
+            atual = ""
+        atual += f + " "
+    if atual.strip():
+        partes.append(atual.strip())
+    # negrito aberto de um pedaço para o outro: tira o negrito do pedaço
+    return [x if x.count("**") % 2 == 0 else x.replace("**", "") for x in partes]
+
+
+def cartoes(tema):
+    mnem = [m for m in (tema.get("mnemonicos") or []) if m.get("palavra") and m.get("explicacao")]
+    lista = []
+    for sec in tema.get("secoes") or []:
+        conv = Conversor()
+        conv.feed(sec.get("conteudo") or "")
+        blocos = []
+        for b in conv.close():
+            if isinstance(b, str):
+                blocos.extend(quebra_paragrafo(b))
+            else:
+                blocos.append(b)
+        if not blocos:
+            continue
+        titulo = limpa(sec.get("titulo") or "") or tema["titulo"]
+        c = {"t": titulo, "b": blocos, "f": tema.get("fonteCurta") or "Resumo da plataforma MedConduta"}
+        if re.search(r"prova|cai|pegadinha", titulo, re.I):
+            c["g"] = "Cai muito"
+        lista.append(c)
+    como = [limpa(x) for x in (tema.get("comoCai") or []) if limpa(x)]
+    if como:
+        lista.append({"t": "Como cai na prova", "g": "Cai muito", "s": "O que as bancas mais cobram neste tema",
+                      "b": como, "f": "Resumo da plataforma MedConduta"})
+    for i, m in enumerate(mnem):
+        if lista:
+            alvo = lista[i % len(lista)]
+            if "m" not in alvo:
+                alvo["m"] = f"{limpa(m['palavra'])}: {limpa(m['explicacao'])}"
+    return lista
+
+
+# ───────────────────────── questões ─────────────────────────
+def eh_prova_real(q):
+    return bool(q.get("instituicao")) and bool(q.get("ano")) and q.get("origem") != "MedGustavo"
+
+
+def nota(q):
+    inst = q.get("instituicao") or ""
+    return (
+        0 if eh_prova_real(q) else 1,
+        0 if inst in ("SES-PE", "ENAMED") else (1 if inst in ("ENARE", "Revalida") else 2),
+        -int(str(q.get("ano") or 0)[:4] or 0) if str(q.get("ano") or "0")[:4].isdigit() else 0,
+    )
+
+
+def rotulo(q):
+    if eh_prova_real(q):
+        prova = (q.get("prova") or "").split("—")[0].strip()
+        base = f"{q['instituicao']} {str(q['ano'])[:4]}"
+        return f"{base} · {prova}" if prova and prova not in base else base
+    return "Questão comentada da plataforma (não é de prova)"
+
+
+PALAVRA = re.compile(r"[a-zà-ú0-9]{5,}")
+
+
+def tokens(t):
+    t = re.sub(r"\*\*", "", t.lower())
+    return set(PALAVRA.findall(t))
+
+
+def texto_cartao(c):
+    partes = [c["t"]]
+    for b in c["b"]:
+        if isinstance(b, str):
+            partes.append(b)
+        else:
+            partes.extend(b["h"])
+            for r in b["r"]:
+                partes.extend(r)
+    return " ".join(partes)
+
+
+def melhor_cartao(q, tok_cartoes):
+    tq = tokens(q["enunciado"] + " " + q.get("comentario", ""))
+    melhor, nota_m = 0, -1
+    for i, tc in enumerate(tok_cartoes):
+        n = len(tq & tc)
+        if n > nota_m:
+            melhor, nota_m = i, n
+    return melhor
+
+
+def carregar_questoes(ids):
+    pasta = os.path.join(DATA, "questoes")
+    por_tema = defaultdict(list)
+    for nome in sorted(os.listdir(pasta)):
+        if nome == "indice.json" or not nome.endswith(".json"):
+            continue
+        for q in json.load(open(os.path.join(pasta, nome), encoding="utf-8")):
+            if not isinstance(q, dict) or q.get("temaId") not in ids:
+                continue
+            if q.get("anulada") or q.get("imagens") or q.get("repetidaDe") or q.get("soNaProva"):
+                continue
+            alts = q.get("alternativas") or []
+            if not q.get("comentario") or not q.get("gabarito") or len(alts) < 2:
+                continue
+            if len(q["enunciado"]) > 1400 or not re.fullmatch(r"[A-E]", str(q["gabarito"]).strip()):
+                continue
+            if ord(str(q["gabarito"]).strip()) - 65 >= len(alts):
+                continue
+            por_tema[q["temaId"]].append(q)
+    return por_tema
+
+
+# ───────────────────────── temas → formato do modelo ─────────────────────────
+def montar_temas():
+    temas = json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))
+    por_id = {t["id"]: t for t in temas}
+    flash = defaultdict(list)
+    for c in json.load(open(os.path.join(DATA, "flashcards.json"), encoding="utf-8")):
+        flash[c["temaId"]].append(c)
+    setor_de = {}
+    for sid, (_, _, ids, _) in S.SETORES.items():
+        for i in ids:
+            setor_de[i] = sid
+    for andar in S.FACULDADE:
+        for sala in andar[4]:
+            for i in sala[5]:
+                setor_de[i] = sala[0]
+    questoes = carregar_questoes(set(setor_de))
+    wc = []
+    ordem = [i for v in S.SETORES.values() for i in v[2]] + [i for a in S.FACULDADE for s in a[4] for i in s[5]]
+    for tid in ordem:
+        t = por_id[tid]
+        cs = cartoes(t)
+        if not cs:
+            cs = [{"t": t["titulo"], "b": [limpa(t.get("resumo") or "")], "f": "Resumo da plataforma MedConduta"}]
+        tok = [tokens(texto_cartao(c)) for c in cs]
+        qs = []
+        for q in sorted(questoes[tid], key=nota)[:QUESTOES_POR_TEMA]:
+            alts = [re.sub(r"^\s*[A-E]\s*[\)\.\-]\s+", "", limpa(a)) for a in q["alternativas"]]
+            qs.append({"s": limpa(q["enunciado"]), "a": alts, "g": str(q["gabarito"]).strip(),
+                       "e": limpa(q["comentario"]), "f": rotulo(q), "c": melhor_cartao(q, tok), "id": q.get("id")})
+        titulos = [c["t"] for c in cs]
+        d = " · ".join(titulos[:3]) + (f" e mais {len(titulos) - 3}" if len(titulos) > 3 else "")
+        tema = {"n": tid, "sec": setor_de[tid], "t": t["titulo"], "d": d, "c": cs, "q": qs,
+                "op": [[limpa(f["frente"]), limpa(f["verso"])] for f in flash[tid] if f.get("frente") and f.get("verso")][:FLASH_POR_TEMA],
+                "cat": t.get("categoria")}
+        resumo = limpa(t.get("resumo") or "")
+        if resumo:
+            frases = re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9(*])", resumo)
+            eye = ""
+            for f in frases:
+                if eye and len(eye) + len(f) > 420:
+                    break
+                eye += f + " "
+            tema["eye"] = eye.strip()
+        wc.append(tema)
+    return wc
+
+
+# ───────────────────────── equipe, faculdade ─────────────────────────
+def pessoa(p, dica=None):
+    n, papel, cor, extra = p
+    o = {"n": n, "p": papel, "u": cor}
+    o.update(extra)
+    if dica:
+        o["dica"] = dica
+    return o
+
+
+def dicas_do_setor(ids, temas_por_id):
+    """Mnemônicos dos próprios temas viram as dicas dos colegas (conteúdo da plataforma)."""
+    out = []
+    for i in ids:
+        for m in temas_por_id[i].get("mnemonicos") or []:
+            if m.get("palavra") and m.get("explicacao"):
+                txt = f"{limpa(m['palavra'])}: {limpa(m['explicacao'])}"
+                if len(txt) <= 260:
+                    out.append(txt)
+    return out
+
+
+def js(o):
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def lousa(dicas, nome):
+    """Texto do quadro-negro: um mnemônico do setor em até 5 linhas curtas."""
+    if not dicas:
+        return nome.upper(), ["Boas-vindas à aula."]
+    dica = min(dicas, key=len)
+    titulo, _, resto = dica.partition(": ")
+    palavras, linhas, atual = resto.split(), [], ""
+    for p in palavras:
+        if len(atual) + len(p) + 1 > 30:
+            linhas.append(atual.strip())
+            atual = ""
+        atual += p + " "
+    if atual.strip():
+        linhas.append(atual.strip())
+    if len(linhas) > 5:
+        linhas = linhas[:5]
+        linhas[-1] = linhas[-1].rstrip(".,;") + "…"
+    return titulo.upper()[:34], linhas
+
+
+# ───────────────────────── montagem ─────────────────────────
+def main():
+    modelo = os.path.join(AQUI, "modelo.html.gz")
+    base = gzip.open(modelo, "rt", encoding="utf-8").read()
+    L = base.split("\n")
+    temas_por_id = {t["id"]: t for t in json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))}
+    wc = montar_temas()
+
+    # 1) título
+    L[1] = re.sub(r"<title>.*?</title>", f"<title>{S.NOME_LONGO} · MedConduta</title>", L[1], count=1)
+
+    # 2) faculdade: mantém o bloco UNI (ícones, móveis e lousas) e troca os dois andares
+    i_uni = next(i for i, l in enumerate(L) if l.startswith("const UNI=(()=>{"))
+    i_fim_uni = next(i for i in range(i_uni, len(L)) if L[i].startswith("return{icones,simbolos,moveis,tamanhos,centros}})();"))
+    L[i_fim_uni] = "return{icones,simbolos,moveis,tamanhos,centros,turma}})();"
+    i_corr = next(i for i, l in enumerate(L) if l.startswith("window.__vdnCorr="))
+    andares_js = []
+    for nome, sub, cor, cor2, salas in S.FACULDADE:
+        centros, setores_js = [], []
+        for k, (sid, sn, sd, scor, icone, ids, eq) in enumerate(salas):
+            dicas = dicas_do_setor(ids, temas_por_id)
+            tit, linhas = lousa(dicas, sn)
+            centros.append(f"c{sid}:UNI.turma('c{sid}',{js(tit)},{js(linhas)},null,4,2)")
+            resp, fala, cols = eq
+            setores_js.append({
+                "id": sid, "n": sn, "d": sd, "cor": scor, "icone": icone,
+                "piso": ["madeira", "vinil", "tapete"][k % 3],
+                "A": [["uCarteira", "uCavalete", "uEstudo"], ["uCavalete", "uEstudo", "uCarteira"], ["uEstudo", "uCarteira", "uMural"]][k % 3],
+                "I": ["uCarteira"], "centro": f"c{sid}",
+                "equipe": {"m": pessoa(resp), "fala": fala,
+                           "eq": [pessoa(c, dicas[(j + 1) % len(dicas)] if dicas else None) for j, c in enumerate(cols)]},
+            })
+        cartazes = []
+        for sid, sn, sd, scor, icone, ids, eq in salas[:6]:
+            cartazes.append([sn, sd.split(",")[0][:34], icone, scor])
+        tema = {"cor": cor, "cor2": cor2, "piso": "#ece7da", "pinta": "#d8cfba", "parede": "#fbf9f2", "barra": "#d9e8dc",
+                "metal": "#c3ccd4", "mad": "#c9a274", "navy": "#173a2c" if cor == "#2f7d5b" else "#3a1620", "adm": 0, "uni": 1}
+        andares_js.append(
+            f"__vdnAndares.push({{nome:{js(nome)},sub:{js(sub)},tema:{js(tema)},icones:{{...UNI.icones,relogioU:(g,s)=>{{g.lineWidth=s*.09;g.strokeStyle=g.fillStyle;g.beginPath();g.arc(0,0,s*.38,0,7);g.stroke();g.beginPath();g.moveTo(0,-s*.22);g.lineTo(0,0);g.lineTo(s*.17,s*.1);g.stroke()}}}},simbolos:UNI.simbolos,moveis:UNI.moveis,tamanhos:UNI.tamanhos,\n"
+            f"centros:{{...UNI.centros,{','.join(centros)}}},corredor:(o,{{pos,M,X}})=>{{pos(-11,0,2.7,1.7,0,o=>M.balcao(o,4.4,{js(cor)},'#c9a274',2));\n"
+            " for(const[x,z,r]of[[-28,-1.1,0],[-28,1.1,Math.PI]])pos(x,z,1.5,.45,r,o=>M.longarina(o,5,'#c77a1f',.5));\n"
+            " for(const x of[-18.5,18.5])pos(x,0,1.2,.3,Math.PI/2,o=>{M.estante(o,2.3,1.7,x>0?3:0);o.at(0,0,-.36,Math.PI,()=>M.estante(o,2.3,1.7,5))});\n"
+            " for(const s of[-1,1])pos(29,s*1.05,1.4,.5,s>0?Math.PI:0,o=>X.Pa.sofa(o,'#3f74b8',2.4))},"
+            f"cartazes:{js(cartazes)},falas:{js(S.FALAS_FACULDADE)},\nsetores:{js(setores_js)},\ntemas:[]}});\n"
+        )
+    L[i_fim_uni + 1:i_corr] = ["/* andares da Faculdade de Medicina (gerado por ferramentas/hospital-universitario/montar.py) */"] + andares_js
+    # extensões do conteúdo de enfermagem: vazias
+    for i, l in enumerate(L):
+        for nome in ("__vdnCorr", "__vdnMais", "__vdnNovos", "__vdnLimpa", "__vdnDica"):
+            if l.startswith(f"window.{nome}="):
+                L[i] = f"window.{nome}=[];"
+
+    texto = "\n".join(L)
+
+    # 3) app: temas, setores, nomes dos andares, chave do salvo, capa
+    a = texto.index("var wc=[")
+    b = texto.index(";var wo=[", a)
+    texto = texto[:a] + "var wc=" + js(wc) + texto[b:]
+    a = texto.index("var wo=[")
+    b = texto.index("];var ke=Array.isArray", a) + 1
+    wo = []
+    andar_de = {}
+    ordem_ids = list(S.SETORES)
+    for k, sid in enumerate(ordem_ids):
+        andar_de[sid] = 0 if k < 8 else 1 if k < 16 else 2 if k < 24 else 3
+    for sid, (n, d, ids, _) in S.SETORES.items():
+        wo.append({"id": sid, "n": n, "a": andar_de[sid], "d": d, "f": ids})
+    texto = texto[:a] + "var wo=" + js(wo) + texto[b:]
+    velhos = '["1º andar · Emergência e portas abertas","2º andar · Mulher, criança e infecções","3º andar · Internação, UTI e cirurgia","4º andar · Administração, leis e Conselho"]'
+    assert velhos in texto
+    texto = texto.replace(velhos, js([f"{a} · {b}" for a, b in S.ANDARES]), 1)
+    texto = texto.replace('$u="hospital3d.v1"', f'$u="{CHAVE_SALVO}"').replace("'hospital3d.v1'", f"'{CHAVE_SALVO}'")
+    capa_velha = 'questões para as provas do Cofen e do Coren-SP. No alto fica a Casa de Nabu, a nossa universidade.'
+    assert capa_velha in texto
+    texto = texto.replace(capa_velha, "questões da sua plataforma, para a SES-PE e o ENAMED. Os pacientes procurarão atendimento, o mentor acompanha o que você precisa estudar hoje e, nos andares superiores, fica a Faculdade de Medicina.")
+    texto = texto.replace("Atravesse o portão e aprenda em cada sala.", "Boas-vindas ao seu hospital universitário.")
+    texto = texto.replace("`<span>Chamado em ${ie(Vo[a.tm.sec].n)}: ${ie(a.tm.t)}</span>",
+                          "`<span>Paciente aguardando atendimento em ${ie(Vo[a.tm.sec].n)}: ${ie(a.tm.t)}</span>")
+    texto = texto.replace('"Certo ou Errado (estilo Quadrix)"', '"Certo ou Errado"').replace("É assim que a Quadrix conta.", "")
+    # prática de dimensionamento de enfermagem sai dos setores
+    texto = texto.replace('{id:"dim",n:"Quantas pessoas no plantão?",sec:["adm","uti","cli"]',
+                          '{id:"dim",n:"Quantas pessoas no plantão?",sec:[]')
+    texto = texto.replace('{id:"gotas",n:"Gotejamento na câmara",sec:["far","pro","cli"]',
+                          '{id:"gotas",n:"Gotejamento na câmara",sec:[]')
+    texto = texto.replace('{id:"lixo",n:"Cada resíduo no seu lugar",sec:["tra","cme","vac"]',
+                          '{id:"lixo",n:"Cada resíduo no seu lugar",sec:["sci"]')
+    # CME vira sala de anestesia: tira as autoclaves
+    texto = re.sub(r'cme:\{cor:"#4c7f94",piso:"epoxi",A:\[[^\]]*\]', 'cme:{cor:"#4c7f94",piso:"epoxi",A:["maca","carro","leitoMon","painel"]', texto, count=1)
+    # nome do hospital (sem mexer no identificador __vdnIshtar)
+    texto = texto.replace('<p class="fonte">Folha de origem: ${ie(a.n)}</p>', '<p class="fonte">Da sua plataforma MedConduta · ${ie(a.cat||"")}</p>')
+    texto = texto.replace("ISHTAR DA BABILÔNIA", S.NOME.upper())
+    texto = re.sub(r"(?<!__vdn)Ishtar da Babilônia", S.NOME, texto)
+    texto = re.sub(r"(?<!__vdn)(?<![A-Za-z_])Ishtar\b", S.NOME, texto)
+
+    # 4) camada de jogo: equipe, mentora, falas
+    equipe = {}
+    for sid, (n, d, ids, (resp, fala, cols)) in S.SETORES.items():
+        dicas = dicas_do_setor(ids, temas_por_id)
+        equipe[sid] = {"m": pessoa(resp), "fala": fala,
+                       "eq": [pessoa(c, dicas[j % len(dicas)] if dicas else "Vamos estudar juntos.") for j, c in enumerate(cols)]}
+    a = texto.index("const EQ={\n")
+    b = texto.index("\n};\nconst PELES=", a) + 3
+    texto = texto[:a] + "const EQ=" + js(equipe) + ";" + texto[b:]
+    texto = texto.replace("const LUX={n:'Madrinha Pablo Vittar',p:'Sua mentora',u:'#8b5cf6'};", "const LUX=" + js(S.MENTORA) + ";")
+    texto = re.sub(r"const FESTA=\[[^\]]*\];", "const FESTA=" + js(S.FESTA) + ";", texto, count=1)
+    texto = re.sub(r"const COLO=\[[^\]]*\];", "const COLO=" + js(S.COLO) + ";", texto, count=1)
+    texto = re.sub(r"const OI=\[[^\]]*\];", "const OI=" + js(S.OI) + ";", texto, count=1)
+    texto = re.sub(r"const OI4=\[[^\]]*\],OIV=\[[^\]]*\];", "const OI4=" + js(S.OI4) + ",OIV=" + js(S.OIV) + ";", texto, count=1)
+    texto = texto.replace("Madrinha Pablo Vittar", S.MENTORA["n"]).replace("Pablo Vittar", S.MENTORA["n"])
+    texto = texto.replace("<small>Madrinha</small>", "<small>Sua mentora</small>").replace("A madrinha ", "A mentora ").replace("a madrinha ", "a mentora ").replace("a madrinha'", "a mentora'")
+    texto = texto.replace("Hoje você será a enfermeira circulante.", "Hoje você participa como residente do campo.")
+    texto = texto.replace("Você é a enfermeira circulante: vai acompanhar", "Você participa como residente de cirurgia e vai acompanhar")
+
+    # interior tecnológico: sem leões, estrelas, tijolo azul nem ameias (pedido do Guilherme)
+    a = texto.index("window.__vdnIshtar=(()=>{")
+    b = texto.index("})();", a) + 5
+    texto = texto[:b] + "\n" + open(os.path.join(AQUI, "tecnologico.js"), encoding="utf-8").read() + texto[b:]
+    a = texto.index("med=(x,y,q)=>{for(const[a,c]of[[1,IS.COR.ouro]")
+    b = texto.index("};", a) + 2
+    texto = texto[:a] + ("med=(x,y,q)=>{g.fillStyle=IS.COR.fundo;g.beginPath();g.arc(x,y,q,0,7);g.fill();g.strokeStyle=IS.COR.ouro;g.lineWidth=q*.045;"
+        "for(const a of[.94,.68]){g.beginPath();g.arc(x,y,q*a,0,7);g.stroke()}for(let i=0;i<12;i++){const a=i*PI/6;g.fillStyle=IS.COR.turq;g.beginPath();"
+        "g.arc(x+Math.cos(a)*q*.81,y+Math.sin(a)*q*.81,q*.035,0,7);g.fill()}IS.astro(g,x,y,q*.42,IS.COR.claro)};") + texto[b:]
+    for velho, novo in [
+        ("for(const s of[-1,1])for(let k=-3;k<=3;k++){o.box(k*.5,3.36,s*.72,.3,.18,.2,IS.COR.lapis,{m:'liso'});o.box(k*.5,3.5,s*.72,.15,.12,.2,IS.COR.ouro,{m:'liso'})}",
+         "for(const s of[-1,1]){o.box(0,3.36,s*.72,3.5,.14,.2,'#1b2632',{m:'liso'});o.box(0,3.36,s*.83,3.3,.04,.02,IS.COR.ouro,{m:'luz'})}"),
+        ("for(let k=0;k<4;k++){o.box(d*(3.7+k*2.05),2.77,0,.62,.22,.2,'#1d419c',{m:'liso'});o.box(d*(3.7+k*2.05),2.95,0,.32,.14,.2,'#dba83c',{m:'liso'})}",
+         "o.box(d*6.85,2.76,0,8.1,.1,.18,'#1b2632',{m:'liso'});for(const z of[-1,1])o.box(d*6.85,2.76,z*.1,8.1,.035,.02,cor,{m:'luz'});"),
+        ("g.fillStyle='#122a68';g.fillRect(0,0,W,H);g.strokeStyle='#dba83c';g.lineWidth=8;g.strokeRect(7,7,W-14,H-14);",
+         "g.fillStyle='#0d2338';g.fillRect(0,0,W,H);g.strokeStyle='#38d0e6';g.lineWidth=8;g.strokeRect(7,7,W-14,H-14);"),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+    texto = texto.replace("Desenho nosso, inspirado no Portão de Dr. Luís Silva (tijolo azul esmaltado, leões em relevo, rosetas e estrela de oito pontas).",
+                          "Por fora e por dentro, o visual é de hospital universitário moderno (fachada.js e tecnologico.js).")
+
+    # 4º andar e placas dos andares: textos de medicina (o modelo trazia Cofen/enfermagem) e metais prateados
+    for velho, novo in [
+        ("const cadm=[['Lei 7.498/1986','exercício da enfermagem','livro','#6a2f3c'],['Decreto 94.406/1987','regulamenta a lei','livro','#23365c'],['Lei 5.905/1973','cria o Cofen e os Corens','predio','#1c3f66'],['Código de Ética','Res. Cofen 564/2017','balanca','#4a2d5e'],['Fiscalização','orientar, prevenir e corrigir','lupa','#1f4f6e'],['Processo de Enfermagem','Res. Cofen 736/2024','chapeu','#7c4a34']];",
+         "const cadm=[['Constituição de 1988','saúde, direito de todos e dever do Estado','livro','#1c3f66'],['Lei 8.080/1990','Lei Orgânica da Saúde','livro','#23365c'],['Lei 8.142/1990','participação social e financiamento','predio','#2f5f6e'],['Código de Ética Médica','Resolução CFM 2.217/2018','balanca','#4a2d5e'],['Vigilância','notificar, investigar e controlar','lupa','#1f4f6e'],['Medicina baseada em evidências','pergunta, busca e leitura crítica','chapeu','#2e5f4a']];"),
+        ("const txt={sis:['PLENÁRIO','Sistema Cofen e Corens'],eti:['SALA DE JULGAMENTO','Código de Ética e processo ético'],lei:['BIBLIOTECA DE NORMAS','Leis, decretos e resoluções'],fis:['CENTRAL DE FISCALIZAÇÃO','Da denúncia à inspeção'],adm:['GERÊNCIA DE ENFERMAGEM','Dimensionamento, qualidade e segurança'],epi:['SALA DE SITUAÇÃO','Notificar, investigar e controlar'],esc:['SALA DE AULA','Processo, teorias, história e pesquisa']}[id];",
+         "const txt={sis:['SAÚDE DO TRABALHADOR','Nexo, notificação e prevenção'],eti:['COMISSÃO DE ÉTICA MÉDICA','Código de Ética Médica e bioética'],lei:['BIBLIOTECA DO SUS','Leis 8.080 e 8.142 e a história do SUS'],fis:['MEDICINA LEGAL','Lesões, documentos e perícia'],adm:['GESTÃO DO SUS','Financiamento, regionalização e políticas'],epi:['SALA DE SITUAÇÃO','Notificar, investigar e controlar'],esc:['SALA DE AULA','Estudos, testes diagnósticos e bioestatística']}[id];"),
+        ("s:'Emergência e portas abertas'", "s:" + repr(S.ANDARES[0][1])),
+        ("s:'Internação, UTI e cirurgia'", "s:" + repr(S.ANDARES[2][1])),
+        ("s:'Administração, leis e Conselho'", "s:" + repr(S.ANDARES[3][1])),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+    texto = texto.replace("metal:'#d2a648'", "metal:'#b8c4cc'").replace("metal:'#c9a24b'", "metal:'#aab6bf'")
+
+    # editor do personagem: corpo, altura, pele do mais claro ao mais escuro, olhos, cortes masculinos e
+    # femininos, barba, bigode, batom, óculos, roupa e acessórios (visual.js monta as peças extras)
+    a = texto.index("/* Pessoas do hospital:")
+    texto = texto[:a] + open(os.path.join(AQUI, "visual.js"), encoding="utf-8").read() + "\n" + texto[a:]
+    for velho, novo in [
+        ('av:{pele:1,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0}',
+         'av:{pele:3,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0,fem:1,barba:0,bigode:0,batom:0,iris:1,sorriso:1,corpo:1,altura:1,calca:-1,cbarba:-1,sapato:0,esteto:1,touca:0,armacao:0}'),
+        ("if(c==='careca')c=fem?'afro':'raspado';", "if(c==='careca')c=o.livre?'nada':fem?'afro':'raspado';"),
+        ("if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel';", "if(!o.livre){if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel'}"),
+        ("iris=['#5b3a20'", "iris=o.iris||['#5b3a20'"),
+        ("lab=fem?mistura(pele,'#c2304a',.5):mistura(pele,'#8e3b34',.38);", "lab=o.batom||(fem?mistura(pele,'#c2304a',.5):mistura(pele,'#8e3b34',.38));"),
+        ("if(b===1||b===2)p('barba',mistura(cab,pele,b===1?.14:.5))}", "if(b===1||b===2)p('barba',mistura(cab,pele,b===1?.14:.5));if(o.bigode)p('bigode',mistura(cab,pele,.08))}"),
+        ("else{p(c,cab);", "else{if(c!=='nada')p(c,cab);"),
+        ("par('sapato',visita?['#7a4b32','#2c3444','#8d94a3'][sorte(3)]:'#f5f6f8')", "par('sapato',visita?['#7a4b32','#2c3444','#8d94a3'][sorte(3)]:(o.sapato||'#f5f6f8'))"),
+        ("if(o.oculos)p('oculos','#23293a');", "if(o.oculos)p('oculos',o.armacao||'#23293a');"),
+        ("const ch=JSON.stringify([L,fem]);", "const ch=JSON.stringify([L,fem,o.corpo||1]);"),
+        ("geo=monta(L,forma(fem),true);", "geo=monta(L,window.__huVisual.larg(forma(fem),o.corpo||1),true);"),
+        ("const[,corpo,cabeca,olhos,be,cote,bd,cotd,pe,joe,pd,jod]=bs;", "const[,corpo,cabeca,olhos,be,cote,bd,cotd,pe,joe,pd,jod]=bs;if(o.extra)window.__huVisual.poe(o,cabeca,ga);"),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    a = texto.index("gb=()=>({pele:Ne.PELES[Oa.av.pele]")
+    b = texto.index("});", a) + 2
+    texto = texto[:a] + "gb=()=>window.__huVisual.opcoes(Oa.av,Ne)" + texto[b:]
+    a = texto.index('o.innerHTML=`<label><h3>Nome no crachá</h3>')
+    b = texto.index('<div class="lin"><button class="bt o" data-fecha="1">Pronto</button></div>`', a)
+    meio = texto[a:b]
+    fim = meio[meio.index('<p class="meta" style="margin-top:14px">'):]
+    V = "window.__huVisual"
+    cores = lambda k, lista: '${' + V + '.' + lista + '.map((r,s)=>i("' + k + '",s,r,"cor")).join("")}'
+    botoes = lambda k, lista: '${' + V + '.' + lista + '.map(([v,n])=>i("' + k + '",v,n,"pl")).join("")}'
+    h = lambda titulo, corpo: '<h3>' + titulo + '</h3><div class="lin">' + corpo + '</div>'
+    html = ('o.innerHTML=`<label><h3>Nome no crachá</h3><input type="text" maxlength="24" value="${ie(Oa.nome)}"></label><canvas id="pv" width="1" height="1" hidden></canvas>'
+        + h('Personagem', '${i("fem",1,"Feminino","pl")}${i("fem",0,"Masculino","pl")}')
+        + h('Tom de pele', cores('pele', 'PELES'))
+        + h('Corpo', botoes('corpo', 'CORPO')) + h('Altura', botoes('altura', 'ALTURA'))
+        + h('Cor dos olhos', cores('iris', 'IRIS'))
+        + h('Expressão', '${i("sorriso",1,"Sorrindo","pl")}${i("sorriso",0,"Séria","pl")}')
+        + h('Cortes masculinos', botoes('cabelo', 'CORTES_M')) + h('Cortes femininos', botoes('cabelo', 'CORTES_F'))
+        + h('Cor do cabelo', cores('cab', 'CAB'))
+        + '${e.fem?`' + h('Batom', cores('batom', 'BATOM')) + '`:`'
+        + h('Barba e bigode', '${i("barba",0,"Sem barba","pl")}${i("barba",1,"Barba cheia","pl")}${i("barba",2,"Barba rala","pl")}<button class="pl ${e.bigode?"on":""}" data-t="bigode">Bigode</button>') + '`}'
+        + h('Óculos', botoes('oculos', 'OCULOS'))
+        + '${e.oculos?`' + h('Cor da armação', cores('armacao', 'ARM')) + '`:""}'
+        + h('Uniforme', '${Ne.UNI.map((r,s)=>i("uni",s,r,"cor")).join("")}')
+        + h('Calça', '${i("calca",-1,"Igual ao uniforme","pl")}' + cores('calca', 'CALCA'))
+        + h('Sapato', cores('sapato', 'SAPATO'))
+        + h('Acessórios', '<button class="pl ${e.jaleco?"on":""}" data-t="jaleco">Jaleco</button><button class="pl ${e.esteto?"on":""}" data-t="esteto">Estetoscópio</button><button class="pl ${e.touca?"on":""}" data-t="touca">Touca cirúrgica</button>')
+        + fim)
+    texto = texto[:a] + html + texto[b:]
+    # Prática: tira as duas práticas de enfermagem sem setor (gotejamento e dimensionamento) que travavam a tela
+    a = texto.index(',{id:"gotas",'); b = texto.index('},{id:"', a + 5) + 1
+    texto = texto[:a] + texto[b:]
+    a = texto.index(',{id:"dim",'); b = texto.index('}];var wc=[', a) + 1
+    texto = texto[:a] + texto[b:]
+    for velho, novo in [
+        ('style="--c:${ji[a.sec[0]].cor}" data-l=', 'style="--c:${(ji[a.sec[0]]||{cor:"#1f7a8c"}).cor}" data-l='),
+        ('go("Prática: aprender fazendo",o=>{o.innerHTML=`<div class="gr">',
+         'go("Prática: aprender fazendo",o=>{o.innerHTML=`<p style="margin-bottom:12px">Simulações rápidas de procedimentos e decisões que caem na prova. Escolha uma, faça e veja a sua nota.</p><div class="gr">'),
+        # botão Início: volta para a tela de abertura com o hospital inteiro
+        ('[["mapa","Mapa"],["busca","Buscar"]', '[["inicio","Início"],["mapa","Mapa"],["busca","Buscar"]'),
+        ('#menu button{min-width:44px;padding:7px 5px;font-size:.68em}', '#menu button{min-width:44px;padding:7px 5px;font-size:.68em}@media(max-width:520px){#menu{left:6px;right:6px;justify-content:space-between}#menu button{min-width:0;flex:1;padding:6px 1px;font-size:.6em}#menu svg{width:19px;height:19px}}'),
+        ('function ip(o){te("#capa").style.display="none",', 'function ip(o){document.body.classList.remove("hu-capa"),te("#capa").style.display="none",'),
+        ('kE={mapa:', 'kE={inicio:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",mapa:'),
+        ('te("#menu").onclick=o=>{let a=o.target.closest("[data-p]");a&&Qi(a.dataset.p)};',
+         'te("#menu").onclick=o=>{let a=o.target.closest("[data-p]");a&&(a.dataset.p==="inicio"?window.__huInicio():Qi(a.dataset.p))};'),
+        ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));',
+         'te("#cpe").onclick=()=>ip(()=>Qi("eu"));window.__huInicio=()=>{te("#hud").classList.add("off");ja.fora&&ja.fora();{const x=te("#prox");x&&(x.className="",x.innerHTML="")}if(!te("#hu-capa-css")){const s=document.createElement("style");s.id="hu-capa-css";s.textContent=".hu-capa #vdn-acao,.hu-capa #vdn-miss,.hu-capa #hu-plantao,.hu-capa #chips{display:none!important}";document.head.append(s)}document.body.classList.add("hu-capa");te("#capa").style.display="";uo="capa";te("#ent").textContent="Voltar ao plantão"};'),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
+    # hospital de referência: nenhum paciente esperando no corredor (maca, leito e cadeira de rodas ocupada saem)
+    for velho, novo in [
+        ("pos(30,0,1.2,.6,0,o=>{gn.maca(o,{cor:'#d8453f'})},.95);pos(33.4,.2,.4,.6,.3,o=>M.cadeiraRodas(o,0));pos(27.3,0,.4,.6,-.3,o=>M.cadeiraRodas(o,1));",
+         "pos(33.4,.2,.4,.6,.3,o=>M.cadeiraRodas(o,0));pos(29,0,.5,.5,0,o=>Pa.planta(o,1.5,1));"),
+        ("pos(-36,0,.5,.6,.4,o=>M.cadeiraRodas(o,1));", "pos(-36,0,.5,.6,.4,o=>M.cadeiraRodas(o,0));"),
+        ("pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,'#d8453f',.5));", "pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,'#d8453f',0));"),
+        ("pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,x<0?'#c25a86':'#7a5bb8',.5));", "pos(x,z,1.2,.45,ry,o=>M.longarina(o,4,x<0?'#c25a86':'#7a5bb8',0));"),
+        ("pos(-28,0,.6,1.2,0,o=>gn.maca(o,{cor:'#2c6fa8'}));pos(28,0,.6,1.2,0,o=>gn.leitoMon(o,{cor:'#2c6fa8'}));",
+         "pos(-28,0,.5,.5,0,o=>Pa.planta(o,1.5,1));pos(28,0,.5,.5,0,o=>Pa.planta(o,1.5,1));"),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
+    # rodada "mais humano": cabeça proporcional, rosto masculino, homens com cortes masculinos, cor da barba, sombra no chão
+    for velho, novo in [
+        ("function monta(L,f,ossos){", "function monta(L,f,ossos,fem){const hv=window.__huVisual.cabeca(fem,peca);"),
+        ("const xy=f(p.pos[i*3]/1e4*sg,p.pos[i*3+1]/1e4);P[o*3]=xy[0];P[o*3+1]=xy[1];P[o*3+2]=p.pos[i*3+2]/1e4;",
+         "let X0=p.pos[i*3]/1e4*sg,Y0=p.pos[i*3+1]/1e4,Z0=p.pos[i*3+2]/1e4;{const b1=p.ex[i*5+2],b2=p.ex[i*5+3],w2=p.ex[i*5+4],hw=((b1===2||b1===3)?255-w2:0)/255+((b2===2||b2===3)?w2:0)/255;if(hw>0)[X0,Y0,Z0]=hv(n,X0,Y0,Z0,Math.min(1,hw))}const xy=f(X0,Y0);P[o*3]=xy[0];P[o*3+1]=xy[1];P[o*3+2]=Z0;"),
+        ("geo=monta(L,window.__huVisual.larg(forma(fem),o.corpo||1),true);", "geo=monta(L,window.__huVisual.larg(forma(fem),o.corpo||1),true,fem);"),
+        ("if(!o.livre){if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel'}",
+         "if(!o.livre){if(c==='cacho'&&!fem)c='lateral';if(c==='curto'&&fem)c='chanel'}"
+         "if(!fem&&!o.livre&&!o.capuz&&!o.touca&&/^(curto|lateral|cacho|afro|longo|chanel|rabo|coque)$/.test(c)){const k=o.corteM||(/^(cacho|afro)$/.test(c)?'crespon':['social','degrade','militar','topete','social'][sorte(5)]);o.extra={corte:k==='militar'?'':k,cab:k==='degrade'?mistura(cab,pele,.5):cab,pele,oculos:0};c='raspado'}"),
+        ("if(b===1||b===2)p('barba',mistura(cab,pele,b===1?.14:.5));if(o.bigode)p('bigode',mistura(cab,pele,.08))",
+         "const cb=o.corbarba||cab;if(b===1||b===2)p('barba',mistura(cb,pele,b===1?.14:.5));if(o.bigode)p('bigode',mistura(cb,pele,.08))"),
+        ("i.environmentIntensity=.36,", "i.environmentIntensity=.46,"),
+        ("m.castShadow=m.receiveShadow=false;g.add(m);",
+         "m.castShadow=m.receiveShadow=false;g.add(m);g.add(window.__huVisual.sombra(ga));"),
+        ("<button class=\"pl ${e.bigode?\"on\":\"\"}\" data-t=\"bigode\">Bigode</button></div>",
+         "<button class=\"pl ${e.bigode?\"on\":\"\"}\" data-t=\"bigode\">Bigode</button></div>${e.barba||e.bigode?`<h3>Cor da barba</h3><div class=\"lin\">${i(\"cbarba\",-1,\"Igual ao cabelo\",\"pl\")}${window.__huVisual.CAB.map((r,s)=>i(\"cbarba\",s,r,\"cor\")).join(\"\")}</div>`:\"\"}"),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
+    velho = 'e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,Ho(),zg(),a()'
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, 'e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,s==="fem"&&(e.cabelo=e.fem?"longo":"social"),s==="fem"&&e.fem&&(e.barba=0,e.bigode=0),Ho(),zg(),a()')
+
+    # 5) ponte com a plataforma e plantão de 12 horas
+    # parte externa: fachada branca com faixas de janela e marquise azul (pedido do Guilherme)
+    a = texto.index("/* ---- frente do prédio ---- */")
+    b = texto.index("/* ---- por dentro:", a)
+    texto = texto[:a] + open(os.path.join(AQUI, "fachada.js"), encoding="utf-8").read() + texto[b:]
+    i0 = texto.index("function q(y){let K=new we,ca=0;")
+    i1 = texto.index("return ua.position.y=y*5,ua}", i0)
+    casca = texto[i0:i1]
+    for velho, novo in [
+        ('"#1b3a86"', '"#bfdcc9"'),
+        ('K.box(-Ii+ia*2,1.9,R*21.6,ia%4===0?.5:.14,3.8,.22,ia%4===0?"#e8d0a0":"#dba83c",{m:"liso"})',
+         'K.box(-Ii+ia*2,ia%4===0?1.9:2.2,R*21.6,ia%4===0?.5:.12,ia%4===0?3.8:1.5,.22,ia%4===0?"#bfdcc9":"#8fb09c",{m:"liso"})'),
+        ('(ia*7+y*3+(R>0?2:0))%5<2&&ia<44&&K.box(-Ii+ia*2+1,1.9,R*21.51,1.7,3.2,.04,"#ffe3a6",{m:"luz"})',
+         'ia<44&&K.box(-Ii+ia*2+1,2.2,R*21.51,2,1.5,.04,"#3f6e60",{m:"liso"})'),
+        ('ia%4===0?"#e8d0a0":"#dba83c"', 'ia%4===0?"#bfdcc9":"#8fb09c"'),
+        ('"#e8d0a0"', '"#dcece1"'), ('"#dba83c"', '"#7fa38e"'),
+    ]:
+        assert velho in casca, velho
+        casca = casca.replace(velho, novo)
+    texto = texto[:i0] + casca + texto[i1:]
+    arv = "for(let ca=0;ca<9;ca++)y.at(-34+ca*8.4,.2,15*(ca%2?1:-1),0,()=>Pa.arvore(y,2.4));"
+    assert arv in texto
+    texto = texto.replace(arv, "")  # sem árvores soltas no telhado
+
+    # mentor (Dr. Osvaldinho): textos no masculino e boneco masculino
+    texto = texto.replace("const luxBoneco=()=>X._c({npc:1,fem:1,cabelo:'longo',pele:PELES[1],cab:'#35215a',", "const luxBoneco=()=>X._c({npc:1,fem:0,cabelo:'lateral',corteM:'social',barba:0,pele:PELES[1],cab:'#4a2c1c',")
+    for velho, novo in [("Sua mentora", "Seu mentor"), ("sua mentora", "seu mentor"), ("A mentora", "O mentor"),
+                        ("a mentora", "o mentor"), ("da mentora", "do mentor"), ("com ela,", "com ele,")]:
+        texto = texto.replace(velho, novo)
+    extra = open(os.path.join(AQUI, "plantao.js"), encoding="utf-8").read()
+    i = texto.rindex("</body>") if "</body>" in texto else len(texto)
+    texto = texto[:i] + "<script>\n" + extra + "\n</script>\n" + texto[i:]
+
+    # aprendizado para a prova: filtro por banca, sessão do dia, "acertei no chute", ritmo e temas para revisar no simulado
+    SESSAO = ('window.__huSessaoDia=()=>{const Q=[],vis=new Set(),poe=x=>{if(x&&!vis.has(x.k)){vis.add(x.k);Q.push(x)}},qs=t=>t.q.map((q,c)=>({t,q,k:t.i+"."+c}));'
+        'Cn(Object.keys(Oa.erro)).slice(0,6).forEach(k=>{const[a,b]=k.split(".").map(Number);ke[a]&&ke[a].q[b]&&poe({t:ke[a],q:ke[a].q[b],k})});'
+        'Cn(ke.filter(t=>t.q.length&&Oa.rev[t.i]&&Oa.rev[t.i].d<=_s())).slice(0,5).forEach(t=>poe(Cn(qs(t))[0]));'
+        'const peso=window.__vdnPesoTema||(()=>1),visto=x=>((Oa.t[x.t.i]||{}).q||{})[x.k.split(".")[1]]!==void 0,banca=x=>/^(SES-PE|ENAMED)/.test(x.q.f||"")?1:0;'
+        'const temas=ke.filter(t=>t.q.length).map(t=>({t,p:peso(t)*Math.pow(Math.random(),.7)})).sort((a,b)=>b.p-a.p),por={};'
+        'for(const{t}of temas){if(Q.length>=20)break;if((por[t.sec]||0)>=2)continue;const c=Cn(qs(t).filter(x=>!visto(x))).sort((a,b)=>banca(b)-banca(a))[0]||Cn(qs(t))[0];if(c&&!vis.has(c.k)){por[t.sec]=(por[t.sec]||0)+1;poe(c)}}'
+        'return Cn(Q).slice(0,20)};')
+    RESUMO = ('${(()=>{const sg=Math.round((Date.now()-i)/1e3/o.length),T=[...new Set(o.filter((f,h)=>e[h]!==f.q.g).map(f=>f.t))];'
+        'T.forEach(t=>{Oa.rev[t.i]&&Oa.rev[t.i].d<=_s()+1||(Oa.rev[t.i]={d:_s()+1,n:0})});Ho();'
+        'return`<p style="margin:10px 0">Tempo médio: ${Math.floor(sg/60)} min ${sg%60} s por questão ${sg>180?"(acima do ritmo de prova, que é de cerca de 3 minutos)":"(dentro do ritmo de prova)"}.</p>'
+        '${T.length?`<h3>Temas para revisar (${T.length})</h3><p class="meta">Eles entram na revisão espaçada de amanhã. Toque para abrir a aula agora.</p>${T.slice(0,20).map(t=>`<button class="tl" data-aula="${t.i}"><i class="m"></i><span>${ie(t.t)}<small>${ie(Vo[t.sec].n)}</small></span></button>`).join("")}`:""}`})()}')
+    for velho, novo in [
+        ('<h3>Tipo</h3><div class="lin">${[["todas","Todas"],["ce","Certo ou Errado"],["me","Múltipla escolha"]]',
+         '<h3>Prova</h3><div class="lin">${[["todas","Todas"],["SES-PE","SES-PE"],["ENAMED","ENAMED"],["ENARE","ENARE"],["outras","Outras bancas"]]'),
+        ('.filter(n=>r.tp==="todas"||r.tp==="ce"==!n.q.a)',
+         '.filter(n=>{const b=n.q.f||"";return r.tp==="todas"||(r.tp==="outras"?!/^(SES-PE|ENAMED|ENARE)/.test(b):b.startsWith(r.tp))})'),
+        ('(i?[20,50,80,120]:[10,20,40])', '(i?[20,50,100,120]:[10,20,40])'),
+        ("Em Certo ou Errado, cada erro anula um acerto. Na dúvida total, deixe em branco. O gabarito só aparece no final.",
+         "100 questões é o tamanho da prova da SES-PE. Ritmo de prova: cerca de 3 minutos por questão. O gabarito comentado só aparece no final, com os temas que você precisa revisar."),
+        ('o.innerHTML=`<h3>Quantas questões</h3>',
+         'o.innerHTML=`${i?"":`<div class="lin"><button class="bt o" data-dia="1">Sessão do dia: 20 questões escolhidas para você</button></div><p class="meta">Mistura questões que você errou, temas com revisão vencida e os seus pontos fracos, com prioridade para o que cai na SES-PE e no ENAMED, e vários setores intercalados.</p><h3 style="margin-top:18px">Ou monte o seu treino</h3>`}<h3>Quantas questões</h3>'),
+        ('o.querySelector("[data-go]").onclick=',
+         'o.querySelector("[data-dia]")&&(o.querySelector("[data-dia]").onclick=()=>{const q=window.__huSessaoDia();q.length&&go("Sessão do dia",x=>Us(x,q),820)}),o.querySelector("[data-go]").onclick='),
+        ('function hb(o,a,e,i){', SESSAO + 'function hb(o,a,e,i){'),
+        ('window.__vdnEscolhe=lista=>{', 'window.__vdnPesoTema=pesoTema;window.__vdnEscolhe=lista=>{'),
+        ('l.innerHTML=_b(n,m)+(e.curto',
+         'l.innerHTML=(u?\'<div class="lin" style="margin:0 0 8px"><button class="bt c" data-chute="1" style="padding:6px 12px">Acertei no chute: guardar para revisar</button></div>\':"")+_b(n,m)+(e.curto'),
+        ('let p=l.querySelector("[data-nx]");',
+         'let ch=l.querySelector("[data-chute]");ch&&(ch.onclick=()=>{Oa.erro[n.k]=0,Ho(),ch.disabled=!0,ch.textContent="Guardada no Banco de Erro"});let p=l.querySelector("[data-nx]");'),
+        ('<h3>Gabarito comentado</h3>${o.map((f,h)=>', RESUMO + '<h3>Gabarito comentado</h3>${o.map((f,h)=>'),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
+
+    # incidência: cada tema mostra se cai muito, bem ou pouco na SES-PE e no ENAMED (pelo banco de provas reais)
+    INC = ('var huInc=o=>{if(!huInc.m){const v=ke.map(t=>t.q.filter(q=>/^(SES-PE|ENAMED)/.test(q.f||"")).length),s=[...v].sort((a,b)=>b-a);'
+           'huInc.m={v,a:Math.max(1,s[Math.floor(s.length*.25)]),b:Math.max(1,s[Math.floor(s.length*.6)])}}const n=huInc.m.v[o.i]||0;'
+           'return n>=huInc.m.a?["Cai muito","#c0392b",n]:n>=huInc.m.b?["Cai bem","#c27c0e",n]:["Cai pouco","#7f8c8d",n]};')
+    for velho, novo in [
+        ('var tP=o=>{let a=lr(o);', INC + 'var tP=o=>{let a=lr(o),ic=huInc(o);'),
+        ('<small>${o.c.length} cartões · ${o.q.length} questões${a.r?',
+         '<small><b style="color:${ic[1]}">${ic[0]}</b> · ${o.c.length} cartões · ${o.q.length} questões${a.r?'),
+        ('<span class="set">${ie(Vo[o.sec].n)} · ${js[Vo[o.sec].a]}</span>',
+         '<span class="set">${ie(Vo[o.sec].n)} · ${js[Vo[o.sec].a]} · ${(c=>`<b style="background:${c[1]};color:#fff;padding:1px 8px;border-radius:99px;white-space:nowrap;display:inline-block" title="${c[2]} questões da SES-PE e do ENAMED neste tema">${c[0]} na prova</b>`)(huInc(o))}</span>'),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
+
+    os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
+    with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
+        f.write(texto)
+    nq = sum(len(t["q"]) for t in wc)
+    nr = sum(1 for t in wc for q in t["q"] if not q["f"].startswith("Questão comentada"))
+    print(f"ok: {len(wc)} temas, {sum(len(t['c']) for t in wc)} cartões, {nq} questões ({nr} de prova real), "
+          f"{os.path.getsize(SAIDA) / 1e6:.1f} MB -> {os.path.relpath(SAIDA, RAIZ)}")
+
+
+if __name__ == "__main__":
+    main()

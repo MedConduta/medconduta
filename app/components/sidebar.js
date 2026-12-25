@@ -35,6 +35,7 @@ export const NAV_ITEMS = [
     icon: "chart-bar",
     match: ["/residencia/desempenho", "/residencia/prontidao", "/residencia/relatorio-semanal"],
   },
+  { path: "/residencia/hospital", label: "Hospital", icon: "hospital", match: ["/residencia/hospital"] },
 ];
 
 const ITEM_ADMIN = { path: "/residencia/admin", label: "Usuários e convites", icon: "lock", match: ["/residencia/admin"] };

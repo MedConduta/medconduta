@@ -85,6 +85,21 @@ registerRoute("/residencia/relatorio-semanal", comAbas("desempenho", relatorioSe
   title: "Relatório Semanal",
 });
 
+// Hospital 3D: a tela e o motor 3D só são baixados quando a aba é aberta,
+// para não pesar no resto do site nem no uso sem internet.
+registerRoute(
+  "/residencia/hospital",
+  async (container, params, query) => {
+    try {
+      const { renderHospital } = await import("./views/hospital.js");
+      return renderHospital(container, params, query);
+    } catch {
+      container.innerHTML = `<div class="empty-state"><h2>Hospital indisponível</h2><p>Para abrir o Hospital pela primeira vez é preciso estar com internet.</p></div>`;
+    }
+  },
+  { title: "Hospital" }
+);
+
 registerRoute("/residencia/foco", foco.renderFoco, { title: "Modo Foco" });
 registerRoute("/residencia/assistente", assistente.renderAssistente, { title: "Assistente IA" });
 registerRoute("/residencia/admin", admin.renderAdmin, { title: "Administração" });
