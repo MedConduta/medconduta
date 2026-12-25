@@ -624,6 +624,41 @@ def main():
     i = texto.rindex("</body>") if "</body>" in texto else len(texto)
     texto = texto[:i] + "<script>\n" + extra + "\n</script>\n" + texto[i:]
 
+    # aprendizado para a prova: filtro por banca, sessão do dia, "acertei no chute", ritmo e temas para revisar no simulado
+    SESSAO = ('window.__huSessaoDia=()=>{const Q=[],vis=new Set(),poe=x=>{if(x&&!vis.has(x.k)){vis.add(x.k);Q.push(x)}},qs=t=>t.q.map((q,c)=>({t,q,k:t.i+"."+c}));'
+        'Cn(Object.keys(Oa.erro)).slice(0,6).forEach(k=>{const[a,b]=k.split(".").map(Number);ke[a]&&ke[a].q[b]&&poe({t:ke[a],q:ke[a].q[b],k})});'
+        'Cn(ke.filter(t=>t.q.length&&Oa.rev[t.i]&&Oa.rev[t.i].d<=_s())).slice(0,5).forEach(t=>poe(Cn(qs(t))[0]));'
+        'const peso=window.__vdnPesoTema||(()=>1),visto=x=>((Oa.t[x.t.i]||{}).q||{})[x.k.split(".")[1]]!==void 0,banca=x=>/^(SES-PE|ENAMED)/.test(x.q.f||"")?1:0;'
+        'const temas=ke.filter(t=>t.q.length).map(t=>({t,p:peso(t)*Math.pow(Math.random(),.7)})).sort((a,b)=>b.p-a.p),por={};'
+        'for(const{t}of temas){if(Q.length>=20)break;if((por[t.sec]||0)>=2)continue;const c=Cn(qs(t).filter(x=>!visto(x))).sort((a,b)=>banca(b)-banca(a))[0]||Cn(qs(t))[0];if(c&&!vis.has(c.k)){por[t.sec]=(por[t.sec]||0)+1;poe(c)}}'
+        'return Cn(Q).slice(0,20)};')
+    RESUMO = ('${(()=>{const sg=Math.round((Date.now()-i)/1e3/o.length),T=[...new Set(o.filter((f,h)=>e[h]!==f.q.g).map(f=>f.t))];'
+        'T.forEach(t=>{Oa.rev[t.i]&&Oa.rev[t.i].d<=_s()+1||(Oa.rev[t.i]={d:_s()+1,n:0})});Ho();'
+        'return`<p style="margin:10px 0">Tempo médio: ${Math.floor(sg/60)} min ${sg%60} s por questão ${sg>180?"(acima do ritmo de prova, que é de cerca de 3 minutos)":"(dentro do ritmo de prova)"}.</p>'
+        '${T.length?`<h3>Temas para revisar (${T.length})</h3><p class="meta">Eles entram na revisão espaçada de amanhã. Toque para abrir a aula agora.</p>${T.slice(0,20).map(t=>`<button class="tl" data-aula="${t.i}"><i class="m"></i><span>${ie(t.t)}<small>${ie(Vo[t.sec].n)}</small></span></button>`).join("")}`:""}`})()}')
+    for velho, novo in [
+        ('<h3>Tipo</h3><div class="lin">${[["todas","Todas"],["ce","Certo ou Errado"],["me","Múltipla escolha"]]',
+         '<h3>Prova</h3><div class="lin">${[["todas","Todas"],["SES-PE","SES-PE"],["ENAMED","ENAMED"],["ENARE","ENARE"],["outras","Outras bancas"]]'),
+        ('.filter(n=>r.tp==="todas"||r.tp==="ce"==!n.q.a)',
+         '.filter(n=>{const b=n.q.f||"";return r.tp==="todas"||(r.tp==="outras"?!/^(SES-PE|ENAMED|ENARE)/.test(b):b.startsWith(r.tp))})'),
+        ('(i?[20,50,80,120]:[10,20,40])', '(i?[20,50,100,120]:[10,20,40])'),
+        ("Em Certo ou Errado, cada erro anula um acerto. Na dúvida total, deixe em branco. O gabarito só aparece no final.",
+         "100 questões é o tamanho da prova da SES-PE. Ritmo de prova: cerca de 3 minutos por questão. O gabarito comentado só aparece no final, com os temas que você precisa revisar."),
+        ('o.innerHTML=`<h3>Quantas questões</h3>',
+         'o.innerHTML=`${i?"":`<div class="lin"><button class="bt o" data-dia="1">Sessão do dia: 20 questões escolhidas para você</button></div><p class="meta">Mistura questões que você errou, temas com revisão vencida e os seus pontos fracos, com prioridade para o que cai na SES-PE e no ENAMED, e vários setores intercalados.</p><h3 style="margin-top:18px">Ou monte o seu treino</h3>`}<h3>Quantas questões</h3>'),
+        ('o.querySelector("[data-go]").onclick=',
+         'o.querySelector("[data-dia]")&&(o.querySelector("[data-dia]").onclick=()=>{const q=window.__huSessaoDia();q.length&&go("Sessão do dia",x=>Us(x,q),820)}),o.querySelector("[data-go]").onclick='),
+        ('function hb(o,a,e,i){', SESSAO + 'function hb(o,a,e,i){'),
+        ('window.__vdnEscolhe=lista=>{', 'window.__vdnPesoTema=pesoTema;window.__vdnEscolhe=lista=>{'),
+        ('l.innerHTML=_b(n,m)+(e.curto',
+         'l.innerHTML=(u?\'<div class="lin" style="margin:0 0 8px"><button class="bt c" data-chute="1" style="padding:6px 12px">Acertei no chute: guardar para revisar</button></div>\':"")+_b(n,m)+(e.curto'),
+        ('let p=l.querySelector("[data-nx]");',
+         'let ch=l.querySelector("[data-chute]");ch&&(ch.onclick=()=>{Oa.erro[n.k]=0,Ho(),ch.disabled=!0,ch.textContent="Guardada no Banco de Erro"});let p=l.querySelector("[data-nx]");'),
+        ('<h3>Gabarito comentado</h3>${o.map((f,h)=>', RESUMO + '<h3>Gabarito comentado</h3>${o.map((f,h)=>'),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
+
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
