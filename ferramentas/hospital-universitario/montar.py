@@ -472,17 +472,20 @@ def main():
     i1 = texto.index("return ua.position.y=y*5,ua}", i0)
     casca = texto[i0:i1]
     for velho, novo in [
-        ('"#1b3a86"', '"#f1f2ee"'),
+        ('"#1b3a86"', '"#bfdcc9"'),
         ('K.box(-Ii+ia*2,1.9,R*21.6,ia%4===0?.5:.14,3.8,.22,ia%4===0?"#e8d0a0":"#dba83c",{m:"liso"})',
-         'K.box(-Ii+ia*2,ia%4===0?1.9:2.2,R*21.6,ia%4===0?.5:.12,ia%4===0?3.8:1.5,.22,ia%4===0?"#f1f2ee":"#bcc6ce",{m:"liso"})'),
+         'K.box(-Ii+ia*2,ia%4===0?1.9:2.2,R*21.6,ia%4===0?.5:.12,ia%4===0?3.8:1.5,.22,ia%4===0?"#bfdcc9":"#8fb09c",{m:"liso"})'),
         ('(ia*7+y*3+(R>0?2:0))%5<2&&ia<44&&K.box(-Ii+ia*2+1,1.9,R*21.51,1.7,3.2,.04,"#ffe3a6",{m:"luz"})',
-         'ia<44&&K.box(-Ii+ia*2+1,2.2,R*21.51,2,1.5,.04,(ia*7+y*3+(R>0?2:0))%5<2?"#d8ecf7":"#3e5d75",{m:(ia*7+y*3+(R>0?2:0))%5<2?"luz":"liso"})'),
-        ('ia%4===0?"#e8d0a0":"#dba83c"', 'ia%4===0?"#f1f2ee":"#bcc6ce"'),
-        ('"#e8d0a0"', '"#eceeea"'), ('"#dba83c"', '"#9fb0bd"'),
+         'ia<44&&K.box(-Ii+ia*2+1,2.2,R*21.51,2,1.5,.04,"#3f6e60",{m:"liso"})'),
+        ('ia%4===0?"#e8d0a0":"#dba83c"', 'ia%4===0?"#bfdcc9":"#8fb09c"'),
+        ('"#e8d0a0"', '"#dcece1"'), ('"#dba83c"', '"#7fa38e"'),
     ]:
         assert velho in casca, velho
         casca = casca.replace(velho, novo)
     texto = texto[:i0] + casca + texto[i1:]
+    arv = "for(let ca=0;ca<9;ca++)y.at(-34+ca*8.4,.2,15*(ca%2?1:-1),0,()=>Pa.arvore(y,2.4));"
+    assert arv in texto
+    texto = texto.replace(arv, "")  # sem árvores soltas no telhado
 
     # mentor (Dr. Osvaldinho): textos no masculino e boneco masculino
     texto = texto.replace("const luxBoneco=()=>X._c({npc:1,fem:1,cabelo:'longo',", "const luxBoneco=()=>X._c({npc:1,fem:0,cabelo:'curto',barba:0,")
