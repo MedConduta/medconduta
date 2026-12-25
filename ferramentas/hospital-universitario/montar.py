@@ -799,23 +799,22 @@ def main():
     texto = texto.replace(ESTRELA, "%3Crect x='-9' y='-9' width='18' height='18' rx='4' fill='%23ffffff'/%3E%3Cpath fill='%23e04848' d='M-2.6-6.5h5.2v3.9h3.9v5.2h-3.9v3.9h-5.2v-3.9h-3.9v-5.2h3.9z'/%3E")
     texto = texto.replace("</style>", ".hu-reset .bt.perigo{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}</style>", 1)
 
-    # pacientes nos temas: sentado diante do móvel do tema (ou deitado no leito), com balão de fala;
-    # a queixa aparece no cartão "E" do tema (sempre visível, embaixo)
-    HU_PAC = ('function huBalao(b,x,y,z){b.sph(x,y,z,.17,"#ffffff",{ry2:.125,s:16});b.cone(x-.07,y-.13,z,.045,.1,"#ffffff",{rz:2.7});'
-              'for(let i=-1;i<=1;i++)for(let k of[-1,1])b.sph(x+i*.065,y,z+k*.118,.021,"#2b3a55",{s:6})}'
+    # pacientes nos temas: sentado diante do móvel do tema (ou deitado no leito); a fala aparece num balão
+    # com o texto da queixa sobre o paciente quando o jogador chega perto, e também no cartão "E"
+    HU_PAC = ('function huBalao(b,sa,x,y,z){const v=new ga.Vector3(x,y,z).applyMatrix4(b.top);sa.huB=[v.x,v.y,v.z]}'
               'function huPaciente(b,sa){let h=7;for(const c of sa.n)h=Math.imul(h^c.charCodeAt(0),16777619);const r=n=>{h=Math.imul(h^(h>>>13),1597334677);return(h>>>0)%n};'
               'const ROU=["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"],pele=Ns[r(Ns.length)],cab=yu[r(yu.length)];'
               'if(sa.pk==="cri"){b.at(-.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,{fem:1}))});'
-              'b.at(.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],yu[r(yu.length)],{idade:"cri",fem:r(2)}))});huBalao(b,-.22,1.68,0);return}'
+              'b.at(.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],yu[r(yu.length)],{idade:"cri",fem:r(2)}))});huBalao(b,sa,-.22,1.62,0);return}'
               'Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,sa.pk==="bb"?{fem:1}:{}));'
               'if(sa.pk==="bb")b.at(0,.68,.2,0,()=>gente().bebe(b,pele,["#f3d6e0","#cfe3f3","#f6f0d8"][r(3)],1));'
-              'huBalao(b,.12,1.68,0)}')
+              'huBalao(b,sa,0,1.62,0)}')
     for velho, novo in [
         ('function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}',
          'function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}' + HU_PAC),
         ('ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let ha=da.L==="I"?.95:O[1]+.75,',
          'ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let huDt=/leito|maca|parto|uti|iso|gest|berco/i.test(Ba),huPq=sa.pq&&!huDt,huD=O[1]+.45,huX=da.u+Math.sin(da.r)*huD,huZ=da.w+Math.cos(da.r)*huD;'
-         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));ea.obst.push([huX,huZ,sa.pk==="cri"?.7:.32,.32])}else if(sa.pq)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,.35,1.4,-.7));'
+         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));ea.obst.push([huX,huZ,sa.pk==="cri"?.7:.32,.32])}else if(sa.pq)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,sa,0,1.5,0));'
          'let ha=(da.L==="I"?.95:O[1]+.75)+(huPq?.95:0),'),
         ('Ua.obj=b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)',
          'Ua.obj=sa.pq?null:b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)'),
@@ -826,6 +825,44 @@ def main():
         texto = texto.replace(velho, novo)
     texto = texto.replace("</style>", "#acao .huqa{display:block;margin-top:5px;font-weight:500;font-style:italic;font-size:.86em;line-height:1.3;color:#fdf3d6}</style>", 1)
 
+    # balões de fala com a queixa escrita, sobre os pacientes mais próximos (até 3, a menos de 8 m)
+    HU_FALA = (
+        'let huS=new Map(),huTk=0;'
+        'function huBalaoTx(t){const c=document.createElement("canvas"),g=c.getContext("2d"),F=\'italic 600 30px "Saira Semi Condensed",sans-serif\';c.width=512;g.font=F;'
+        'const L=[];let l="";for(const w of("“"+t+"”").split(" ")){const n=l?l+" "+w:w;if(g.measureText(n).width>452&&l){L.push(l);l=w}else l=n}L.push(l);'
+        'c.height=L.length*36+58;g.font=F;g.fillStyle="#ffffff";g.strokeStyle="#1d3f7a";g.lineWidth=4;g.beginPath();g.roundRect(4,4,504,c.height-34,22);g.fill();g.stroke();'
+        'g.beginPath();g.moveTo(236,c.height-32);g.lineTo(256,c.height-4);g.lineTo(276,c.height-32);g.closePath();g.fill();g.beginPath();g.moveTo(236,c.height-31);g.lineTo(256,c.height-4);g.lineTo(276,c.height-31);g.stroke();'
+        'g.fillStyle="#1b2a44";g.textBaseline="top";L.forEach((x,i)=>g.fillText(x,26,20+i*36));'
+        'const tx=new ga.CanvasTexture(c);tx.colorSpace=ga.SRGBColorSpace;tx.anisotropy=4;'
+        'const sp=new ga.Sprite(new ga.SpriteMaterial({map:tx,transparent:!0,fog:!1,toneMapped:!1,depthWrite:!1}));const w=1.75;sp.scale.set(w,w*c.height/512,1);sp.center.set(.5,0);sp.renderOrder=6;return sp}'
+        'let huFM=null;function huFaixas(){for(const q of ja.par){const m=q.m;if(!m||m.userData.huF)continue;m.userData.huF=1;const bb=new ga.Box3().setFromObject(m);if(bb.isEmpty())continue;const top=bb.max.y,h=4.06-top;if(h<.05||top<2)continue;huFM=huFM||new ga.MeshLambertMaterial({color:"#eef0ee"});const tx=bb.max.x-bb.min.x,tz=bb.max.z-bb.min.z,f=new ga.Mesh(new ga.BoxGeometry(tx,h,tz),huFM);f.position.copy(m.worldToLocal(new ga.Vector3((bb.min.x+bb.max.x)/2,top+h/2,(bb.min.z+bb.max.z)/2)));m.add(f)}}'
+        'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
+        'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,3):[];'
+        'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
+        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5)}}')
+    for velho, novo in [
+        ("function aP(){", HU_FALA + "function aP(){"),
+        ("aP(),Mi.render(ja.cena,ti)", "aP(),huFala(),Mi.render(ja.cena,ti)"),
+        # câmera sempre abaixo do forro (y <= 3,6 m) e mais perto: o hospital é visto por dentro
+        ("let p=Math.cos(re.pit)*re.dd;ti.position.set(re.x+Math.sin(re.yaw)*p,1.25+Math.sin(re.pit)*re.dd,re.z+Math.cos(re.yaw)*p)",
+         "let huP=Math.min(re.pit,Math.asin(Math.min(1,2.35/re.dd))),p=Math.cos(huP)*re.dd;ti.position.set(re.x+Math.sin(re.yaw)*p,1.25+Math.sin(huP)*re.dd,re.z+Math.cos(re.yaw)*p)"),
+        # forro de hospital por baixo de cada telhado: placas de 60 cm e luminárias de LED acesas
+        ("function telhado(y,setores,K){",
+         "let HUF=null;function huForro(w,h){const ga=X.ga;if(!HUF){const mk=(e)=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');"
+         "g.fillStyle=e?'#3c3e40':'#eceeed';g.fillRect(0,0,512,512);if(!e)for(let i=0;i<9000;i++){g.fillStyle=`rgba(90,96,104,${Math.random()*.09})`;g.fillRect(Math.random()*512,Math.random()*512,2,2)}"
+         "g.strokeStyle=e?'#202122':'#b8bdc2';g.lineWidth=5;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,512);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(512,i*128);g.stroke()}"
+         "for(const[x,y]of[[128,128],[256,256]]){g.fillStyle=e?'#3c3e40':'#d6dade';g.fillRect(x+5,y+5,118,118);g.fillStyle='#ffffff';g.fillRect(x+14,y+14,100,100)}"
+         "const t=new ga.CanvasTexture(c);t.colorSpace=ga.SRGBColorSpace;t.wrapS=t.wrapT=ga.RepeatWrapping;t.anisotropy=8;return t};"
+         "HUF=new ga.MeshLambertMaterial({map:mk(0),emissive:'#ffffff',emissiveMap:mk(1),emissiveIntensity:1})}"
+         "const g=new ga.PlaneGeometry(w+.24,h+.34),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/2.4,uv.getY(i)*h/2.4);"
+         "const f=new ga.Mesh(g,HUF);f.rotation.x=Math.PI/2;f.position.y=-.116;f.userData.forro=1;return f}"
+         "function telhado(y,setores,K){"),
+        ("m.userData.telha=1;", "m.userData.telha=1;m.add(huForro(w,h));"),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+    assert texto.count("Math.max(3,Math.min(17,re.d*") == 2
+    texto = texto.replace("Math.max(3,Math.min(17,re.d*", "Math.max(2.6,Math.min(9,re.d*")
     # etiquetas da equipe não se sobrepõem: fica a de quem está mais perto
     for velho, novo in [
         ("n.tag.style.display='';n.tag.style.left=((vp.x+1)/2*innerWidth)+'px';n.tag.style.top=((1-vp.y)/2*innerHeight)+'px'}\n  const perto=",
