@@ -4,7 +4,7 @@
  * pré-cacheadas são armazenadas em runtime na primeira visita.
  */
 
-const CACHE_VERSION = "medconduta-v327";
+const CACHE_VERSION = "medconduta-v328";
 
 const PRECACHE_URLS = [
   "./",
