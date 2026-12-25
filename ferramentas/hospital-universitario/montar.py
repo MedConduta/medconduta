@@ -659,6 +659,20 @@ def main():
         assert texto.count(velho) == 1, velho[:70]
         texto = texto.replace(velho, novo)
 
+    # incidência: cada tema mostra se cai muito, bem ou pouco na SES-PE e no ENAMED (pelo banco de provas reais)
+    INC = ('var huInc=o=>{if(!huInc.m){const v=ke.map(t=>t.q.filter(q=>/^(SES-PE|ENAMED)/.test(q.f||"")).length),s=[...v].sort((a,b)=>b-a);'
+           'huInc.m={v,a:Math.max(1,s[Math.floor(s.length*.25)]),b:Math.max(1,s[Math.floor(s.length*.6)])}}const n=huInc.m.v[o.i]||0;'
+           'return n>=huInc.m.a?["Cai muito","#c0392b",n]:n>=huInc.m.b?["Cai bem","#c27c0e",n]:["Cai pouco","#7f8c8d",n]};')
+    for velho, novo in [
+        ('var tP=o=>{let a=lr(o);', INC + 'var tP=o=>{let a=lr(o),ic=huInc(o);'),
+        ('<small>${o.c.length} cartões · ${o.q.length} questões${a.r?',
+         '<small><b style="color:${ic[1]}">${ic[0]}</b> · ${o.c.length} cartões · ${o.q.length} questões${a.r?'),
+        ('<span class="set">${ie(Vo[o.sec].n)} · ${js[Vo[o.sec].a]}</span>',
+         '<span class="set">${ie(Vo[o.sec].n)} · ${js[Vo[o.sec].a]} · ${(c=>`<b style="background:${c[1]};color:#fff;padding:1px 8px;border-radius:99px;white-space:nowrap;display:inline-block" title="${c[2]} questões da SES-PE e do ENAMED neste tema">${c[0]} na prova</b>`)(huInc(o))}</span>'),
+    ]:
+        assert texto.count(velho) == 1, velho[:70]
+        texto = texto.replace(velho, novo)
+
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
