@@ -59,6 +59,53 @@ function aplicar(dados) {
   }
 }
 
+const ehObjeto = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+
+/** Junta dois valores do salvo sem perder nada: objetos somam as chaves, números ficam com o maior. */
+function juntarValor(conta, aparelho) {
+  if (ehObjeto(conta) && ehObjeto(aparelho)) {
+    const r = { ...conta };
+    for (const k of Object.keys(aparelho)) r[k] = k in conta ? juntarValor(conta[k], aparelho[k]) : aparelho[k];
+    return r;
+  }
+  if (Array.isArray(conta) && Array.isArray(aparelho)) {
+    const vistos = new Set(conta.map((x) => JSON.stringify(x)));
+    return [...conta, ...aparelho.filter((x) => !vistos.has(JSON.stringify(x)))];
+  }
+  if (typeof conta === "number" && typeof aparelho === "number") return Math.max(conta, aparelho);
+  return conta === undefined || conta === null ? aparelho : conta;
+}
+
+// personagem, nome, ajustes e onde a pessoa parou ficam como estão na conta
+const DA_CONTA = new Set(["av", "nome", "cfg", "volta", "viu"]);
+
+/** Junta o progresso da conta com o de um aparelho que nunca sincronizou (temas, missões, erros, revisões). */
+export function juntarDados(conta, aparelho) {
+  const ler = (d, k) => {
+    try {
+      return JSON.parse(d[k] || "null");
+    } catch {
+      return null;
+    }
+  };
+  const c = ler(conta, CHAVES_HOSPITAL[0]);
+  const a = ler(aparelho, CHAVES_HOSPITAL[0]);
+  let salvo = c || a;
+  if (c && a) {
+    salvo = { ...c };
+    for (const k of Object.keys(a)) if (!DA_CONTA.has(k)) salvo[k] = k in c ? juntarValor(c[k], a[k]) : a[k];
+  }
+  // plantão: fica o do dia mais recente e, no mesmo dia, o que atendeu mais pacientes
+  const pc = ler(conta, CHAVES_HOSPITAL[1]);
+  const pa = ler(aparelho, CHAVES_HOSPITAL[1]);
+  const maisNovo = (x, y) => (x.dia || 0) > (y.dia || 0) || ((x.dia || 0) === (y.dia || 0) && (x.n || 0) > (y.n || 0));
+  const plantao = !pc ? pa : !pa ? pc : maisNovo(pa, pc) ? pa : pc;
+  return {
+    [CHAVES_HOSPITAL[0]]: salvo ? JSON.stringify(salvo) : null,
+    [CHAVES_HOSPITAL[1]]: plantao ? JSON.stringify(plantao) : null,
+  };
+}
+
 /** Envia o progresso deste aparelho para a conta (fica na fila se estiver sem internet). */
 export async function enviarSalvo() {
   const email = getEmail();
@@ -88,6 +135,13 @@ export async function prepararSalvo() {
     new Promise((ok) => setTimeout(() => ok(undefined), 4000)),
   ]);
   if (remoto === undefined) return; // conta não respondeu: segue com o do aparelho
+  // aparelho usado antes do salvamento na conta (tem progresso, mas nunca sincronizou): junta os dois
+  if (remoto && remoto.ts && !meta.ts && temAlgoLocal()) {
+    aplicar(juntarDados(remoto.dados || {}, dadosLocais()));
+    gravarMeta({ email, ts: Date.now() });
+    await enviarSalvo();
+    return;
+  }
   if (remoto && remoto.ts && remoto.ts > (meta.ts || 0)) {
     aplicar(remoto.dados);
     gravarMeta({ email, ts: remoto.ts });

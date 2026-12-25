@@ -30,6 +30,7 @@ import setores as S  # noqa: E402
 QUESTOES_POR_TEMA = 10
 BANCAS_ALVO = ("SES-PE", "ENAMED")
 EXTRAS = {}
+IMAGEM_FALTANDO = []
 FLASH_POR_TEMA = 8
 CHAVE_SALVO = "medconduta.hu.v1"
 
@@ -232,12 +233,18 @@ def carregar_questoes(ids):
         for q in json.load(open(os.path.join(pasta, nome), encoding="utf-8")):
             if not isinstance(q, dict) or q.get("temaId") not in ids:
                 continue
-            if q.get("anulada") or q.get("imagens") or q.get("repetidaDe") or q.get("soNaProva"):
+            if q.get("anulada") or q.get("repetidaDe") or q.get("soNaProva"):
                 continue
+            imgs = q.get("imagens") or []
+            if imgs and not all(os.path.exists(os.path.join(RAIZ, i)) for i in imgs):
+                IMAGEM_FALTANDO.append(q.get("id"))
+                continue
+            # com imagem ou enunciado longo: só no arquivo extra (as 10 primeiras de cada tema não mudam)
+            q["_extra"] = bool(imgs) or len(q["enunciado"]) > 1400
             alts = q.get("alternativas") or []
             if not q.get("comentario") or not q.get("gabarito") or len(alts) < 2:
                 continue
-            if len(q["enunciado"]) > 1400 or not re.fullmatch(r"[A-E]", str(q["gabarito"]).strip()):
+            if not re.fullmatch(r"[A-E]", str(q["gabarito"]).strip()):
                 continue
             if ord(str(q["gabarito"]).strip()) - 65 >= len(alts):
                 continue
@@ -271,13 +278,18 @@ def montar_temas():
         tok = [tokens(texto_cartao(c)) for c in cs]
         def formato(q):
             alts = [re.sub(r"^\s*[A-E]\s*[\)\.\-]\s+", "", limpa(a)) for a in q["alternativas"]]
-            return {"s": limpa(q["enunciado"]), "a": alts, "g": str(q["gabarito"]).strip(),
-                    "e": limpa(q["comentario"]), "f": rotulo(q), "c": melhor_cartao(q, tok), "id": q.get("id")}
+            o = {"s": limpa(q["enunciado"]), "a": alts, "g": str(q["gabarito"]).strip(),
+                 "e": limpa(q["comentario"]), "f": rotulo(q), "c": melhor_cartao(q, tok), "id": q.get("id")}
+            if q.get("imagens"):
+                o["im"] = q["imagens"]
+            return o
         ordenadas = sorted(questoes[tid], key=nota)
         # as 10 primeiras ficam no arquivo do hospital (a ordem não muda, o progresso salvo usa a posição);
         # todas as outras da SES-PE e do ENAMED vão para questoes-extra.json, carregado depois, e entram no fim
-        qs = [formato(q) for q in ordenadas[:QUESTOES_POR_TEMA]]
-        resto = sorted((q for q in ordenadas[QUESTOES_POR_TEMA:] if q.get("instituicao") in BANCAS_ALVO),
+        base = [q for q in ordenadas if not q["_extra"]][:QUESTOES_POR_TEMA]
+        qs = [formato(q) for q in base]
+        ids_base = {id(q) for q in base}
+        resto = sorted((q for q in ordenadas if id(q) not in ids_base and q.get("instituicao") in BANCAS_ALVO),
                        key=lambda q: str(q.get("id")))
         if resto:
             EXTRAS[tid] = [formato(q) for q in resto]
@@ -633,6 +645,9 @@ def main():
     extra = open(os.path.join(AQUI, "plantao.js"), encoding="utf-8").read()
     i = texto.rindex("</body>") if "</body>" in texto else len(texto)
     texto = texto[:i] + "<script>\n" + extra + "\n</script>\n" + texto[i:]
+    sons = open(os.path.join(AQUI, "sons.js"), encoding="utf-8").read()
+    i = texto.rindex("</body>") if "</body>" in texto else len(texto)
+    texto = texto[:i] + "<script>\n" + sons + "\n</script>\n" + texto[i:]
 
     # aprendizado para a prova: filtro por banca, sessão do dia, "acertei no chute", ritmo e temas para revisar no simulado
     SESSAO = ('window.__huSessaoDia=()=>{const Q=[],vis=new Set(),poe=x=>{if(x&&!vis.has(x.k)){vis.add(x.k);Q.push(x)}},qs=t=>t.q.map((q,c)=>({t,q,k:t.i+"."+c}));'
@@ -746,6 +761,25 @@ def main():
         assert texto.count(velho) == 1, velho
         texto = texto.replace(velho, novo)
     texto = texto.replace("</style>", ".hu-aula #vdn-miss,.hu-aula #vdn-acao,.hu-aula #hu-plantao{display:none!important}</style>", 1)
+    IMG = 'var huIm=q=>q&&q.im?q.im.map(s=>`<a href="../../${s}" target="_blank" rel="noopener"><img class="hu-qim" src="../../${s}" loading="lazy" alt="Imagem da questão"></a>`).join(""):"";'
+    for velho, novo in [
+        ('<p class="enun">${Ve(d.s).replace(/\\n/g,"<br>")}</p>', '<p class="enun">${Ve(d.s).replace(/\\n/g,"<br>")}</p>${huIm(d)}'),
+        ('<p class="enun">${Ve(m.s).replace(/\\n/g,"<br>")}</p>', '<p class="enun">${Ve(m.s).replace(/\\n/g,"<br>")}</p>${huIm(m)}'),
+        ('<p class="enun">${Ve(f.q.s)}</p>', '<p class="enun">${Ve(f.q.s)}</p>${huIm(f.q)}'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    texto = texto.replace('var tP=o=>{let a=lr(o),ic=huInc(o);', IMG + 'var tP=o=>{let a=lr(o),ic=huInc(o);', 1)
+    texto = texto.replace("</style>", ".hu-qim{display:block;max-width:100%;max-height:62vh;margin:10px auto;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}</style>", 1)
+    # sons do ambiente: opção própria em Ajustes, ligada por padrão
+    for velho, novo in [
+        ('cfg:{q:"m",voz:0,fs:1,som:1}', 'cfg:{q:"m",voz:0,fs:1,som:1,amb:1}'),
+        ('<button class="pl ${e.voz?"on":""}" data-t="voz">Narração das aulas</button>',
+         '<button class="pl ${e.voz?"on":""}" data-t="voz">Narração das aulas</button><button class="pl ${e.amb?"on":""}" data-t="amb">Sons do ambiente</button>'),
+        ('<h3>Som e narração</h3>', '<h3>Som e narração</h3><p class="meta">Sons do ambiente: passos, monitores perto da sala vermelha, da UTI e do centro cirúrgico, e o movimento do hospital.</p>'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
     MV = "function marcaVolta(a,x,z,ja){S.volta="
     assert texto.count(MV) == 1
     texto = texto.replace(MV, "function marcaVolta(a,x,z,ja){if(window.__huApagando)return;S.volta=")
@@ -756,7 +790,8 @@ def main():
         f.write(texto)
     with open(os.path.join(os.path.dirname(SAIDA), "questoes-extra.json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(js(EXTRAS))
-    print(f"extra: {sum(len(v) for v in EXTRAS.values())} questões da SES-PE e do ENAMED em questoes-extra.json")
+    print(f"extra: {sum(len(v) for v in EXTRAS.values())} questões da SES-PE e do ENAMED em questoes-extra.json "
+          f"({sum(1 for v in EXTRAS.values() for q in v if q.get('im'))} com imagem; {len(IMAGEM_FALTANDO)} sem o arquivo da imagem)")
     nq = sum(len(t["q"]) for t in wc)
     nr = sum(1 for t in wc for q in t["q"] if not q["f"].startswith("Questão comentada"))
     print(f"ok: {len(wc)} temas, {sum(len(t['c']) for t in wc)} cartões, {nq} questões ({nr} de prova real), "
