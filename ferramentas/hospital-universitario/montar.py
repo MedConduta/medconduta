@@ -819,17 +819,6 @@ def main():
         texto = texto.replace(velho, novo)
     texto = texto.replace("</style>", ".chip .huq{display:block;margin-top:4px;font-weight:500;font-style:italic;font-size:.9em;line-height:1.25;color:#fdf3d6}.chip:has(.huq){max-width:300px}</style>", 1)
 
-    # proporção mais humana: cabeça menor (o boneco do modelo tem cabeça de desenho animado)
-    HU_CAB = 0.84
-    for velho, novo in [
-        ("const[,corpo,cabeca,olhos,be,cote,bd,cotd,pe,joe,pd,jod]=bs;",
-         "const[,corpo,cabeca,olhos,be,cote,bd,cotd,pe,joe,pd,jod]=bs;cabeca.scale.setScalar(%s);" % HU_CAB),
-        ("const m=new ga.Matrix4().makeRotationFromEuler(new ga.Euler(...(pose[n]||[0,0,0])));if(n==='olhos'&&f.dorme)",
-         "const m=new ga.Matrix4().makeRotationFromEuler(new ga.Euler(...(pose[n]||[0,0,0])));if(n==='cabeca')m.scale(new ga.Vector3(%s,%s,%s));if(n==='olhos'&&f.dorme)" % (HU_CAB, HU_CAB, HU_CAB)),
-    ]:
-        assert texto.count(velho) == 1, velho[:60]
-        texto = texto.replace(velho, novo)
-
     # etiquetas da equipe não se sobrepõem: fica a de quem está mais perto
     for velho, novo in [
         ("n.tag.style.display='';n.tag.style.left=((vp.x+1)/2*innerWidth)+'px';n.tag.style.top=((1-vp.y)/2*innerHeight)+'px'}\n  const perto=",
@@ -838,6 +827,25 @@ def main():
     ]:
         assert texto.count(velho) == 1, velho[:60]
         texto = texto.replace(velho, novo)
+
+    # personagens novos (versão atual do jogo de referência): peças com rosto, cabelo, roupas e mãos realistas,
+    # texturas do MakeHuman (CC0). Troca o bloco antigo de pessoas inteiro; a interface é a mesma.
+    novo = gzip.open(os.path.join(AQUI, "pessoas2.js.gz"), "rt", encoding="utf-8").read()
+    a = texto.index("window.__vdnPecas=")
+    b = texto.index("\n", a)
+    texto = texto[:a] + "/* peças das pessoas: ver ferramentas/hospital-universitario/pessoas2.js.gz */" + texto[b:]
+    a = texto.index("window.__vdnPessoas=")
+    fim = "return{limpa,avatar,anda,paciente,sentada,mae,estatica,bebe,SENTA,mat,cache,mistura}};"
+    b = texto.index(fim, a) + len(fim)
+    texto = texto[:a] + novo + texto[b:]
+    # o crachá continua com as mesmas opções: traduz para os nomes do boneco novo
+    velho = "gb=()=>window.__huVisual.opcoes(Oa.av,Ne)"
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, "gb=()=>{const a=Oa.av,o=window.__huVisual.opcoes(a,Ne),c=a.corpo||1;"
+        "o.cabelo=a.touca?'curto':({militar:'raspado',social:'social',lateral:'lateral',topete:'topete',degrade:'social',crespo:'afro',cachom:'cacho',curto:'curto',careca:'raspado',"
+        "longo:'longo',chanel:'chanel',rabo:'rabo',coque:'coque',cacho:'cacho',afro:'afro',trancas:'tranca',pixie:'franja'})[a.cabelo]||(o.fem?'longo':'social');"
+        "delete o.extra;delete o.livre;delete o.iris;delete o.batom;o.oculos=a.oculos?1:0;o.barba=o.fem?0:a.barba===1?1:a.barba===2?2:a.bigode?3:0;"
+        "if(c<1)o.peso=-.6;else if(c>1.2)o.peso=.5;else if(c>1)o.forca=.6;delete o.corpo;return o}")
 
     # revisão geral: textos de celular, busca, contagem da capa e chip da missão longe do controle
     for velho, novo in [
