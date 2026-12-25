@@ -1,8 +1,8 @@
 /**
- * Aba Hospital: o Hospital Universitário Semíramis da Babilônia, em 3D.
+ * Aba Hospital: o Hospital Universitário Dr. Luís Silva, em 3D.
  *
  * O hospital é uma página própria (app/hospital/universitario.html, gerada por
- * ferramentas/hospital-universitario/montar.py a partir do modelo 3D do Ishtar), com os
+ * ferramentas/hospital-universitario/montar.py a partir do modelo 3D enviado pelo Guilherme), com os
  * temas, flashcards e questões da plataforma. Ela só é baixada quando a aba é aberta.
  *
  * A plataforma conversa com o hospital só num sentido: lê (sem gravar nada) as respostas
@@ -75,16 +75,16 @@ function sair() {
 export async function renderHospital(container) {
   instalarEstilos();
   container.innerHTML = `
-    <div class="hu" role="application" aria-label="Hospital Universitário Semíramis da Babilônia em 3D">
+    <div class="hu" role="application" aria-label="Hospital Universitário Dr. Luís Silva em 3D">
       <div class="hu__barra">
         <button type="button" data-acao="voltar" aria-label="Voltar para a plataforma">← Voltar</button>
-        <div class="hu__titulo">Hospital Universitário Semíramis da Babilônia<small>Seu plantão de 12 horas, com os temas e as questões da plataforma</small></div>
+        <div class="hu__titulo">Hospital Universitário Dr. Luís Silva<small>Seu plantão de 12 horas, com os temas e as questões da plataforma</small></div>
         <button type="button" data-acao="tela" aria-label="Tela cheia">⛶</button>
       </div>
       <div class="hu__quadro">
-        <iframe title="Hospital Universitário Semíramis da Babilônia" allow="fullscreen; autoplay" allowfullscreen></iframe>
-        <div class="hu__carregando" aria-live="polite"><b>Semíramis da Babilônia</b>
-          <span>Abrindo o portão do hospital… Na primeira vez demora um pouquinho, depois fica guardado no aparelho.</span><i><s></s></i></div>
+        <iframe title="Hospital Universitário Dr. Luís Silva" allow="fullscreen; autoplay" allowfullscreen></iframe>
+        <div class="hu__carregando" aria-live="polite"><b>Hospital Universitário Dr. Luís Silva</b>
+          <span>Carregando o hospital. Na primeira vez pode levar alguns instantes; depois ele fica guardado no aparelho.</span><i><s></s></i></div>
       </div>
     </div>`;
 

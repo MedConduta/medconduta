@@ -1,6 +1,6 @@
 /* Plantão de 12 horas e ponte com a plataforma MedConduta (gerado junto com o hospital).
    Cada paciente atendido (questão respondida, em qualquer lugar do hospital) vale 1 hora de plantão:
-   o plantão começa às 07:00 e acaba às 19:00, com o balanço da madrinha.
+   o plantão começa às 07:00 e acaba às 19:00, com o balanço do mentor.
    O progresso fica só neste aparelho e não mexe nas respostas e estatísticas da plataforma. */
 (()=>{
 const CHAVE='medconduta.hu.plantao',HORAS=12,INICIO=7;
@@ -55,15 +55,15 @@ function resumo(fim){
   const velho=document.getElementById('hu-fim');if(velho)velho.remove();
   const pct=P.n?Math.round(P.ok/P.n*100):0,erros=P.l.filter(x=>!x.ok).map(x=>x.o).filter(Boolean);
   const unicos=[...new Set(erros)].slice(0,5);
-  const frase=!P.n?'O plantão ainda nem começou, diva. Vai até a recepção, que os pacientes já estão chegando.'
-    :fim?(pct>=80?'Plantão encerrado com close certo! Babilônica, mesopotâmica e aprovada na minha frente.'
-      :pct>=60?'Plantão fechado, rainha. Foi bom, e amanhã a gente lapida o que escapou.'
-      :'Plantão puxado, eu sei. Errou aqui para acertar na prova. Amanhã eu te devolvo esses temas antes de tudo.')
-    :`Faltam ${HORAS-P.n} pacientes para fechar o plantão das 19:00. Segue firme, que a madrinha está de olho.`;
+  const frase=!P.n?'O plantão ainda não começou. Dirija-se à recepção: os pacientes já estão chegando.'
+    :fim?(pct>=80?'Plantão encerrado com excelente desempenho. Continue com essa dedicação.'
+      :pct>=60?'Plantão encerrado com bom desempenho. Amanhã revisaremos os pontos que faltaram.'
+      :'Foi um plantão difícil. Os erros de hoje mostram o que revisar; amanhã esses temas voltam primeiro.')
+    :`Faltam ${HORAS-P.n} pacientes para fechar o plantão das 19:00. Continue: estou acompanhando o seu desempenho.`;
   const d=document.createElement('div');d.id='hu-fim';
   d.innerHTML=`<div class="cx" role="dialog" aria-modal="true"><h2>${fim?'Fim do plantão de 12 horas':'Seu plantão de hoje'}</h2>
     <p class="big">${P.n} de ${HORAS} pacientes · ${P.ok} ${P.ok===1?'acerto':'acertos'}${P.n?` (${pct}%)`:''}</p>
-    <p>“${ie(frase)}” <small>Madrinha Dra. Esplêndida</small></p>
+    <p>“${ie(frase)}” <small>Dr. Osvaldinho, seu mentor</small></p>
     ${unicos.length?`<h3 style="margin-top:12px">Onde você tropeçou</h3><ul>${unicos.map(x=>`<li>${ie(x)}</li>`).join('')}</ul><p style="font-size:.9em;margin-top:6px">Esses temas voltam primeiro nos próximos chamados e no plantão do dia.</p>`:''}
     <div class="lin">${fim?'<button class="bt o" data-novo="1">Começar outro plantão</button>':''}<button class="bt" data-fecha="1">${fim?'Descansar':'Voltar ao plantão'}</button></div></div>`;
   document.body.appendChild(d);

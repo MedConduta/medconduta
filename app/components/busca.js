@@ -23,7 +23,7 @@ const PAGINAS = [
   { titulo: "Desempenho", detalhe: "Estatísticas", path: "/residencia/desempenho" },
   { titulo: "Prontidão", detalhe: "Desempenho", path: "/residencia/prontidao" },
   { titulo: "Relatório semanal", detalhe: "Desempenho", path: "/residencia/relatorio-semanal" },
-  { titulo: "Hospital 3D", detalhe: "Hospital Universitário Semíramis: plantão de 12 horas", path: "/residencia/hospital" },
+  { titulo: "Hospital 3D", detalhe: "Hospital Universitário Dr. Luís Silva: plantão de 12 horas", path: "/residencia/hospital" },
   { titulo: "Modo Foco", detalhe: "Cronômetro de estudo", path: "/residencia/foco" },
   { titulo: "Assistente IA", detalhe: "Tire dúvidas com a IA", path: "/residencia/assistente" },
 ];

@@ -1,4 +1,4 @@
-// Hospital Universitário Semíramis da Babilônia (aba Hospital): abre a aba no computador e
+// Hospital Universitário Dr. Luís Silva (aba Hospital): abre a aba no computador e
 // no celular, entra no hospital, confere os 6 andares e os 47 setores com os temas da
 // plataforma, abre uma aula, responde questões (o relógio do plantão de 12 horas anda),
 // confere que os pontos fracos da plataforma chegam à mentora e que o jogo não grava
@@ -63,9 +63,9 @@ async function quadroDoHospital(page) {
   await p.goto(`${BASE}/#/residencia/hospital`);
   const f = await quadroDoHospital(p);
   const capa = await f.evaluate(() => document.querySelector("#capa").innerText);
-  ok(/Semíramis da Babilônia/.test(capa), "capa com o nome do hospital universitário");
+  ok(/Dr\. Luís Silva/.test(capa), "capa com o nome do hospital universitário");
   ok(/6 andares, 47 setores, 343 temas/.test(capa), "capa conta 6 andares, 47 setores e os 343 temas");
-  ok(!/Cofen|Coren|Ishtar|enfermagem/i.test(capa), "nada de enfermagem nem do nome antigo na capa");
+  ok(!/Cofen|Coren|Ishtar|Semíramis|Babilônia|enfermagem/i.test(capa), "nada de enfermagem nem do nome antigo na capa");
   await p.screenshot({ path: `${SHOTS}/hu_capa.png` });
 
   await f.click("#capa #ent");
@@ -82,7 +82,7 @@ async function quadroDoHospital(page) {
       reais: A.T.reduce((n, t) => n + t.q.filter((q) => /\d{4}/.test(q.f) && !/não é de prova/.test(q.f)).length, 0),
       questoes: A.T.reduce((n, t) => n + t.q.length, 0),
       enfermagem: A.T.filter((t) => /Cofen|Coren|enfermagem/i.test(t.t)).length,
-      mentora: document.body.innerText.includes("Dra. Esplêndida"),
+      mentora: document.body.innerText.includes("Dr. Osvaldinho"),
     };
   });
   ok(info.andar === 0, "entra no 1º andar");
@@ -90,7 +90,16 @@ async function quadroDoHospital(page) {
   ok(info.setores === 47, `47 setores com tema (${info.setores})`);
   ok(info.questoes > 3000 && info.reais / info.questoes > 0.95, `questões de prova real (${info.reais} de ${info.questoes})`);
   ok(info.enfermagem === 0, "nenhum tema de enfermagem sobrou");
-  ok(info.mentora, "a mentora aparece no andar");
+  ok(info.mentora, "o mentor aparece no andar");
+
+  // personagem masculino
+  await f.evaluate(() => [...document.querySelectorAll("button,span")].find((x) => /Meu crachá/.test(x.textContent))?.click());
+  await f.waitForSelector('button[data-k="fem"][data-v="0"]', { timeout: 8000 }).catch(() => {});
+  await f.evaluate(() => document.querySelector('button[data-k="fem"][data-v="0"]')?.click());
+  await f.waitForTimeout(1500); // o jogo grava o salvo com um pequeno atraso
+  const masc = await f.evaluate(() => JSON.parse(localStorage.getItem("medconduta.hu.v1") || "{}").av);
+  ok(masc && masc.fem === 0 && masc.cabelo === "curto", "dá para trocar o personagem para masculino no crachá");
+  await f.evaluate(() => document.querySelector('[data-fecha="1"]')?.click());
 
   // pontos fracos da plataforma chegaram à mentora
   await f.waitForTimeout(1500);

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Monta o Hospital Universitário Semíramis da Babilônia (app/hospital/universitario.html).
+Monta o Hospital Universitário Dr. Luís Silva (app/hospital/universitario.html).
 
 Parte do modelo 3D que o Guilherme mandou (Hospital Universitário Ishtar, feito para
 enfermagem) e troca os assuntos pelos da plataforma: os 343 temas, com as seções do
@@ -319,7 +319,7 @@ def js(o):
 def lousa(dicas, nome):
     """Texto do quadro-negro: um mnemônico do setor em até 5 linhas curtas."""
     if not dicas:
-        return nome.upper(), ["Bem-vinda à aula!"]
+        return nome.upper(), ["Boas-vindas à aula."]
     dica = min(dicas, key=len)
     titulo, _, resto = dica.partition(": ")
     palavras, linhas, atual = resto.split(), [], ""
@@ -410,10 +410,10 @@ def main():
     texto = texto.replace('$u="hospital3d.v1"', f'$u="{CHAVE_SALVO}"').replace("'hospital3d.v1'", f"'{CHAVE_SALVO}'")
     capa_velha = 'questões para as provas do Cofen e do Coren-SP. No alto fica a Casa de Nabu, a nossa universidade.'
     assert capa_velha in texto
-    texto = texto.replace(capa_velha, "questões da sua plataforma, para a SES-PE e o ENAMED. Os pacientes vão te procurar, a madrinha sabe o que você precisa estudar hoje e, no alto, fica a Casa de Nabu, a nossa Faculdade de Medicina. Entra, diva, que o plantão é babilônico.")
-    texto = texto.replace("Atravesse o portão e aprenda em cada sala.", "Bem-vinda ao seu hospital universitário.")
+    texto = texto.replace(capa_velha, "questões da sua plataforma, para a SES-PE e o ENAMED. Os pacientes procurarão atendimento, o mentor acompanha o que você precisa estudar hoje e, nos andares superiores, fica a Faculdade de Medicina.")
+    texto = texto.replace("Atravesse o portão e aprenda em cada sala.", "Boas-vindas ao seu hospital universitário.")
     texto = texto.replace("`<span>Chamado em ${ie(Vo[a.tm.sec].n)}: ${ie(a.tm.t)}</span>",
-                          "`<span>Paciente te procurando em ${ie(Vo[a.tm.sec].n)}: ${ie(a.tm.t)}</span>")
+                          "`<span>Paciente aguardando atendimento em ${ie(Vo[a.tm.sec].n)}: ${ie(a.tm.t)}</span>")
     texto = texto.replace('"Certo ou Errado (estilo Quadrix)"', '"Certo ou Errado"').replace("É assim que a Quadrix conta.", "")
     # prática de dimensionamento de enfermagem sai dos setores
     texto = texto.replace('{id:"dim",n:"Quantas pessoas no plantão?",sec:["adm","uti","cli"]',
@@ -426,16 +426,16 @@ def main():
     texto = re.sub(r'cme:\{cor:"#4c7f94",piso:"epoxi",A:\[[^\]]*\]', 'cme:{cor:"#4c7f94",piso:"epoxi",A:["maca","carro","leitoMon","painel"]', texto, count=1)
     # nome do hospital (sem mexer no identificador __vdnIshtar)
     texto = texto.replace('<p class="fonte">Folha de origem: ${ie(a.n)}</p>', '<p class="fonte">Da sua plataforma MedConduta · ${ie(a.cat||"")}</p>')
-    texto = texto.replace("ISHTAR DA BABILÔNIA", "SEMÍRAMIS DA BABILÔNIA")
+    texto = texto.replace("ISHTAR DA BABILÔNIA", S.NOME.upper())
     texto = re.sub(r"(?<!__vdn)Ishtar da Babilônia", S.NOME, texto)
-    texto = re.sub(r"(?<!__vdn)(?<![A-Za-z_])Ishtar\b", "Semíramis", texto)
+    texto = re.sub(r"(?<!__vdn)(?<![A-Za-z_])Ishtar\b", S.NOME, texto)
 
     # 4) camada de jogo: equipe, mentora, falas
     equipe = {}
     for sid, (n, d, ids, (resp, fala, cols)) in S.SETORES.items():
         dicas = dicas_do_setor(ids, temas_por_id)
         equipe[sid] = {"m": pessoa(resp), "fala": fala,
-                       "eq": [pessoa(c, dicas[j % len(dicas)] if dicas else "Bora estudar junto!") for j, c in enumerate(cols)]}
+                       "eq": [pessoa(c, dicas[j % len(dicas)] if dicas else "Vamos estudar juntos.") for j, c in enumerate(cols)]}
     a = texto.index("const EQ={\n")
     b = texto.index("\n};\nconst PELES=", a) + 3
     texto = texto[:a] + "const EQ=" + js(equipe) + ";" + texto[b:]
@@ -444,10 +444,51 @@ def main():
     texto = re.sub(r"const COLO=\[[^\]]*\];", "const COLO=" + js(S.COLO) + ";", texto, count=1)
     texto = re.sub(r"const OI=\[[^\]]*\];", "const OI=" + js(S.OI) + ";", texto, count=1)
     texto = re.sub(r"const OI4=\[[^\]]*\],OIV=\[[^\]]*\];", "const OI4=" + js(S.OI4) + ",OIV=" + js(S.OIV) + ";", texto, count=1)
-    texto = texto.replace("Pablo Vittar", "Dra. Esplêndida")
-    texto = texto.replace("Hoje você será a enfermeira circulante.", "Hoje você é a residente do campo.")
+    texto = texto.replace("Madrinha Pablo Vittar", S.MENTORA["n"]).replace("Pablo Vittar", S.MENTORA["n"])
+    texto = texto.replace("<small>Madrinha</small>", "<small>Sua mentora</small>").replace("A madrinha ", "A mentora ").replace("a madrinha ", "a mentora ").replace("a madrinha'", "a mentora'")
+    texto = texto.replace("Hoje você será a enfermeira circulante.", "Hoje você participa como residente do campo.")
+    texto = texto.replace("Você é a enfermeira circulante: vai acompanhar", "Você participa como residente de cirurgia e vai acompanhar")
+
+    # personagem feminino ou masculino (o modelo já monta os dois corpos; faltava a escolha)
+    for velho, novo in [
+        ('av:{pele:1,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0}', 'av:{pele:1,cab:0,cabelo:"longo",uni:0,jaleco:1,oculos:0,fem:1,barba:0}'),
+        ('cabelo:Oa.av.cabelo,', 'cabelo:Oa.av.cabelo,fem:Oa.av.fem?1:0,barba:Oa.av.barba||0,'),
+        ('<canvas id="pv" width="1" height="1" hidden></canvas><h3>Pele</h3>',
+         '<canvas id="pv" width="1" height="1" hidden></canvas><h3>Personagem</h3><div class="lin">${i("fem",1,"Feminino","pl")}${i("fem",0,"Masculino","pl")}</div><h3>Pele</h3>'),
+        ('.map(([r,s])=>i("cabelo",r,s,"pl")).join("")}</div><h3>Uniforme</h3>',
+         '.map(([r,s])=>i("cabelo",r,s,"pl")).join("")}</div>${e.fem?"":`<h3>Barba</h3><div class="lin">${i("barba",0,"Sem barba","pl")}${i("barba",1,"Barba cheia","pl")}${i("barba",2,"Barba rala","pl")}</div>`}<h3>Uniforme</h3>'),
+        ('e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,Ho(),zg(),a()',
+         'e[s]=s==="cabelo"?r.dataset.v:+r.dataset.v,s==="fem"&&(e.cabelo=e.fem?"longo":"curto"),Ho(),zg(),a()'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
 
     # 5) ponte com a plataforma e plantão de 12 horas
+    # parte externa: fachada branca com faixas de janela e marquise azul (pedido do Guilherme)
+    a = texto.index("/* ---- frente do prédio ---- */")
+    b = texto.index("/* ---- por dentro:", a)
+    texto = texto[:a] + open(os.path.join(AQUI, "fachada.js"), encoding="utf-8").read() + texto[b:]
+    i0 = texto.index("function q(y){let K=new we,ca=0;")
+    i1 = texto.index("return ua.position.y=y*5,ua}", i0)
+    casca = texto[i0:i1]
+    for velho, novo in [
+        ('"#1b3a86"', '"#f1f2ee"'),
+        ('K.box(-Ii+ia*2,1.9,R*21.6,ia%4===0?.5:.14,3.8,.22,ia%4===0?"#e8d0a0":"#dba83c",{m:"liso"})',
+         'K.box(-Ii+ia*2,ia%4===0?1.9:2.2,R*21.6,ia%4===0?.5:.12,ia%4===0?3.8:1.5,.22,ia%4===0?"#f1f2ee":"#bcc6ce",{m:"liso"})'),
+        ('(ia*7+y*3+(R>0?2:0))%5<2&&ia<44&&K.box(-Ii+ia*2+1,1.9,R*21.51,1.7,3.2,.04,"#ffe3a6",{m:"luz"})',
+         'ia<44&&K.box(-Ii+ia*2+1,2.2,R*21.51,2,1.5,.04,(ia*7+y*3+(R>0?2:0))%5<2?"#d8ecf7":"#3e5d75",{m:(ia*7+y*3+(R>0?2:0))%5<2?"luz":"liso"})'),
+        ('ia%4===0?"#e8d0a0":"#dba83c"', 'ia%4===0?"#f1f2ee":"#bcc6ce"'),
+        ('"#e8d0a0"', '"#eceeea"'), ('"#dba83c"', '"#9fb0bd"'),
+    ]:
+        assert velho in casca, velho
+        casca = casca.replace(velho, novo)
+    texto = texto[:i0] + casca + texto[i1:]
+
+    # mentor (Dr. Osvaldinho): textos no masculino e boneco masculino
+    texto = texto.replace("const luxBoneco=()=>X._c({npc:1,fem:1,cabelo:'longo',", "const luxBoneco=()=>X._c({npc:1,fem:0,cabelo:'curto',barba:0,")
+    for velho, novo in [("Sua mentora", "Seu mentor"), ("sua mentora", "seu mentor"), ("A mentora", "O mentor"),
+                        ("a mentora", "o mentor"), ("da mentora", "do mentor"), ("com ela,", "com ele,")]:
+        texto = texto.replace(velho, novo)
     extra = open(os.path.join(AQUI, "plantao.js"), encoding="utf-8").read()
     i = texto.rindex("</body>") if "</body>" in texto else len(texto)
     texto = texto[:i] + "<script>\n" + extra + "\n</script>\n" + texto[i:]
