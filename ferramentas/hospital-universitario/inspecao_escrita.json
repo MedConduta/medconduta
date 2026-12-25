@@ -5376,7 +5376,7 @@
   {
    "v": [
     "Doença aguda no idoso pode aparecer como confusão, queda ou incontinência.",
-    "No idoso, a febre pode faltar na infecção.",
+    "Delirium no idoso exige buscar causa orgânica.",
     "Depressão pode causar déficit cognitivo, a pseudodemência.",
     "Iatrogenia não ocorre só por erro médico."
    ],
@@ -5476,7 +5476,7 @@
   {
    "v": [
     "Dumping precoce é osmótico.",
-    "Dumping tardio causa hipoglicemia.",
+    "Dumping tardio: hipoglicemia por pico de insulina.",
     "Após bypass, repõem-se ferro, B12 e cálcio.",
     "Deficiência de cobre pode ocorrer após bypass."
    ],
@@ -6560,9 +6560,9 @@
     "Dermátomos: T4 no mamilo e T10 no umbigo.",
     "Sensibilidade perianal preservada indica lesão incompleta."
    ],
-   "f": "Choque neurogênico cursa com hipotensão e taquicardia.",
-   "certo": "Choque neurogênico cursa com hipotensão e bradicardia.",
-   "porque": "Perde-se o simpático, se a lesão é acima de T6.",
+   "f": "No choque medular, os reflexos ficam exaltados.",
+   "certo": "No choque medular há arreflexia, que termina com a volta do reflexo bulbocavernoso.",
+   "porque": "Choque medular é perda neurológica transitória, não choque circulatório.",
    "fonte": "Resumo: Como cai na prova"
   },
   {
@@ -7013,7 +7013,7 @@
   },
   {
    "v": [
-    "Na criança, a cabeça vale 18%.",
+    "No lactente, a cabeça vale 18%.",
     "Débito urinário alvo: 0,5 mL/kg/h no adulto.",
     "Débito urinário alvo: 1 mL/kg/h na criança.",
     "Escarotomia: queimadura circunferencial com isquemia."
@@ -7040,7 +7040,7 @@
   {
    "v": [
     "Toxoplasmose congênita: coriorretinite e hidrocefalia.",
-    "Rubéola congênita: catarata, surdez e cardiopatia.",
+    "Zika congênita: microcefalia grave e artrogripose.",
     "Varicela congênita: cicatrizes em zigue-zague e hipoplasia de membros.",
     "Parvovírus B19: anemia fetal e hidropisia não imune."
    ],
@@ -7326,6 +7326,476 @@
    "certo": "A ADEM costuma ser monofásica.",
    "porque": "Surge 2 a 3 semanas após infecção ou vacina e não recorre na maioria.",
    "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "abordagem-anemias": [
+  {
+   "v": [
+    "Anemia: exames iniciais são hemograma e reticulócitos.",
+    "Anemia de doença crônica: ferritina normal ou alta.",
+    "No adulto, ferropriva é sobretudo por perda crônica de sangue.",
+    "Anemias hemolíticas não dão VCM baixo."
+   ],
+   "f": "A hepcidina aumenta a liberação de ferro dos macrófagos.",
+   "certo": "A hepcidina reduz a absorção de ferro e a liberação pelos macrófagos.",
+   "porque": "Por isso o ferro fica preso na anemia de doença crônica.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "G6PD: corpúsculos de Heinz e bite cells.",
+    "Mieloftise: eritroblastos e formas jovens no sangue.",
+    "Rouleaux sugere mieloma.",
+    "Parvovírus B19 pode causar aplasia pura da série vermelha."
+   ],
+   "f": "A EPO é produzida principalmente pelo fígado.",
+   "certo": "A EPO vem principalmente do rim e, em 2º lugar, do fígado.",
+   "porque": "Por isso a DRC causa anemia.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Anemia da DRC: repor ferro antes do agente estimulador.",
+    "Metemoglobinemia pode ser causada por dapsona.",
+    "Metemoglobinemia: azul de metileno.",
+    "Porfiria aguda: dor abdominal, neuropatia e urina escura."
+   ],
+   "f": "Na metemoglobinemia, a cianose melhora com oxigênio.",
+   "certo": "Na metemoglobinemia, a cianose não responde ao oxigênio, com PaO2 normal.",
+   "porque": "A hemoglobina oxidada não carrega oxigênio.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "gota": [
+  {
+   "v": [
+    "Gota: hipoexcreção renal na maioria dos casos.",
+    "Podagra: crise típica na 1ª metatarsofalangiana.",
+    "Cristais em agulha com birrefringência negativa.",
+    "Puncionar para excluir artrite séptica."
+   ],
+   "f": "Ácido úrico normal na crise exclui gota.",
+   "certo": "Ácido úrico pode estar normal na crise de gota.",
+   "porque": "O diagnóstico é pelos cristais.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Crise de gota: AINE, colchicina em dose baixa ou corticoide.",
+    "Crise de gota na DRC: corticoide.",
+    "Colchicina: evitar com claritromicina e ciclosporina.",
+    "Hiperuricemia assintomática não se trata."
+   ],
+   "f": "Na crise de gota, inicia-se o alopurinol.",
+   "certo": "Não se inicia nem se suspende o alopurinol na crise.",
+   "porque": "Mudar o ácido úrico na crise prolonga o ataque.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hipouricemiante: tofo, dano radiográfico ou 2 ou mais crises por ano.",
+    "Alopurinol: meta de ácido úrico abaixo de 6.",
+    "Ao iniciar o alopurinol, profilaxia com colchicina.",
+    "Hipertenso com gota: trocar tiazídico por losartana."
+   ],
+   "f": "Os cristais da pseudogota têm birrefringência negativa.",
+   "certo": "Na pseudogota, cristais romboides com birrefringência positiva.",
+   "porque": "Agulha com birrefringência negativa é urato, da gota.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "polipos-colonicos-rastreamento": [
+  {
+   "v": [
+    "Pólipo de maior risco: adenoma viloso.",
+    "Adenoma de 10 mm ou mais tem maior risco.",
+    "Displasia de alto grau aumenta o risco.",
+    "FIT positivo: colonoscopia."
+   ],
+   "f": "Parente de 1º grau com câncer antes dos 60: rastreio igual à população.",
+   "certo": "Parente de 1º grau antes dos 60: começar aos 40, ou 10 anos antes do caso.",
+   "porque": "Colonoscopia a cada 5 anos.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "PAF: mutação do APC.",
+    "PAF: mais de 100 adenomas.",
+    "PAF: colectomia profilática.",
+    "Lynch: câncer de endométrio e de cólon direito."
+   ],
+   "f": "Gardner cursa com tumor do SNC.",
+   "certo": "Gardner: osteoma e desmoide; Turcot: tumor do SNC.",
+   "porque": "As alternativas costumam trocar os dois.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Peutz-Jeghers: lentigos labiais.",
+    "Peutz-Jeghers pode causar intussuscepção.",
+    "DII: colonoscopia 8 anos após o início.",
+    "Proctite isolada segue o rastreio da população."
+   ],
+   "f": "Pólipo com invasão angiolinfática ressecado pela colonoscopia dispensa colectomia.",
+   "certo": "Invasão angiolinfática ou carcinoma pouco diferenciado: colectomia.",
+   "porque": "O risco de linfonodo comprometido é alto.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "sepse-neonatal": [
+  {
+   "v": [
+    "Sepse precoce: estreptococo do grupo B e E. coli.",
+    "Listeria também causa sepse precoce.",
+    "Sepse tardia: estafilococo coagulase-negativo.",
+    "Cateter central é fator de risco da sepse tardia."
+   ],
+   "f": "Bolsa rota de 10 horas é fator de risco para sepse neonatal.",
+   "certo": "O fator de risco é bolsa rota de 18 horas ou mais.",
+   "porque": "Corioamnionite e febre materna também são.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "RN com desconforto e fator de risco: hemograma, PCR e hemocultura.",
+    "Esquema: penicilina cristalina ou ampicilina com gentamicina.",
+    "Hemocultura periférica é o padrão-ouro.",
+    "Hemograma e PCR valem pelo valor preditivo negativo."
+   ],
+   "f": "RN assintomático de mãe com EGB sem profilaxia colhe exames e recebe antibiótico.",
+   "certo": "RN assintomático de mãe com EGB: observação clínica por 48 h.",
+   "porque": "Exames e antibiótico entram só se surgirem sinais.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Plaquetopenia persistente na UTI neonatal: pensar em fungo.",
+    "Plaquetopenia persistente também sugere CMV.",
+    "Hiperglicemia pode ser sinal de sepse no prematuro.",
+    "Na precoce, cobrir Gram-positivos e Gram-negativos."
+   ],
+   "f": "O esquema da sepse neonatal é o mesmo na meningite.",
+   "certo": "A meningite muda o esquema antibiótico.",
+   "porque": "Exige drogas e doses que atravessem a barreira.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "parada-cardiorrespiratoria-rcp": [
+  {
+   "v": [
+    "Ritmos chocáveis: FV e TV sem pulso.",
+    "Após o choque, RCP imediata, sem checar pulso.",
+    "Carga bifásica de 120 a 200 J.",
+    "Carga monofásica de 360 J."
+   ],
+   "f": "Assistolia se trata com choque e atropina.",
+   "certo": "Assistolia: compressões e adrenalina; sem choque nem atropina.",
+   "porque": "Ritmo não chocável não responde ao choque.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Compressões de 100 a 120 por minuto.",
+    "Profundidade de 5 a 6 cm.",
+    "Sem via aérea avançada: 30:2.",
+    "Troca de quem comprime a cada 2 minutos."
+   ],
+   "f": "Com via aérea avançada, mantém-se a relação 30:2.",
+   "certo": "Com via aérea avançada: compressões contínuas e 1 ventilação a cada 6 s.",
+   "porque": "Não se pausa a compressão para ventilar.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "FV: adrenalina após o 2º choque.",
+    "FV refratária: amiodarona 300 mg após o 3º choque.",
+    "Torsades: magnésio.",
+    "Linha reta: checar cabos, ganho e derivação."
+   ],
+   "f": "EtCO2 abaixo de 10 indica RCP de boa qualidade.",
+   "certo": "EtCO2 abaixo de 10 indica RCP ruim; subida abrupta sugere retorno.",
+   "porque": "O CO2 expirado reflete o débito gerado pelas compressões.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "choque-cardiogenico-classificacao": [
+  {
+   "v": [
+    "O sinal mais precoce de choque é a taquicardia.",
+    "Débito cardíaco é FC vezes volume sistólico.",
+    "O choque distributivo é o único com débito alto.",
+    "O cardiogênico é o único com POAP alta."
+   ],
+   "f": "Sem hipotensão, não há choque.",
+   "certo": "Choque não exige hipotensão.",
+   "porque": "Lactato alto com hipoperfusão já é choque.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Neurogênico: hipotensão, bradicardia e pele quente.",
+    "Vasopressina não tem efeito inotrópico.",
+    "Milrinona inibe a fosfodiesterase.",
+    "ECMO VV só oxigena."
+   ],
+   "f": "O balão intra-aórtico infla na sístole.",
+   "certo": "O balão intra-aórtico infla na diástole.",
+   "porque": "Aumenta a perfusão coronária e reduz a pós-carga.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Balão intra-aórtico é contraindicado na insuficiência aórtica.",
+    "Balão intra-aórtico é contraindicado na dissecção.",
+    "Delta PP exige ventilação controlada e ritmo sinusal.",
+    "Choque séptico frio na criança: adrenalina."
+   ],
+   "f": "Para suporte hemodinâmico, usa-se ECMO venovenosa.",
+   "certo": "Suporte hemodinâmico exige ECMO venoarterial.",
+   "porque": "A venovenosa só troca gases.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "parto-vaginal-operatorio": [
+  {
+   "v": [
+    "Fórcipe: dilatação completa.",
+    "Fórcipe: bolsa rota e cabeça insinuada.",
+    "Fórcipe: variedade de posição conhecida.",
+    "Simpson é o fórcipe mais usado."
+   ],
+   "f": "Kielland é o fórcipe da cabeça derradeira.",
+   "certo": "Piper é o fórcipe da cabeça derradeira; Kielland, das transversas.",
+   "porque": "O Kielland tem articulação deslizante e permite rotação.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Vácuo pode causar céfalo-hematoma.",
+    "Hemorragia subgaleal: aumento difuso e flutuante após vácuo.",
+    "Prolapso de cordão: empurrar a apresentação e cesárea.",
+    "Bloqueio pudendo: referência na espinha isquiática."
+   ],
+   "f": "Sem descida após 3 trações, insiste-se com o fórcipe.",
+   "certo": "Sem descida após 3 trações: parar e fazer cesárea.",
+   "porque": "Insistir aumenta o trauma materno e fetal.",
+   "fonte": "Resumo: Sinais de alerta"
+  },
+  {
+   "v": [
+    "Sinal da tartaruga sugere distocia de ombro.",
+    "Na distocia de ombro, chamar ajuda.",
+    "Parto pélvico: manobra de Bracht.",
+    "Cabeça derradeira: Mauriceau."
+   ],
+   "f": "Herpes genital ativo no parto permite o parto vaginal.",
+   "certo": "Herpes genital ativo é indicação absoluta de cesárea.",
+   "porque": "O RN se contamina na passagem pelo canal.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "drge-pediatrica": [
+  {
+   "v": [
+    "Lactente que regurgita, ganha peso e está bem: refluxo fisiológico.",
+    "Refluxo fisiológico: tranquilizar e orientar.",
+    "Conduta inicial: evitar hiperalimentação.",
+    "Mantém-se o aleitamento materno."
+   ],
+   "f": "Sandifer é uma crise convulsiva do lactente com refluxo.",
+   "certo": "Sandifer é uma postura ligada ao refluxo, não convulsão.",
+   "porque": "Extensão de pescoço e tronco após as mamadas.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Lactente com DRGE em aleitamento: considerar APLV.",
+    "IBP só com esofagite ou falha das medidas.",
+    "Escolar com disfagia, impactação e atopia: esofagite eosinofílica.",
+    "Esofagite eosinofílica: EDA com biópsias."
+   ],
+   "f": "Fundoplicatura de Nissen é a 1ª conduta na DRGE da criança.",
+   "certo": "Nissen fica para a DRGE grave refratária ou o neuropata.",
+   "porque": "A maioria melhora com medidas e remédio.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "seguranca-prevencao-acidentes-infancia": [
+  {
+   "v": [
+    "Abaixo de 1 ano, a principal causa de morte acidental é sufocação.",
+    "De 1 a 4 anos, afogamento.",
+    "Quedas lideram as internações.",
+    "Dormir de barriga para cima, em berço vazio."
+   ],
+   "f": "Andador ajuda a criança a andar mais cedo e é seguro.",
+   "certo": "Andador não se usa.",
+   "porque": "Causa quedas e não acelera a marcha.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Booster até 1,45 m de altura.",
+    "Banco traseiro: lei até 10 anos.",
+    "Piscina: cerca e supervisão de toque.",
+    "Antecipar riscos é pilar da puericultura."
+   ],
+   "f": "Pilha botão ingerida: observar e esperar a eliminação.",
+   "certo": "Pilha botão no esôfago: endoscopia imediata.",
+   "porque": "Causa necrose da mucosa em poucas horas.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "neutropenia-febril": [
+  {
+   "v": [
+    "Neutropenia febril: neutrófilos abaixo de 500 com febre.",
+    "Antibiótico na 1ª hora, sem esperar resultados.",
+    "Toque retal é proibido no neutropênico.",
+    "Esquema: betalactâmico antipseudomonas."
+   ],
+   "f": "Vancomicina faz parte do esquema empírico inicial de rotina.",
+   "certo": "Vancomicina não é rotina; só com indicação.",
+   "porque": "Instabilidade, cateter, pele, pneumonia ou MRSA.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "MASCC de 21 ou mais: baixo risco.",
+    "Baixo risco: amoxicilina-clavulanato com ciprofloxacino em casa.",
+    "Nódulo com halo na TC sugere aspergilose.",
+    "Aspergilose: voriconazol."
+   ],
+   "f": "Ertapenem cobre Pseudomonas.",
+   "certo": "Ertapenem não cobre Pseudomonas.",
+   "porque": "Meropenem e imipenem cobrem.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Tiflite: dor em fossa ilíaca direita e espessamento do ceco.",
+    "Tiflite: tratamento clínico.",
+    "Na febre de origem indeterminada no Brasil, pensar primeiro em tuberculose.",
+    "PPD negativo não exclui tuberculose disseminada."
+   ],
+   "f": "Tiflite exige cirurgia imediata.",
+   "certo": "Tiflite se trata clinicamente; cirurgia só nas complicações.",
+   "porque": "Perfuração e sangramento grave é que levam à cirurgia.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "hipofise-hiperprolactinemia": [
+  {
+   "v": [
+    "Antes da RM: β-hCG, fármacos, TSH e função renal.",
+    "Risperidona e metoclopramida elevam a prolactina.",
+    "Microadenoma: menor que 10 mm.",
+    "Macroadenoma com prolactina baixa: pensar em efeito gancho."
+   ],
+   "f": "Prolactinoma com compressão do quiasma exige cirurgia.",
+   "certo": "Mesmo com compressão visual, o prolactinoma se trata com cabergolina.",
+   "porque": "O agonista dopaminérgico reduz o tumor rapidamente.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Gestante com prolactinoma: suspender o agonista.",
+    "Na gestante, segue-se pela clínica, sem dosar prolactina.",
+    "Acromegalia: GH após glicose confirma.",
+    "Acromegalia: cirurgia é a 1ª escolha."
+   ],
+   "f": "No hipopituitarismo, repõe-se levotiroxina antes do cortisol.",
+   "certo": "No hipopituitarismo, repõe-se cortisol antes da levotiroxina.",
+   "porque": "A levotiroxina pode precipitar crise adrenal.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Sheehan: agalactia após hemorragia pós-parto.",
+    "Macroadenoma não funcionante: cirurgia.",
+    "Diabetes insípido: teste da desmopressina.",
+    "Acromegalia: hiperidrose e diastema."
+   ],
+   "f": "No hipotireoidismo central, ajusta-se a dose pelo TSH.",
+   "certo": "No hipotireoidismo central, segue-se o T4 livre.",
+   "porque": "O TSH não é confiável quando a hipófise falha.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "tuberculose-pediatrica": [
+  {
+   "v": [
+    "Na criança, o diagnóstico de TB é sobretudo clínico-epidemiológico.",
+    "A baciloscopia tem baixa sensibilidade na criança.",
+    "Xpert MTB/RIF Ultra é o teste molecular mais sensível.",
+    "A forma extrapulmonar mais comum na criança é a ganglionar."
+   ],
+   "f": "O corte da PT na criança vacinada com BCG é 10 mm.",
+   "certo": "O corte da PT é 5 mm, com ou sem BCG.",
+   "porque": "A BCG não muda o corte da prova tuberculínica.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Contato com PT de 5 mm ou mais e RX normal: tratar ILTB.",
+    "Contato com PT abaixo de 5 mm: repetir em 8 semanas.",
+    "Conversão: aumento de 10 mm.",
+    "RN coabitante de bacilífero: não vacinar e fazer quimioprofilaxia."
+   ],
+   "f": "Criança com TB deve ficar isolada durante todo o tratamento.",
+   "certo": "Criança com TB não precisa de isolamento após iniciar o tratamento.",
+   "porque": "A criança costuma ser paucibacilar.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "TB meníngea: 12 meses de tratamento.",
+    "TB meníngea: associar corticoide.",
+    "Hepatotoxicidade: suspender e reintroduzir um a um.",
+    "Derrame pleural linfocítico com ADA acima de 40 sugere TB."
+   ],
+   "f": "A TB osteoarticular se trata por 6 meses.",
+   "certo": "TB osteoarticular e meníngea: 12 meses.",
+   "porque": "São formas de penetração difícil dos remédios.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "cancer-ovario": [
+  {
+   "v": [
+    "CA-125: tumor epitelial.",
+    "AFP: seio endodérmico.",
+    "LDH: disgerminoma.",
+    "Inibina: tumor de granulosa."
+   ],
+   "f": "O câncer de ovário tem rastreamento eficaz com CA-125 e ultrassom.",
+   "certo": "Não há rastreamento eficaz para câncer de ovário.",
+   "porque": "CA-125 e ultrassom de rotina não reduzem a mortalidade.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Papilas e áreas sólidas irregulares sugerem malignidade.",
+    "Fluxo intenso e ascite sugerem malignidade.",
+    "Teratoma: massa mista com sombra acústica.",
+    "Torção: laparoscopia com distorção, preservando o ovário."
+   ],
+   "f": "Septo fino e reforço acústico sugerem malignidade.",
+   "certo": "Septo fino e reforço acústico não sugerem malignidade.",
+   "porque": "Sugerem cisto benigno.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Tumor de granulosa produz estrogênio.",
+    "Meigs: fibroma, ascite e hidrotórax.",
+    "Krukenberg: células em anel de sinete.",
+    "O estadiamento do câncer de ovário é cirúrgico."
+   ],
+   "f": "Contraceptivo oral aumenta o risco de câncer de ovário.",
+   "certo": "Contraceptivo oral protege contra o câncer de ovário.",
+   "porque": "Laqueadura, gestação e amamentação também protegem.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
   }
  ]
 }
