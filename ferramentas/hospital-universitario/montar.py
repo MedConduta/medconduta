@@ -409,6 +409,13 @@ def main():
     _vazios = {"dna", "onda", "xicara", "escova"}
     for nome in set(SIMBOLOS.values()):
         assert re.search(r"[{,}]\s*" + nome + r"\(o[,)]", _ei) and nome not in _vazios, f"objeto inexistente ou vazio: {nome}"
+    # paciente com a queixa típica (queixas.py) no lugar do objeto, nos temas clínicos
+    from queixas import QUEIXAS
+    ids = {t["n"] for t in wc}
+    assert not set(QUEIXAS) - ids, f"queixa de tema inexistente: {set(QUEIXAS) - ids}"
+    for t in wc:
+        if t["n"] in QUEIXAS:
+            t["pq"] = QUEIXAS[t["n"]]
 
     # 1) título
     L[1] = re.sub(r"<title>.*?</title>", f"<title>{S.NOME_LONGO} · MedConduta</title>", L[1], count=1)
@@ -786,6 +793,31 @@ def main():
     assert texto.count(ESTRELA) >= 1
     texto = texto.replace(ESTRELA, "%3Crect x='-9' y='-9' width='18' height='18' rx='4' fill='%23ffffff'/%3E%3Cpath fill='%23e04848' d='M-2.6-6.5h5.2v3.9h3.9v5.2h-3.9v3.9h-5.2v-3.9h-3.9v-5.2h3.9z'/%3E")
     texto = texto.replace("</style>", ".hu-reset .bt.perigo{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}</style>", 1)
+
+    # pacientes nos temas: sentado diante do móvel do tema (ou deitado no leito), com balão de fala;
+    # a queixa aparece no rótulo do tema mais próximo
+    HU_PAC = ('function huBalao(b,x,y,z){b.sph(x,y,z,.17,"#ffffff",{ry2:.125,s:16});b.cone(x-.07,y-.13,z,.045,.1,"#ffffff",{rz:2.7});'
+              'for(let i=-1;i<=1;i++)for(let k of[-1,1])b.sph(x+i*.065,y,z+k*.118,.021,"#2b3a55",{s:6})}'
+              'function huPaciente(b,sa){let h=0;for(const c of sa.n)h=(h*31+c.charCodeAt(0))>>>0;const r=n=>(h=(h*1103515245+12345)>>>0)%n;'
+              'Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,Ns[r(Ns.length)],["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"][r(6)],yu[r(yu.length)]));'
+              'huBalao(b,.12,1.68,0)}')
+    for velho, novo in [
+        ('function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}',
+         'function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}' + HU_PAC),
+        ('ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let ha=da.L==="I"?.95:O[1]+.75,',
+         'ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let huDt=/leito|maca|parto|uti|iso|gest|berco/i.test(Ba),huPq=sa.pq&&!huDt,huD=O[1]+.45,huX=da.u+Math.sin(da.r)*huD,huZ=da.w+Math.cos(da.r)*huD;'
+         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));ea.obst.push([huX,huZ,.32,.32])}else if(sa.pq)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,.35,1.4,-.7));'
+         'let ha=(da.L==="I"?.95:O[1]+.75)+(huPq?.95:0),'),
+        ('Ua.obj=b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)',
+         'Ua.obj=sa.pq?null:b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)'),
+        (',i=[],r=0;for(let[s]of e){let t=zb(s.x,3.15,s.z);',
+         ',i=[],r=0,hn=e.filter(x=>x[0].tm.pq&&x[2]<6.5).sort((x,y)=>x[2]-y[2])[0];hn=hn&&hn[0];for(let[s]of e){let t=zb(s.x,3.15,s.z);'),
+        ('n.e!==s&&(n.e=s,n.textContent=s.tm.t,n.style.setProperty("--c",s.cor))',
+         '(n.e!==s||n.hq!==(s===hn))&&(n.e=s,n.hq=s===hn,n.innerHTML=ie(s.tm.t)+(n.hq?`<small class="huq">“${ie(s.tm.pq)}”</small>`:""),n.style.setProperty("--c",s.cor))'),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
+    texto = texto.replace("</style>", ".chip .huq{display:block;margin-top:4px;font-weight:500;font-style:italic;font-size:.9em;line-height:1.25;color:#fdf3d6}.chip:has(.huq){max-width:300px}</style>", 1)
 
     # revisão geral: textos de celular, busca, contagem da capa e chip da missão longe do controle
     for velho, novo in [
