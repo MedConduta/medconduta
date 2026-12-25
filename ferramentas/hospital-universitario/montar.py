@@ -30,6 +30,7 @@ import setores as S  # noqa: E402
 QUESTOES_POR_TEMA = 10
 BANCAS_ALVO = ("SES-PE", "ENAMED")
 EXTRAS = {}
+AUSC_INFO = {}
 REF_AULA = re.compile(r"MEDCURSO|Medcurso|aulas? b[ôo]nus|meio de curso", re.I)
 IMAGEM_FALTANDO = []
 FLASH_POR_TEMA = 8
@@ -796,6 +797,53 @@ def main():
     ]:
         assert texto.count(velho) == 1, velho
         texto = texto.replace(velho, novo)
+    # ausculta: aba "Ausculta" nas aulas dos temas ligados e um treino na Prática
+    import ausculta_catalogo as AC
+    pasta_aus = os.path.join(os.path.dirname(SAIDA), "ausculta")
+    sons = [s for s in AC.SONS if os.path.exists(os.path.join(pasta_aus, s["arq"]))]
+    por_tema = {}
+    for s in sons:
+        for tm in wc:
+            if re.search(s["temas"], tm["t"]):
+                por_tema.setdefault(tm["n"], []).append(s["id"])
+    dados = {"sons": [{k: v for k, v in s.items() if k != "temas"} for s in sons], "porTema": por_tema}
+    with open(os.path.join(pasta_aus, "CREDITOS.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(AC.creditos_md(sons))
+    AUSC_INFO.update(sons=len(sons), reais=sum(1 for s in sons if not s["sim"]), temas=len(por_tema))
+    for velho, novo in [
+        ('let i=o.q.length,r=[["aula","Aula"],', 'let i=o.q.length,r=[["aula","Aula"],...(window.__huAusc&&window.__huAusc.dados.porTema[o.n]?[["aus","Ausculta"]]:[]),'),
+        ('if((o==="tr"||o==="ce"||o==="dis")&&window.__vdnAba)', 'if(window.__huAusc&&window.__huAusc.para(),o==="aus"&&window.__huAusc)return vo.placas([],ue.cor),window.__huAusc.aba(e,a);if((o==="tr"||o==="ce"||o==="dis")&&window.__vdnAba)'),
+        ('function Jc(){ks(),', 'function Jc(){ks(),window.__huAusc&&window.__huAusc.para(),'),
+        ('Escolha uma, faça e veja a sua nota.</p><div class="gr">${Gc.map(',
+         'Escolha uma, faça e veja a sua nota.</p><div class="gr">${window.__huAusc&&window.__huAusc.dados.sons.length?`<button class="sc" style="--c:#c0392b" data-aus="1"><b>Ausculta: que som é este?</b><small>Bulhas, sopros, ruídos pulmonares e abdominais. Ouça e reconheça o achado.</small>${Oa.lab.ausculta?`<small>Melhor resultado: ${Oa.lab.ausculta}%</small>`:""}</button>`:""}${Gc.map('),
+        ('o.querySelectorAll("[data-l]").forEach(a=>a.onclick=()=>Hg(a.dataset.l))})}',
+         'o.querySelectorAll("[data-l]").forEach(a=>a.onclick=()=>Hg(a.dataset.l));{const z=o.querySelector("[data-aus]");z&&(z.onclick=()=>window.__huAusc.pratica())}})}'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    aus_js = open(os.path.join(AQUI, "ausculta.js"), encoding="utf-8").read()
+    i = texto.rindex("</body>") if "</body>" in texto else len(texto)
+    texto = texto[:i] + "<script>\nwindow.__huAuscDados=" + js(dados) + ";\n" + aus_js + "\n</script>\n" + texto[i:]
+    # painel de entrada da aba (fora do 3D): data de abertura, último assunto e questões de hoje
+    for velho, novo in [
+        ('cfg:{...Oa.cfg,...o.cfg}})}catch{}', 'cfg:{...Oa.cfg,...o.cfg}})}catch{}Oa.ab||(Oa.ab=new Date().toLocaleDateString("pt-BR"),setTimeout(()=>Ho(),0));'),
+        ('function Br(o,a,e){ks(),', 'function Br(o,a,e){Oa.ult=o.t,Ho(),ks(),'),
+        ('function Fb(o,a){', 'function Fb(o,a){{const d=new Date().toLocaleDateString("pt-BR");Oa.hoje&&Oa.hoje.d===d?Oa.hoje.n++:Oa.hoje={d,n:1}}'),
+        ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));', 'te("#cpe").onclick=()=>ip(()=>Qi("eu"));/^#editar/.test(location.hash)?setTimeout(()=>ip(()=>Qi("eu")),60):/^#entrar/.test(location.hash)&&setTimeout(()=>uo==="capa"&&ip(),60);'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    # a plataforma avisa quando a tela é de toque (alguns navegadores só contam isso ao iframe depois do primeiro toque)
+    TOQUE = ('<script>if(/toque/.test(location.hash)&&!matchMedia("(pointer:coarse)").matches){'
+             'const mm=window.matchMedia.bind(window);window.matchMedia=q=>/pointer:\\s*coarse/.test(q)?{matches:!0,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:mm(q);'
+             'for(const sh of document.styleSheets){try{for(const r of sh.cssRules)if(r.media&&/pointer:\\s*coarse/.test(r.media.mediaText))r.media.mediaText=r.media.mediaText.replace(/\\(pointer:\\s*coarse\\)/g,"all")}catch{}}}</script>')
+    assert texto.count("</style></head><body>") == 1
+    texto = texto.replace("</style></head><body>", "</style></head><body>" + TOQUE, 1)
+    cat_de = {x["id"]: x["categoria"] for x in json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))}
+    cats = sorted({cat_de.get(tm["n"], "Outros") for tm in wc})
+    painel = {"cats": cats, "t": [[cats.index(cat_de.get(tm["n"], "Outros")), len(tm["q"]) + len(EXTRAS.get(tm["n"], []))] for tm in wc]}
+    with open(os.path.join(os.path.dirname(SAIDA), "painel.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(painel, f, ensure_ascii=False, separators=(",", ":"))
     MV = "function marcaVolta(a,x,z,ja){S.volta="
     assert texto.count(MV) == 1
     texto = texto.replace(MV, "function marcaVolta(a,x,z,ja){if(window.__huApagando)return;S.volta=")
@@ -806,6 +854,7 @@ def main():
         f.write(texto)
     with open(os.path.join(os.path.dirname(SAIDA), "questoes-extra.json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(js(EXTRAS))
+    print(f"ausculta: {AUSC_INFO.get('sons')} sons ({AUSC_INFO.get('reais')} gravações reais) em {AUSC_INFO.get('temas')} temas")
     print(f"extra: {sum(len(v) for v in EXTRAS.values())} questões da SES-PE e do ENAMED em questoes-extra.json "
           f"({sum(1 for v in EXTRAS.values() for q in v if q.get('im'))} com imagem; {len(IMAGEM_FALTANDO)} sem o arquivo da imagem)")
     nq = sum(len(t["q"]) for t in wc)
