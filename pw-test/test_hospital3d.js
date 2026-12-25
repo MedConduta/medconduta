@@ -28,9 +28,15 @@ const RESPOSTAS = [
 async function abrir(browser, contexto) {
   const ctx = await browser.newContext({ ...contexto, serviceWorkers: "block" });
   const gravacoes = [];
+  const salvos = [];
   await ctx.route("https://medconduta-ai.medcondutaa.workers.dev/**", (r) => {
     const req = r.request();
     // o backup diário é da própria plataforma (acontece em qualquer aba), não do jogo
+    // o progresso do hospital vai para um store próprio da conta ("hospital"), nunca para as respostas
+    if (req.method() === "PUT" && /\/data\/hospital\/estado$/.test(req.url())) {
+      salvos.push(req.postDataJSON());
+      return r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
+    }
     if (req.method() !== "GET" && !/\/data\/backups\//.test(req.url())) gravacoes.push(req.url());
     if (/respostas/.test(req.url()) && req.method() === "GET")
       return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(RESPOSTAS) });
@@ -43,6 +49,7 @@ async function abrir(browser, contexto) {
   const page = await ctx.newPage();
   page.erros = [];
   page.gravacoes = gravacoes;
+  page.salvos = salvos;
   page.on("pageerror", (e) => page.erros.push(e.message));
   return page;
 }
@@ -144,7 +151,15 @@ async function quadroDoHospital(page) {
   ok(/09:00/.test(relogio), "o relógio do plantão anda uma hora por paciente");
   await p.screenshot({ path: `${SHOTS}/hu_questao.png` });
 
-  ok(p.gravacoes.length === 0, `o jogo não gravou nada na plataforma (${p.gravacoes.join(", ")})`);
+  ok(p.gravacoes.length === 0, `o jogo não gravou nada nas respostas da plataforma (${p.gravacoes.join(", ")})`);
+  await p.waitForTimeout(3500);
+  const ultimo = p.salvos[p.salvos.length - 1];
+  ok(
+    ultimo && ultimo.dados && /"erro"/.test(ultimo.dados["medconduta.hu.v1"] || "") && ultimo.dados["medconduta.hu.plantao"],
+    `o progresso do hospital foi salvo sozinho na conta (${p.salvos.length} envios)`
+  );
+  const extras = await f.evaluate(() => window.__huExtras || 0);
+  ok(extras > 2000, `todas as questões da SES-PE e do ENAMED chegaram (${extras} a mais)`);
   ok(p.erros.length === 0, `sem erros na página${p.erros.length ? ": " + p.erros.slice(0, 3).join(" | ") : ""}`);
 
   // sair da aba
