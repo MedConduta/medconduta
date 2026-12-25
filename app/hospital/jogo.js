@@ -10,7 +10,7 @@ import * as THREE from "./three.js";
 import { RoundedBoxGeometry } from "./three.js";
 import { ANDARES, MEDIDAS, IDENTIDADE } from "./dados.js";
 import { montarSala, material, textura } from "./moveis.js";
-import { criarPessoa } from "./pessoas.js";
+import { criarPessoa, aparencia, FIGURANTES } from "./pessoas.js";
 import { desenharSimbolo } from "./simbolo.js";
 
 const CAM_DEITADO = new THREE.Vector3(0, 8.2, 6.4);
@@ -81,7 +81,7 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
 
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
 
-  const hemi = new THREE.HemisphereLight("#fffaf0", "#c4b8a3", 2.5);
+  const hemi = new THREE.HemisphereLight("#ffffff", "#c9c6c0", 2.5);
   cena.add(hemi);
   const sol = new THREE.DirectionalLight("#fff3dc", 1.6);
   sol.position.set(8, 18, 10);
@@ -107,6 +107,7 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
   const interior = new THREE.Group();
   cena.add(interior);
   const matParede = material(andar.parede);
+  const matVidro = new THREE.MeshLambertMaterial({ color: "#a9d6f2", transparent: true, opacity: 0.32, depthWrite: false });
 
   /** Parede alinhada a um eixo, com vãos de porta ({centro, largura}). */
   function parede(x1, z1, x2, z2, vaos = [], op = {}) {
@@ -138,7 +139,23 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
       if (colide) addColisor(m.position.x, m.position.z, w, d);
       if (horizontal) paredesFrente.push({ malha: m, z: fixo, minX: meio - comp / 2, maxX: meio + comp / 2, opac: 1 });
     };
-    trechos.forEach(([a, b]) => criar(a, b, 0, altura, true));
+    if (op.vidro && !horizontal) {
+      // parede moderna: base sólida, faixa de vidro e topo
+      trechos.forEach(([a, b]) => {
+        const d = b - a + t;
+        addColisor(fixo, (a + b) / 2, t, d);
+        criar(a, b, 0, 0.95, false);
+        criar(a, b, 2.25, altura - 2.25, false);
+        if (b - a > 1.4) {
+          const v = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.3, b - a - 0.5), matVidro);
+          v.position.set(fixo, 1.6, (a + b) / 2);
+          interior.add(v);
+          const caixilho = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.05, b - a - 0.4), material("#9aa6b4"));
+          caixilho.position.set(fixo, 0.97, (a + b) / 2);
+          interior.add(caixilho);
+        } else criar(a, b, 0.95, 1.3, false);
+      });
+    } else trechos.forEach(([a, b]) => criar(a, b, 0, altura, true));
     // verga acima de cada porta
     cortes.forEach(([a, b]) => criar(a, b, 2.25, altura - 2.25, false));
   }
@@ -171,7 +188,14 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
     const vaos = andar.salas
       .filter((s) => s.lado === lado)
       .map((s) => ({ centro: zSalas0 + s.vaga * D + D / 2, largura: M.larguraPorta }));
-    parede(xCorr, zSalas0, xCorr, zSalas1, vaos);
+    parede(xCorr, zSalas0, xCorr, zSalas1, vaos, { vidro: true });
+    // faixa de LED no rodapé do corredor
+    const led = new THREE.Mesh(
+      new THREE.BoxGeometry(0.04, 0.03, zSalas1 - zSalas0),
+      new THREE.MeshBasicMaterial({ color: "#8fd0ff" })
+    );
+    led.position.set(xCorr - lado * 0.12, 0.03, 0);
+    interior.add(led);
     for (let i = 0; i <= N; i++) parede(xCorr, zSalas0 + i * D, xFundo, zSalas0 + i * D);
   }
 
@@ -327,17 +351,17 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
 
   // ---------- Recepção ----------
   const zRec = (zSalas1 + zMax) / 2;
-  const balcao = new THREE.Mesh(new RoundedBoxGeometry(3.4, 1.05, 0.8, 3, 0.2), material(IDENTIDADE.cores.principal));
+  const balcao = new THREE.Mesh(new RoundedBoxGeometry(3.4, 1.05, 0.8, 3, 0.2), material("#f7f8fa"));
   balcao.position.set(-6.2, 0.525, zRec - 0.3);
-  const tampo = new THREE.Mesh(new RoundedBoxGeometry(3.6, 0.06, 1.0, 2, 0.03), material("#f2e6cf"));
+  const tampo = new THREE.Mesh(new RoundedBoxGeometry(3.6, 0.06, 1.0, 2, 0.03), material("#c79b6d"));
   tampo.position.set(-6.2, 1.08, zRec - 0.3);
-  const faixaDourada = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.08, 0.02), material(IDENTIDADE.cores.destaque));
-  faixaDourada.position.set(-6.2, 0.8, zRec + 0.11);
+  const faixaDourada = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.05, 0.02), new THREE.MeshBasicMaterial({ color: "#8fd0ff" }));
+  faixaDourada.position.set(-6.2, 0.06, zRec + 0.11);
   balcao.castShadow = tampo.castShadow = true;
   interior.add(balcao, tampo, faixaDourada);
   addColisor(-6.2, zRec - 0.3, 3.6, 1.0);
   const texRec = textura(512, 128, (g, w, h) => {
-    g.fillStyle = "#fff";
+    g.fillStyle = IDENTIDADE.cores.principal;
     g.font = "800 64px 'Bricolage Grotesque', sans-serif";
     g.textAlign = "center";
     g.fillText("Recepção", w / 2, 86);
@@ -354,6 +378,41 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
     interior.add(banco);
     addColisor(x, zRec + 0.4, 1.9, 0.6);
   }
+  // totem digital com as salas do andar
+  const texTotem = textura(512, 900, (g, w, h) => {
+    g.fillStyle = "#10213f";
+    g.fillRect(0, 0, w, h);
+    desenharSimbolo(g, 70, 70, 80, { cruz: "#ffffff", linha: IDENTIDADE.cores.destaque });
+    g.fillStyle = "#fff";
+    g.font = "800 46px 'Bricolage Grotesque', sans-serif";
+    g.fillText(andar.nome, 130, 86);
+    const lista = [...andar.salas].sort((a, b) => b.vaga - a.vaga || a.lado - b.lado);
+    lista.forEach((s, i) => {
+      const y = 170 + i * 88;
+      g.fillStyle = s.cor;
+      g.beginPath();
+      g.roundRect(30, y, 22, 64, 8);
+      g.fill();
+      g.fillStyle = "#fff";
+      g.font = "700 34px 'Atkinson Hyperlegible', sans-serif";
+      g.fillText(s.area, 70, y + 32);
+      g.fillStyle = "#9fb3d6";
+      g.font = "400 26px 'Atkinson Hyperlegible', sans-serif";
+      g.fillText((s.lado === -1 ? "← " : "→ ") + s.local, 70, y + 62);
+    });
+  });
+  const totem = new THREE.Group();
+  const corpoTotem = new THREE.Mesh(new RoundedBoxGeometry(1.0, 2.1, 0.22, 3, 0.08), material("#e9ecf0"));
+  corpoTotem.position.y = 1.05;
+  corpoTotem.castShadow = true;
+  const telaTotem = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.52), new THREE.MeshBasicMaterial({ map: texTotem }));
+  telaTotem.position.set(0, 1.18, 0.115);
+  totem.add(corpoTotem, telaTotem);
+  totem.position.set(3.6, 0, zSalas1 + 1.4);
+  totem.rotation.y = -0.35;
+  interior.add(totem);
+  addColisor(3.6, zSalas1 + 1.4, 1.0, 0.5);
+
   // emblema no chão
   const texEmblema = textura(512, 512, (g, w, h) => {
     g.fillStyle = "#ffffff";
@@ -398,27 +457,26 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
   const zCentro = (zMin + zMax) / 2;
   const texJanelas = (colunas) =>
     textura(1024, 512, (g, w, h) => {
-      g.fillStyle = "#f6efe2";
+      // pele de vidro com lajes brancas e brises verticais
+      const grad = g.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#5f9fcf");
+      grad.addColorStop(0.5, "#8cc4e8");
+      grad.addColorStop(1, "#4f8cbd");
+      g.fillStyle = grad;
       g.fillRect(0, 0, w, h);
       const andares = 3;
       const ah = h / andares;
-      for (let a = 0; a < andares; a++) {
-        g.fillStyle = IDENTIDADE.cores.principal;
-        g.fillRect(0, a * ah + ah - 14, w, 10);
-        for (let c = 0; c < colunas; c++) {
-          const cwid = w / colunas;
-          g.fillStyle = "#7fb6dd";
-          g.beginPath();
-          g.roundRect(c * cwid + cwid * 0.18, a * ah + ah * 0.18, cwid * 0.64, ah * 0.55, 8);
-          g.fill();
-          g.fillStyle = "rgba(255,255,255,.45)";
-          g.fillRect(c * cwid + cwid * 0.22, a * ah + ah * 0.22, cwid * 0.12, ah * 0.4);
-        }
-      }
+      g.fillStyle = "rgba(255,255,255,.18)";
+      for (let k = 0; k < 6; k++) g.fillRect(k * 190 - 40, 0, 50, h);
+      g.fillStyle = "#f4f6f8";
+      for (let a = 0; a <= andares; a++) g.fillRect(0, a * ah - 10, w, 22);
+      for (let c = 0; c <= colunas; c++) g.fillRect((c * w) / colunas - 4, 0, 8, h);
+      g.fillStyle = IDENTIDADE.cores.principal;
+      g.fillRect(0, h - 26, w, 8);
     });
   const matLateral = new THREE.MeshLambertMaterial({ map: texJanelas(Math.round(profP / 2.2)) });
   const matFrente = new THREE.MeshLambertMaterial({ map: texJanelas(10) });
-  const matTopo = material("#d9d2c4");
+  const matTopo = material("#dfe3e8");
   const casca = new THREE.Mesh(new THREE.BoxGeometry(larguraP, alturaPredio, profP), [
     matLateral,
     matLateral,
@@ -496,15 +554,19 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
   }
 
   // ---------- Personagem ----------
-  const jogador = criarPessoa({
-    pele: "#b07a55",
-    cabelo: "#20160f",
-    estiloCabelo: "curto",
-    roupa: "#ffffff",
-    calca: "#2e4a7d",
-    estetoscopio: true,
-  });
+  let jogador = criarPessoa(aparencia(salvo?.visual));
   cena.add(jogador.grupo);
+  function liberar(objeto) {
+    objeto.traverse((o) => {
+      if (o.geometry && !o.geometry.userData.compartilhada) o.geometry.dispose();
+    });
+  }
+  function definirVisual(visual) {
+    cena.remove(jogador.grupo);
+    liberar(jogador.grupo);
+    jogador = criarPessoa(aparencia(visual));
+    cena.add(jogador.grupo);
+  }
   const pos = new THREE.Vector2(0, zMax - 1.6);
   let rot = Math.PI; // de costas para a câmera, olhando para o elevador
   if (salvo && Number.isFinite(salvo.x) && Number.isFinite(salvo.z)) {
@@ -687,6 +749,66 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
   marcador.position.y = 0.02;
   cena.add(marcador);
 
+  // ---------- Pessoas circulando ----------
+  const pontos = [
+    [0, zMax - 2.5], [-4.5, zRec + 1.2], [5.5, zRec - 0.6], [0, zSalas1 - 1], [0, (zSalas0 + zSalas1) / 2],
+    [0, zSalas0 + 1], [-4, zMin + 1.6], [4, zMin + 1.6], [0, zMin + 1.4],
+    ...salas.flatMap((s) => [[s.porta.x, s.porta.z], [s.cx, s.cz + 1.2], [s.cx + s.lado * 1.2, s.cz - 1.5]]),
+  ];
+  const figurantes = FIGURANTES.slice(0, leve ? 4 : FIGURANTES.length).map((visual, i) => {
+    const p = criarPessoa(visual);
+    const [x, z] = pontos[(i * 5 + 3) % pontos.length];
+    const c = celulaLivreMaisProxima(...celula(x, z));
+    const f = {
+      p,
+      pos: new THREE.Vector2(gx0 + (c[0] + 0.5) * CEL, gz0 + (c[1] + 0.5) * CEL),
+      rot: Math.random() * Math.PI * 2,
+      caminho: null,
+      espera: 1 + Math.random() * 3,
+      vel: 1.05 + Math.random() * 0.4,
+    };
+    cena.add(p.grupo);
+    return f;
+  });
+  function moverFigurantes(dt) {
+    for (const f of figurantes) {
+      let v = 0;
+      const pertoJogador = fase === "jogo" && f.pos.distanceTo(pos) < 1.1;
+      if (pertoJogador) {
+        // para e olha para mim
+        const alvo = Math.atan2(pos.x - f.pos.x, pos.y - f.pos.y);
+        let dif = Math.atan2(Math.sin(alvo - f.rot), Math.cos(alvo - f.rot));
+        f.rot += dif * Math.min(1, dt * 6);
+      } else if (f.caminho && f.caminho.length) {
+        const [wx, wz] = f.caminho[0];
+        const dx = wx - f.pos.x;
+        const dz = wz - f.pos.y;
+        const d = Math.hypot(dx, dz);
+        if (d < 0.1) f.caminho.shift();
+        else {
+          const passo = Math.min(d, f.vel * dt);
+          f.pos.x += (dx / d) * passo;
+          f.pos.y += (dz / d) * passo;
+          v = 0.45;
+          const alvo = Math.atan2(dx, dz);
+          let dif = Math.atan2(Math.sin(alvo - f.rot), Math.cos(alvo - f.rot));
+          f.rot += dif * Math.min(1, dt * 8);
+        }
+        if (!f.caminho.length) {
+          f.caminho = null;
+          f.espera = 2 + Math.random() * 5;
+        }
+      } else if ((f.espera -= dt) <= 0) {
+        const [x, z] = pontos[Math.floor(Math.random() * pontos.length)];
+        f.caminho = acharCaminho(f.pos.x, f.pos.y, x + (Math.random() - 0.5), z + (Math.random() - 0.5));
+        if (!f.caminho) f.espera = 1;
+      }
+      f.p.grupo.position.set(f.pos.x, 0, f.pos.y);
+      f.p.grupo.rotation.y = f.rot;
+      f.p.animar(dt, v);
+    }
+  }
+
   // ---------- Entrada (teclado, controle na tela, toque) ----------
   const teclas = new Set();
   const joy = new THREE.Vector2();
@@ -746,6 +868,7 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
 
   // ---------- Câmera e fases ----------
   let fase = "abertura"; // abertura | transicao | jogo
+  let editando = false;
   let anguloAbertura = 0.35;
   let transicao = null;
   const alvoCam = new THREE.Vector3();
@@ -864,6 +987,7 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
       } else {
         intensidade = 0;
       }
+      if (editando) intensidade = 0;
       if (intensidade > 0 && fase === "jogo") {
         const antes = pos.clone();
         pos.x += dir.x * VELOCIDADE * intensidade * dt;
@@ -878,6 +1002,13 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
       }
 
       camJogo(tmpP, tmpA, fase === "jogo" ? salaEm(pos.x, pos.y) : null);
+      if (editando && fase === "jogo") {
+        // retrato do personagem, de frente, para o editor
+        // no celular o painel cobre a metade de baixo: o personagem fica no alto da tela
+        tmpA.set(pos.x, emPe ? -0.8 : 1.0, pos.y);
+        tmpP.set(pos.x + (emPe ? 0 : -0.9), emPe ? 1.3 : 1.6, pos.y + (emPe ? 6.2 : 3.4));
+        rot += Math.atan2(Math.sin(0 - rot), Math.cos(0 - rot)) * Math.min(1, dt * 4);
+      }
       if (fase === "transicao") {
         transicao.t = Math.min(1, transicao.t + dt / 1.8);
         const k = transicao.t < 0.5 ? 4 * transicao.t ** 3 : 1 - (-2 * transicao.t + 2) ** 3 / 2;
@@ -910,14 +1041,16 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
       // paredes entre a câmera e o personagem ficam transparentes
       for (const p of paredesFrente) {
         const frente = p.z > pos.y && p.z - pos.y < 4.2 && pos.x > p.minX - 1.2 && pos.x < p.maxX + 1.2;
-        const alvoOp = frente ? 0.18 : 1;
+        const alvoOp = frente ? (editando ? 0 : 0.18) : 1;
         p.opac += (alvoOp - p.opac) * Math.min(1, dt * 8);
         p.malha.material.opacity = p.opac;
+        p.malha.visible = p.opac > 0.02;
         p.malha.material.depthWrite = p.opac > 0.98;
       }
       salvar(agora);
     }
 
+    moverFigurantes(dt);
     jogador.grupo.position.set(pos.x, 0, pos.y);
     jogador.grupo.rotation.y = rot;
     jogador.animar(dt, vel);
@@ -968,6 +1101,11 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
       const s = salas.find((x) => x.codigo === codigo);
       if (s) irPara(s.cx, s.cz);
     },
+    definirVisual,
+    editar(sim) {
+      editando = Boolean(sim);
+      caminho = null;
+    },
     definirJoystick(x, y) {
       joy.set(x, y);
       if (joy.lengthSq() > 0.01) caminho = null;
@@ -980,7 +1118,14 @@ export function criarJogo({ canvas, leve = false, salvo = null, aoEntrarSala, ao
     },
     // usado nos testes automáticos
     _estado() {
-      return { fase, x: pos.x, z: pos.y, sala: salaAtual?.codigo || null };
+      return {
+        fase,
+        x: pos.x,
+        z: pos.y,
+        sala: salaAtual?.codigo || null,
+        editando,
+        figurantes: figurantes.map((f) => [+f.pos.x.toFixed(2), +f.pos.y.toFixed(2)]),
+      };
     },
   };
 }

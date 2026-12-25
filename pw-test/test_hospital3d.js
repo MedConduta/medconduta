@@ -64,6 +64,22 @@ async function esperarSala(page, codigo, ms = 20000) {
     let n = 0; const t0 = performance.now();
     const f = () => (++n, performance.now() - t0 < 1000 ? requestAnimationFrame(f) : r(n)); requestAnimationFrame(f);
   })));
+  // editor do personagem na primeira entrada
+  ok(await m.isVisible(".hosp__editor"), "editor do personagem abre na primeira entrada");
+  await m.tap('[data-campo="pele"] button:nth-child(2)');
+  await m.tap('[data-campo="estiloCabelo"] [data-valor="coque"]');
+  await m.tap('[data-campo="roupa"] [data-valor="pijama-verde"]');
+  await m.fill("#hosp-nome", "Gui");
+  await m.waitForTimeout(1500);
+  await m.screenshot({ path: `${SHOTS}/hospital_editor_celular.png` });
+  await m.tap(".hosp__pronto");
+  const sv = await m.evaluate(() => JSON.parse(localStorage.getItem("medconduta:hospital:v1")));
+  ok(sv.visual?.estiloCabelo === "coque" && sv.visual?.roupa === "pijama-verde" && sv.nome === "Gui", "personagem e nome guardados");
+  ok(!(await m.isVisible(".hosp__editor")) && !(await estado(m)).editando, "Pronto fecha o editor");
+  const fig0 = (await estado(m)).figurantes;
+  await m.waitForTimeout(6000);
+  const fig1 = (await estado(m)).figurantes;
+  ok(fig0.length >= 4 && fig0.some((p, i) => Math.hypot(p[0] - fig1[i][0], p[1] - fig1[i][1]) > 0.5), `pessoas circulando (${fig0.length})`);
   ok(await m.isVisible(".hosp__joy"), "controle na tela aparece no celular");
   await m.screenshot({ path: `${SHOTS}/hospital_recepcao_celular.png` });
 
@@ -143,6 +159,7 @@ async function esperarSala(page, codigo, ms = 20000) {
   await d.screenshot({ path: `${SHOTS}/hospital_abertura_computador.png` });
   await d.click(".hosp__entrar");
   await esperarFase(d);
+  await d.click(".hosp__pronto");
   ok(!(await d.$(".hosp__joy")), "sem controle na tela no computador");
   // setas: anda até o corredor e bate na parede
   await d.evaluate(() => document.querySelector(".hosp")._jogo.irPara(0, 0));

@@ -32,8 +32,8 @@ export const ANDARES = [
     codigo: "terreo",
     nome: "Térreo",
     subtitulo: "Grandes áreas e urgência",
-    piso: "#efe6d6",
-    parede: "#f7f2e8",
+    piso: "#e4e7ec",
+    parede: "#f6f7f9",
     salas: [
       {
         codigo: "clinica-medica",

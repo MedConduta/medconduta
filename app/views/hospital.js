@@ -7,6 +7,7 @@
  * própria do aparelho e não toca nas respostas nem nas estatísticas.
  */
 import { simboloSVG } from "../hospital/simbolo.js";
+import { OPCOES_VISUAL, VISUAL_PADRAO } from "../hospital/pessoas.js";
 
 const CHAVE = "medconduta:hospital:v1";
 
@@ -48,6 +49,8 @@ const ESTILOS = `
 .hosp__andar{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 14px 6px 8px;
   box-shadow:0 2px 10px rgba(19,32,58,.15);font-weight:700;font-size:1rem}
 .hosp__andar small{font-weight:400;color:#56637d}
+.hosp__andar span{white-space:nowrap}
+@media (max-width:440px){.hosp__andar small{display:none}.hosp__btn{padding:0 12px}}
 .hosp__espaco{flex:1}
 .hosp__btn{min-width:48px;min-height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.94);color:#13203a;
   box-shadow:0 2px 10px rgba(19,32,58,.15);font-weight:700;font-size:1rem;padding:0 16px}
@@ -71,6 +74,19 @@ const ESTILOS = `
   background:#f8f3ea;font-size:1.1rem;color:#4a5670;text-align:center;padding:24px}
 .hosp__carregando .hosp__btn{background:#2457d6;color:#fff}
 @media (min-width:900px){.hosp__abertura{padding-bottom:48px}}
+.hosp__editor{position:absolute;left:0;right:0;bottom:0;max-height:58%;overflow:auto;touch-action:pan-y;
+  background:rgba(255,255,255,.97);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(19,32,58,.18);
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.hosp__editor h2{margin:0;font-family:var(--font-display);font-size:1.4rem}
+.hosp__editor label{font-weight:700;font-size:.95rem}
+.hosp__editor input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid #d5ddec;margin-top:4px;-webkit-user-select:text;user-select:text}
+.hosp__linha{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.hosp__cor{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d5ddec;padding:0}
+.hosp__cor[aria-pressed="true"]{box-shadow:0 0 0 3px #2457d6}
+.hosp__chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #d5ddec;background:#fff;font-weight:700;color:#13203a}
+.hosp__chip[aria-pressed="true"]{border-color:#2457d6;background:#e3ebfc}
+.hosp__pronto{min-height:52px;border:0;border-radius:999px;background:#2457d6;color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.2rem;box-shadow:0 0 0 3px #e0a526}
+@media (min-width:900px){.hosp__editor{left:auto;right:24px;bottom:24px;top:90px;width:380px;max-height:none;border-radius:22px}}
 @media (max-width:600px){.hosp__aviso{padding:10px 16px;min-width:0;width:max-content;max-width:calc(100% - 40px)}
   .hosp__aviso strong{font-size:1.1rem}.hosp__aviso span{font-size:.95rem}.hosp__aviso em{font-size:.82rem}}
 `;
@@ -117,6 +133,7 @@ export async function renderHospital(container) {
         <div class="hosp__topo">
           <div class="hosp__andar">${simboloSVG(26)} <span>Térreo <small>· 8 salas</small></span></div>
           <div class="hosp__espaco"></div>
+          <button class="hosp__btn" type="button" data-acao="personagem">Personagem</button>
           <button class="hosp__btn" type="button" data-acao="leve" aria-pressed="false" title="Modo leve: menos efeitos, mais rápido">Leve</button>
           <button class="hosp__btn" type="button" data-acao="sair" aria-label="Sair do hospital">✕</button>
         </div>
@@ -124,6 +141,16 @@ export async function renderHospital(container) {
         ${toqueGrosso ? '<div class="hosp__joy" aria-hidden="true"><i></i></div>' : ""}
         <div class="hosp__dica">${toqueGrosso ? "Toque no chão para andar" : "Use as setas ou clique no chão para andar"}</div>
       </div>
+      <form class="hosp__editor" hidden>
+        <h2>Seu personagem</h2>
+        <div><label for="hosp-nome">Como quer ser chamado?</label><input id="hosp-nome" maxlength="24" autocomplete="off" placeholder="Seu nome"></div>
+        <div><label>Pele</label><div class="hosp__linha" data-campo="pele"></div></div>
+        <div><label>Cabelo</label><div class="hosp__linha" data-campo="estiloCabelo"></div></div>
+        <div><label>Cor do cabelo</label><div class="hosp__linha" data-campo="cabelo"></div></div>
+        <div><label>Roupa</label><div class="hosp__linha" data-campo="roupa"></div></div>
+        <div><label>Altura</label><div class="hosp__linha" data-campo="altura"></div></div>
+        <button class="hosp__pronto" type="submit">Pronto</button>
+      </form>
       <div class="hosp__carregando"><div>${simboloSVG(64)}</div><div>Abrindo o hospital…</div></div>
     </div>`;
 
@@ -208,11 +235,57 @@ export async function renderHospital(container) {
   abertura.hidden = false;
   raiz.querySelector(".hosp__entrar").focus({ preventScroll: true });
 
+  // ---------- Editor do personagem ----------
+  const editor = raiz.querySelector(".hosp__editor");
+  const nomeInput = editor.querySelector("#hosp-nome");
+  let visual = { ...VISUAL_PADRAO, ...(salvo.visual || {}) };
+  const escapar = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  function desenharEditor() {
+    const O = OPCOES_VISUAL;
+    const cores = (campo, lista, nome) =>
+      lista
+        .map((c, i) => `<button type="button" class="hosp__cor" style="background:${c}" data-valor="${c}" aria-label="${nome} ${i + 1}" aria-pressed="${visual[campo] === c}"></button>`)
+        .join("");
+    const chips = (campo, lista, chave) =>
+      lista.map((o) => `<button type="button" class="hosp__chip" data-valor="${o[chave]}" aria-pressed="${String(visual[campo]) === String(o[chave])}">${escapar(o.nome)}</button>`).join("");
+    editor.querySelector('[data-campo="pele"]').innerHTML = cores("pele", O.pele, "Tom de pele");
+    editor.querySelector('[data-campo="cabelo"]').innerHTML = cores("cabelo", O.cabelo, "Cor do cabelo");
+    editor.querySelector('[data-campo="estiloCabelo"]').innerHTML = chips("estiloCabelo", O.estiloCabelo, "codigo");
+    editor.querySelector('[data-campo="roupa"]').innerHTML = chips("roupa", O.roupa, "codigo");
+    editor.querySelector('[data-campo="altura"]').innerHTML = chips("altura", O.altura, "valor");
+  }
+  editor.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-valor]");
+    if (!b) return;
+    const campo = b.parentElement.dataset.campo;
+    visual[campo] = campo === "altura" ? Number(b.dataset.valor) : b.dataset.valor;
+    desenharEditor();
+    jogo?.definirVisual(visual);
+  });
+  function abrirEditor() {
+    nomeInput.value = lerSalvo().nome || "";
+    desenharEditor();
+    editor.hidden = false;
+    hud.querySelectorAll(".hosp__joy, .hosp__dica, .hosp__aviso").forEach((el) => (el.style.visibility = "hidden"));
+    jogo?.editar(true);
+  }
+  editor.addEventListener("submit", (e) => {
+    e.preventDefault();
+    gravar({ visual, nome: nomeInput.value.trim().slice(0, 24) });
+    editor.hidden = true;
+    hud.querySelectorAll(".hosp__joy, .hosp__dica, .hosp__aviso").forEach((el) => (el.style.visibility = ""));
+    jogo?.editar(false);
+    raiz.querySelector("canvas").focus({ preventScroll: true });
+  });
+  raiz.querySelector('[data-acao="personagem"]').addEventListener("click", abrirEditor);
+
   raiz.querySelector(".hosp__entrar").addEventListener("click", () => {
     jogo.entrar();
     abertura.hidden = true;
     hud.hidden = false;
-    raiz.querySelector("canvas").focus({ preventScroll: true });
+    // na primeira vez, monta o personagem antes de andar
+    if (!lerSalvo().visual) abrirEditor();
+    else raiz.querySelector("canvas").focus({ preventScroll: true });
     setTimeout(() => (dica.style.opacity = "0"), 6000);
   });
   raiz.querySelector(".hosp__voltar").addEventListener("click", sair);

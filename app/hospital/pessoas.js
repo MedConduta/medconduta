@@ -27,6 +27,8 @@ const GEO = {
   cracha: new THREE.BoxGeometry(0.06, 0.08, 0.01),
 };
 
+Object.values(GEO).forEach((g) => (g.userData.compartilhada = true));
+
 function malha(geo, cor, sombra = true) {
   const m = new THREE.Mesh(geo, mat(cor));
   m.castShadow = sombra;
@@ -159,3 +161,57 @@ export function criarPessoa(opcoes = {}) {
 
   return { grupo: raiz, cabeca, animar };
 }
+
+// ---------- Personagem do jogador (editável) ----------
+export const OPCOES_VISUAL = {
+  pele: ["#f3d2b8", "#e0b08c", "#c98e66", "#a86f4a", "#7d4e30", "#553422"],
+  cabelo: ["#1d1410", "#4a2e1c", "#8a5a33", "#d9b26a", "#a8a8a8", "#b0412e"],
+  estiloCabelo: [
+    { codigo: "curto", nome: "Curto" },
+    { codigo: "longo", nome: "Longo" },
+    { codigo: "coque", nome: "Coque" },
+    { codigo: "careca", nome: "Raspado" },
+  ],
+  roupa: [
+    { codigo: "jaleco", nome: "Jaleco", roupa: "#ffffff", calca: "#2e4a7d", jaleco: true },
+    { codigo: "pijama-azul", nome: "Pijama azul", roupa: "#4f8fd6", calca: "#4f8fd6", jaleco: false },
+    { codigo: "pijama-verde", nome: "Pijama verde", roupa: "#3fa38a", calca: "#3fa38a", jaleco: false },
+    { codigo: "pijama-vinho", nome: "Pijama vinho", roupa: "#8e2a4a", calca: "#8e2a4a", jaleco: false },
+  ],
+  altura: [
+    { valor: 0.94, nome: "Mais baixo" },
+    { valor: 1, nome: "Médio" },
+    { valor: 1.06, nome: "Mais alto" },
+  ],
+};
+
+export const VISUAL_PADRAO = { pele: "#a86f4a", cabelo: "#1d1410", estiloCabelo: "curto", roupa: "jaleco", altura: 1 };
+
+/** Converte a escolha do editor nas opções de criarPessoa (ignora valores desconhecidos). */
+export function aparencia(visual = {}) {
+  const v = { ...VISUAL_PADRAO, ...visual };
+  const O = OPCOES_VISUAL;
+  const roupa = O.roupa.find((r) => r.codigo === v.roupa) || O.roupa[0];
+  return {
+    pele: O.pele.includes(v.pele) ? v.pele : VISUAL_PADRAO.pele,
+    cabelo: O.cabelo.includes(v.cabelo) ? v.cabelo : VISUAL_PADRAO.cabelo,
+    estiloCabelo: O.estiloCabelo.some((e) => e.codigo === v.estiloCabelo) ? v.estiloCabelo : "curto",
+    roupa: roupa.roupa,
+    calca: roupa.calca,
+    jaleco: roupa.jaleco,
+    altura: O.altura.some((a) => a.valor === v.altura) ? v.altura : 1,
+    estetoscopio: true,
+  };
+}
+
+// ---------- Equipe e pacientes que circulam pelo hospital ----------
+export const FIGURANTES = [
+  { pele: "#553422", cabelo: "#1d1410", estiloCabelo: "careca", roupa: "#ffffff", calca: "#3b3f4a", estetoscopio: true, altura: 1.04 },
+  { pele: "#f3d2b8", cabelo: "#8a5a33", estiloCabelo: "coque", roupa: "#7fb7e6", calca: "#7fb7e6", jaleco: false, altura: 0.95 },
+  { pele: "#c98e66", cabelo: "#1d1410", estiloCabelo: "longo", roupa: "#8e2a4a", calca: "#8e2a4a", jaleco: false, altura: 0.96 },
+  { pele: "#e0b08c", cabelo: "#a8a8a8", estiloCabelo: "curto", roupa: "#cfe6f5", calca: "#cfe6f5", altura: 0.97, corpo: 1.12 },
+  { pele: "#7d4e30", cabelo: "#1d1410", estiloCabelo: "curto", roupa: "#3fa38a", calca: "#3fa38a", jaleco: false, altura: 1.02 },
+  { pele: "#e0b08c", cabelo: "#d9b26a", estiloCabelo: "longo", roupa: "#f2c230", calca: "#33415c", jaleco: false, altura: 0.97 },
+  { pele: "#a86f4a", cabelo: "#4a2e1c", estiloCabelo: "coque", roupa: "#ffffff", calca: "#6b4f8c", estetoscopio: true, altura: 0.98 },
+  { pele: "#f3d2b8", cabelo: "#b0412e", estiloCabelo: "curto", roupa: "#4f8fd6", calca: "#4f8fd6", jaleco: false, altura: 1.03 },
+];
