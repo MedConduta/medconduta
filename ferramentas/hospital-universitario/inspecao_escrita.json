@@ -4301,7 +4301,7 @@
     "Taquipneia: 50 irpm de 2 a 11 meses e 40 de 1 a 4 anos."
    ],
    "f": "Sibilos sugerem pneumonia bacteriana típica.",
-   "certo": "Sibilos afastam pneumonia bacteriana típica.",
+   "certo": "Sibilos tornam pouco provável a pneumonia bacteriana típica.",
    "porque": "Sugerem vírus ou bactéria atípica.",
    "fonte": "Resumo: Dicas de prova (para não errar)"
   },
@@ -4938,6 +4938,742 @@
    "certo": "Bronquiolite obliterante é típica do adenovírus.",
    "porque": "Sibilância e taquipneia que duram meses após adenovírus sugerem o quadro.",
    "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "emergencias-pediatricas-geral": [
+  {
+   "v": [
+    "A PCR pediátrica costuma ser hipóxica.",
+    "Ritmos mais comuns na PCR pediátrica: bradicardia, assistolia e AESP.",
+    "TV ou FV na criança: choque de 2 J/kg.",
+    "AESP: epinefrina 0,01 mg/kg."
+   ],
+   "f": "Na criança, a hipotensão é sinal precoce de choque.",
+   "certo": "Na criança, a hipotensão é sinal tardio de choque.",
+   "porque": "Taquicardia e má perfusão aparecem antes.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Com via aérea avançada: compressões contínuas e 1 ventilação a cada 2 a 3 s.",
+    "Bradicardia abaixo de 60 com má perfusão apesar de ventilação: RCP.",
+    "TSV instável: cardioversão sincronizada de 0,5 a 1 J/kg.",
+    "TSV: adenosina 0,1 mg/kg."
+   ],
+   "f": "A arritmia mais frequente na criança é a fibrilação atrial.",
+   "certo": "A arritmia mais frequente na criança é a TSV.",
+   "porque": "Fibrilação atrial é rara na criança.",
+   "fonte": "Resumo: Dicas de prova (mais cobrado)"
+  },
+  {
+   "v": [
+    "Aspiração de corpo estranho: broncoscopia mesmo com radiografia normal.",
+    "Afogamento: ventilações de resgate primeiro.",
+    "Afogamento sem trauma: sem colar cervical de rotina.",
+    "O triângulo de avaliação pediátrica vem antes do ABCDE."
+   ],
+   "f": "BRUE de baixo risco exige internação para monitorização.",
+   "certo": "BRUE de baixo risco: alta com orientação e ensino de RCP.",
+   "porque": "Exames e internação não mudam o desfecho no baixo risco.",
+   "fonte": "Resumo: Dicas de prova (mais cobrado)"
+  }
+ ],
+ "choque-pediatria": [
+  {
+   "v": [
+    "Choque compensado: PA normal com taquicardia e enchimento capilar lento.",
+    "Choque descompensado já tem hipotensão.",
+    "No choque pediátrico, age-se antes da hipotensão.",
+    "Sepse não exige cultura positiva para o diagnóstico."
+   ],
+   "f": "Criança com PA normal não está em choque.",
+   "certo": "Criança com PA normal pode estar em choque compensado.",
+   "porque": "A hipotensão é tardia na criança.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Piora após bolus, com estertores e hepatomegalia, sugere choque cardiogênico.",
+    "Miocardite: bolus menores, de 5 a 10 mL/kg.",
+    "Choque obstrutivo por pneumotórax hipertensivo: punção imediata.",
+    "TSV com choque: cardioversão sincronizada."
+   ],
+   "f": "No choque refratário a volume, espera-se acesso central para iniciar o vasoativo.",
+   "certo": "O vasoativo pode começar por acesso periférico ou intraósseo.",
+   "porque": "Não se atrasa a droga esperando o acesso central.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Meningococcemia: hemocultura e antibiótico sem atrasar.",
+    "Anafilaxia: adrenalina IM 0,01 mg/kg na coxa.",
+    "Tamponamento cardíaco: punção pericárdica.",
+    "Choque frio refratário a volume: adrenalina."
+   ],
+   "f": "Na dengue com sinal de alarme, a criança recebe 20 mL/kg em 20 minutos.",
+   "certo": "Na dengue com sinal de alarme, são 10 mL/kg na primeira hora.",
+   "porque": "20 mL/kg em 20 minutos é para o choque, grupo D.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "afeccoes-anorretais-benignas": [
+  {
+   "v": [
+    "Na fissura anal, dor ao evacuar é o sintoma principal.",
+    "A fissura típica fica na linha média posterior.",
+    "Fissura crônica: plicoma sentinela e papila hipertrófica.",
+    "Fissura fora da linha média sugere Crohn, HIV, sífilis ou câncer."
+   ],
+   "f": "Na esfincterotomia da fissura, secciona-se o esfíncter externo.",
+   "certo": "A esfincterotomia é lateral e do esfíncter interno.",
+   "porque": "Seccionar o esfíncter externo causa incontinência.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Fístula complexa pode usar sedenho.",
+    "No abscesso anorretal, o antibiótico é só adjuvante.",
+    "A fístula interesfinctérica é a mais comum.",
+    "Fournier: desbridamento amplo e antibiótico com cobertura anaeróbia."
+   ],
+   "f": "Abscesso anorretal sem flutuação se trata só com antibiótico.",
+   "certo": "Abscesso anorretal se drena, mesmo sem flutuação.",
+   "porque": "Esperar flutuação deixa o abscesso se espalhar.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Fissura crônica: diltiazem tópico ou esfincterotomia lateral interna.",
+    "Prolapso retal no idoso frágil: cirurgia de Delorme.",
+    "Abscesso pilonidal: drenar.",
+    "Fournier: colostomia só seletiva."
+   ],
+   "f": "Goodsall: orifício externo posterior tem trajeto reto até a cripta mais próxima.",
+   "certo": "Orifício posterior tem trajeto curvo até a linha média posterior.",
+   "porque": "O trajeto reto e radial é do orifício anterior.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "doenca-arterial-obstrutiva-periferica": [
+  {
+   "v": [
+    "Claudicação na panturrilha melhora com repouso.",
+    "ITB abaixo de 0,9 confirma doença arterial periférica.",
+    "No diabético, ITB alto pode enganar, por artéria incompressível.",
+    "Exercício, antiagregante e estatina são a base do tratamento."
+   ],
+   "f": "Cilostazol reduz eventos cardiovasculares e pode ser usado na insuficiência cardíaca.",
+   "certo": "Cilostazol melhora a marcha, não reduz eventos e é contraindicado na insuficiência cardíaca.",
+   "porque": "Inibidores da fosfodiesterase 3 aumentam a mortalidade na IC.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Embolia arterial: pulso irregular e membro contralateral normal.",
+    "Embolia: imagem em taça invertida e embolectomia com Fogarty.",
+    "Perda de sensibilidade e motricidade: membro em risco imediato.",
+    "Após reperfusão tardia, pode ser preciso fasciotomia."
+   ],
+   "f": "Isquemia com paralisia e rigidez muscular fixa: revascularizar com urgência.",
+   "certo": "Paralisia com rigidez fixa indica membro inviável: amputar.",
+   "porque": "Revascularizar músculo necrosado libera potássio e mioglobina.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "AAA: operar com 5,5 cm, crescimento rápido, forma sacular ou sintomas.",
+    "Endoleak tipo II é o mais comum.",
+    "Endoleaks tipo I e III devem ser corrigidos.",
+    "Aneurisma poplíteo: procurar AAA."
+   ],
+   "f": "Diabetes aumenta o risco de aneurisma de aorta abdominal.",
+   "certo": "Diabetes é fator de proteção contra AAA.",
+   "porque": "Tabagismo, idade e sexo masculino são os principais fatores de risco.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "cirurgia-toracica-geral": [
+  {
+   "v": [
+    "Dreno de tórax: 5º espaço intercostal, no triângulo de segurança.",
+    "O dreno passa pela borda superior da costela de baixo.",
+    "O último orifício do dreno fica dentro da cavidade pleural.",
+    "Oscilação no selo d'água indica sistema pérvio."
+   ],
+   "f": "Dreno de tórax com borbulhamento deve ser clampeado para o transporte.",
+   "certo": "Dreno de tórax não se clampeia para o transporte.",
+   "porque": "Clampear com escape aéreo pode causar pneumotórax hipertensivo.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Mediastino anterior: timoma, teratoma e germinativos, linfoma e tireoide.",
+    "Mediastino posterior: tumores neurogênicos.",
+    "Timoma com miastenia: timectomia.",
+    "Massa mediastinal anterior em homem jovem: dosar AFP e β-hCG."
+   ],
+   "f": "O tumor mais comum do mediastino posterior é o timoma.",
+   "certo": "No mediastino posterior, predominam os tumores neurogênicos.",
+   "porque": "O timoma é do mediastino anterior.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Estridor semanas após intubação sugere estenose traqueal: broncoscopia.",
+    "Hiperidrose: simpatectomia.",
+    "A complicação mais comum da simpatectomia é a sudorese compensatória.",
+    "Cifose extrema contraindica mediastinoscopia."
+   ],
+   "f": "Na simpatectomia, quanto mais alto o nível, menor a sudorese compensatória.",
+   "certo": "Quanto mais alto o nível da simpatectomia, maior a sudorese compensatória.",
+   "porque": "Mais território simpático é desnervado.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "cetoacidose-diabetica": [
+  {
+   "v": [
+    "O primeiro passo na CAD é a hidratação venosa.",
+    "Insulina contínua: 0,1 UI/kg/h.",
+    "Potássio normal ou alto na admissão não exclui depleção.",
+    "Na criança, a insulina começa sem bolus."
+   ],
+   "f": "Na CAD com potássio baixo, inicia-se a insulina imediatamente.",
+   "certo": "Com potássio baixo, repõe-se o potássio antes da insulina.",
+   "porque": "A insulina leva o potássio para dentro da célula e pode causar arritmia.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Leucocitose isolada não confirma infecção na CAD.",
+    "Amilase alta isolada não confirma pancreatite na CAD.",
+    "CAD pode ocorrer com glicemia normal em usuário de iSGLT2.",
+    "A cetonúria pode piorar enquanto o paciente melhora."
+   ],
+   "f": "Na CAD, glicemia de 250 com cetose persistente: desligar a insulina.",
+   "certo": "Glicemia de 250 com cetose: soro glicosado e manter a insulina.",
+   "porque": "A insulina é que resolve a cetose.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Edema cerebral: cefaleia, bradicardia e hipertensão horas após iniciar o tratamento.",
+    "Edema cerebral na CAD: manitol ou salina 3%.",
+    "Na criança com CAD, bicarbonato aumenta o risco de edema cerebral.",
+    "CAD na criança: insulina de 0,05 a 0,1 UI/kg/h."
+   ],
+   "f": "Bicarbonato é rotina na CAD com pH de 7,1.",
+   "certo": "Bicarbonato não é rotina na CAD; fica para a acidose extrema.",
+   "porque": "Não acelera a resolução e piora a hipocalemia.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  }
+ ],
+ "disturbios-hidroeletroliticos": [
+  {
+   "v": [
+    "Hipercalemia: gluconato de cálcio primeiro.",
+    "Insulina com glicose desloca o potássio para a célula.",
+    "Beta-2-agonista reduz o potássio.",
+    "Hipercalemia no ECG: T apiculada, depois P some e QRS alarga."
+   ],
+   "f": "O gluconato de cálcio reduz o potássio sérico.",
+   "certo": "O gluconato de cálcio estabiliza a membrana, sem reduzir o potássio.",
+   "porque": "Para baixar o potássio: insulina com glicose, beta-2, resina, diurético ou diálise.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hipocalemia: T achatada e onda U.",
+    "Reposição periférica de potássio: até 10 mEq/h.",
+    "Hipocalemia refratária: pensar em hipomagnesemia.",
+    "Vômitos causam hipocalemia por perda renal na alcalose."
+   ],
+   "f": "Succinilcolina é segura na hipercalemia.",
+   "certo": "Succinilcolina é contraindicada na hipercalemia.",
+   "porque": "Ela eleva o potássio sérico.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hipercalcemia: QT curto.",
+    "Hipercalcemia: hidratação vigorosa primeiro.",
+    "Hipocalcemia pós-tireoidectomia: Chvostek e Trousseau.",
+    "Hipermagnesemia: perda do reflexo patelar."
+   ],
+   "f": "Na hipercalcemia, a furosemida vem antes da hidratação.",
+   "certo": "Na hipercalcemia, a furosemida só entra após hidratar.",
+   "porque": "O paciente hipercalcêmico costuma estar desidratado.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "obesidade": [
+  {
+   "v": [
+    "A grelina vem do fundo gástrico e dá fome.",
+    "NPY é mediador hipotalâmico da fome.",
+    "A leptina sinaliza saciedade.",
+    "Obesidade após IAM ou com IC: semaglutida ou liraglutida."
+   ],
+   "f": "Sibutramina é boa opção no obeso com doença cardiovascular.",
+   "certo": "Sibutramina é contraindicada na doença cardiovascular.",
+   "porque": "Também na IC, arritmia, HAS descontrolada e acima de 65 anos.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Remédio para obesidade: IMC de 30 ou mais, ou de 27 com comorbidade.",
+    "Orlistate não melhora fibrose hepática.",
+    "Obeso com Barrett ou DRGE grave: bypass, não sleeve.",
+    "Etilismo ativo contraindica cirurgia bariátrica."
+   ],
+   "f": "Câncer de pulmão está entre os cânceres ligados à obesidade.",
+   "certo": "Câncer de pulmão não está entre os ligados à obesidade.",
+   "porque": "Endométrio, mama na pós-menopausa, cólon, rim e esôfago estão.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "restricao-crescimento-fetal-obito-fetal": [
+  {
+   "v": [
+    "PFE abaixo do p10: Doppler da artéria umbilical primeiro.",
+    "RCF assimétrica se deve a insuficiência placentária.",
+    "RCF simétrica sugere cromossomopatia, infecção ou malformação.",
+    "A circunferência abdominal é o parâmetro mais sensível."
+   ],
+   "f": "A RCF simétrica é a forma mais comum e se deve à placenta.",
+   "certo": "A RCF assimétrica é a mais comum e se deve à placenta.",
+   "porque": "A simétrica começa cedo e sugere causa fetal.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Centralização: a resistência cai na cerebral média.",
+    "Ducto venoso com onda a reversa indica falência cardíaca fetal.",
+    "Oligoâmnio com RCF sugere centralização.",
+    "PFE ou CA abaixo do p3 já define RCF."
+   ],
+   "f": "Feto entre p3 e p10 com Doppler normal tem RCF.",
+   "certo": "Entre p3 e p10 com Doppler normal, é PIG.",
+   "porque": "RCF exige abaixo do p3 ou Doppler alterado.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Óbito fetal: investigar causas.",
+    "Óbito fetal: cabergolina para inibir a lactação.",
+    "Polidrâmnio pode sugerir atresia de esôfago.",
+    "Polidrâmnio pode sugerir diabetes."
+   ],
+   "f": "Óbito fetal exige cesárea de urgência.",
+   "certo": "No óbito fetal, prefere-se o parto vaginal.",
+   "porque": "A cesárea traz risco materno sem benefício para o feto.",
+   "fonte": "Resumo: Dicas de prova (sinais de alerta)"
+  }
+ ],
+ "infeccoes-ciclo-gravidico-puerperal": [
+  {
+   "v": [
+    "Tratamento para sífilis iniciado menos de 30 dias antes do parto é inadequado.",
+    "Sífilis recente: penicilina benzatina 2,4 milhões UI em dose única.",
+    "Sífilis tardia ou de duração ignorada: 3 doses semanais.",
+    "Atraso de mais de 9 dias entre as doses reinicia o esquema."
+   ],
+   "f": "Gestante com teste rápido reagente para sífilis espera o VDRL para tratar.",
+   "certo": "Com o primeiro teste reagente na gestante, trata-se já.",
+   "porque": "Esperar o confirmatório atrasa a prevenção da sífilis congênita.",
+   "fonte": "Resumo: Dicas de prova (para não errar)"
+  },
+  {
+   "v": [
+    "Bacteriúria assintomática na gestante: tratar e repetir a urocultura.",
+    "Pielonefrite na gestante: internar e ceftriaxona.",
+    "Cesárea eletiva com bolsa íntegra não recebe profilaxia de GBS.",
+    "Mastite não suspende a amamentação."
+   ],
+   "f": "Mãe com HIV pode amamentar, como na mastite.",
+   "certo": "HIV e HTLV contraindicam a amamentação.",
+   "porque": "Esses vírus passam pelo leite materno.",
+   "fonte": "Resumo: Dicas de prova (para não errar)"
+  },
+  {
+   "v": [
+    "Endometrite: cesárea é o principal fator de risco.",
+    "Endometrite: clindamicina com gentamicina venosa.",
+    "Febre persistente com paciente bem e sem coleção sugere tromboflebite pélvica séptica.",
+    "Tromboflebite pélvica séptica: heparina plena."
+   ],
+   "f": "A endometrite puerperal costuma ser monomicrobiana.",
+   "certo": "A endometrite puerperal é polimicrobiana.",
+   "porque": "Por isso o esquema associa clindamicina e gentamicina.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "leptospirose": [
+  {
+   "v": [
+    "Enchente, mialgia de panturrilha e sufusão conjuntival sugerem leptospirose.",
+    "Síndrome de Weil: icterícia rubínica, lesão renal e hemorragia.",
+    "A lesão renal da leptospirose é nefrite tubulointersticial.",
+    "Na leptospirose, a lesão renal cursa com potássio baixo."
+   ],
+   "f": "Na leptospirose, as transaminases passam de 1.000, como na hepatite viral.",
+   "certo": "Na leptospirose, a bilirrubina direta sobe muito com transaminases pouco elevadas.",
+   "porque": "Transaminases acima de 1.000 sugerem vírus, droga ou isquemia.",
+   "fonte": "Resumo: Atalhos; Como cai na prova"
+  },
+  {
+   "v": [
+    "Leptospirose leve: doxiciclina ou amoxicilina.",
+    "Leptospirose grave: penicilina cristalina ou ceftriaxona.",
+    "A forma pulmonar é a principal causa de morte.",
+    "Gestante com leptospirose: amoxicilina, sem esperar sorologia."
+   ],
+   "f": "Na forma pulmonar da leptospirose, faz-se hidratação vigorosa.",
+   "certo": "Na forma pulmonar, evita-se hiper-hidratação.",
+   "porque": "O pulmão hemorrágico piora com excesso de volume.",
+   "fonte": "Resumo: Atalhos; Como cai na prova"
+  }
+ ],
+ "arboviroses-zika-chikungunya-febre-amarela": [
+  {
+   "v": [
+    "Artralgia incapacitante sugere chikungunya.",
+    "Exantema pruriginoso com conjuntivite sugere zika.",
+    "Icterícia, sinal de Faget e exposição à mata sugerem febre amarela.",
+    "Na febre amarela, a AST fica acima da ALT."
+   ],
+   "f": "Na chikungunya aguda, a prednisona é a escolha para a dor articular.",
+   "certo": "Na chikungunya aguda, evitam-se corticoide e AINE.",
+   "porque": "O corticoide entra na fase subaguda.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Na febre amarela, a forma grave surge após uma remissão da febre.",
+    "Sinal de Faget: febre alta com bradicardia.",
+    "Zika pode ser transmitida por via sexual.",
+    "Zika na gestação pode causar microcefalia."
+   ],
+   "f": "O macaco transmite a febre amarela ao homem.",
+   "certo": "O macaco morto é sentinela, não transmissor.",
+   "porque": "Quem transmite é o mosquito.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Dengue, zika e chikungunya têm o Aedes como vetor urbano.",
+    "Chikungunya subaguda: AINE ou prednisona.",
+    "Chikungunya aguda refratária: opioide, como tramadol.",
+    "Febre amarela: vacina de vírus vivo atenuado."
+   ],
+   "f": "O vírus Oropouche é transmitido pelo Aedes aegypti.",
+   "certo": "O Oropouche é transmitido pelo maruim.",
+   "porque": "É outro vetor, o Culicoides.",
+   "fonte": "Resumo: Atalhos"
+  }
+ ],
+ "avaliacao-geriatrica-ampla": [
+  {
+   "v": [
+    "Doença aguda no idoso pode aparecer como confusão, queda ou incontinência.",
+    "No idoso, a febre pode faltar na infecção.",
+    "Depressão pode causar déficit cognitivo, a pseudodemência.",
+    "Iatrogenia não ocorre só por erro médico."
+   ],
+   "f": "A avaliação geriátrica ampla não valoriza a funcionalidade.",
+   "certo": "A AGA é multidimensional e valoriza a funcionalidade.",
+   "porque": "A funcionalidade é o centro da avaliação do idoso.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Hipotensão ortostática: queda de 20 na sistólica ou 10 na diastólica.",
+    "GDS-15 acima de 5 sugere depressão.",
+    "O MEEM depende da escolaridade.",
+    "Polifarmácia: 5 ou mais medicamentos."
+   ],
+   "f": "Delirium no idoso se trata primeiro com antipsicótico.",
+   "certo": "No delirium, corrige-se a causa e evitam-se antipsicóticos.",
+   "porque": "Previne-se com mobilização precoce e reorientação.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Beers: evitar tricíclicos, benzodiazepínicos e anti-histamínicos de 1ª geração.",
+    "Suspeita de violência contra idoso: notificar e comunicar às autoridades.",
+    "Hipotensão ortostática com quedas: rever a polifarmácia.",
+    "Mulher de 85 anos em rotina: densitometria para osteoporose."
+   ],
+   "f": "Polivitamínico de rotina reduz eventos cardiovasculares no idoso.",
+   "certo": "Polivitamínico de rotina não reduz eventos cardiovasculares.",
+   "porque": "É prescrição inadequada pela falta de benefício.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "itu-pediatrica": [
+  {
+   "v": [
+    "Lactente febril sem foco: pensar em ITU.",
+    "Colhe-se urina por método confiável.",
+    "Saco coletor só vale se negativo.",
+    "Lactente em bom estado: tratamento oral ambulatorial."
+   ],
+   "f": "Abaixo de 2 meses, a ITU febril se trata por via oral.",
+   "certo": "Abaixo de 2 meses, a ITU se trata por via parenteral.",
+   "porque": "O risco de bacteremia e urossepse é maior.",
+   "fonte": "Resumo: Dicas de prova (mais cobrado)"
+  },
+  {
+   "v": [
+    "1º exame de imagem na ITU: ultrassom.",
+    "ITU de repetição: pensar em refluxo e disfunção vesicointestinal.",
+    "DMSA avalia cicatriz renal após 4 a 6 meses.",
+    "Cicatriz renal pode levar a hipertensão e DRC."
+   ],
+   "f": "A uretrocistografia miccional é feita durante a fase aguda da ITU.",
+   "certo": "A uretrocistografia miccional é feita após a cura.",
+   "porque": "Na fase aguda, a infecção pode alterar o exame e há risco de piorar a infecção.",
+   "fonte": "Resumo: Dicas de prova"
+  },
+  {
+   "v": [
+    "Válvula de uretra posterior ocorre só em meninos.",
+    "Válvula de uretra posterior: diagnóstico por UCM.",
+    "Bacteriúria assintomática na criança não se trata.",
+    "Cistite hemorrágica pode ser por adenovírus."
+   ],
+   "f": "Válvula de uretra posterior se trata só com antibiótico profilático.",
+   "certo": "Válvula de uretra posterior: sondagem e ablação.",
+   "porque": "É obstrução anatômica, que exige desobstrução.",
+   "fonte": "Resumo: Dicas de prova"
+  }
+ ],
+ "cirurgia-bariatrica-metabolica": [
+  {
+   "v": [
+    "No bypass, o GLP-1 aumenta.",
+    "O bypass melhora o DM2 antes de grande perda de peso.",
+    "Com Barrett, prefere-se o bypass ao sleeve.",
+    "O bypass jejunoileal é proscrito."
+   ],
+   "f": "Sleeve é uma cirurgia apenas restritiva.",
+   "certo": "Sleeve também tem efeito hormonal: reduz a grelina.",
+   "porque": "Retira o fundo gástrico, onde a grelina é produzida.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Trombose portal é complicação do sleeve.",
+    "No sleeve, a fístula costuma ocorrer perto do ângulo de His.",
+    "Cólica após grande perda de peso com bypass sugere hérnia interna.",
+    "Hérnia de Petersen: laparoscopia."
+   ],
+   "f": "Taquicardia no pós-operatório de bariátrica é esperada e não exige investigação.",
+   "certo": "Taquicardia inexplicada após bariátrica é fístula até prova em contrário.",
+   "porque": "No obeso, os sinais abdominais são pobres.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  },
+  {
+   "v": [
+    "Dumping precoce é osmótico.",
+    "Dumping tardio causa hipoglicemia.",
+    "Após bypass, repõem-se ferro, B12 e cálcio.",
+    "Deficiência de cobre pode ocorrer após bypass."
+   ],
+   "f": "Vômitos com ataxia e nistagmo após bariátrica: glicose antes da tiamina.",
+   "certo": "Tiamina antes da glicose.",
+   "porque": "A encefalopatia de Wernicke piora com glicose sem tiamina.",
+   "fonte": "Resumo: Dicas de prova (pegadinhas)"
+  }
+ ],
+ "cirurgia-cabeca-pescoco-laringologia-apneia-sono": [
+  {
+   "v": [
+    "Edema de Reinke: tabagista com voz grave e pregas em franja.",
+    "Nódulos vocais: bilaterais e simétricos.",
+    "Pólipo vocal: unilateral, após abuso vocal único.",
+    "Papilomatose laríngea se associa a HPV 6 e 11."
+   ],
+   "f": "Nódulos vocais se tratam com cirurgia.",
+   "certo": "Nódulos vocais se tratam com fonoterapia.",
+   "porque": "Pólipo e cisto é que costumam ser cirúrgicos.",
+   "fonte": "Resumo: Dicas de prova; Como cai na prova"
+  },
+  {
+   "v": [
+    "Voz soprosa após tireoidectomia sugere lesão do recorrente.",
+    "Dificuldade para agudos sugere lesão do laríngeo superior.",
+    "Granuloma laríngeo se associa a refluxo e intubação.",
+    "Refluxo laringofaríngeo: hiperemia de aritenoides."
+   ],
+   "f": "Lesão do nervo recorrente paralisa também o cricotireóideo.",
+   "certo": "Lesão do recorrente poupa o cricotireóideo.",
+   "porque": "O cricotireóideo é inervado pelo laríngeo superior.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Laringomalácia é a causa mais comum de estridor no lactente.",
+    "Laringomalácia: confirmar com laringoscopia flexível em vigília.",
+    "Criança com roncos, apneias e amígdalas grandes: adenotonsilectomia.",
+    "Na criança, as apneias são mais frequentes no sono REM."
+   ],
+   "f": "O estridor da laringomalácia melhora em decúbito dorsal.",
+   "certo": "O estridor da laringomalácia piora em decúbito dorsal e melhora em prona.",
+   "porque": "Em prona, as estruturas supraglóticas colapsam menos.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "disturbios-acido-basicos": [
+  {
+   "v": [
+    "Winter: PaCO2 esperada = 1,5 × HCO3 + 8, ± 2.",
+    "Acidose com ânion gap alto: lactato, cetoácidos, uremia, salicilato e metanol.",
+    "ATR causa acidose com ânion gap normal.",
+    "Soro fisiológico em excesso causa acidose hiperclorêmica."
+   ],
+   "f": "Diarreia causa acidose metabólica com ânion gap alto.",
+   "certo": "Diarreia causa acidose com ânion gap normal.",
+   "porque": "Perde-se bicarbonato e retém-se cloro.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Ânion gap urinário negativo sugere diarreia.",
+    "Ânion gap urinário positivo sugere ATR.",
+    "ATR tipo 4: hipercalemia, típica do diabético.",
+    "ATR tipo 2 se associa a Fanconi."
+   ],
+   "f": "ATR tipo 1 tem pH urinário abaixo de 5,5.",
+   "certo": "ATR tipo 1 tem pH urinário acima de 5,5 e nefrocalcinose.",
+   "porque": "O túbulo distal não consegue acidificar a urina.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Delta/delta abaixo de 1: acidose hiperclorêmica associada.",
+    "Delta/delta acima de 2: alcalose metabólica associada.",
+    "Alcalose por hiperaldosteronismo: espironolactona.",
+    "Salicilato: acidose metabólica com alcalose respiratória."
+   ],
+   "f": "Alcalose metabólica por vômitos se corrige com restrição de sal.",
+   "certo": "Alcalose por vômitos se corrige com soro fisiológico e cloreto de potássio.",
+   "porque": "É alcalose responsiva a cloro.",
+   "fonte": "Resumo: Como cai na prova"
+  }
+ ],
+ "hemorragia-pos-parto": [
+  {
+   "v": [
+    "Atonia é a causa mais comum de hemorragia pós-parto.",
+    "4 Ts: tônus, trauma, tecido e trombina.",
+    "Prevenção: ocitocina 10 UI IM para todas.",
+    "Útero contraído com sangramento persistente sugere trauma."
+   ],
+   "f": "Na hemorragia pós-parto, útero bem contraído sugere atonia.",
+   "certo": "Atonia: útero amolecido e mal contraído.",
+   "porque": "Útero contraído que sangra sugere trauma ou coagulopatia.",
+   "fonte": "Resumo: Sinais de alerta e dicas de prova"
+  },
+  {
+   "v": [
+    "Índice de choque de 0,9 ou mais é sinal de alerta.",
+    "Taquicardia com PA normal pode ser hemorragia importante.",
+    "Balão de tamponamento e B-Lynch entram na atonia refratária.",
+    "Acretismo: não descolar a placenta."
+   ],
+   "f": "Metilergometrina é a escolha na puérpera hipertensa com atonia.",
+   "certo": "Metilergometrina é contraindicada na hipertensão.",
+   "porque": "Causa vasoconstrição e pode precipitar crise hipertensiva.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Inversão uterina: choque desproporcional ao sangramento.",
+    "Inversão uterina: manobra de Taxe.",
+    "Rotura uterina: anel de Bandl e parada das contrações.",
+    "Sangue que não coagula: repor fibrinogênio."
+   ],
+   "f": "O primeiro sinal da síndrome de Sheehan é a amenorreia.",
+   "certo": "O primeiro sinal de Sheehan é a agalactia.",
+   "porque": "Falta prolactina pela necrose da hipófise anterior.",
+   "fonte": "Resumo: Complicações (síndrome de Sheehan)"
+  }
+ ],
+ "depressao-maior": [
+  {
+   "v": [
+    "Depressão maior: 5 sintomas por 2 semanas.",
+    "Humor deprimido ou anedonia deve estar entre eles.",
+    "ISRS com psicoterapia é a base do tratamento.",
+    "Psicose, catatonia ou risco iminente: ECT."
+   ],
+   "f": "Antidepressivo sem efeito em 1 semana deve ser trocado.",
+   "certo": "O efeito pleno do antidepressivo leva 4 a 8 semanas.",
+   "porque": "Trocar cedo demais impede ver a resposta.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Insônia e perda de peso: mirtazapina.",
+    "Disfunção sexual ou tabagismo: bupropiona.",
+    "Cardiopata: sertralina.",
+    "No idoso, evita-se tricíclico."
+   ],
+   "f": "Bupropiona causa disfunção sexual com frequência.",
+   "certo": "Bupropiona quase não causa disfunção sexual.",
+   "porque": "Age em dopamina e noradrenalina, não em serotonina.",
+   "fonte": "Resumo: Atalhos"
+  },
+  {
+   "v": [
+    "Ideação suicida com plano e acesso a meios é emergência.",
+    "Puérpera com delírio sobre o bebê: internar.",
+    "Distimia é diagnóstico diferencial da depressão maior.",
+    "Causas orgânicas, como hipotireoidismo, devem ser excluídas."
+   ],
+   "f": "No bipolar deprimido, antidepressivo isolado é seguro.",
+   "certo": "No bipolar, antidepressivo isolado pode virar mania.",
+   "porque": "Usa-se estabilizador de humor.",
+   "fonte": "Resumo: Atalhos"
+  }
+ ],
+ "febre-reumatica": [
+  {
+   "v": [
+    "FR ocorre após faringite por S. pyogenes, com latência de 2 a 4 semanas.",
+    "A artrite migratória de grandes articulações responde bem ao AAS.",
+    "A artrite da FR não deixa sequela.",
+    "A cardite é a única manifestação que deixa sequela."
+   ],
+   "f": "Febre reumática ocorre após impetigo estreptocócico.",
+   "certo": "A febre reumática ocorre após faringite, não após impetigo.",
+   "porque": "O impetigo pode causar glomerulonefrite, não febre reumática.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "A coreia é tardia e desaparece no sono.",
+    "Coreia: haloperidol ou valproato.",
+    "Cardite subclínica ao Doppler é critério maior.",
+    "ASLO isolada não diagnostica FR."
+   ],
+   "f": "Coreia de Sydenham exige outro critério maior para fechar o diagnóstico.",
+   "certo": "A coreia isolada basta para o diagnóstico de FR.",
+   "porque": "Por ser tardia, outros achados e a ASLO podem já ter sumido.",
+   "fonte": "Resumo: Como cai na prova"
+  },
+  {
+   "v": [
+    "Erradicação: penicilina benzatina em dose única.",
+    "Profilaxia secundária: benzatina a cada 21 dias.",
+    "Sem cardite: profilaxia até 21 anos ou por 5 anos.",
+    "Cardite moderada ou grave: profilaxia até 40 anos."
+   ],
+   "f": "SMX-TMP serve para erradicar o estreptococo na FR.",
+   "certo": "Sulfas e SMX-TMP não erradicam o estreptococo.",
+   "porque": "Não servem para erradicação nem para profilaxia primária.",
+   "fonte": "Resumo: Como cai na prova"
   }
  ]
 }
