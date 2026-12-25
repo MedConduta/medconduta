@@ -55,10 +55,15 @@ async function abrir(browser, contexto) {
 }
 
 async function quadroDoHospital(page) {
+  await page.waitForSelector('.hup [data-acao="entrar"]', { timeout: 60000 });
+  page.painel = await page.evaluate(() => document.querySelector(".hup").innerText);
+  await page.screenshot({ path: `${SHOTS}/painel_${page.viewportSize().width}.png`, fullPage: true });
+  await page.click('.hup [data-acao="entrar"]');
   await page.waitForSelector(".hu iframe", { timeout: 30000 });
   const handle = await page.$(".hu iframe");
   const f = await handle.contentFrame();
-  await f.waitForSelector("#capa #ent", { timeout: 180000 });
+  await f.waitForSelector("#capa #ent", { timeout: 180000, state: "attached" });
+  await f.waitForFunction(() => window.__app && document.querySelector("#capa").style.display === "none", null, { timeout: 180000 });
   return f;
 }
 
@@ -69,14 +74,16 @@ async function quadroDoHospital(page) {
   const p = await abrir(browser, { viewport: { width: 1280, height: 860 } });
   await p.goto(`${BASE}/#/residencia/hospital`);
   const f = await quadroDoHospital(p);
-  const capa = await f.evaluate(() => document.querySelector("#capa").innerText);
+  const capa = await f.evaluate(() => document.querySelector("#capa").textContent);
   ok(/Dr\. Luís Silva/.test(capa), "capa com o nome do hospital universitário");
   ok(/6 andares, 47 setores, 343 temas/.test(capa), "capa conta 6 andares, 47 setores e os 343 temas");
   ok(!/Cofen|Coren|Ishtar|Semíramis|Babilônia|enfermagem/i.test(capa), "nada de enfermagem nem do nome antigo na capa");
   await p.screenshot({ path: `${SHOTS}/hu_capa.png` });
 
-  await f.click("#capa #ent");
+  ok(/Hospital Universitário Dr\. Luís Silva/.test(p.painel) && /assuntos estudados/.test(p.painel) && /questões hoje/.test(p.painel) && /Cardiologia/.test(p.painel),
+    "painel antes do 3D: nome, números e barras por área");
   await f.waitForTimeout(5000);
+  ok(await f.evaluate(() => document.querySelector("#capa").style.display === "none"), "Entrar no hospital vai direto para o 3D, sem a capa");
   const info = await f.evaluate(() => {
     const A = window.__app;
     const setores = {};
@@ -217,6 +224,7 @@ async function quadroDoHospital(page) {
     const pj = await ctx.newPage();
     await pj.goto(`${BASE}/#/residencia/hospital`);
     await quadroDoHospital(pj);
+    ok(/\b2 de 343\b/.test(pj.painel) && /\b2\s*questões feitas/.test(pj.painel), `painel conta o progresso juntado (${(pj.painel.match(/\d+ de \d+/) || [""])[0]})`);
     const local = await pj.evaluate(() => JSON.parse(localStorage.getItem("medconduta.hu.v1")));
     ok(local.t[5] && local.t[7] && local.erro["5.1"] && local.erro["7.2"] && local.rev[5] && local.rev[7],
       "aparelho antigo: temas, erros e revisões dos dois aparelhos ficam juntos");
@@ -234,7 +242,8 @@ async function quadroDoHospital(page) {
   await m.goto(`${BASE}/#/residencia/hospital`);
   const fm = await quadroDoHospital(m);
   await m.screenshot({ path: `${SHOTS}/hu_capa_celular.png` });
-  await fm.tap("#capa #ent");
+  // no Chromium emulado o iframe só passa a se ver como tela de toque depois do primeiro toque dentro dele
+  await fm.tap("#c", { position: { x: 200, y: 600 }, force: true });
   await fm.waitForTimeout(6000);
   const joy = await fm.evaluate(() => {
     const j = document.querySelector("#joy");

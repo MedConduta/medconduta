@@ -822,6 +822,26 @@ def main():
     aus_js = open(os.path.join(AQUI, "ausculta.js"), encoding="utf-8").read()
     i = texto.rindex("</body>") if "</body>" in texto else len(texto)
     texto = texto[:i] + "<script>\nwindow.__huAuscDados=" + js(dados) + ";\n" + aus_js + "\n</script>\n" + texto[i:]
+    # painel de entrada da aba (fora do 3D): data de abertura, último assunto e questões de hoje
+    for velho, novo in [
+        ('cfg:{...Oa.cfg,...o.cfg}})}catch{}', 'cfg:{...Oa.cfg,...o.cfg}})}catch{}Oa.ab||(Oa.ab=new Date().toLocaleDateString("pt-BR"),setTimeout(()=>Ho(),0));'),
+        ('function Br(o,a,e){ks(),', 'function Br(o,a,e){Oa.ult=o.t,Ho(),ks(),'),
+        ('function Fb(o,a){', 'function Fb(o,a){{const d=new Date().toLocaleDateString("pt-BR");Oa.hoje&&Oa.hoje.d===d?Oa.hoje.n++:Oa.hoje={d,n:1}}'),
+        ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));', 'te("#cpe").onclick=()=>ip(()=>Qi("eu"));/^#editar/.test(location.hash)?setTimeout(()=>ip(()=>Qi("eu")),60):/^#entrar/.test(location.hash)&&setTimeout(()=>uo==="capa"&&ip(),60);'),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    # a plataforma avisa quando a tela é de toque (alguns navegadores só contam isso ao iframe depois do primeiro toque)
+    TOQUE = ('<script>if(/toque/.test(location.hash)&&!matchMedia("(pointer:coarse)").matches){'
+             'const mm=window.matchMedia.bind(window);window.matchMedia=q=>/pointer:\\s*coarse/.test(q)?{matches:!0,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:mm(q);'
+             'for(const sh of document.styleSheets){try{for(const r of sh.cssRules)if(r.media&&/pointer:\\s*coarse/.test(r.media.mediaText))r.media.mediaText=r.media.mediaText.replace(/\\(pointer:\\s*coarse\\)/g,"all")}catch{}}}</script>')
+    assert texto.count("</style></head><body>") == 1
+    texto = texto.replace("</style></head><body>", "</style></head><body>" + TOQUE, 1)
+    cat_de = {x["id"]: x["categoria"] for x in json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))}
+    cats = sorted({cat_de.get(tm["n"], "Outros") for tm in wc})
+    painel = {"cats": cats, "t": [[cats.index(cat_de.get(tm["n"], "Outros")), len(tm["q"]) + len(EXTRAS.get(tm["n"], []))] for tm in wc]}
+    with open(os.path.join(os.path.dirname(SAIDA), "painel.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(painel, f, ensure_ascii=False, separators=(",", ":"))
     MV = "function marcaVolta(a,x,z,ja){S.volta="
     assert texto.count(MV) == 1
     texto = texto.replace(MV, "function marcaVolta(a,x,z,ja){if(window.__huApagando)return;S.volta=")

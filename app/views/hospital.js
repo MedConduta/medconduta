@@ -9,12 +9,16 @@
  * já dadas nas questões e manda para o mentor os temas em que a pessoa mais erra. O
  * progresso do jogo é salvo sozinho na conta, num store próprio (app/hospitalSalvo.js),
  * e nunca mexe nas respostas e estatísticas.
+ *
+ * A aba abre num painel (nome, última visita, números e barras por área, tudo do progresso
+ * do hospital) e o 3D só é baixado ao tocar em "Entrar no hospital" ou "Editar personagem".
  */
 import { getAll } from "../db.js";
 import { fetchJsonCached } from "../utils.js";
-import { prepararSalvo, vigiarSalvo } from "../hospitalSalvo.js";
+import { prepararSalvo, vigiarSalvo, CHAVES_HOSPITAL } from "../hospitalSalvo.js";
 
 const PAGINA = "app/hospital/universitario.html";
+const PAINEL = "app/hospital/painel.json";
 
 const CSS = `
 .hu{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#13233f;color:#fff}
@@ -33,6 +37,25 @@ const CSS = `
 .hu__carregando i{display:block;width:min(320px,70vw);height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
 .hu__carregando i s{display:block;height:100%;width:30%;background:linear-gradient(90deg,#e8cd86,#c9a24b);animation:hu-vai 1.2s ease-in-out infinite}
 @keyframes hu-vai{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+.hup{max-width:760px;margin:0 auto;padding:var(--space-4,16px) var(--space-4,16px) 96px}
+.hup__card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px;box-shadow:var(--shadow-sm,none)}
+.hup h1{font:700 var(--fs-xl,1.75rem)/1.2 var(--font-display);margin:0 0 6px;color:var(--color-text)}
+.hup__sub{color:var(--color-text-secondary);margin:0 0 16px;font-size:var(--fs-sm)}
+.hup__acoes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.hup__acoes button{white-space:nowrap;flex:1 1 auto;font:600 var(--fs-base)/1.2 var(--font-sans);border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer;border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text)}
+.hup__acoes .hup__entrar{background:var(--gradient-accent);color:#fff;border:0;box-shadow:var(--shadow-accent);flex:2 1 auto}
+.hup__nums{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-bottom:22px}
+.hup__nums div{background:var(--color-bg-subtle);border-radius:12px;padding:12px 14px}
+.hup__nums b{display:block;font:700 var(--fs-xl)/1.1 var(--font-display);color:var(--color-text)}
+.hup__nums b small{font-size:var(--fs-sm);font-weight:600;color:var(--color-text-secondary)}
+.hup__nums span{color:var(--color-text-secondary);font-size:var(--fs-sm)}
+.hup h2{font:700 var(--fs-md)/1.3 var(--font-display);margin:0 0 10px}
+.hup__barra{margin:0 0 12px}
+.hup__barra p{display:flex;justify-content:space-between;margin:0 0 4px;font-size:var(--fs-sm);color:var(--color-text)}
+.hup__barra p span{color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.hup__barra i{display:block;height:8px;border-radius:4px;background:var(--color-bg-subtle);overflow:hidden}
+.hup__barra i s{display:block;height:100%;background:var(--color-accent);border-radius:4px;min-width:0}
+.hup__nota{color:var(--color-text-muted);font-size:var(--fs-xs);margin:14px 0 0}
 @media (max-width:640px){.hu__titulo small{display:none}.hu__barra{gap:8px;padding:6px 8px}.hu__barra button{padding:6px 10px;font-size:14px}}
 `;
 
@@ -70,12 +93,7 @@ export async function pontosFracos() {
     }));
 }
 
-function sair() {
-  window.location.hash = "#/residencia/minha-preparacao";
-}
-
-export async function renderHospital(container) {
-  instalarEstilos();
+function abrirHospital(container, modo) {
   container.innerHTML = `
     <div class="hu" role="application" aria-label="Hospital Universitário Dr. Luís Silva em 3D">
       <div class="hu__barra">
@@ -130,17 +148,22 @@ export async function renderHospital(container) {
     .finally(() => {
       if (!raiz.isConnected) return;
       pararSalvo = vigiarSalvo();
-      quadro.src = PAGINA;
+      quadro.src = PAGINA + "#" + modo + (matchMedia("(pointer:coarse)").matches || /Android|iPhone|iPad|Mobile/.test(navigator.userAgent) ? "&toque" : "");
     });
 
-  raiz.querySelector('[data-acao="voltar"]').addEventListener("click", sair);
+  raiz.querySelector('[data-acao="voltar"]').addEventListener("click", () => {
+    fechar();
+    renderHospital(container);
+  });
   raiz.querySelector('[data-acao="tela"]').addEventListener("click", () => {
     if (document.fullscreenElement) document.exitFullscreen?.();
     else raiz.requestFullscreen?.().catch(() => {});
   });
 
-  function aoSairDaRota() {
-    if (raiz.isConnected) return;
+  let fechado = false;
+  function fechar() {
+    if (fechado) return;
+    fechado = true;
     document.documentElement.style.overflow = overflowAntes;
     window.removeEventListener("hashchange", aoSairDaRota);
     window.removeEventListener("message", aoMensagem);
@@ -148,5 +171,84 @@ export async function renderHospital(container) {
     if (document.fullscreenElement) document.exitFullscreen?.();
     quadro.src = "about:blank";
   }
+  function aoSairDaRota() {
+    if (raiz.isConnected) return;
+    fechar();
+  }
   window.addEventListener("hashchange", aoSairDaRota);
 }
+
+/** Números do painel, só a partir do progresso do hospital salvo (nunca das respostas da plataforma). */
+export function resumoHospital(salvo, painel) {
+  const s = salvo || {};
+  const t = s.t || {};
+  const cats = (painel && painel.cats) || [];
+  const temas = (painel && painel.t) || [];
+  const porCat = cats.map((n) => ({ n, feitos: 0, total: 0 }));
+  let estudados = 0, feitas = 0, certas = 0;
+  temas.forEach(([c], i) => {
+    if (porCat[c]) porCat[c].total += 1;
+    const x = t[i];
+    if (!x) return;
+    const q = Object.values(x.q || {});
+    if ((x.v || []).length || q.length) {
+      estudados += 1;
+      if (porCat[c]) porCat[c].feitos += 1;
+    }
+    feitas += q.length;
+    certas += q.filter(Boolean).length;
+  });
+  const hoje = new Date().toLocaleDateString("pt-BR");
+  return {
+    aberto: s.ab || null,
+    ultimo: s.ult || null,
+    estudados,
+    total: temas.length,
+    feitas,
+    acerto: feitas ? Math.round((certas / feitas) * 100) : null,
+    hoje: s.hoje && s.hoje.d === hoje ? s.hoje.n || 0 : 0,
+    porCat: porCat.sort((a, b) => b.feitos / (b.total || 1) - a.feitos / (a.total || 1) || b.total - a.total || a.n.localeCompare(b.n)),
+  };
+}
+
+const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+export async function renderHospital(container) {
+  instalarEstilos();
+  container.innerHTML = `<div class="hup"><div class="hup__card"><h1>Hospital Universitário Dr. Luís Silva</h1><p class="hup__sub">Carregando o seu progresso…</p></div></div>`;
+  // traz da conta o progresso mais novo antes de mostrar os números
+  await prepararSalvo().catch(() => {});
+  const painel = await fetchJsonCached(PAINEL).catch(() => null);
+  if (!container.isConnected) return;
+  let salvo = null;
+  try {
+    salvo = JSON.parse(localStorage.getItem(CHAVES_HOSPITAL[0]) || "null");
+  } catch {
+    salvo = null;
+  }
+  const r = resumoHospital(salvo, painel);
+  const sub = [r.aberto ? `aberto em ${esc(r.aberto)}` : "primeira visita", r.ultimo ? `na última vez: ${esc(r.ultimo)}` : ""].filter(Boolean).join(" · ");
+  container.innerHTML = `
+    <div class="hup">
+      <section class="hup__card" aria-label="Seu hospital">
+        <h1>Hospital Universitário Dr. Luís Silva</h1>
+        <p class="hup__sub">${sub}</p>
+        <div class="hup__acoes">
+          <button type="button" class="hup__entrar" data-acao="entrar">▶ ${r.aberto ? "Entrar no hospital" : "Conhecer o hospital"}</button>
+          <button type="button" data-acao="editar">Editar personagem</button>
+        </div>
+        <div class="hup__nums">
+          <div><b>${r.estudados} <small>de ${r.total}</small></b><span>assuntos estudados</span></div>
+          <div><b>${r.feitas}</b><span>questões feitas</span></div>
+          <div><b>${r.acerto == null ? "–" : r.acerto + "%"}</b><span>de acerto</span></div>
+          <div><b>${r.hoje}</b><span>questões hoje</span></div>
+        </div>
+        <h2>Assuntos estudados por área</h2>
+        ${r.porCat.map((c) => `<div class="hup__barra"><p>${esc(c.n)}<span>${c.feitos}/${c.total}</span></p><i><s style="width:${c.total ? (100 * c.feitos) / c.total : 0}%"></s></i></div>`).join("")}
+        <p class="hup__nota">Estes números contam só o que você faz dentro do hospital. As suas respostas e estatísticas da plataforma continuam separadas.</p>
+      </section>
+    </div>`;
+  container.querySelector('[data-acao="entrar"]').addEventListener("click", () => abrirHospital(container, "entrar"));
+  container.querySelector('[data-acao="editar"]').addEventListener("click", () => abrirHospital(container, "editar"));
+}
+
