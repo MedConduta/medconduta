@@ -845,6 +845,18 @@ def main():
     painel = {"cats": cats, "t": [[cats.index(cat_de.get(tm["n"], "Outros")), len(tm["q"]) + len(EXTRAS.get(tm["n"], []))] for tm in wc]}
     with open(os.path.join(os.path.dirname(SAIDA), "painel.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(painel, f, ensure_ascii=False, separators=(",", ":"))
+    # linhas de título dentro do cartão ("⚖️ Divergência — ...", linha toda em negrito, rótulo curto):
+    # aparecem como subtítulo e nunca entram como item da Inspeção (pedido do Guilherme: ficava truncado)
+    for velho, novo in [
+        ("function tipoLinha(l){return", "const huTit=l=>typeof l==='string'&&(/^\\s*⚖️/.test(l)||/^\\*\\*[^*]+\\*\\*$/.test(l.trim())||(l.length<45&&!/[:\\d=→;,.]/.test(l))||/^[^:→=]{3,45}\\([^)]*\\d{4}\\)$/.test(l.trim()));\nfunction tipoLinha(l){return huTit(l)?' class=\"hu-tit\"':"),
+        ("const s=c.b.filter(l=>typeof l==='string'&&l.length<230);", "const s=c.b.filter(l=>typeof l==='string'&&l.length<230&&!huTit(l)&&!/^\\s*(?:\\*\\*)?(?:Provas|Estratégia|Evidência|Na prova)/.test(l));"),
+    ]:
+        assert texto.count(velho) == 1, velho
+        texto = texto.replace(velho, novo)
+    velho_num = "const NUM=/\\*\\*([^*]*?)(?<![\\d.,/])"
+    assert texto.count(velho_num) == 1
+    texto = texto.replace(velho_num, "const NUM=/\\*\\*([^*]*?)(?<![\\d.,/–-])")
+    texto = texto.replace("</style>", ".vcard li.hu-tit{list-style:none;margin:14px 0 4px -18px;font-weight:700;color:#173a6b}.vcard li.hu-tit:first-child{margin-top:4px}</style>", 1)
     # "Lembre de cabeça" com lacunas curtas e poucas por cartão (pedido do Guilherme: ficavam grandes e era preciso tocar em tudo)
     velho_cel = ('const cel=s=>{let h=X.Ve(s);if(!lac)return h;\n    if(!temNegrito){const m=h.match(/^(.{6,80}?[:=])(\\s*)(.{3,})$/);return m?m[1]+m[2]+lacuna(m[3]):h.replace(/(\\d[\\d.,]*(?:\\s?(?:%|mg|mL|cm|mmHg|horas?|dias?|minutos?|semanas?|anos?))?)/,x=>lacuna(x))}\n    return h.replace(/<b>(.+?)<\\/b>/g,(_,x)=>lacuna(x))};')
     assert texto.count(velho_cel) == 1
