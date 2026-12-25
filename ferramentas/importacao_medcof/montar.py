@@ -2,7 +2,7 @@
 python montar.py REPO LOTE_DIR
 Saída: LOTE_DIR/fila.json (questões novas, na ordem, com 'chave'), LOTE_DIR/resumo.json
 """
-import json, glob, os, re, sys, unicodedata, collections
+import json, glob, os, re, sys, unicodedata, collections, difflib
 
 REPO, LOTE = sys.argv[1], sys.argv[2]
 
@@ -36,6 +36,46 @@ for i, q in enumerate(banco + banco_rem):
     for t in s:
         inv[t].append(i)
 NB = len(banco)
+todas = banco + banco_rem
+
+
+def candidatos(s, minimo=0.6):
+    """Questões do banco com semelhança de texto >= minimo, da mais parecida para a menos."""
+    cont = collections.Counter()
+    for t in s:
+        lst = inv.get(t, ())
+        if len(lst) > 300:
+            continue
+        for i in lst:
+            cont[i] += 1
+    out = []
+    for i, c in cont.most_common(30):
+        j = c / max(1, min(len(s), len(bsh[i])))
+        if j >= minimo:
+            out.append((i, j))
+    return sorted(out, key=lambda x: -x[1])
+
+
+def _txt(a):
+    return norm(a).replace(" ", "")
+
+
+def alt_iguais(a1, a2):
+    """Alternativas iguais: todas menos uma têm par do outro lado com texto (sem espaços) 85% parecido."""
+    A, B = [_txt(a) for a in (a1 or [])], [_txt(a) for a in (a2 or [])]
+    if not A or not B:
+        return False
+    ok = sum(1 for x in A if any(x == y or difflib.SequenceMatcher(None, x, y).ratio() >= 0.85 for y in B))
+    return ok >= len(A) - 1
+
+
+def mesma_certa(q, b):
+    """A alternativa correta das duas tem o mesmo texto (a letra pode mudar quando a banca embaralha)."""
+    ga, gb, aa, ab = q.get("gabarito"), b.get("gabarito"), q.get("alternativas") or [], b.get("alternativas") or []
+    if not ga or not gb or "ABCDE".find(ga) >= len(aa) or "ABCDE".find(gb) >= len(ab):
+        return True
+    x, y = _txt(aa["ABCDE".find(ga)]), _txt(ab["ABCDE".find(gb)])
+    return x == y or difflib.SequenceMatcher(None, x, y).ratio() >= 0.85
 
 
 def melhor(s, excluir=None):
@@ -72,14 +112,20 @@ for q in ext:
     if CITA.search(q["enunciado"]) and not q["imagens"]:
         res["cita imagem ausente"] += 1; continue
     s = sh(palavras(q))
-    b, sc = melhor(s)
-    if sc >= 0.6:
-        res["já no banco" if b < NB else "removida antes (fica fora)"] += 1
+    # Texto parecido não basta: só é cópia se as alternativas e a resposta também forem iguais
+    # (bancas reaproveitam o caso clínico e mudam a pergunta; em 2024 o filtro só de texto escondia questões novas).
+    cs = candidatos(s)
+    iguais = [i for i, j in cs if alt_iguais(alts, todas[i].get("alternativas")) and mesma_certa(q, todas[i])]
+    if iguais:
+        res["já no banco" if iguais[0] < NB else "removida antes (fica fora)"] += 1
         continue
+    if cs:
+        res["texto parecido com o banco, mas pergunta diferente"] += 1
+        q["parecida_banco"] = todas[cs[0][0]].get("id")
     rep = None
-    for s2, ch2, inst2 in vistos:
+    for (s2, ch2, inst2), q2 in zip(vistos, fila):
         j = len(s & s2) / max(1, min(len(s), len(s2)))
-        if j >= 0.85:
+        if j >= 0.85 and alt_iguais(alts, q2["alternativas"]) and mesma_certa(q, q2):
             rep = ch2; break
     q["repetidaDe_chave"] = rep
     q["depende"] = bool(DEPENDE.search(q["enunciado"]))
