@@ -22,7 +22,8 @@ PERFIL = {
     "diabetes-gestacional": "fg", "infeccoes-congenitas-gestacao-torch": "fg", "aloimunizacao-doenca-hemolitica-perinatal": "f",
     "planejamento-familiar": "fj", "climaterio": "f", "infertilidade-conjugal": "f",
     # alto risco obstétrico
-    "pre-eclampsia": "fg", "hemorragia-1a-metade": "fg", "hemorragia-2a-metade-gestacao": "fg", "tpp-rpm": "fg",
+    "cancer-gastrico": "m",
+    "pre-eclampsia": "fg", "hemorragia-1a-metade": "f", "hemorragia-2a-metade-gestacao": "fg", "tpp-rpm": "fg",
     "gestacao-multipla": "fg", "restricao-crescimento-fetal-obito-fetal": "fg", "cardiotocografia-bem-estar-fetal": "fg",
     "abortamento-repeticao": "f", "infeccoes-ciclo-gravidico-puerperal": "fg",
     # centro obstétrico

@@ -16,6 +16,12 @@ FEM = re.compile(r"\b(?:menstrua\w*|vagina|vulva|mamografia|preventivo|ovário|g
 MASC = re.compile(r"\b(?:pênis|testículo|próstata|minha esposa|professor|" + EU +
                   r"(?:cansado|tonto|picado|esfaqueado|inchado|fraco|internado|sufocado|cheio|amarelo|diabético|agredido|"
                   r"desempregado|confuso|empolado|desanimado|alto e magro|nervoso))\b", re.I)
+# qualquer adjetivo com gênero logo depois de "estou", "fiquei", "ando"... (ex.: "Estou empachado")
+EU_ADJ = re.compile(r"\b(?:estou|ando|fiquei|sou|fui|me acho|me sinto|acordo|acordei|caí|estava|vivo|continuo|fico)"
+                    r"(?: muito| todo| toda| um pouco| meio| tão| sempre)? (\w{4,})", re.I)
+NAO_ADJ = re.compile(r"(?:ndo|junto|numa|duas|atleta)$", re.I)
+# até 13 semanas a barriga não aparece: gestante sem o boneco grávido
+INICIO = re.compile(r"grávida de (?:[1-9]|1[0-3]|uma|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze) semanas", re.I)
 GEST = re.compile(r"\b(grávida|\d+ semanas|contrações|trabalho de parto|fazendo força|são gêmeos|o parto não começou)\b", re.I)
 
 
@@ -52,7 +58,19 @@ def erros():
             out.append(f"{k}: deveria ser mulher ({s}) — {q}")
         if MASC.search(q) and "m" not in p:
             out.append(f"{k}: deveria ser homem — {q}")
-        if GEST.search(q) and "g" not in p and not re.search(r"Na outra gravidez|perdi três gestações|Tentamos|não estou grávida", q):
+        for w in EU_ADJ.findall(q):
+            if NAO_ADJ.search(w):
+                continue
+            if re.search(r"os?$", w) and "m" not in p:
+                out.append(f"{k}: '{w}' pede paciente homem — {q}")
+            elif re.search(r"as?$", w) and "f" not in p:
+                out.append(f"{k}: '{w}' pede paciente mulher — {q}")
+        if INICIO.search(q):
+            if "g" in p:
+                out.append(f"{k}: gestação inicial não tem barriga, use 'f' sem 'g' — {q}")
+            if "f" not in p:
+                out.append(f"{k}: gestante deveria ser mulher — {q}")
+        elif GEST.search(q) and "g" not in p and not re.search(r"Na outra gravidez|perdi três gestações|Tentamos|não estou grávida", q):
             out.append(f"{k}: deveria ser gestante — {q}")
         if "g" in p and not GEST.search(q):
             out.append(f"{k}: marcada como gestante sem gestação na fala — {q}")

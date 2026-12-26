@@ -810,7 +810,7 @@ def main():
     HU_PAC = ('const huCor=yu.filter(c=>c!=="#7d7a78"&&c!=="#d8d4cf");function huLongo(t){for(let k=0;k<64;k++){let h=2166136261;for(const c of t+k)h=Math.imul(h^c.charCodeAt(0),16777619);h=Math.imul(h^h>>>13,1597334677);h^=h>>>15;if((h>>>0)%4===0)return""+k}return""}function huBalao(b,sa,x,y,z){const v=new ga.Vector3(x,y,z).applyMatrix4(b.top);sa.huB=[v.x,v.y,v.z]}'
               'function huPaciente(b,sa){let h=7;for(const c of sa.n)h=Math.imul(h^c.charCodeAt(0),16777619);const r=n=>{h=Math.imul(h^(h>>>13),1597334677);return(h>>>0)%n};'
               'const ROU=["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"],pele=Ns[r(Ns.length)],pp=sa.pp||"",vel=pp.includes("v"),cab=vel?["#d8d4cf","#7d7a78"][r(2)]:huCor[r(huCor.length)];'
-              'const fm=pp.includes("f")?1:pp.includes("m")?0:r(2),op=Object.assign({fem:fm,cabelo:fm?(r(5)<3?"longo":"cacho"):["curto","lateral","topete","afro",vel?"careca":"curto"][r(5)]},vel?{idade:"velho"}:{},pp.includes("g")?{grav:1}:{});'
+              'const fm=pp.includes("f")?1:pp.includes("m")?0:r(2),op=Object.assign({fem:fm,cabelo:fm?"longo":["curto","lateral","topete","afro",vel?"careca":"curto"][r(5)]},vel?{idade:"velho"}:{},pp.includes("g")?{grav:1}:{});'
               'if(sa.pk==="cri"){b.at(-.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,{fem:1}))});'
               'b.at(.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],huCor[r(huCor.length)],{idade:"cri",fem:r(2)}))});huBalao(b,sa,-.22,1.62,0);return}'
               'const rou=ROU[r(6)];if(op.cabelo==="longo")op.id=huLongo(pele+cab+rou+"longo");Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,rou,cab,op));'
