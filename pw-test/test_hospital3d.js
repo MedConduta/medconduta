@@ -63,6 +63,10 @@ async function quadroDoHospital(page) {
   const handle = await page.$(".hu iframe");
   const f = await handle.contentFrame();
   await f.waitForSelector("#capa #ent", { timeout: 180000, state: "attached" });
+  // o painel abre na fachada: o hospital só entra quando a pessoa toca em Entrar, e o botão espera a página chegar inteira
+  await f.waitForFunction(() => document.readyState !== "loading" && !document.querySelector("#capa #ent").disabled, null, { timeout: 180000 });
+  page.fachada = await f.evaluate(() => getComputedStyle(document.querySelector("#capa")).display !== "none");
+  await f.click("#capa #ent");
   await f.waitForFunction(() => window.__app && document.querySelector("#capa").style.display === "none", null, { timeout: 180000 });
   return f;
 }
@@ -75,6 +79,7 @@ async function quadroDoHospital(page) {
   await p.goto(`${BASE}/#/residencia/hospital`);
   const f = await quadroDoHospital(p);
   const capa = await f.evaluate(() => document.querySelector("#capa").textContent);
+  ok(p.fachada, "o painel abre na fachada do hospital, antes de entrar");
   ok(/Dr\. Luís Silva/.test(capa), "capa com o nome do hospital universitário");
   ok(/6 andares, 47 setores, 343 temas/.test(capa), "capa conta 6 andares, 47 setores e os 343 temas");
   ok(!/Cofen|Coren|Ishtar|Semíramis|Babilônia|enfermagem/i.test(capa), "nada de enfermagem nem do nome antigo na capa");

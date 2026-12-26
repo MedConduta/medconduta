@@ -841,20 +841,22 @@ def main():
         'g.beginPath();g.moveTo(236,c.height-32);g.lineTo(256,c.height-4);g.lineTo(276,c.height-32);g.closePath();g.fill();g.beginPath();g.moveTo(236,c.height-31);g.lineTo(256,c.height-4);g.lineTo(276,c.height-31);g.stroke();'
         'g.fillStyle="#1b2a44";g.textBaseline="top";L.forEach((x,i)=>g.fillText(x,26,20+i*36));'
         'const tx=new ga.CanvasTexture(c);tx.colorSpace=ga.SRGBColorSpace;tx.anisotropy=4;'
-        'const sp=new ga.Sprite(new ga.SpriteMaterial({map:tx,transparent:!0,fog:!1,toneMapped:!1,depthWrite:!1}));const w=1.75;sp.scale.set(w,w*c.height/512,1);sp.center.set(.5,0);sp.renderOrder=6;return sp}'
+        'const sp=new ga.Sprite(new ga.SpriteMaterial({map:tx,transparent:!0,fog:!1,toneMapped:!1,depthWrite:!1}));const w=1.75;sp.scale.set(w,w*c.height/512,1);sp.userData.a=c.height/512;sp.center.set(.5,0);sp.renderOrder=6;return sp}'
         'let huFM=null;function huFaixas(){for(const q of ja.par){const m=q.m;if(!m||m.userData.huF)continue;m.userData.huF=1;const bb=new ga.Box3().setFromObject(m);if(bb.isEmpty())continue;const top=bb.max.y,h=4.06-top;if(h<.05||top<2)continue;huFM=huFM||new ga.MeshLambertMaterial({color:"#eef0ee"});const tx=bb.max.x-bb.min.x,tz=bb.max.z-bb.min.z,f=new ga.Mesh(new ga.BoxGeometry(tx,h,tz),huFM);f.position.copy(m.worldToLocal(new ga.Vector3((bb.min.x+bb.max.x)/2,top+h/2,(bb.min.z+bb.max.z)/2)));m.add(f)}}'
-        'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
-        'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,3):[];'
+        'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}huCamIni();huAbre();huLimAviso();const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
+        'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,Oa.cfg&&Oa.cfg.cam==="l"?1:3):[];'
         'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
-        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5)}}')
+        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5);const k=1.3*Math.max(1,Math.min(1.8,re.dd/8));sp.scale.set(k,k*sp.userData.a,1)}}')
     # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
     # desce o rótulo para logo abaixo do painel; se ainda colidir ou sair da tela, esconde
     HU_CHIPS = (
-        'let huPR=[],huPT=0;function huChips(){if(!(huPT++%30))huPR=["#placar","#onde","#menu","#prox","#mini","#vdn-miss","#hu-plantao","#acao","#vdn-acao","#chama"]'
+        'let huPR=[],huPT=0;function huChips(){for(const c of Wc)c.e&&c.style.display!=="none"&&(c.style.transform=window.huK(c.e.x,3.15,c.e.z));if(!(huPT%30))huLimPos();if(!(huPT++%30))huPR=["#placar","#onde","#menu","#prox","#mini","#vdn-miss","#hu-plantao","#acao","#vdn-acao","#chama","#hu-lim"]'
         '.map(q=>document.querySelector(q)).filter(e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden").map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);'
         'const bate=(a,b)=>a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+6&&a.bottom>b.top-6,vis=Wc.filter(c=>c.style.display!=="none"),ok=[];'
         'for(const c of vis){c.huDy=0;let r=c.getBoundingClientRect();for(let k=0;k<3;k++){const p=huPR.find(b=>bate(r,b));if(!p)break;const dy=p.bottom+8-r.top;c.huDy+=dy;c.style.top=(parseFloat(c.style.top)+dy)+"px";r=c.getBoundingClientRect()}'
-        'if(c.huDy>110||huPR.some(b=>bate(r,b))||ok.some(b=>bate(r,b))||r.left<4||r.right>innerWidth-4||r.bottom>innerHeight-8)c.style.display="none";else ok.push(r)}}')
+        'if(c.huDy>110||huPR.some(b=>bate(r,b))||ok.some(b=>bate(r,b))||r.left<4||r.right>innerWidth-4||r.bottom>innerHeight-8)c.style.display="none";else ok.push(r)}'
+        # etiquetas da equipe (Otto, Nara...) somem quando ficariam por baixo de um painel, do botão Painéis ou do chamado
+        'for(const t of document.querySelectorAll(".vtag")){if(t.style.display==="none")continue;const r=t.getBoundingClientRect();t.style.visibility=huPR.some(b=>bate(r,b))?"hidden":""}}')
     # menos "desenho": exposição menor, grão discreto em piso, paredes e móveis (ruído em espaço de mundo)
     # e sombra de contato na base de tudo que é vertical (paredes, balcões, armários), sem custo de luz extra
     HU_REAL = (
@@ -876,7 +878,7 @@ def main():
         ("aP(),Mi.render(ja.cena,ti)", "aP(),huFala(),Mi.render(ja.cena,ti)"),
         # câmera sempre abaixo do forro (y <= 3,6 m) e mais perto: o hospital é visto por dentro
         ("let p=Math.cos(re.pit)*re.dd;ti.position.set(re.x+Math.sin(re.yaw)*p,1.25+Math.sin(re.pit)*re.dd,re.z+Math.cos(re.yaw)*p)",
-         "let huP=Math.min(re.pit,Math.asin(Math.min(1,2.35/re.dd))),p=Math.cos(huP)*re.dd;ti.position.set(re.x+Math.sin(re.yaw)*p,1.25+Math.sin(huP)*re.dd,re.z+Math.cos(re.yaw)*p)"),
+         "re.d>huCM()&&!re.fix&&(re.d=huCM());let huT=Math.max(0,Math.min(1,(re.dd-9)/3)),huP=Math.min(re.pit,Math.asin(Math.min(1,2.35/re.dd)))*(1-huT)+Math.max(re.pit,.95)*huT,p=Math.cos(huP)*re.dd;ti.position.set(re.x+Math.sin(re.yaw)*p,1.25+Math.sin(huP)*re.dd,re.z+Math.cos(re.yaw)*p)"),
         # forro de hospital por baixo de cada telhado: placas de 60 cm e luminárias de LED acesas
         ("function telhado(y,setores,K){",
          "let HUF=null;function huForro(w,h){const ga=X.ga;if(!HUF){const mk=(e)=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');"
@@ -893,11 +895,106 @@ def main():
         assert texto.count(velho) == 1, velho[:60]
         texto = texto.replace(velho, novo)
     assert texto.count("Math.max(3,Math.min(17,re.d*") == 2
-    texto = texto.replace("Math.max(3,Math.min(17,re.d*", "Math.max(2.6,Math.min(9,re.d*")
+    texto = texto.replace("Math.max(3,Math.min(17,re.d*", "Math.max(2.6,Math.min(huCM(),re.d*")
+    # distância da câmera escolhida em Ajustes (perto, média, longe), salva com o resto do progresso.
+    # No "longe" a câmera sobe acima do forro: o teto da ala some e o céu, a rua e os prédios dão lugar a um fundo neutro.
+    HU_CAM = (
+        'function huCM(){const c=Oa.cfg.cam;return c==="l"?18:c==="p"?5:9}'
+        'let huAb=0,huAbL=[];const huFora=new WeakMap();'
+        'function huAbre(){const ab=uo==="mundo"&&ti.position.y>3.7;window.__huAberto=ab;'
+        'huAbL=ja.cena.children.filter(c=>{if(c.isLight||c.isSprite)return!1;let f=huFora.get(c);'
+        'if(f===void 0){const b=new ga.Box3().setFromObject(c);f=!b.isEmpty()&&(b.max.x>48||b.min.x<-48||b.max.z>24.5||b.min.z<-24.5||b.min.y>4.4);huFora.set(c,f)}return f});'
+        'if(ab!==huAb||ab)huAbL.forEach(c=>{c.visible=!ab});'
+        'if(ab!==huAb){huAb=ab;ja.cena.background=ab?new ga.Color("#dfe5ea"):null}}'
+        # botão que recolhe os painéis; no celular a tela já abre limpa
+        'let huLimB=null;function huLim(){if(huLimB||!document.getElementById("hud"))return;'
+        'const c=Oa.cfg;if(c.cam===void 0)c.cam="m";if(c.lim===void 0&&matchMedia("(pointer:coarse)").matches)c.lim=1;'
+        'huLimB=document.createElement("button");huLimB.id="hu-lim";huLimB.className="v";'
+        'const pinta=()=>{const e=!!c.lim;document.body.classList.toggle("hu-limpo",e);huLimB.setAttribute("aria-pressed",e?"true":"false");'
+        'huLimB.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${e?"":\'<path d="M3 3l18 18"/>\'}</svg>`;'
+        'const ro=e?"Mostrar os painéis":"Esconder os painéis para ver o hospital";huLimB.setAttribute("aria-label",ro);huLimB.title=ro;huLimPos()};'
+        'huLimB.onclick=()=>{c.lim=c.lim?0:1;Ho();pinta()};document.getElementById("hud").appendChild(huLimB);pinta()}'
+        # fica logo abaixo de Ajustes; com os painéis escondidos, no canto superior direito
+        'function huLimPos(){if(!huLimB)return;const vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=="none"?e.getBoundingClientRect():null;'
+        'const mr=vis(document.getElementById("menu"));if(!mr||!mr.height){huLimB.style.top="max(10px,env(safe-area-inset-top))";huLimB.style.right="max(12px,env(safe-area-inset-right))";return}'
+        'let t=mr.bottom+6,r=Math.max(8,innerWidth-mr.right);const pr=vis(document.getElementById("placar"));'
+        'if(pr&&pr.height&&pr.right>innerWidth-r-44&&pr.top<t+44&&pr.bottom>t)r=innerWidth-pr.left+6;huLimB.style.top=t+"px";huLimB.style.right=r+"px"}'
+        # caixinhas (temas, equipe, falas) pequenas de longe, crescendo até o tamanho normal ao se aproximar
+        'const huV=new ga.Vector3(),huGr=matchMedia("(pointer:coarse)").matches;window.huK=(x,y,z)=>{const d=ti.position.distanceTo(huV.set(x,y,z));'
+        'return"translate(-50%,-100%) scale("+Math.max(huGr?.72:.62,Math.min(1,6/d)).toFixed(3)+")"};'
+        # abertura: nunca fica presa no "Bom plantão"
+        'function huPronta(){try{if(Mi.compileAsync)return Promise.race([Mi.compileAsync(ja.cena,ti).catch(()=>{}),new Promise(r=>setTimeout(r,12e3))])}catch(x){}return Promise.resolve()}'
+        'function huTrava(x,m){x&&console.error("hospital:",x);const e=te("#fade");if(!e)return;e.classList.add("on");if(!e.querySelector(".hu-tenta")){'
+        'const d=document.createElement("div");d.className="hu-tenta";d.innerHTML=`<p>${m||"A ala está demorando para abrir."}</p><button type="button" class="bt o">Tentar de novo</button><small>O seu progresso está salvo.</small>`;'
+        'd.querySelector("button").onclick=()=>{try{Ho()}catch(z){}location.reload()};e.appendChild(d)}}'
+        'let huEsp=null;function huBot(on){for(const q of["#ent","#cpe","#cma"]){const b=te(q);if(!b)continue;if(on){b.dataset.huT||(b.dataset.huT=b.textContent);if(q==="#ent")b.textContent="Carregando o hospital…";b.disabled=!0;b.setAttribute("aria-busy","true")}'
+        'else if(b.dataset.huT){b.textContent=b.dataset.huT;delete b.dataset.huT;b.disabled=!1;b.removeAttribute("aria-busy")}}}'
+        'function huEspera(o){huEsp=o||huEsp||1;huBot(1)}'
+        'if(document.readyState==="loading"){const t=setInterval(()=>{document.readyState==="loading"?huBot(1):clearInterval(t)},300);'
+        'document.addEventListener("DOMContentLoaded",()=>{clearInterval(t);huBot(0);const f=huEsp;huEsp=null;f&&uo==="capa"&&ip(typeof f==="function"?f:void 0)},{once:!0})}'
+        'setInterval(()=>{const e=te("#fade");e&&e.huT&&e.classList.contains("on")&&Date.now()-e.huT>3e4&&huTrava(null)},2e3);'
+        'setTimeout(()=>{try{Mi.domElement.addEventListener("webglcontextlost",v=>{v.preventDefault();huTrava(null,"A imagem do hospital parou de responder.")})}catch(x){}},0);'
+        'let huIni=0;function huCamIni(){if(huIni)return;huIni=1;huLim();if(Oa.cfg.cam==="l")re.d=14;else if(Oa.cfg.cam==="p")re.d=4.2}'
+        'let huLimAv=0;function huLimAviso(){if(huLimAv||uo!=="mundo"||!Oa.cfg.lim||Oa.cfg.limAv)return;huLimAv=1;Oa.cfg.limAv=1;Ho();'
+        'setTimeout(()=>Ws("Toque no olho, no canto superior direito, para ver o menu, o mapa, o crachá e as missões."),1500)}')
+    HU_CAM_CSS = (
+        '#hu-lim{right:12px;top:76px;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%;'
+        'border:1px solid rgba(255,255,255,.35);background:rgba(23,40,77,.88);color:#fff;font:600 .82em var(--T);cursor:pointer}'
+        'body.hu-limpo #placar,body.hu-limpo #onde,body.hu-limpo #menu,body.hu-limpo #mini,body.hu-limpo #vdn-miss,body.hu-limpo #hu-plantao{display:none!important}'
+        # chamado de emergência: um quadradinho vermelho pulsando; tocar abre o texto com Atender e dispensar
+        '#chama{left:auto!important;right:10px!important;top:calc(50% - 86px)!important;transform:none!important;width:auto!important;max-width:min(420px,82vw);padding:10px 14px!important;gap:10px}'
+        '#chama.ab{flex-wrap:wrap;justify-content:flex-end}#chama.ab>span{flex:1 1 100%}.chip,.vtag,#vdn-oi{transform-origin:50% 100%}#fade .hu-carr{display:block;margin-top:14px;font:500 .42em var(--T);color:#cfd9ea;opacity:0;animation:huCarr 1.4s ease-in-out .9s infinite}@keyframes huCarr{0%,100%{opacity:.35}50%{opacity:1}}#fade .hu-tenta{pointer-events:auto;margin-top:18px;font:500 .45em var(--T);color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px}#fade .hu-tenta small{color:#cfd9ea}'
+        '#chama:not(.ab){width:52px!important;height:52px;padding:0!important;justify-content:center;border-radius:12px;background:#d4142c!important;border-color:#ffb3bb!important;cursor:pointer;animation:huPisca 1.2s ease-in-out infinite}'
+        '#chama:not(.ab)>*{display:none}#chama:not(.ab)::before{content:"!";font:800 30px/1 var(--T);color:#fff}'
+        '@keyframes huPisca{0%,100%{box-shadow:0 0 0 0 rgba(255,45,70,.75);filter:brightness(1)}50%{box-shadow:0 0 0 11px rgba(255,45,70,0);filter:brightness(1.4)}}'
+        '@media(prefers-reduced-motion:reduce){#chama:not(.ab){animation:none;box-shadow:0 0 0 3px #ff8a96}}'
+        # celular deitado: sobra pouca altura, então os painéis encolhem e respeitam o recorte da câmera
+        '@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){'
+        '#placar,#onde,#menu,#prox,#vdn-miss,#acao,#vdn-acao,#chama.ab{zoom:.72}#hu-plantao{font-size:.6em!important;padding:4px 9px!important}#mini{zoom:.55}#joy{zoom:.8}'
+        '#placar,#onde,#hu-plantao,#vdn-miss,#prox,#joy{margin-left:env(safe-area-inset-left)}#menu,#mini,#chama{margin-right:env(safe-area-inset-right)}'
+        '.chip{font-size:.74em;max-width:170px}'
+        '#placar{left:14px!important;right:auto!important;top:11px!important;width:212px!important;padding:9px 14px!important}'
+        '#onde{left:236px!important;right:auto!important;top:11px!important;max-width:min(360px,40vw)!important;padding:8px 18px!important;max-height:none}'
+        '#menu{left:auto!important;right:14px!important;top:11px!important;gap:4px!important;padding:5px!important}'
+        '#vdn-miss{left:14px!important;right:auto!important;top:96px!important;max-width:300px!important}'
+        '#prox{top:auto!important;bottom:14px!important;left:190px!important;max-width:60vw!important}'
+        '#joy{left:16px!important;bottom:18px!important}'
+        '#acao{bottom:22px!important;max-width:min(560px,50vw)!important}#vdn-acao{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:96px!important}'
+        '#mini{width:292px!important;padding:8px!important;right:14px!important;bottom:14px!important}'
+        '#aula{width:min(62vw,760px);font-size:.9em;padding-right:env(safe-area-inset-right)}#aula header{padding:6px 14px 0}#aula h1{font-size:1.05em}#aula .set{font-size:.74em;margin-bottom:0}'
+        '#aula .abas{margin-top:4px}#aula .abas button{padding:6px 11px;font-size:.86em}#corpo{padding:10px 14px}'
+        '#modal{padding:6px calc(8px + env(safe-area-inset-right)) 6px calc(8px + env(safe-area-inset-left))!important}#cx{max-height:100%;font-size:.9em}#cx header{padding:7px 16px}#cx header h2,#cx header h3{font-size:1.05em}#cx .cc{padding:10px 16px}}')
+    for velho, novo in [
+        ("function aP(){", HU_CAM + "function aP(){"),
+        ("</style>", HU_CAM_CSS + "</style>"),
+        ("if(cam.y<4.2)ab=false;", "if(window.__huAberto)ab=true;else if(cam.y<4.2)ab=false;"),
+        ('te("#chama").style.display="flex"}te("#chama").onclick=o=>{let a=o.target.closest("button");if(a)',
+         'te("#chama").classList.remove("ab"),te("#chama").setAttribute("role","button"),te("#chama").setAttribute("aria-label","Emergência: toque para ver o chamado"),te("#chama").style.display="flex"}'
+         'te("#chama").onclick=o=>{let a=o.target.closest("button");if(!a&&!te("#chama").classList.contains("ab")){te("#chama").classList.add("ab");return}if(a)'),
+        ('t==="q"&&(e.fixo=1)', 't==="q"&&(e.fixo=1),t==="cam"&&(re.d={p:4.2,m:7,l:14}[s.dataset.v])'),
+        ('<h3>Tamanho do texto</h3>', '<h3>Distância da câmera</h3><div class="lin">${i("cam","p","Perto")}${i("cam","m","Média")}${i("cam","l","Longe")}</div>'
+         '<p class="meta">Longe mostra a ala vista de cima, sem o teto. A pinça e a roda do mouse continuam ajustando dentro de cada distância.</p><h3>Tamanho do texto</h3>'),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo, 1)
+    for velho, novo in [
+        # a página é grande e chega aos poucos: entrar só quando todas as camadas do jogo já rodaram
+        ('function ip(o){', 'function ip(o){if(document.readyState==="loading"){huEspera(o);return}'),
+        ('te("#ent").onclick=()=>ip();', 'te("#ent").onclick=()=>ip();document.readyState==="loading"&&huBot(1);'),
+        # o painel da plataforma abre na fachada do hospital; quem entra escolhe na tela de abertura
+        ('const yE=X.yE;', 'const yE=(X&&X.yE)||{};'),
+        ('X.gente().limpa()}', 'X&&X.gente&&X.gente().limpa()}'),
+        ("balao.style.top=(1-vp.y)/2*innerHeight+'px'}", "balao.style.top=(1-vp.y)/2*innerHeight+'px';window.huK&&(balao.style.transform=window.huK(oiN.g.position.x,2.05,oiN.g.position.z))}"),
+        ('var $c=(o,a)=>{let e=te("#fade");e.innerHTML=o,e.classList.add("on"),setTimeout(()=>{a(),setTimeout(()=>e.classList.remove("on"),160)},340)}',
+         'var $c=(o,a)=>{let e=te("#fade");e.innerHTML=o+\'<small class="hu-carr" aria-live="polite">Preparando a ala…</small>\',e.classList.add("on"),e.huT=0,'
+         'setTimeout(()=>{try{a()}catch(x){huTrava(x,"Não foi possível abrir a ala.");return}e.huT=Date.now(),huPronta().then(()=>setTimeout(()=>{e.huT=0,e.classList.remove("on")},160))},340)}'),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
     # etiquetas da equipe não se sobrepõem: fica a de quem está mais perto
     for velho, novo in [
         ("n.tag.style.display='';n.tag.style.left=((vp.x+1)/2*innerWidth)+'px';n.tag.style.top=((1-vp.y)/2*innerHeight)+'px'}\n  const perto=",
-         "n.sx=(vp.x+1)/2*innerWidth;n.sy=(1-vp.y)/2*innerHeight;n.tag.style.display='';n.tag.style.left=n.sx+'px';n.tag.style.top=n.sy+'px'}\n"
+         "n.sx=(vp.x+1)/2*innerWidth;n.sy=(1-vp.y)/2*innerHeight;n.tag.style.display='';n.tag.style.left=n.sx+'px';n.tag.style.top=n.sy+'px';window.huK&&(n.tag.style.transform=window.huK(n.x,2.15,n.z))}\n"
          "  {const u=[];for(const n of eqAtivos.filter(n=>n.tag.style.display!=='none').sort((a,b)=>a.d-b.d)){if(u.some(m=>Math.abs(m.sx-n.sx)<150&&Math.abs(m.sy-n.sy)<46))n.tag.style.display='none';else u.push(n)}}\n  const perto="),
     ]:
         assert texto.count(velho) == 1, velho[:60]
@@ -999,7 +1096,7 @@ def main():
         ('cfg:{...Oa.cfg,...o.cfg}})}catch{}', 'cfg:{...Oa.cfg,...o.cfg}})}catch{}Oa.ab||(Oa.ab=new Date().toLocaleDateString("pt-BR"),setTimeout(()=>Ho(),0));'),
         ('function Br(o,a,e){ks(),', 'function Br(o,a,e){Oa.ult=o.t,Ho(),ks(),'),
         ('function Fb(o,a){', 'function Fb(o,a){{const d=new Date().toLocaleDateString("pt-BR");Oa.hoje&&Oa.hoje.d===d?Oa.hoje.n++:Oa.hoje={d,n:1}}'),
-        ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));', 'te("#cpe").onclick=()=>ip(()=>Qi("eu"));/^#editar/.test(location.hash)?setTimeout(()=>ip(()=>Qi("eu")),60):/^#entrar/.test(location.hash)&&setTimeout(()=>uo==="capa"&&ip(),60);'),
+        ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));', 'te("#cpe").onclick=()=>ip(()=>Qi("eu"));/^#editar/.test(location.hash)&&setTimeout(()=>ip(()=>Qi("eu")),60);'),  # #entrar abre na fachada
     ]:
         assert texto.count(velho) == 1, velho
         texto = texto.replace(velho, novo)
