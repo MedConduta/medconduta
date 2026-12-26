@@ -35,7 +35,7 @@ const CSS = `
   .hu__barra{padding:3px max(10px,env(safe-area-inset-right)) 3px max(10px,env(safe-area-inset-left));gap:8px}
   .hu__barra button{min-height:34px;padding:4px 12px;font-size:14px}
   .hu__titulo{font-size:14px}.hu__titulo small{display:none}
-  .hu__quadro iframe{left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:auto}
+  .hu__quadro iframe{left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right))}
 }
 .hu__carregando{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   text-align:center;padding:24px;background:radial-gradient(circle at 50% 35%,#1d419c,#13233f 70%);font:600 17px/1.4 var(--font-sans,system-ui)}
