@@ -890,7 +890,7 @@ def main():
         'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}huCamIni();huAbre();huLimAviso();const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
         'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,Oa.cfg&&Oa.cfg.cam==="l"?1:3):[];'
         'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
-        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}const dc=sp.position.distanceTo(ti.position);sp.material.opacity=Math.min(1,(8-d)/1.5,Math.max(0,(dc-1.3)/.9));sp.visible=sp.material.opacity>.02;const k=Math.min(1.3*Math.max(1,Math.min(1.8,re.dd/8)),dc*.42);sp.scale.set(k,k*sp.userData.a,1)}}')
+        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}const dc=sp.position.distanceTo(ti.position),dh=Math.hypot(sp.position.x-ti.position.x,sp.position.z-ti.position.z),dj=Math.hypot(Fa.x-ti.position.x,Fa.z-ti.position.z),lv=2*dc*Math.tan(ti.fov*Math.PI/360)*ti.aspect;sp.material.opacity=dh<dj*.8?0:Math.min(1,(8-d)/1.5,Math.max(0,(dc-1.3)/.9));sp.visible=sp.material.opacity>.02;const k=Math.min(1.3*Math.max(1,Math.min(1.8,re.dd/8)),dc*.42,lv*.34);sp.scale.set(k,k*sp.userData.a,1)}}')
     # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
     # desce o rótulo para logo abaixo do painel; se ainda colidir ou sair da tela, esconde
     HU_CHIPS = (
