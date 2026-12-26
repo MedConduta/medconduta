@@ -274,6 +274,73 @@ async function quadroDoHospital(page) {
   });
   ok(joy, "joystick de toque aparece no celular");
   await m.screenshot({ path: `${SHOTS}/hu_celular.png` });
+
+  // celular em pé: nenhum painel por cima de outro, e Próxima aula/Elevador no canto inferior direito
+  const cruzados = () =>
+    fm.evaluate(() => {
+      const ids = ["menu", "onde", "placar", "vdn-miss", "hu-plantao", "hu-lim", "chama", "prox", "mini", "joy", "acao", "vdn-acao"];
+      const v = ids
+        .map((id) => [id, document.getElementById(id)])
+        .filter(([, e]) => e && e.getClientRects().length && getComputedStyle(e).display !== "none" && getComputedStyle(e).visibility !== "hidden")
+        .map(([id, e]) => [id, e.getBoundingClientRect()])
+        .filter(([, r]) => r.width > 0 && r.height > 0);
+      const x = [];
+      for (let a = 0; a < v.length; a++)
+        for (let b = a + 1; b < v.length; b++) {
+          const r = v[a][1], q = v[b][1];
+          if (r.left < q.right - 1 && r.right > q.left + 1 && r.top < q.bottom - 1 && r.bottom > q.top + 1) x.push(v[a][0] + " × " + v[b][0]);
+        }
+      const pr = document.getElementById("prox").getBoundingClientRect();
+      const esq = v.filter(([id]) => ["onde", "placar", "vdn-miss", "hu-plantao"].includes(id)).map(([, r]) => r);
+      const alinhados = esq.length >= 3 && esq.every((r) => Math.abs(r.width - esq[0].width) < 1.5 && Math.abs(r.left - esq[0].left) < 1.5);
+      return { x, n: v.length, alinhados, canto: pr.right > innerWidth - 24 && pr.bottom > innerHeight - 28 };
+    });
+  await fm.evaluate(() => window.__app.S.cfg.lim && document.getElementById("hu-lim").click());
+  for (const [w, h] of [[412, 915], [393, 852], [360, 740]]) {
+    await m.setViewportSize({ width: w, height: h });
+    await fm.waitForTimeout(1500);
+    const c = await cruzados();
+    ok(c.x.length === 0 && c.n >= 8, `celular ${w}×${h} com os painéis: nada se sobrepõe (${c.n} painéis${c.x.length ? "; " + c.x.join(", ") : ""})`);
+    ok(c.canto, `celular ${w}×${h}: Próxima aula e Elevador no canto inferior direito`);
+    ok(c.alinhados, `celular ${w}×${h}: cartões da esquerda com a mesma largura e alinhados`);
+  }
+  // perto de um tema, com o cartão do tema aberto
+  await fm.evaluate(() => {
+    const A = window.__app, e = A.W.est[0];
+    A.P.x = A.C.x = e.ax;
+    A.P.z = A.C.z = e.az;
+  });
+  await fm.waitForTimeout(1800);
+  const ct = await cruzados();
+  ok(ct.x.length === 0, `celular perto de um tema: nada se sobrepõe${ct.x.length ? " (" + ct.x.join(", ") + ")" : ""}`);
+  await m.screenshot({ path: `${SHOTS}/hu_celular_paineis.png` });
+
+  // chamado aberto, com texto longo de ala e de chamado, em pé e deitado: a caixa vermelha não cobre nem é coberta por nada
+  const temChamado = await fm
+    .waitForFunction(() => getComputedStyle(document.getElementById("chama")).display !== "none", null, { timeout: 60000 })
+    .then(() => true, () => false);
+  ok(temChamado, "celular: um chamado de emergência aparece");
+  if (temChamado) {
+    await fm.evaluate(() => {
+      const c = document.getElementById("chama");
+      if (!c.classList.contains("ab")) c.click();
+      const sp = c.querySelector("span");
+      if (sp) sp.textContent = "Paciente aguardando atendimento em Pronto-Socorro Clínico: Infecção do Trato Urinário e Pielonefrite Aguda com Sepse";
+      const o = document.querySelector("#onde small");
+      if (o) o.textContent = "Clínica médica, cardiologia, pneumologia, nefrologia e endocrinologia";
+    });
+    for (const [w, h] of [[360, 740], [393, 852], [844, 390], [740, 360]]) {
+      await m.setViewportSize({ width: w, height: h });
+      await fm.waitForTimeout(1500);
+      const c = await cruzados();
+      const aberto = await fm.evaluate(() => document.getElementById("chama").classList.contains("ab") && getComputedStyle(document.getElementById("chama")).display !== "none");
+      ok(aberto && c.x.length === 0, `celular ${w}×${h} com o chamado aberto e textos longos: nada se sobrepõe${c.x.length ? " (" + c.x.join(", ") + ")" : ""}`);
+      if (w === 844) await m.screenshot({ path: `${SHOTS}/hu_celular_chamado_deitado.png` });
+      if (w === 360) await m.screenshot({ path: `${SHOTS}/hu_celular_chamado_em_pe.png` });
+    }
+    await m.setViewportSize({ width: 412, height: 915 });
+    await fm.waitForTimeout(800);
+  }
   ok(m.erros.length === 0, `celular sem erros${m.erros.length ? ": " + m.erros.slice(0, 3).join(" | ") : ""}`);
 
   await browser.close();
