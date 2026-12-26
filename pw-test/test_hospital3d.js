@@ -291,7 +291,9 @@ async function quadroDoHospital(page) {
           if (r.left < q.right - 1 && r.right > q.left + 1 && r.top < q.bottom - 1 && r.bottom > q.top + 1) x.push(v[a][0] + " × " + v[b][0]);
         }
       const pr = document.getElementById("prox").getBoundingClientRect();
-      return { x, n: v.length, canto: pr.right > innerWidth - 24 && pr.bottom > innerHeight - 28 };
+      const esq = v.filter(([id]) => ["onde", "placar", "vdn-miss", "hu-plantao"].includes(id)).map(([, r]) => r);
+      const alinhados = esq.length >= 3 && esq.every((r) => Math.abs(r.width - esq[0].width) < 1.5 && Math.abs(r.left - esq[0].left) < 1.5);
+      return { x, n: v.length, alinhados, canto: pr.right > innerWidth - 24 && pr.bottom > innerHeight - 28 };
     });
   await fm.evaluate(() => window.__app.S.cfg.lim && document.getElementById("hu-lim").click());
   for (const [w, h] of [[412, 915], [393, 852], [360, 740]]) {
@@ -300,6 +302,7 @@ async function quadroDoHospital(page) {
     const c = await cruzados();
     ok(c.x.length === 0 && c.n >= 8, `celular ${w}×${h} com os painéis: nada se sobrepõe (${c.n} painéis${c.x.length ? "; " + c.x.join(", ") : ""})`);
     ok(c.canto, `celular ${w}×${h}: Próxima aula e Elevador no canto inferior direito`);
+    ok(c.alinhados, `celular ${w}×${h}: cartões da esquerda com a mesma largura e alinhados`);
   }
   // perto de um tema, com o cartão do tema aberto
   await fm.evaluate(() => {
