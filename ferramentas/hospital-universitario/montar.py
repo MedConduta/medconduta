@@ -841,16 +841,16 @@ def main():
         'g.beginPath();g.moveTo(236,c.height-32);g.lineTo(256,c.height-4);g.lineTo(276,c.height-32);g.closePath();g.fill();g.beginPath();g.moveTo(236,c.height-31);g.lineTo(256,c.height-4);g.lineTo(276,c.height-31);g.stroke();'
         'g.fillStyle="#1b2a44";g.textBaseline="top";L.forEach((x,i)=>g.fillText(x,26,20+i*36));'
         'const tx=new ga.CanvasTexture(c);tx.colorSpace=ga.SRGBColorSpace;tx.anisotropy=4;'
-        'const sp=new ga.Sprite(new ga.SpriteMaterial({map:tx,transparent:!0,fog:!1,toneMapped:!1,depthWrite:!1}));const w=1.75;sp.scale.set(w,w*c.height/512,1);sp.center.set(.5,0);sp.renderOrder=6;return sp}'
+        'const sp=new ga.Sprite(new ga.SpriteMaterial({map:tx,transparent:!0,fog:!1,toneMapped:!1,depthWrite:!1}));const w=1.75;sp.scale.set(w,w*c.height/512,1);sp.userData.a=c.height/512;sp.center.set(.5,0);sp.renderOrder=6;return sp}'
         'let huFM=null;function huFaixas(){for(const q of ja.par){const m=q.m;if(!m||m.userData.huF)continue;m.userData.huF=1;const bb=new ga.Box3().setFromObject(m);if(bb.isEmpty())continue;const top=bb.max.y,h=4.06-top;if(h<.05||top<2)continue;huFM=huFM||new ga.MeshLambertMaterial({color:"#eef0ee"});const tx=bb.max.x-bb.min.x,tz=bb.max.z-bb.min.z,f=new ga.Mesh(new ga.BoxGeometry(tx,h,tz),huFM);f.position.copy(m.worldToLocal(new ga.Vector3((bb.min.x+bb.max.x)/2,top+h/2,(bb.min.z+bb.max.z)/2)));m.add(f)}}'
-        'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
-        'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,3):[];'
+        'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}huCamIni();huAbre();huLimAviso();const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
+        'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,re.dd>9?1:3):[];'
         'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
-        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5)}}')
+        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5);const k=1.75*Math.max(1,Math.min(1.8,re.dd/8));sp.scale.set(k,k*sp.userData.a,1)}}')
     # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
     # desce o rótulo para logo abaixo do painel; se ainda colidir ou sair da tela, esconde
     HU_CHIPS = (
-        'let huPR=[],huPT=0;function huChips(){if(!(huPT++%30))huPR=["#placar","#onde","#menu","#prox","#mini","#vdn-miss","#hu-plantao","#acao","#vdn-acao","#chama"]'
+        'let huPR=[],huPT=0;function huChips(){if(!(huPT++%30))huPR=["#placar","#onde","#menu","#prox","#mini","#vdn-miss","#hu-plantao","#acao","#vdn-acao","#chama","#hu-lim"]'
         '.map(q=>document.querySelector(q)).filter(e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden").map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);'
         'const bate=(a,b)=>a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+6&&a.bottom>b.top-6,vis=Wc.filter(c=>c.style.display!=="none"),ok=[];'
         'for(const c of vis){c.huDy=0;let r=c.getBoundingClientRect();for(let k=0;k<3;k++){const p=huPR.find(b=>bate(r,b));if(!p)break;const dy=p.bottom+8-r.top;c.huDy+=dy;c.style.top=(parseFloat(c.style.top)+dy)+"px";r=c.getBoundingClientRect()}'
@@ -876,7 +876,7 @@ def main():
         ("aP(),Mi.render(ja.cena,ti)", "aP(),huFala(),Mi.render(ja.cena,ti)"),
         # câmera sempre abaixo do forro (y <= 3,6 m) e mais perto: o hospital é visto por dentro
         ("let p=Math.cos(re.pit)*re.dd;ti.position.set(re.x+Math.sin(re.yaw)*p,1.25+Math.sin(re.pit)*re.dd,re.z+Math.cos(re.yaw)*p)",
-         "let huP=Math.min(re.pit,Math.asin(Math.min(1,2.35/re.dd))),p=Math.cos(huP)*re.dd;ti.position.set(re.x+Math.sin(re.yaw)*p,1.25+Math.sin(huP)*re.dd,re.z+Math.cos(re.yaw)*p)"),
+         "re.d>huCM()&&!re.fix&&(re.d=huCM());let huT=Math.max(0,Math.min(1,(re.dd-9)/3)),huP=Math.min(re.pit,Math.asin(Math.min(1,2.35/re.dd)))*(1-huT)+Math.max(re.pit,.95)*huT,p=Math.cos(huP)*re.dd;ti.position.set(re.x+Math.sin(re.yaw)*p,1.25+Math.sin(huP)*re.dd,re.z+Math.cos(re.yaw)*p)"),
         # forro de hospital por baixo de cada telhado: placas de 60 cm e luminárias de LED acesas
         ("function telhado(y,setores,K){",
          "let HUF=null;function huForro(w,h){const ga=X.ga;if(!HUF){const mk=(e)=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');"
@@ -893,7 +893,68 @@ def main():
         assert texto.count(velho) == 1, velho[:60]
         texto = texto.replace(velho, novo)
     assert texto.count("Math.max(3,Math.min(17,re.d*") == 2
-    texto = texto.replace("Math.max(3,Math.min(17,re.d*", "Math.max(2.6,Math.min(9,re.d*")
+    texto = texto.replace("Math.max(3,Math.min(17,re.d*", "Math.max(2.6,Math.min(huCM(),re.d*")
+    # distância da câmera escolhida em Ajustes (perto, média, longe), salva com o resto do progresso.
+    # No "longe" a câmera sobe acima do forro: o teto da ala some e o céu, a rua e os prédios dão lugar a um fundo neutro.
+    HU_CAM = (
+        'function huCM(){const c=Oa.cfg.cam;return c==="l"?18:c==="p"?5:9}'
+        'let huAb=0,huAbL=[];const huFora=new WeakMap();'
+        'function huAbre(){const ab=uo==="mundo"&&ti.position.y>3.7;window.__huAberto=ab;'
+        'huAbL=ja.cena.children.filter(c=>{if(c.isLight||c.isSprite)return!1;let f=huFora.get(c);'
+        'if(f===void 0){const b=new ga.Box3().setFromObject(c);f=!b.isEmpty()&&(b.max.x>48||b.min.x<-48||b.max.z>24.5||b.min.z<-24.5||b.min.y>4.4);huFora.set(c,f)}return f});'
+        'if(ab!==huAb||ab)huAbL.forEach(c=>{c.visible=!ab});'
+        'if(ab!==huAb){huAb=ab;ja.cena.background=ab?new ga.Color("#dfe5ea"):null}}'
+        # botão que recolhe os painéis; no celular a tela já abre limpa
+        'let huLimB=null;function huLim(){if(huLimB||!document.getElementById("hud"))return;'
+        'const c=Oa.cfg;if(c.cam===void 0)c.cam="m";if(c.lim===void 0&&matchMedia("(pointer:coarse)").matches)c.lim=1;'
+        'huLimB=document.createElement("button");huLimB.id="hu-lim";huLimB.className="v";'
+        'const pinta=()=>{const e=!!c.lim;document.body.classList.toggle("hu-limpo",e);huLimB.setAttribute("aria-pressed",e?"true":"false");'
+        'huLimB.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${e?\'<path d="M3 6h18M3 12h18M3 18h18"/>\':\'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/>\'}</svg><span>${e?"Painéis":"Esconder"}</span>`;'
+        'huLimB.setAttribute("aria-label",e?"Mostrar os painéis":"Esconder os painéis para ver o hospital")};'
+        'huLimB.onclick=()=>{c.lim=c.lim?0:1;Ho();pinta()};pinta();document.getElementById("hud").appendChild(huLimB)}'
+        'let huIni=0;function huCamIni(){if(huIni)return;huIni=1;huLim();if(Oa.cfg.cam==="l")re.d=14;else if(Oa.cfg.cam==="p")re.d=4.2}'
+        'let huLimAv=0;function huLimAviso(){if(huLimAv||uo!=="mundo"||!Oa.cfg.lim||Oa.cfg.limAv)return;huLimAv=1;Oa.cfg.limAv=1;Ho();'
+        'setTimeout(()=>Ws("Toque em Painéis, à direita, para ver o menu, o mapa, o crachá e as missões."),1500)}')
+    HU_CAM_CSS = (
+        '#hu-lim{right:10px;top:calc(50% - 20px);display:flex;align-items:center;gap:6px;padding:8px 11px;min-height:40px;border-radius:12px;'
+        'border:1px solid rgba(255,255,255,.35);background:rgba(23,40,77,.88);color:#fff;font:600 .82em var(--T);cursor:pointer}'
+        'body.hu-limpo #placar,body.hu-limpo #onde,body.hu-limpo #menu,body.hu-limpo #mini,body.hu-limpo #vdn-miss,body.hu-limpo #hu-plantao{display:none!important}'
+        # chamado de emergência: um quadradinho vermelho pulsando; tocar abre o texto com Atender e dispensar
+        '#chama{left:auto!important;right:10px!important;top:calc(50% - 86px)!important;transform:none!important;width:auto!important;max-width:min(420px,82vw);padding:10px 14px!important;gap:10px}'
+        '#chama.ab{flex-wrap:wrap;justify-content:flex-end}#chama.ab>span{flex:1 1 100%}#chama.ab:not([style*="none"])~#hu-lim{display:none}'
+        '#chama:not(.ab){width:52px!important;height:52px;padding:0!important;justify-content:center;border-radius:12px;background:#d4142c!important;border-color:#ffb3bb!important;cursor:pointer;animation:huPisca 1.2s ease-in-out infinite}'
+        '#chama:not(.ab)>*{display:none}#chama:not(.ab)::before{content:"!";font:800 30px/1 var(--T);color:#fff}'
+        '@keyframes huPisca{0%,100%{box-shadow:0 0 0 0 rgba(255,45,70,.75);filter:brightness(1)}50%{box-shadow:0 0 0 11px rgba(255,45,70,0);filter:brightness(1.4)}}'
+        '@media(prefers-reduced-motion:reduce){#chama:not(.ab){animation:none;box-shadow:0 0 0 3px #ff8a96}}'
+        # celular deitado: sobra pouca altura, então os painéis encolhem e respeitam o recorte da câmera
+        '@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){'
+        '#placar,#onde,#menu,#prox,#vdn-miss,#acao,#vdn-acao,#chama.ab{zoom:.72}#hu-plantao{font-size:.6em!important;padding:4px 9px!important}#mini{zoom:.55}#joy{zoom:.8}#hu-lim{zoom:.9}'
+        '#placar,#onde,#hu-plantao,#vdn-miss,#prox,#joy{margin-left:env(safe-area-inset-left)}#menu,#mini,#hu-lim,#chama{margin-right:env(safe-area-inset-right)}'
+        '.chip{font-size:.74em;max-width:170px}'
+        '#placar{left:14px!important;right:auto!important;top:11px!important;width:212px!important;padding:9px 14px!important}'
+        '#onde{left:236px!important;right:auto!important;top:11px!important;max-width:min(360px,40vw)!important;padding:8px 18px!important;max-height:none}'
+        '#menu{left:auto!important;right:14px!important;top:11px!important;gap:4px!important;padding:5px!important}'
+        '#vdn-miss{left:14px!important;right:auto!important;top:96px!important;max-width:300px!important}'
+        '#prox{top:auto!important;bottom:14px!important;left:190px!important;max-width:60vw!important}'
+        '#joy{left:16px!important;bottom:18px!important}'
+        '#acao{bottom:22px!important;max-width:min(560px,50vw)!important}#vdn-acao{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:96px!important}'
+        '#mini{width:292px!important;padding:8px!important;right:14px!important;bottom:14px!important}'
+        '#aula{width:min(62vw,760px);font-size:.9em;padding-right:env(safe-area-inset-right)}#aula header{padding:6px 14px 0}#aula h1{font-size:1.05em}#aula .set{font-size:.74em;margin-bottom:0}'
+        '#aula .abas{margin-top:4px}#aula .abas button{padding:6px 11px;font-size:.86em}#corpo{padding:10px 14px}'
+        '#modal{padding:6px calc(8px + env(safe-area-inset-right)) 6px calc(8px + env(safe-area-inset-left))!important}#cx{max-height:100%;font-size:.9em}#cx header{padding:7px 16px}#cx header h2,#cx header h3{font-size:1.05em}#cx .cc{padding:10px 16px}}')
+    for velho, novo in [
+        ("function aP(){", HU_CAM + "function aP(){"),
+        ("</style>", HU_CAM_CSS + "</style>"),
+        ("if(cam.y<4.2)ab=false;", "if(window.__huAberto)ab=true;else if(cam.y<4.2)ab=false;"),
+        ('te("#chama").style.display="flex"}te("#chama").onclick=o=>{let a=o.target.closest("button");if(a)',
+         'te("#chama").classList.remove("ab"),te("#chama").setAttribute("role","button"),te("#chama").setAttribute("aria-label","Emergência: toque para ver o chamado"),te("#chama").style.display="flex"}'
+         'te("#chama").onclick=o=>{let a=o.target.closest("button");if(!a&&!te("#chama").classList.contains("ab")){te("#chama").classList.add("ab");return}if(a)'),
+        ('t==="q"&&(e.fixo=1)', 't==="q"&&(e.fixo=1),t==="cam"&&(re.d={p:4.2,m:7,l:14}[s.dataset.v])'),
+        ('<h3>Tamanho do texto</h3>', '<h3>Distância da câmera</h3><div class="lin">${i("cam","p","Perto")}${i("cam","m","Média")}${i("cam","l","Longe")}</div>'
+         '<p class="meta">Longe mostra a ala vista de cima, sem o teto. A pinça e a roda do mouse continuam ajustando dentro de cada distância.</p><h3>Tamanho do texto</h3>'),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo, 1)
     # etiquetas da equipe não se sobrepõem: fica a de quem está mais perto
     for velho, novo in [
         ("n.tag.style.display='';n.tag.style.left=((vp.x+1)/2*innerWidth)+'px';n.tag.style.top=((1-vp.y)/2*innerHeight)+'px'}\n  const perto=",
