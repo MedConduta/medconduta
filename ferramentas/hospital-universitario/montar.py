@@ -854,7 +854,9 @@ def main():
         '.map(q=>document.querySelector(q)).filter(e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden").map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);'
         'const bate=(a,b)=>a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+6&&a.bottom>b.top-6,vis=Wc.filter(c=>c.style.display!=="none"),ok=[];'
         'for(const c of vis){c.huDy=0;let r=c.getBoundingClientRect();for(let k=0;k<3;k++){const p=huPR.find(b=>bate(r,b));if(!p)break;const dy=p.bottom+8-r.top;c.huDy+=dy;c.style.top=(parseFloat(c.style.top)+dy)+"px";r=c.getBoundingClientRect()}'
-        'if(c.huDy>110||huPR.some(b=>bate(r,b))||ok.some(b=>bate(r,b))||r.left<4||r.right>innerWidth-4||r.bottom>innerHeight-8)c.style.display="none";else ok.push(r)}}')
+        'if(c.huDy>110||huPR.some(b=>bate(r,b))||ok.some(b=>bate(r,b))||r.left<4||r.right>innerWidth-4||r.bottom>innerHeight-8)c.style.display="none";else ok.push(r)}'
+        # etiquetas da equipe (Otto, Nara...) somem quando ficariam por baixo de um painel, do botão Painéis ou do chamado
+        'for(const t of document.querySelectorAll(".vtag")){if(t.style.display==="none")continue;const r=t.getBoundingClientRect();t.style.visibility=huPR.some(b=>bate(r,b))?"hidden":""}}')
     # menos "desenho": exposição menor, grão discreto em piso, paredes e móveis (ruído em espaço de mundo)
     # e sombra de contato na base de tudo que é vertical (paredes, balcões, armários), sem custo de luz extra
     HU_REAL = (
