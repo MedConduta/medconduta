@@ -435,7 +435,7 @@ def main():
             po = POSTURA.get(t["n"]) or ("segura" if t.get("pk") == "bb" else "colo")
             if po == "rot":  # consulta de rotina: celular, livro, tablet ou mãos no colo, fixo por tema
                 po = ["celular", "livro", "tablet", "celular", "colo2", "livro"][zlib.crc32(t["n"].encode()) % 6]
-            assert po in ANGULOS or po in ("maca", "maca_acomp", "maca_cri", "berco"), po
+            assert po in ANGULOS or po in ("maca", "maca_acomp", "maca_cri", "maca_sent", "berco"), po
             t["po"] = po
             if t["n"] in POSTURA_CRIANCA:
                 t["pc"] = POSTURA_CRIANCA[t["n"]]
@@ -825,8 +825,8 @@ def main():
     # com o texto da queixa sobre o paciente quando o jogador chega perto, e também no cartão "E"
     HU_PAC = ('const huCor=yu.filter(c=>c!=="#7d7a78"&&c!=="#d8d4cf");function huLongo(t){for(let k=0;k<64;k++){let h=2166136261;for(const c of t+k)h=Math.imul(h^c.charCodeAt(0),16777619);h=Math.imul(h^h>>>13,1597334677);h^=h>>>15;if((h>>>0)%4===0)return""+k}return""}function huBalao(b,sa,x,y,z){const v=new ga.Vector3(x,y,z).applyMatrix4(b.top);sa.huB=[v.x,v.y,v.z]}'
               # maca de pronto-socorro (comprida no eixo x, cabeceira em -x, com soro) e berço aquecido
-              'function huMaca(b){b.box(0,.6,0,1.96,.06,.64,"#cfd6dc",{m:"metal",r:.02});b.box(0,.68,0,1.9,.1,.6,"#e8eef3",{r:.045});b.box(-.74,.76,0,.34,.07,.44,"#ffffff",{r:.03});'
-              'for(const i of[-1,1]){b.box(.1,.8,i*.33,1.3,.025,.025,"#c3ccd4",{m:"metal"});for(const k of[-.5,.7])b.box(k,.7,i*.33,.02,.2,.02,"#c3ccd4",{m:"metal"});'
+              'function huMaca(b,sg){b.box(0,.6,0,1.96,.06,.64,"#cfd6dc",{m:"metal",r:.02});b.box(0,.68,0,1.9,.1,.6,"#e8eef3",{r:.045});b.box(-.74,.76,0,.34,.07,.44,"#ffffff",{r:.03});'
+              'for(const i of[-1,1]){if(!(sg&&i>0)){b.box(.1,.8,i*.33,1.3,.025,.025,"#c3ccd4",{m:"metal"});for(const k of[-.5,.7])b.box(k,.7,i*.33,.02,.2,.02,"#c3ccd4",{m:"metal"})}'
               'for(const k of[-.85,.85]){b.cyl(k,.33,i*.26,.022,.5,"#aeb7c0",{m:"metal"});b.cyl(k,.06,i*.26,.055,.04,"#2d333c",{rz:1.57})}}b.at(-1.12,0,.34,0,()=>Pa.soro(b))}'
               'function huBerco(b){b.box(0,.42,0,.76,.84,.5,"#e9edf0",{r:.03,m:"liso"});b.box(0,.87,0,.7,.06,.46,"#ffffff",{r:.02});'
               'for(const i of[-1,1]){b.box(0,1,i*.235,.7,.2,.012,"#cfe9f2",{m:"gel"});b.box(i*.345,1,0,.012,.2,.46,"#cfe9f2",{m:"gel"})}'
@@ -836,6 +836,7 @@ def main():
               'const fm=pp.includes("f")?1:pp.includes("m")?0:r(2),op=Object.assign({fem:fm,cabelo:fm?"longo":["curto","lateral","topete","afro",vel?"careca":"curto"][r(5)]},vel?{idade:"velho"}:{},pp.includes("g")?{grav:1}:{});'
               'const rou=ROU[r(6)],po=sa.po||"colo",G=gente();if(op.cabelo==="longo")op.id=huLongo(pele+cab+rou+"longo");'
               # deitado na maca: o próprio paciente, ou alguém da família (ou a criança) com quem fala em pé ao lado
+              'if(po==="maca_sent"){huMaca(b,1);b.at(.1,.2,.14,0,()=>G.sentada(b,pele,"#c9dbe6",cab,{...op,pose:"tripe"}));huBalao(b,sa,.1,1.82,.14);return}'
               'if(po.startsWith("maca")){huMaca(b);const eu=po==="maca",pac={pele:eu?pele:Ns[r(Ns.length)],roupa:"#c9dbe6",manta:["#8fb9c9","#9fb7d8","#a9c9b5"][r(3)],o2:sa.o2?1:0};'
               'if(eu)Object.assign(pac,{cab,fem:fm,cabelo:op.cabelo,idade:vel?"velho":void 0,barriga:pp.includes("g")?1:0});else if(po==="maca_cri")pac.idade="cri";'
               'else if(/^(Meu pai|Minha mãe)/.test(sa.pq||""))Object.assign(pac,{idade:"velho",cab:["#d8d4cf","#7d7a78"][r(2)]});'
@@ -852,17 +853,22 @@ def main():
               'if(sa.pk==="bb")b.at(0,.68,.2,0,()=>G.bebe(b,pele,["#f3d6e0","#cfe3f3","#f6f0d8"][r(3)],1));'
               'huBalao(b,sa,0,1.62,0)}'
               # área ocupada (para o jogador não atravessar): retângulos no espaço local do paciente, girados para o mundo
-              'function huOcupa(sa){const po=sa.po||"colo",m=sa.mx||0;return po.startsWith("maca")?(po==="maca"?[[m,0,1.05,.4]]:[[m,0,1.05,.4],[m+.45,.68,.3,.3]]):po==="berco"?[[0,0,.45,.32],[.85,.18,.3,.3]]:po.startsWith("p_")?[[-.14,0,.62,.36]]:sa.pk==="cri"?[[0,0,.7,.32]]:[[0,0,.32,.32]]}'
+              'function huOcupa(sa){const po=sa.po||"colo",m=sa.mx||0;return po==="maca_sent"?[[m,.12,1.05,.55]]:po.startsWith("maca")?(po==="maca"?[[m,0,1.05,.4]]:[[m,0,1.05,.4],[m+.45,.68,.3,.3]]):po==="berco"?[[0,0,.45,.32],[.85,.18,.3,.3]]:po.startsWith("p_")?[[-.14,0,.62,.36]]:sa.pk==="cri"?[[0,0,.7,.32]]:[[0,0,.32,.32]]}'
               'function huObst(ea,x,z,r,sa){const c=Math.cos(r),s=Math.sin(r);for(const[lx,lz,hx,hz]of huOcupa(sa))ea.obst.push([x+lx*c+lz*s,z-lx*s+lz*c,Math.abs(hx*c)+Math.abs(hz*s),Math.abs(hx*s)+Math.abs(hz*c)])}')
     for velho, novo in [
         ('function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}',
          'function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}' + HU_PAC),
         ('ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let ha=da.L==="I"?.95:O[1]+.75,',
          'ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let huDt=/leito|maca|parto|uti|iso|gest|berco/i.test(Ba),huPq=sa.pq&&!huDt,huD=O[1]+(/^maca/.test(sa.po||"")?.95:/^berco/.test(sa.po||"")?.7:.45),huX=da.u+Math.sin(da.r)*huD,huZ=da.w+Math.cos(da.r)*huD;'
-         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));huObst(ea,huX,huZ,da.r,sa)}else if(sa.pq)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,sa,0,1.5,0));'
+         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));huObst(ea,huX,huZ,da.r,sa)}else if(sa.pq&&!sa.huB)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,sa,0,1.5,0));'
          'let ha=(da.L==="I"?.95:O[1]+.75)+(huPq?.95:0),'),
         ('Ua.obj=b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)',
          'Ua.obj=sa.pq?null:b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)'),
+        # pericardite num leito: o leito vem sem o paciente deitado, e ele fica sentado na beira, inclinado para a frente
+        ('ma.at(da.u,0,da.w,da.r,()=>gn[Ba](ma,w));',
+         'window.__huSemPac=sa.po==="maca_sent"&&/leito|uti|iso/i.test(Ba);ma.at(da.u,0,da.w,da.r,()=>gn[Ba](ma,w));'
+         'if(window.__huSemPac){window.__huSemPac=0;ma.at(da.u,0,da.w,da.r,()=>{ma.at(.3,.08,.75,Math.PI/2,()=>gente().sentada(ma,Ns[sa.n.length%Ns.length],"#c9dbe6",yu[sa.n.length%yu.length],{pose:"tripe"}));huBalao(ma,sa,.3,1.72,.75)})}'),
+        ('Vs=(o,a)=>{Pa.leito(o,{cor:a.cor,p:', 'Vs=(o,a)=>{Pa.leito(o,{cor:a.cor,pac:window.__huSemPac?0:1,p:'),
         ('<small>${f.tm.c.length} cartões · ${f.tm.q.length} questões</small></span>`',
          '<small>${f.tm.c.length} cartões · ${f.tm.q.length} questões</small>${f.tm.pq?`<em class="huqa">“${ie(f.tm.pq)}”</em>`:""}</span>`'),
     ]:
@@ -884,7 +890,7 @@ def main():
         'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}huCamIni();huAbre();huLimAviso();const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
         'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,Oa.cfg&&Oa.cfg.cam==="l"?1:3):[];'
         'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
-        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5);const k=1.3*Math.max(1,Math.min(1.8,re.dd/8));sp.scale.set(k,k*sp.userData.a,1)}}')
+        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}const dc=sp.position.distanceTo(ti.position);sp.material.opacity=Math.min(1,(8-d)/1.5,Math.max(0,(dc-1.3)/.9));sp.visible=sp.material.opacity>.02;const k=Math.min(1.3*Math.max(1,Math.min(1.8,re.dd/8)),dc*.42);sp.scale.set(k,k*sp.userData.a,1)}}')
     # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
     # desce o rótulo para logo abaixo do painel; se ainda colidir ou sair da tela, esconde
     HU_CHIPS = (

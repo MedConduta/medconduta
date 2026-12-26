@@ -12,6 +12,7 @@ de poses_alvos.json: posição da mão de cada lado em metros, no espaço do bon
            p_celular (em pé mexendo no celular)
   deitado  maca (o próprio paciente na maca, com soro), maca_acomp (paciente na maca e quem fala em pé
            ao lado: "Meu pai...", "Ele..."), maca_cri (criança na maca e o acompanhante em pé),
+           maca_sent (sentado na beira da maca, inclinado para a frente),
            berco (recém-nascido grave no berço aquecido e o acompanhante em pé)
 
 Tema ausente: colo. Nos temas com bebê no colo (campo "pk" = "bb") quem fala usa "segura".
@@ -19,7 +20,7 @@ Tema ausente: colo. Nos temas com bebê no colo (campo "pk" = "bb") quem fala us
 
 POSTURAS = {
     "maca": [
-        "emergencias-toxicologicas-anafilaxia", "crise-convulsiva-epilepsia", "cetoacidose-diabetica", "hda",
+        "bradiarritmias",         "micoses-invasivas",         "disturbios-acido-basicos",         "diverticulite",         "abdome-agudo",         "sindrome-febril-ictero-hemorragica",         "neutropenia-febril",         "angina-instavel-iamssst",         "emergencias-toxicologicas-anafilaxia", "crise-convulsiva-epilepsia", "cetoacidose-diabetica", "hda",
         "hemorragia-digestiva-baixa", "pancreatite-aguda", "iam", "choque-cardiogenico-classificacao", "tep",
         "avc-isquemico", "avc-hemorragico", "disseccao-aorta", "trauma-choque", "trauma-toracico",
         "trauma-abdominal", "tce-avaliacao-neurologica", "trauma-vascular-musculoesqueletico",
@@ -35,10 +36,12 @@ POSTURAS = {
         "vasculites", "anatomia-fisiologia-semiologia-neurologica",
     ],
     "maca_acomp": [
-        "coma-alteracoes-consciencia", "parada-cardiorrespiratoria-rcp", "politrauma-abcde", "disturbios-sodio",
+        "lra",         "coma-alteracoes-consciencia", "parada-cardiorrespiratoria-rcp", "politrauma-abcde", "disturbios-sodio",
         "sepse", "sdra",
     ],
-    "maca_cri": ["emergencias-pediatricas-geral", "choque-pediatria"],
+    # sentado na beira da maca, inclinado para a frente (alívio clássico da dor da pericardite)
+    "maca_sent": ["pericardite-tamponamento"],
+    "maca_cri": ["pneumonia-pediatrica", "emergencias-pediatricas-geral", "choque-pediatria"],
     "berco": [
         "reanimacao-neonatal", "prematuridade-rn-baixo-peso", "sepse-neonatal",
         "disturbios-respiratorios-periodo-neonatal", "disturbios-metabolicos-neonatais",
@@ -54,23 +57,22 @@ POSTURAS = {
         "afeccoes-anorretais-benignas",
     ],
     "peito": [
-        "pac", "angina-instavel-iamssst", "taquiarritmias", "fa", "valvopatias", "derrame-pleural",
+        "pac", "taquiarritmias", "fa", "valvopatias", "derrame-pleural",
         "pneumotorax-espontaneo", "doenca-refluxo-gastroesofagico", "puerperio-patologico",
         "nodulo-mama-ca-mama",
     ],
     "tripe": [
-        "asma-exacerbada", "dpoc-exacerbado", "disturbios-acido-basicos", "ic", "pericardite-tamponamento",
-        "doenca-chagas", "doencas-pulmonares-intersticiais", "doencas-coluna-vertebral", "abordagem-anemias",
+        "asma-exacerbada", "dpoc-exacerbado", "ic",
+        "doenca-chagas", "doencas-pulmonares-intersticiais",
     ],
-    "barriga": [
-        "abdome-agudo", "abdome-agudo-classificacao", "diverticulite", "hernias-parede-abdominal",
+    "barriga": [ "abdome-agudo-classificacao", "hernias-parede-abdominal",
         "doenca-ulcerosa-peptica", "gastrite-dispepsia-funcional", "doenca-inflamatoria-intestinal",
         "sindrome-intestino-irritavel", "sindromes-disabsortivas", "colelitiase-coledocolitiase",
         "hepatites-virais", "leishmaniose", "tumores-hepaticos",
         "anatomia-fisiologia-pancreas-neoplasias", "cancer-gastrico", "cancer-ovario", "endometriose",
         "miomatose-uterina", "dor-pelvica-cronica-dismenorreia", "dip", "hemorragia-1a-metade",
         "modificacoes-fisiologicas-gestacao", "gestacao-multipla", "cardiotocografia-bem-estar-fetal",
-        "inducao-parto-pos-datismo", "infeccoes-ciclo-gravidico-puerperal", "lra",
+        "inducao-parto-pos-datismo", "infeccoes-ciclo-gravidico-puerperal",
     ],
     "cabeca": [
         "sincope", "emergencia-hipertensiva", "cefaleias-primarias", "sindromes-respiratorias-virais",
@@ -83,7 +85,7 @@ POSTURAS = {
         "medicina-legal-fundamentos",
     ],
     "costas": [
-        "itu-pielonefrite", "manejo-dor-aguda-cronica", "espondiloartrites", "mieloma-multiplo-gamopatias",
+        "doencas-coluna-vertebral",         "itu-pielonefrite", "manejo-dor-aguda-cronica", "espondiloartrites", "mieloma-multiplo-gamopatias",
     ],
     "joelho": [
         "acidentes-animais-peconhentos", "tvp", "leptospirose", "artrite-septica-osteomielite",
@@ -99,8 +101,7 @@ POSTURAS = {
     "aflito": [
         "depressao-maior", "saude-mental-ab", "emergencias-psiquiatricas", "toc", "transtornos-somatoformes",
         "transtornos-alimentares", "violencia-sexual-assistencia", "abortamento-repeticao", "infertilidade-conjugal",
-        "fibromialgia", "oncologia-principios-basicos", "neutropenia-febril", "hiv-aids", "neoplasias-pulmonares",
-        "micoses-invasivas", "malaria", "tuberculose", "demencias", "sindrome-febril-ictero-hemorragica",
+        "fibromialgia", "oncologia-principios-basicos", "hiv-aids", "neoplasias-pulmonares", "malaria", "tuberculose", "demencias",
     ],
     "rot": [
         "diabetes-classificacao-diagnostico", "dislipidemias", "rastreio-cancer", "sindrome-metabolica",
