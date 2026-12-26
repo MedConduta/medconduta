@@ -411,11 +411,17 @@ def main():
         assert re.search(r"[{,}]\s*" + nome + r"\(o[,)]", _ei) and nome not in _vazios, f"objeto inexistente ou vazio: {nome}"
     # paciente com a queixa típica (queixas.py) no lugar do objeto, nos temas clínicos
     from queixas import QUEIXAS
+    from perfil import PERFIL
+    import verifica_perfil
+    _ep = verifica_perfil.erros()
+    assert not _ep, "perfil do paciente não bate com o tema: " + "; ".join(_ep[:5])
     ids = {t["n"] for t in wc}
     assert not set(QUEIXAS) - ids, f"queixa de tema inexistente: {set(QUEIXAS) - ids}"
     for t in wc:
         if t["n"] in QUEIXAS:
             t["pq"] = QUEIXAS[t["n"]]
+            if PERFIL.get(t["n"]):
+                t["pp"] = PERFIL[t["n"]]
             q = QUEIXAS[t["n"]]
             if re.match(r"(Meu|Minha) bebê", q):
                 t["pk"] = "bb"  # acompanhante com o bebê no colo
@@ -801,12 +807,13 @@ def main():
 
     # pacientes nos temas: sentado diante do móvel do tema (ou deitado no leito); a fala aparece num balão
     # com o texto da queixa sobre o paciente quando o jogador chega perto, e também no cartão "E"
-    HU_PAC = ('function huBalao(b,sa,x,y,z){const v=new ga.Vector3(x,y,z).applyMatrix4(b.top);sa.huB=[v.x,v.y,v.z]}'
+    HU_PAC = ('const huCor=yu.filter(c=>c!=="#7d7a78"&&c!=="#d8d4cf");function huLongo(t){for(let k=0;k<64;k++){let h=2166136261;for(const c of t+k)h=Math.imul(h^c.charCodeAt(0),16777619);h=Math.imul(h^h>>>13,1597334677);h^=h>>>15;if((h>>>0)%4===0)return""+k}return""}function huBalao(b,sa,x,y,z){const v=new ga.Vector3(x,y,z).applyMatrix4(b.top);sa.huB=[v.x,v.y,v.z]}'
               'function huPaciente(b,sa){let h=7;for(const c of sa.n)h=Math.imul(h^c.charCodeAt(0),16777619);const r=n=>{h=Math.imul(h^(h>>>13),1597334677);return(h>>>0)%n};'
-              'const ROU=["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"],pele=Ns[r(Ns.length)],cab=yu[r(yu.length)];'
+              'const ROU=["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"],pele=Ns[r(Ns.length)],pp=sa.pp||"",vel=pp.includes("v"),cab=vel?["#d8d4cf","#7d7a78"][r(2)]:huCor[r(huCor.length)];'
+              'const fm=pp.includes("f")?1:pp.includes("m")?0:r(2),op=Object.assign({fem:fm,cabelo:fm?(r(5)<3?"longo":"cacho"):["curto","lateral","topete","afro",vel?"careca":"curto"][r(5)]},vel?{idade:"velho"}:{},pp.includes("g")?{grav:1}:{});'
               'if(sa.pk==="cri"){b.at(-.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,{fem:1}))});'
-              'b.at(.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],yu[r(yu.length)],{idade:"cri",fem:r(2)}))});huBalao(b,sa,-.22,1.62,0);return}'
-              'Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,sa.pk==="bb"?{fem:1}:{}));'
+              'b.at(.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],huCor[r(huCor.length)],{idade:"cri",fem:r(2)}))});huBalao(b,sa,-.22,1.62,0);return}'
+              'const rou=ROU[r(6)];if(op.cabelo==="longo")op.id=huLongo(pele+cab+rou+"longo");Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,rou,cab,op));'
               'if(sa.pk==="bb")b.at(0,.68,.2,0,()=>gente().bebe(b,pele,["#f3d6e0","#cfe3f3","#f6f0d8"][r(3)],1));'
               'huBalao(b,sa,0,1.62,0)}')
     for velho, novo in [
@@ -840,8 +847,32 @@ def main():
         'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,3):[];'
         'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
         'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5)}}')
+    # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
+    # desce o rótulo para logo abaixo do painel; se ainda colidir ou sair da tela, esconde
+    HU_CHIPS = (
+        'let huPR=[],huPT=0;function huChips(){if(!(huPT++%30))huPR=["#placar","#onde","#menu","#prox","#mini","#vdn-miss","#hu-plantao","#acao","#vdn-acao","#chama"]'
+        '.map(q=>document.querySelector(q)).filter(e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden").map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);'
+        'const bate=(a,b)=>a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+6&&a.bottom>b.top-6,vis=Wc.filter(c=>c.style.display!=="none"),ok=[];'
+        'for(const c of vis){c.huDy=0;let r=c.getBoundingClientRect();for(let k=0;k<3;k++){const p=huPR.find(b=>bate(r,b));if(!p)break;const dy=p.bottom+8-r.top;c.huDy+=dy;c.style.top=(parseFloat(c.style.top)+dy)+"px";r=c.getBoundingClientRect()}'
+        'if(c.huDy>110||huPR.some(b=>bate(r,b))||ok.some(b=>bate(r,b))||r.left<4||r.right>innerWidth-4||r.bottom>innerHeight-8)c.style.display="none";else ok.push(r)}}')
+    # menos "desenho": exposição menor, grão discreto em piso, paredes e móveis (ruído em espaço de mundo)
+    # e sombra de contato na base de tudo que é vertical (paredes, balcões, armários), sem custo de luz extra
+    HU_REAL = (
+        'Mi.toneMapping=ga.ACESFilmicToneMapping;Mi.toneMappingExposure=.86;'
+        '{const C=ga.ShaderChunk;C.common="varying vec3 vHuW;\\n"+C.common;'
+        'C.project_vertex+="\\nvec4 huW=vec4(transformed,1.0);\\n#ifdef USE_BATCHING\\nhuW=batchingMatrix*huW;\\n#endif\\n#ifdef USE_INSTANCING\\nhuW=instanceMatrix*huW;\\n#endif\\nvHuW=(modelMatrix*huW).xyz;\\n";'
+        'C.color_fragment+="\\n#if (defined(STANDARD)||defined(LAMBERT))&&!defined(USE_SKINNING)\\n'
+        'vec3 huNw=normalize(cross(dFdx(vHuW),dFdy(vHuW)));float huH=abs(huNw.y);'
+        'float huA=fract(sin(dot(floor(vHuW*30.0),vec3(12.9898,78.233,37.719)))*43758.5453);'
+        'float huB=fract(sin(dot(floor(vHuW*2.5),vec3(39.346,11.135,83.155)))*24634.634);'
+        'diffuseColor.rgb*=0.95+0.07*huA+0.06*(huB-0.5);'
+        'float huY=vHuW.y-floor(vHuW.y/5.0+0.02)*5.0;'
+        'diffuseColor.rgb*=mix(1.0,mix(0.5,1.0,smoothstep(0.0,0.6,huY)),(1.0-huH)*step(huY,0.8));'
+        'if(huH>0.9&&huY<0.03){vec2 huT=vHuW.xz/0.6,huE=fwidth(huT)*1.5,huF=fract(huT);vec2 huS=smoothstep(vec2(0.0),huE,huF)*smoothstep(vec2(0.0),huE,1.0-huF);float huI=fract(sin(dot(floor(huT),vec2(17.13,61.77)))*9137.31);diffuseColor.rgb*=0.84*mix(0.8,1.0,min(huS.x,huS.y))*(0.96+0.07*huI);}\\n#endif\\n"}')
     for velho, novo in [
-        ("function aP(){", HU_FALA + "function aP(){"),
+        ("function aP(){", HU_FALA + HU_CHIPS + "function aP(){"),
+        ("Mi.toneMapping=ga.ACESFilmicToneMapping;Mi.toneMappingExposure=1;", HU_REAL),
+        ('for(;r<6;r++)Wc[r].style.display="none"}', 'for(;r<6;r++)Wc[r].style.display="none";huChips()}'),
         ("aP(),Mi.render(ja.cena,ti)", "aP(),huFala(),Mi.render(ja.cena,ti)"),
         # câmera sempre abaixo do forro (y <= 3,6 m) e mais perto: o hospital é visto por dentro
         ("let p=Math.cos(re.pit)*re.dd;ti.position.set(re.x+Math.sin(re.yaw)*p,1.25+Math.sin(re.pit)*re.dd,re.z+Math.cos(re.yaw)*p)",
