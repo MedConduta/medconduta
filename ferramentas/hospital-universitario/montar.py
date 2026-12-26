@@ -938,7 +938,19 @@ def main():
         'V=id=>{const e=document.getElementById(id);return e&&e.getClientRects().length&&cs(e).display!=="none"&&cs(e).visibility!=="hidden"?e:null},Z=e=>parseFloat(cs(e).zoom)||1,B=e=>e.getBoundingClientRect();'
         'const ret=matchMedia("(pointer:coarse)").matches&&H>W;document.body.classList.toggle("hu-retrato",ret);'
         'if(ret){const m=V("menu"),mb=m?B(m).bottom:0;let y=mb+6;for(const id of["onde","placar","vdn-miss","hu-plantao"]){const e=V(id);if(!e)continue;st.setProperty("--huY-"+id,y+"px");y=B(e).bottom+6}'
-        '}{const l=V("hu-lim");l?st.setProperty("--huY-chama",(B(l).bottom+8)+"px"):st.removeProperty("--huY-chama")}'
+        # caixa do chamado: em pé, abaixo do olhinho (aberta, abaixo da pilha da esquerda); deitado e no computador, na posição antiga
+        # (meio da tela, à direita). Se ali encostar em algum painel, procura a altura livre mais próxima e, se preciso, sai da frente do olhinho.
+        '}{const c=V("chama"),l=V("hu-lim");if(!c){st.removeProperty("--huY-chama");st.removeProperty("--huR-chama")}else{'
+        'const ab=c.classList.contains("ab"),z=Z(c),cr=B(c),w=cr.width,h=cr.height,ids=["menu","onde","placar","vdn-miss","hu-plantao","hu-lim","mini","prox","joy","acao","vdn-acao"],'
+        'obs=ids.map(V).filter(Boolean).map(B).filter(r=>r.width>0&&r.height>0),livre=(t,r)=>{const L=W-r-w,R=W-r;if(t<4||t+h>H-4||L<4)return 0;'
+        'return obs.every(o=>!(L<o.right+4&&R>o.left-4&&t<o.bottom+4&&t+h>o.top-4))};let ini,rs=[10],ts=[];'
+        'if(ret){const lb=l?B(l).bottom+8:0;let sb=0;if(ab)for(const id of["onde","placar","vdn-miss","hu-plantao"]){const e=V(id);e&&(sb=Math.max(sb,B(e).bottom+8))}'
+        'ini=Math.max(lb,sb);for(let t=ini;t<H;t+=8)ts.push(t)}'
+        'else{ini=H/2-86;l&&rs.push(W-B(l).left+8);const mj=V("mini");mj&&rs.push(W-B(mj).left+8);for(let d=0;d<H;d+=8)ts.push(ini-d,ini+d)}'
+        'let pt=ini,pr=10;fora:for(const r of rs)for(const t of ts)if(livre(t,r)){pt=t;pr=r;break fora}'
+        'st.setProperty("--huY-chama",(pt/z).toFixed(1)+"px");st.setProperty("--huR-chama",(pr/z).toFixed(1)+"px")}}'
+        # deitado e no computador: o nome da ala, por mais longo, para antes do menu (quebra a linha em vez de passar por baixo)
+        '{const o=V("onde"),m=V("menu");if(!ret&&o&&m){const ol=B(o).left,ml=B(m).left;ml>ol+120?st.setProperty("--huW-onde",((ml-ol-10)/Z(o)).toFixed(0)+"px"):st.removeProperty("--huW-onde")}else st.removeProperty("--huW-onde")}'
         'const pr=V("prox"),mi=V("mini"),pt=pr?B(pr).top:H-8;if(mi)st.setProperty("--huMiniB",((H-pt+8)/Z(mi)).toFixed(1)+"px");'
         'const ob=[pr,mi,V("joy")].filter(Boolean).map(B);for(const id of["acao","vdn-acao"]){const e=V(id);if(!e)continue;const r=B(e);let b=14;'
         'for(const o of ob)if(r.left<o.right+6&&r.right>o.left-6)b=Math.max(b,H-o.top+8);st.setProperty("--huB-"+id,(b/Z(e)).toFixed(1)+"px");ob.push(B(e))}}'
@@ -982,12 +994,12 @@ def main():
         # celular em pé: os quatro cartões da esquerda com a mesma largura, o mesmo recuo e o mesmo espaço entre eles, bem compactos
         'body.hu-retrato #onde,body.hu-retrato #placar,body.hu-retrato #vdn-miss,body.hu-retrato #hu-plantao{left:10px!important;right:auto!important;'
         'width:min(236px,calc(100% - 78px))!important;max-width:none!important;min-width:0!important;box-sizing:border-box;padding:6px 10px!important;border-radius:12px!important;font-size:12px!important}'
-        'body.hu-retrato #onde{max-height:none}body.hu-retrato #onde b{font-size:1.18em}body.hu-retrato #onde small{font-size:.95em}'
+        'body.hu-retrato #onde{max-height:none;white-space:normal}body.hu-retrato #onde b,body.hu-retrato #onde small{white-space:normal;overflow-wrap:anywhere}body.hu-retrato #onde b{font-size:1.18em}body.hu-retrato #onde small{font-size:.95em}'
         'body.hu-retrato #placar{gap:8px}body.hu-retrato #placar b{font-size:1.1em}body.hu-retrato #placar .barra{min-width:0;height:5px}'
         'body.hu-retrato #vdn-miss .vm-s{margin:1px 0 4px}body.hu-retrato #vdn-miss .bt{padding:4px 10px;font-size:.95em}'
         'body.hu-retrato #hu-plantao small{font-size:.9em}'
         'body.hu-retrato #onde{top:var(--huY-onde)!important}body.hu-retrato #placar{top:var(--huY-placar)!important}body.hu-retrato #vdn-miss{top:var(--huY-vdn-miss)!important}body.hu-retrato #hu-plantao{top:var(--huY-hu-plantao)!important}'
-        '#chama{top:var(--huY-chama,calc(50% - 86px))!important}@media (pointer:coarse) and (orientation:landscape) and (max-height:400px){#hu-plantao small{display:none}}'
+        '#chama{top:var(--huY-chama,calc(50% - 86px))!important;right:var(--huR-chama,10px)!important}#onde{max-width:var(--huW-onde,34vw)!important;box-sizing:border-box}@media (pointer:coarse) and (orientation:landscape) and (max-height:400px){#hu-plantao small{display:none}}'
         'body.hu-retrato #chama{top:var(--huY-chama)!important}body.hu-retrato #chama.ab{left:10px!important;right:10px!important;max-width:none}'
         'body.hu-retrato #acao,body.hu-retrato #vdn-acao{left:10px!important;right:10px!important;transform:none!important;max-width:none!important}')
     for velho, novo in [

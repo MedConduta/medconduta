@@ -314,6 +314,33 @@ async function quadroDoHospital(page) {
   const ct = await cruzados();
   ok(ct.x.length === 0, `celular perto de um tema: nada se sobrepõe${ct.x.length ? " (" + ct.x.join(", ") + ")" : ""}`);
   await m.screenshot({ path: `${SHOTS}/hu_celular_paineis.png` });
+
+  // chamado aberto, com texto longo de ala e de chamado, em pé e deitado: a caixa vermelha não cobre nem é coberta por nada
+  const temChamado = await fm
+    .waitForFunction(() => getComputedStyle(document.getElementById("chama")).display !== "none", null, { timeout: 60000 })
+    .then(() => true, () => false);
+  ok(temChamado, "celular: um chamado de emergência aparece");
+  if (temChamado) {
+    await fm.evaluate(() => {
+      const c = document.getElementById("chama");
+      if (!c.classList.contains("ab")) c.click();
+      const sp = c.querySelector("span");
+      if (sp) sp.textContent = "Paciente aguardando atendimento em Pronto-Socorro Clínico: Infecção do Trato Urinário e Pielonefrite Aguda com Sepse";
+      const o = document.querySelector("#onde small");
+      if (o) o.textContent = "Clínica médica, cardiologia, pneumologia, nefrologia e endocrinologia";
+    });
+    for (const [w, h] of [[360, 740], [393, 852], [844, 390], [740, 360]]) {
+      await m.setViewportSize({ width: w, height: h });
+      await fm.waitForTimeout(1500);
+      const c = await cruzados();
+      const aberto = await fm.evaluate(() => document.getElementById("chama").classList.contains("ab") && getComputedStyle(document.getElementById("chama")).display !== "none");
+      ok(aberto && c.x.length === 0, `celular ${w}×${h} com o chamado aberto e textos longos: nada se sobrepõe${c.x.length ? " (" + c.x.join(", ") + ")" : ""}`);
+      if (w === 844) await m.screenshot({ path: `${SHOTS}/hu_celular_chamado_deitado.png` });
+      if (w === 360) await m.screenshot({ path: `${SHOTS}/hu_celular_chamado_em_pe.png` });
+    }
+    await m.setViewportSize({ width: 412, height: 915 });
+    await fm.waitForTimeout(800);
+  }
   ok(m.erros.length === 0, `celular sem erros${m.erros.length ? ": " + m.erros.slice(0, 3).join(" | ") : ""}`);
 
   await browser.close();
