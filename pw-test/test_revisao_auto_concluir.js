@@ -69,6 +69,8 @@ const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
         concluidas: doTema.filter((x) => x.status === "concluida").map((x) => x.tipo).sort(),
         auto: doTema.filter((x) => x.concluidaAutomatica).length,
         pendentes: pend.map((x) => `${x.tipo} ${x.questoesFeitas}/${x.questoesMeta}`),
+        etapa: pend.map((x) => `${x.etapa}/${x.etapas} [${(x.anteriores || []).join(",")}]`).join(),
+        hojeAuto: (agenda.concluidasHoje || []).filter((x) => x.temaId === tema.id).map((x) => x.tipo).join(),
       };
     };
     const s0 = await status();
@@ -87,12 +89,16 @@ const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
   ok("9 questões: 3d em 9/10", r.s1.pendentes.join() === "3d 9/10");
   ok("repetir a mesma questão não soma", r.s2.pendentes.join() === "3d 9/10");
   ok("10ª questão: 3d conclui sozinha e a 5d aparece em 0/10", r.s3.concluidas.join() === "3d" && r.s3.auto === 1 && r.s3.pendentes.join() === "5d 0/10");
+  ok("3d aparece como revisão 1 de 5", r.s0.etapa === "1/5 []");
+  ok("depois que a 3d fecha: 5d é 2 de 5, com 3d feita, e o aviso lista a 3d", r.s3.etapa === "2/5 [3d]" && r.s3.hojeAuto === "3d");
   ok("mais 10 questões novas fecham a 5d", r.s4.concluidas.join() === "3d,5d" && !r.s4.pendentes.length);
 
   // A agenda do Curso não mostra mais as revisões concluídas.
   await page.goto("http://localhost:8744/#/residencia/curso");
   await page.waitForSelector("#form-curso-inicio", { timeout: 30000 });
   await page.waitForTimeout(1000);
+  const aviso = await page.$eval(".curso-revisoes-feitas", (e) => e.textContent).catch(() => "");
+  ok("Curso mostra o aviso de revisões concluídas sozinhas hoje", /concluídas sozinhas hoje/.test(aviso) && /revisão de 5d/.test(aviso));
   const botoes = await page.$$eval("[data-concluir-revisao]", (els, tema) => els.filter((e) => e.dataset.concluirRevisao.startsWith(tema + "__")).length, r.tema);
   ok("Curso não lista mais as revisões do tema", botoes === 0);
 
