@@ -850,7 +850,7 @@ def main():
     # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
     # desce o rótulo para logo abaixo do painel; se ainda colidir ou sair da tela, esconde
     HU_CHIPS = (
-        'let huPR=[],huPT=0;function huChips(){for(const c of Wc)c.e&&c.style.display!=="none"&&(c.style.transform=window.huK(c.e.x,3.15,c.e.z));if(!(huPT%30))huLimPos();if(!(huPT++%30))huPR=["#placar","#onde","#menu","#prox","#mini","#vdn-miss","#hu-plantao","#acao","#vdn-acao","#chama","#hu-lim"]'
+        'let huPR=[],huPT=0;function huChips(){for(const c of Wc)c.e&&c.style.display!=="none"&&(c.style.transform=window.huK(c.e.x,3.15,c.e.z));if(!(huPT%10))huArruma();if(!(huPT%30))huLimPos();if(!(huPT++%30))huPR=["#placar","#onde","#menu","#prox","#mini","#vdn-miss","#hu-plantao","#acao","#vdn-acao","#chama","#hu-lim"]'
         '.map(q=>document.querySelector(q)).filter(e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden").map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);'
         'const bate=(a,b)=>a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+6&&a.bottom>b.top-6,vis=Wc.filter(c=>c.style.display!=="none"),ok=[];'
         'for(const c of vis){c.huDy=0;let r=c.getBoundingClientRect();for(let k=0;k<3;k++){const p=huPR.find(b=>bate(r,b));if(!p)break;const dy=p.bottom+8-r.top;c.huDy+=dy;c.style.top=(parseFloat(c.style.top)+dy)+"px";r=c.getBoundingClientRect()}'
@@ -934,6 +934,15 @@ def main():
         'document.addEventListener("DOMContentLoaded",()=>{clearInterval(t);huBot(0);const f=huEsp;huEsp=null;f&&uo==="capa"&&ip(typeof f==="function"?f:void 0)},{once:!0})}'
         'setInterval(()=>{const e=te("#fade");e&&e.huT&&e.classList.contains("on")&&Date.now()-e.huT>3e4&&huTrava(null)},2e3);'
         'setTimeout(()=>{try{Mi.domElement.addEventListener("webglcontextlost",v=>{v.preventDefault();huTrava(null,"A imagem do hospital parou de responder.")})}catch(x){}},0);'
+        'function huArruma(){const st=document.documentElement.style,H=innerHeight,W=innerWidth,cs=e=>getComputedStyle(e),'
+        'V=id=>{const e=document.getElementById(id);return e&&e.getClientRects().length&&cs(e).display!=="none"&&cs(e).visibility!=="hidden"?e:null},Z=e=>parseFloat(cs(e).zoom)||1,B=e=>e.getBoundingClientRect();'
+        'const ret=matchMedia("(pointer:coarse)").matches&&H>W;document.body.classList.toggle("hu-retrato",ret);'
+        'if(ret){const m=V("menu"),mb=m?B(m).bottom:0;let y=mb+8;for(const id of["onde","placar","vdn-miss","hu-plantao"]){const e=V(id);if(!e)continue;st.setProperty("--huY-"+id,y+"px");y=B(e).bottom+6}'
+        '}{const l=V("hu-lim");l?st.setProperty("--huY-chama",(B(l).bottom+8)+"px"):st.removeProperty("--huY-chama")}'
+        'const pr=V("prox"),mi=V("mini"),pt=pr?B(pr).top:H-8;if(mi)st.setProperty("--huMiniB",((H-pt+8)/Z(mi)).toFixed(1)+"px");'
+        'const ob=[pr,mi,V("joy")].filter(Boolean).map(B);for(const id of["acao","vdn-acao"]){const e=V(id);if(!e)continue;const r=B(e);let b=14;'
+        'for(const o of ob)if(r.left<o.right+6&&r.right>o.left-6)b=Math.max(b,H-o.top+8);st.setProperty("--huB-"+id,(b/Z(e)).toFixed(1)+"px");ob.push(B(e))}}'
+        'addEventListener("resize",()=>setTimeout(()=>{try{huArruma();huLimPos()}catch(x){}},60));'
         'let huIni=0;function huCamIni(){if(huIni)return;huIni=1;huLim();if(Oa.cfg.cam==="l")re.d=14;else if(Oa.cfg.cam==="p")re.d=4.2}'
         'let huLimAv=0;function huLimAviso(){if(huLimAv||uo!=="mundo"||!Oa.cfg.lim||Oa.cfg.limAv)return;huLimAv=1;Oa.cfg.limAv=1;Ho();'
         'setTimeout(()=>Ws("Toque no olho, no canto superior direito, para ver o menu, o mapa, o crachá e as missões."),1500)}')
@@ -963,7 +972,19 @@ def main():
         '#mini{width:292px!important;padding:8px!important;right:14px!important;bottom:14px!important}'
         '#aula{width:min(62vw,760px);font-size:.9em;padding-right:env(safe-area-inset-right)}#aula header{padding:6px 14px 0}#aula h1{font-size:1.05em}#aula .set{font-size:.74em;margin-bottom:0}'
         '#aula .abas{margin-top:4px}#aula .abas button{padding:6px 11px;font-size:.86em}#corpo{padding:10px 14px}'
-        '#modal{padding:6px calc(8px + env(safe-area-inset-right)) 6px calc(8px + env(safe-area-inset-left))!important}#cx{max-height:100%;font-size:.9em}#cx header{padding:7px 16px}#cx header h2,#cx header h3{font-size:1.05em}#cx .cc{padding:10px 16px}}')
+        '#modal{padding:6px calc(8px + env(safe-area-inset-right)) 6px calc(8px + env(safe-area-inset-left))!important}#cx{max-height:100%;font-size:.9em}#cx header{padding:7px 16px}#cx header h2,#cx header h3{font-size:1.05em}#cx .cc{padding:10px 16px}}'
+        # Próxima aula e Elevador sempre no canto inferior direito; o minimapa logo acima deles;
+        # cartões do tema e da missão sobem até não cobrir nada (posições calculadas em huArruma)
+        '#prox{left:auto!important;right:max(14px,env(safe-area-inset-right))!important;top:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;justify-content:flex-end;max-width:min(60vw,640px)!important}'
+        '#mini{bottom:var(--huMiniB,14px)!important}#acao{bottom:var(--huB-acao,26px)!important}#vdn-acao{bottom:var(--huB-vdn-acao,92px)!important}'
+        # celular em pé: uma pilha à esquerda (ala, crachá, plantão do dia, relógio), olho e chamado à direita, sem nada por cima de nada
+        'body.hu-retrato #prox{right:10px!important;bottom:12px!important;max-width:calc(100% - 168px)!important}body.hu-retrato #joy{left:14px!important;bottom:14px!important}body.hu-retrato #mini{right:10px!important}'
+        'body.hu-retrato #onde,body.hu-retrato #placar,body.hu-retrato #vdn-miss,body.hu-retrato #hu-plantao{left:10px!important;right:auto!important;max-width:min(300px,calc(100% - 78px))!important;box-sizing:border-box}'
+        'body.hu-retrato #placar,body.hu-retrato #hu-plantao{width:min(300px,calc(100% - 78px))!important}body.hu-retrato #onde{max-height:none}'
+        'body.hu-retrato #onde{top:var(--huY-onde)!important}body.hu-retrato #placar{top:var(--huY-placar)!important}body.hu-retrato #vdn-miss{top:var(--huY-vdn-miss)!important}body.hu-retrato #hu-plantao{top:var(--huY-hu-plantao)!important}'
+        '#chama{top:var(--huY-chama,calc(50% - 86px))!important}@media (pointer:coarse) and (orientation:landscape) and (max-height:400px){#hu-plantao small{display:none}}'
+        'body.hu-retrato #chama{top:var(--huY-chama)!important}body.hu-retrato #chama.ab{left:10px!important;right:10px!important;max-width:none}'
+        'body.hu-retrato #acao,body.hu-retrato #vdn-acao{left:10px!important;right:10px!important;transform:none!important;max-width:none!important}')
     for velho, novo in [
         ("function aP(){", HU_CAM + "function aP(){"),
         ("</style>", HU_CAM_CSS + "</style>"),
@@ -1003,6 +1024,23 @@ def main():
     # personagens novos (versão atual do jogo de referência): peças com rosto, cabelo, roupas e mãos realistas,
     # texturas do MakeHuman (CC0). Troca o bloco antigo de pessoas inteiro; a interface é a mesma.
     novo = gzip.open(os.path.join(AQUI, "pessoas2.js.gz"), "rt", encoding="utf-8").read()
+    # pijama de plantão (azul e verde): a blusa fica colada no corpo e, com o braço levantado ou na cintura, a pele e a calça
+    # atravessavam o tecido. "inf" empurra a peça para fora ao longo da normal (em metros), não só para a frente como "em".
+    for velho, nv in [
+        ("if(kA.em)for(let hA=2;hA<OA.length;hA+=3)OA[hA]>.03&&(OA[hA]+=kA.em);",
+         "if(kA.em)for(let hA=2;hA<OA.length;hA+=3)OA[hA]>.03&&(OA[hA]+=kA.em);"
+         # a borda da peça (barra, gola, manga e a costura com a outra peça) fica no lugar, para não abrir fresta
+         "if(kA.inf){const nI=yA(eA,OA),kI=eA.k,iI=eA.i[0],eI=new Map,bI=new Uint8Array(eA.g);"
+         "for(let t=0;t<iI.length;t+=3)for(let j=0;j<3;j++){let a=kI[iI[t+j]],b=kI[iI[t+(j+1)%3]];if(a>b){const z=a;a=b;b=z}const y=a*65536+b;eI.set(y,(eI.get(y)||0)+1)}"
+         "eI.forEach((c,y)=>{c===1&&(bI[Math.floor(y/65536)]=1,bI[y%65536]=1)});"
+         "for(let hA=0;hA<eA.n;hA++){const q=kI[hA];if(bI[q])continue;const g=q*3;OA[hA*3]+=nI[g]*kA.inf;OA[hA*3+1]+=nI[g+1]*kA.inf;OA[hA*3+2]+=nI[g+2]*kA.inf}}"),
+        ('oA("pijF",X,{...hA,em:.004}),oA("teeC",X,{...hA,em:.004})', 'oA("pijF",X,{...hA,em:.004,inf:.008}),oA("teeC",X,{...hA,em:.004,inf:.008})'),
+        ('oA("pijF",X,{...hA,t:"liso"}),oA("teeC",X,hA)', 'oA("pijF",X,{...hA,t:"liso",inf:.008}),oA("teeC",X,{...hA,inf:.008})'),
+        # calça do pijama: com o joelho dobrado (sentado), o joelho furava o tecido
+        ('oA("calca",D,hA),cA("tenis",f(X,"#ffffff",.82),{r:.7})', 'oA("calca",D,{...hA,inf:.005}),cA("tenis",f(X,"#ffffff",.82),{r:.7})'),
+    ]:
+        assert novo.count(velho) == 1, velho[:50]
+        novo = novo.replace(velho, nv)
     a = texto.index("window.__vdnPecas=")
     b = texto.index("\n", a)
     texto = texto[:a] + "/* peças das pessoas: ver ferramentas/hospital-universitario/pessoas2.js.gz */" + texto[b:]
