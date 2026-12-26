@@ -846,11 +846,11 @@ def main():
         'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}huCamIni();huAbre();huLimAviso();const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
         'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,Oa.cfg&&Oa.cfg.cam==="l"?1:3):[];'
         'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
-        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5);const k=1.75*Math.max(1,Math.min(1.8,re.dd/8));sp.scale.set(k,k*sp.userData.a,1)}}')
+        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5);const k=1.3*Math.max(1,Math.min(1.8,re.dd/8));sp.scale.set(k,k*sp.userData.a,1)}}')
     # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
     # desce o rótulo para logo abaixo do painel; se ainda colidir ou sair da tela, esconde
     HU_CHIPS = (
-        'let huPR=[],huPT=0;function huChips(){if(!(huPT++%30))huPR=["#placar","#onde","#menu","#prox","#mini","#vdn-miss","#hu-plantao","#acao","#vdn-acao","#chama","#hu-lim"]'
+        'let huPR=[],huPT=0;function huChips(){for(const c of Wc)c.e&&c.style.display!=="none"&&(c.style.transform=window.huK(c.e.x,3.15,c.e.z));if(!(huPT%30))huLimPos();if(!(huPT++%30))huPR=["#placar","#onde","#menu","#prox","#mini","#vdn-miss","#hu-plantao","#acao","#vdn-acao","#chama","#hu-lim"]'
         '.map(q=>document.querySelector(q)).filter(e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden").map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);'
         'const bate=(a,b)=>a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+6&&a.bottom>b.top-6,vis=Wc.filter(c=>c.style.display!=="none"),ok=[];'
         'for(const c of vis){c.huDy=0;let r=c.getBoundingClientRect();for(let k=0;k<3;k++){const p=huPR.find(b=>bate(r,b));if(!p)break;const dy=p.bottom+8-r.top;c.huDy+=dy;c.style.top=(parseFloat(c.style.top)+dy)+"px";r=c.getBoundingClientRect()}'
@@ -911,27 +911,42 @@ def main():
         'const c=Oa.cfg;if(c.cam===void 0)c.cam="m";if(c.lim===void 0&&matchMedia("(pointer:coarse)").matches)c.lim=1;'
         'huLimB=document.createElement("button");huLimB.id="hu-lim";huLimB.className="v";'
         'const pinta=()=>{const e=!!c.lim;document.body.classList.toggle("hu-limpo",e);huLimB.setAttribute("aria-pressed",e?"true":"false");'
-        'huLimB.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${e?\'<path d="M3 6h18M3 12h18M3 18h18"/>\':\'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/>\'}</svg><span>${e?"Painéis":"Esconder"}</span>`;'
-        'huLimB.setAttribute("aria-label",e?"Mostrar os painéis":"Esconder os painéis para ver o hospital")};'
-        'huLimB.onclick=()=>{c.lim=c.lim?0:1;Ho();pinta()};pinta();document.getElementById("hud").appendChild(huLimB)}'
+        'huLimB.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${e?"":\'<path d="M3 3l18 18"/>\'}</svg>`;'
+        'const ro=e?"Mostrar os painéis":"Esconder os painéis para ver o hospital";huLimB.setAttribute("aria-label",ro);huLimB.title=ro;huLimPos()};'
+        'huLimB.onclick=()=>{c.lim=c.lim?0:1;Ho();pinta()};document.getElementById("hud").appendChild(huLimB);pinta()}'
+        # fica logo abaixo de Ajustes; com os painéis escondidos, no canto superior direito
+        'function huLimPos(){if(!huLimB)return;const vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=="none"?e.getBoundingClientRect():null;'
+        'const mr=vis(document.getElementById("menu"));if(!mr||!mr.height){huLimB.style.top="max(10px,env(safe-area-inset-top))";huLimB.style.right="max(12px,env(safe-area-inset-right))";return}'
+        'let t=mr.bottom+6,r=Math.max(8,innerWidth-mr.right);const pr=vis(document.getElementById("placar"));'
+        'if(pr&&pr.height&&pr.right>innerWidth-r-44&&pr.top<t+44&&pr.bottom>t)r=innerWidth-pr.left+6;huLimB.style.top=t+"px";huLimB.style.right=r+"px"}'
+        # caixinhas (temas, equipe, falas) pequenas de longe, crescendo até o tamanho normal ao se aproximar
+        'const huV=new ga.Vector3(),huGr=matchMedia("(pointer:coarse)").matches;window.huK=(x,y,z)=>{const d=ti.position.distanceTo(huV.set(x,y,z));'
+        'return"translate(-50%,-100%) scale("+Math.max(huGr?.72:.62,Math.min(1,6/d)).toFixed(3)+")"};'
+        # abertura: nunca fica presa no "Bom plantão"
+        'function huPronta(){try{if(Mi.compileAsync)return Promise.race([Mi.compileAsync(ja.cena,ti).catch(()=>{}),new Promise(r=>setTimeout(r,12e3))])}catch(x){}return Promise.resolve()}'
+        'function huTrava(x,m){x&&console.error("hospital:",x);const e=te("#fade");if(!e)return;e.classList.add("on");if(!e.querySelector(".hu-tenta")){'
+        'const d=document.createElement("div");d.className="hu-tenta";d.innerHTML=`<p>${m||"A ala está demorando para abrir."}</p><button type="button" class="bt o">Tentar de novo</button><small>O seu progresso está salvo.</small>`;'
+        'd.querySelector("button").onclick=()=>{try{Ho()}catch(z){}location.reload()};e.appendChild(d)}}'
+        'setInterval(()=>{const e=te("#fade");e&&e.huT&&e.classList.contains("on")&&Date.now()-e.huT>2e4&&huTrava(null)},2e3);'
+        'setTimeout(()=>{try{Mi.domElement.addEventListener("webglcontextlost",v=>{v.preventDefault();huTrava(null,"A imagem do hospital parou de responder.")})}catch(x){}},0);'
         'let huIni=0;function huCamIni(){if(huIni)return;huIni=1;huLim();if(Oa.cfg.cam==="l")re.d=14;else if(Oa.cfg.cam==="p")re.d=4.2}'
         'let huLimAv=0;function huLimAviso(){if(huLimAv||uo!=="mundo"||!Oa.cfg.lim||Oa.cfg.limAv)return;huLimAv=1;Oa.cfg.limAv=1;Ho();'
-        'setTimeout(()=>Ws("Toque em Painéis, à direita, para ver o menu, o mapa, o crachá e as missões."),1500)}')
+        'setTimeout(()=>Ws("Toque no olho, no canto superior direito, para ver o menu, o mapa, o crachá e as missões."),1500)}')
     HU_CAM_CSS = (
-        '#hu-lim{right:10px;top:calc(50% - 20px);display:flex;align-items:center;gap:6px;padding:8px 11px;min-height:40px;border-radius:12px;'
+        '#hu-lim{right:12px;top:76px;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%;'
         'border:1px solid rgba(255,255,255,.35);background:rgba(23,40,77,.88);color:#fff;font:600 .82em var(--T);cursor:pointer}'
         'body.hu-limpo #placar,body.hu-limpo #onde,body.hu-limpo #menu,body.hu-limpo #mini,body.hu-limpo #vdn-miss,body.hu-limpo #hu-plantao{display:none!important}'
         # chamado de emergência: um quadradinho vermelho pulsando; tocar abre o texto com Atender e dispensar
         '#chama{left:auto!important;right:10px!important;top:calc(50% - 86px)!important;transform:none!important;width:auto!important;max-width:min(420px,82vw);padding:10px 14px!important;gap:10px}'
-        '#chama.ab{flex-wrap:wrap;justify-content:flex-end}#chama.ab>span{flex:1 1 100%}#chama.ab:not([style*="none"])~#hu-lim{display:none}'
+        '#chama.ab{flex-wrap:wrap;justify-content:flex-end}#chama.ab>span{flex:1 1 100%}.chip,.vtag,#vdn-oi{transform-origin:50% 100%}#fade .hu-carr{display:block;margin-top:14px;font:500 .42em var(--T);color:#cfd9ea;opacity:0;animation:huCarr 1.4s ease-in-out .9s infinite}@keyframes huCarr{0%,100%{opacity:.35}50%{opacity:1}}#fade .hu-tenta{pointer-events:auto;margin-top:18px;font:500 .45em var(--T);color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px}#fade .hu-tenta small{color:#cfd9ea}'
         '#chama:not(.ab){width:52px!important;height:52px;padding:0!important;justify-content:center;border-radius:12px;background:#d4142c!important;border-color:#ffb3bb!important;cursor:pointer;animation:huPisca 1.2s ease-in-out infinite}'
         '#chama:not(.ab)>*{display:none}#chama:not(.ab)::before{content:"!";font:800 30px/1 var(--T);color:#fff}'
         '@keyframes huPisca{0%,100%{box-shadow:0 0 0 0 rgba(255,45,70,.75);filter:brightness(1)}50%{box-shadow:0 0 0 11px rgba(255,45,70,0);filter:brightness(1.4)}}'
         '@media(prefers-reduced-motion:reduce){#chama:not(.ab){animation:none;box-shadow:0 0 0 3px #ff8a96}}'
         # celular deitado: sobra pouca altura, então os painéis encolhem e respeitam o recorte da câmera
         '@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){'
-        '#placar,#onde,#menu,#prox,#vdn-miss,#acao,#vdn-acao,#chama.ab{zoom:.72}#hu-plantao{font-size:.6em!important;padding:4px 9px!important}#mini{zoom:.55}#joy{zoom:.8}#hu-lim{zoom:.9}'
-        '#placar,#onde,#hu-plantao,#vdn-miss,#prox,#joy{margin-left:env(safe-area-inset-left)}#menu,#mini,#hu-lim,#chama{margin-right:env(safe-area-inset-right)}'
+        '#placar,#onde,#menu,#prox,#vdn-miss,#acao,#vdn-acao,#chama.ab{zoom:.72}#hu-plantao{font-size:.6em!important;padding:4px 9px!important}#mini{zoom:.55}#joy{zoom:.8}'
+        '#placar,#onde,#hu-plantao,#vdn-miss,#prox,#joy{margin-left:env(safe-area-inset-left)}#menu,#mini,#chama{margin-right:env(safe-area-inset-right)}'
         '.chip{font-size:.74em;max-width:170px}'
         '#placar{left:14px!important;right:auto!important;top:11px!important;width:212px!important;padding:9px 14px!important}'
         '#onde{left:236px!important;right:auto!important;top:11px!important;max-width:min(360px,40vw)!important;padding:8px 18px!important;max-height:none}'
@@ -957,10 +972,18 @@ def main():
     ]:
         assert texto.count(velho) == 1, velho[:60]
         texto = texto.replace(velho, novo, 1)
+    for velho, novo in [
+        ("balao.style.top=(1-vp.y)/2*innerHeight+'px'}", "balao.style.top=(1-vp.y)/2*innerHeight+'px';window.huK&&(balao.style.transform=window.huK(oiN.g.position.x,2.05,oiN.g.position.z))}"),
+        ('var $c=(o,a)=>{let e=te("#fade");e.innerHTML=o,e.classList.add("on"),setTimeout(()=>{a(),setTimeout(()=>e.classList.remove("on"),160)},340)}',
+         'var $c=(o,a)=>{let e=te("#fade");e.innerHTML=o+\'<small class="hu-carr" aria-live="polite">Preparando a ala…</small>\',e.classList.add("on"),e.huT=Date.now(),'
+         'setTimeout(()=>{try{a()}catch(x){huTrava(x,"Não foi possível abrir a ala.");return}huPronta().then(()=>setTimeout(()=>{e.huT=0,e.classList.remove("on")},160))},340)}'),
+    ]:
+        assert texto.count(velho) == 1, velho[:60]
+        texto = texto.replace(velho, novo)
     # etiquetas da equipe não se sobrepõem: fica a de quem está mais perto
     for velho, novo in [
         ("n.tag.style.display='';n.tag.style.left=((vp.x+1)/2*innerWidth)+'px';n.tag.style.top=((1-vp.y)/2*innerHeight)+'px'}\n  const perto=",
-         "n.sx=(vp.x+1)/2*innerWidth;n.sy=(1-vp.y)/2*innerHeight;n.tag.style.display='';n.tag.style.left=n.sx+'px';n.tag.style.top=n.sy+'px'}\n"
+         "n.sx=(vp.x+1)/2*innerWidth;n.sy=(1-vp.y)/2*innerHeight;n.tag.style.display='';n.tag.style.left=n.sx+'px';n.tag.style.top=n.sy+'px';window.huK&&(n.tag.style.transform=window.huK(n.x,2.15,n.z))}\n"
          "  {const u=[];for(const n of eqAtivos.filter(n=>n.tag.style.display!=='none').sort((a,b)=>a.d-b.d)){if(u.some(m=>Math.abs(m.sx-n.sx)<150&&Math.abs(m.sy-n.sy)<46))n.tag.style.display='none';else u.push(n)}}\n  const perto="),
     ]:
         assert texto.count(velho) == 1, velho[:60]
