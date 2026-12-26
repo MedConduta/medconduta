@@ -412,6 +412,10 @@ def main():
     # paciente com a queixa típica (queixas.py) no lugar do objeto, nos temas clínicos
     from queixas import QUEIXAS
     from perfil import PERFIL
+    from posturas import POSTURA, POSTURA_CRIANCA, OXIGENIO, DESLOCA
+    import zlib
+    ANGULOS = json.load(open(os.path.join(AQUI, "posturas_angulos.json"), encoding="utf-8"))
+    assert not set(POSTURA) - set(QUEIXAS), f"postura de tema sem paciente: {set(POSTURA) - set(QUEIXAS)}"
     import verifica_perfil
     _ep = verifica_perfil.erros()
     assert not _ep, "perfil do paciente não bate com o tema: " + "; ".join(_ep[:5])
@@ -427,6 +431,18 @@ def main():
                 t["pk"] = "bb"  # acompanhante com o bebê no colo
             elif re.match(r"(Meu filho|Minha filha|Ela caiu do sofá)", q):
                 t["pk"] = "cri"  # criança sentada ao lado de quem fala
+            # postura do paciente conforme a queixa (posturas.py): sentado, em pé ou deitado na maca
+            po = POSTURA.get(t["n"]) or ("segura" if t.get("pk") == "bb" else "colo")
+            if po == "rot":  # consulta de rotina: celular, livro, tablet ou mãos no colo, fixo por tema
+                po = ["celular", "livro", "tablet", "celular", "colo2", "livro"][zlib.crc32(t["n"].encode()) % 6]
+            assert po in ANGULOS or po in ("maca", "maca_acomp", "maca_cri", "maca_sent", "berco"), po
+            t["po"] = po
+            if t["n"] in POSTURA_CRIANCA:
+                t["pc"] = POSTURA_CRIANCA[t["n"]]
+            if t["n"] in OXIGENIO:
+                t["o2"] = 1
+            if t["n"] in DESLOCA:
+                t["mx"] = DESLOCA[t["n"]]
 
     # 1) título
     L[1] = re.sub(r"<title>.*?</title>", f"<title>{S.NOME_LONGO} · MedConduta</title>", L[1], count=1)
@@ -808,23 +824,51 @@ def main():
     # pacientes nos temas: sentado diante do móvel do tema (ou deitado no leito); a fala aparece num balão
     # com o texto da queixa sobre o paciente quando o jogador chega perto, e também no cartão "E"
     HU_PAC = ('const huCor=yu.filter(c=>c!=="#7d7a78"&&c!=="#d8d4cf");function huLongo(t){for(let k=0;k<64;k++){let h=2166136261;for(const c of t+k)h=Math.imul(h^c.charCodeAt(0),16777619);h=Math.imul(h^h>>>13,1597334677);h^=h>>>15;if((h>>>0)%4===0)return""+k}return""}function huBalao(b,sa,x,y,z){const v=new ga.Vector3(x,y,z).applyMatrix4(b.top);sa.huB=[v.x,v.y,v.z]}'
-              'function huPaciente(b,sa){let h=7;for(const c of sa.n)h=Math.imul(h^c.charCodeAt(0),16777619);const r=n=>{h=Math.imul(h^(h>>>13),1597334677);return(h>>>0)%n};'
+              # maca de pronto-socorro (comprida no eixo x, cabeceira em -x, com soro) e berço aquecido
+              'function huMaca(b,sg){b.box(0,.6,0,1.96,.06,.64,"#cfd6dc",{m:"metal",r:.02});b.box(0,.68,0,1.9,.1,.6,"#e8eef3",{r:.045});b.box(-.74,.76,0,.34,.07,.44,"#ffffff",{r:.03});'
+              'for(const i of[-1,1]){if(!(sg&&i>0)){b.box(.1,.8,i*.33,1.3,.025,.025,"#c3ccd4",{m:"metal"});for(const k of[-.5,.7])b.box(k,.7,i*.33,.02,.2,.02,"#c3ccd4",{m:"metal"})}'
+              'for(const k of[-.85,.85]){b.cyl(k,.33,i*.26,.022,.5,"#aeb7c0",{m:"metal"});b.cyl(k,.06,i*.26,.055,.04,"#2d333c",{rz:1.57})}}b.at(-1.12,0,.34,0,()=>Pa.soro(b))}'
+              'function huBerco(b){b.box(0,.42,0,.76,.84,.5,"#e9edf0",{r:.03,m:"liso"});b.box(0,.87,0,.7,.06,.46,"#ffffff",{r:.02});'
+              'for(const i of[-1,1]){b.box(0,1,i*.235,.7,.2,.012,"#cfe9f2",{m:"gel"});b.box(i*.345,1,0,.012,.2,.46,"#cfe9f2",{m:"gel"})}'
+              'b.cyl(-.42,1.37,0,.022,1.05,"#cfd6dc",{m:"metal"});b.box(-.3,1.9,0,.26,.04,.04,"#cfd6dc",{m:"metal"});b.box(-.12,1.9,0,.56,.07,.4,"#eceff1",{r:.02});b.box(-.12,1.862,0,.46,.008,.3,"#ffb36b",{m:"luz"})}'
+              'function huPaciente(b,sa){if(sa.mx&&!b.huMx){b.huMx=1;b.at(sa.mx,0,0,0,()=>huPaciente(b,sa));b.huMx=0;return}let h=7;for(const c of sa.n)h=Math.imul(h^c.charCodeAt(0),16777619);const r=n=>{h=Math.imul(h^(h>>>13),1597334677);return(h>>>0)%n};'
               'const ROU=["#c9743e","#5b7fb5","#e6dcc9","#7fa38a","#b05a6a","#8f6bb5"],pele=Ns[r(Ns.length)],pp=sa.pp||"",vel=pp.includes("v"),cab=vel?["#d8d4cf","#7d7a78"][r(2)]:huCor[r(huCor.length)];'
               'const fm=pp.includes("f")?1:pp.includes("m")?0:r(2),op=Object.assign({fem:fm,cabelo:fm?"longo":["curto","lateral","topete","afro",vel?"careca":"curto"][r(5)]},vel?{idade:"velho"}:{},pp.includes("g")?{grav:1}:{});'
-              'if(sa.pk==="cri"){b.at(-.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],cab,{fem:1}))});'
-              'b.at(.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,ROU[r(6)],huCor[r(huCor.length)],{idade:"cri",fem:r(2)}))});huBalao(b,sa,-.22,1.62,0);return}'
-              'const rou=ROU[r(6)];if(op.cabelo==="longo")op.id=huLongo(pele+cab+rou+"longo");Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>gente().sentada(b,pele,rou,cab,op));'
-              'if(sa.pk==="bb")b.at(0,.68,.2,0,()=>gente().bebe(b,pele,["#f3d6e0","#cfe3f3","#f6f0d8"][r(3)],1));'
-              'huBalao(b,sa,0,1.62,0)}')
+              'const rou=ROU[r(6)],po=sa.po||"colo",G=gente();if(op.cabelo==="longo")op.id=huLongo(pele+cab+rou+"longo");'
+              # deitado na maca: o próprio paciente, ou alguém da família (ou a criança) com quem fala em pé ao lado
+              'if(po==="maca_sent"){huMaca(b,1);b.at(.1,.2,.14,0,()=>G.sentada(b,pele,"#c9dbe6",cab,{...op,pose:"tripe"}));huBalao(b,sa,.1,1.82,.14);return}'
+              'if(po.startsWith("maca")){huMaca(b);const eu=po==="maca",pac={pele:eu?pele:Ns[r(Ns.length)],roupa:"#c9dbe6",manta:["#8fb9c9","#9fb7d8","#a9c9b5"][r(3)],o2:sa.o2?1:0};'
+              'if(eu)Object.assign(pac,{cab,fem:fm,cabelo:op.cabelo,idade:vel?"velho":void 0,barriga:pp.includes("g")?1:0});else if(po==="maca_cri")pac.idade="cri";'
+              'else if(/^(Meu pai|Minha mãe)/.test(sa.pq||""))Object.assign(pac,{idade:"velho",cab:["#d8d4cf","#7d7a78"][r(2)]});'
+              'b.at(0,.72,0,Math.PI/2,()=>G.paciente(b,pac));if(eu){huBalao(b,sa,0,1.5,0);return}'
+              # quem fala fica em pé na frente da maca, virado de lado para o paciente
+              'b.at(.45,0,.68,Math.PI+.55,()=>G.empe(b,pele,rou,cab,{...op,pose:"p_aflito"}));huBalao(b,sa,.45,2.02,.68);return}'
+              'if(po==="berco"){huBerco(b);b.at(.03,.91,0,Math.PI/2,()=>G.bebe(b,Ns[r(Ns.length)],["#f3d6e0","#cfe3f3","#f6f0d8"][r(3)],1));'
+              'b.at(.85,0,.18,-Math.PI/2,()=>G.empe(b,pele,rou,cab,{...op,pose:"p_aflito"}));huBalao(b,sa,.85,2.02,.18);return}'
+              # em pé ao lado da cadeira
+              'if(po.startsWith("p_")){b.at(-.42,0,-.05,0,()=>Pa.cadeira(b,"#5b7fb5"));b.at(.14,0,.06,0,()=>G.empe(b,pele,rou,cab,{...op,pose:po}));huBalao(b,sa,.14,2.02,.06);return}'
+              'if(sa.pk==="cri"){b.at(-.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>G.sentada(b,pele,rou,cab,{fem:1,pose:po}))});'
+              'b.at(.34,0,0,0,()=>{Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>G.sentada(b,pele,ROU[r(6)],huCor[r(huCor.length)],{idade:"cri",fem:r(2),pose:sa.pc||"colo"}))});huBalao(b,sa,-.22,1.62,0);return}'
+              'Pa.cadeira(b,"#5b7fb5");b.at(0,.02,0,0,()=>G.sentada(b,pele,rou,cab,{...op,pose:po}));'
+              'if(sa.pk==="bb")b.at(0,.68,.2,0,()=>G.bebe(b,pele,["#f3d6e0","#cfe3f3","#f6f0d8"][r(3)],1));'
+              'huBalao(b,sa,0,1.62,0)}'
+              # área ocupada (para o jogador não atravessar): retângulos no espaço local do paciente, girados para o mundo
+              'function huOcupa(sa){const po=sa.po||"colo",m=sa.mx||0;return po==="maca_sent"?[[m,.12,1.05,.55]]:po.startsWith("maca")?(po==="maca"?[[m,0,1.05,.4]]:[[m,0,1.05,.4],[m+.45,.68,.3,.3]]):po==="berco"?[[0,0,.45,.32],[.85,.18,.3,.3]]:po.startsWith("p_")?[[-.14,0,.62,.36]]:sa.pk==="cri"?[[0,0,.7,.32]]:[[0,0,.32,.32]]}'
+              'function huObst(ea,x,z,r,sa){const c=Math.cos(r),s=Math.sin(r);for(const[lx,lz,hx,hz]of huOcupa(sa))ea.obst.push([x+lx*c+lz*s,z-lx*s+lz*c,Math.abs(hx*c)+Math.abs(hz*s),Math.abs(hx*s)+Math.abs(hz*c)])}')
     for velho, novo in [
         ('function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}',
          'function gente(){return __gp||(__gp=window.__vdnPessoas({ga,Ns,yu,Cg}))}' + HU_PAC),
         ('ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let ha=da.L==="I"?.95:O[1]+.75,',
-         'ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let huDt=/leito|maca|parto|uti|iso|gest|berco/i.test(Ba),huPq=sa.pq&&!huDt,huD=O[1]+.45,huX=da.u+Math.sin(da.r)*huD,huZ=da.w+Math.cos(da.r)*huD;'
-         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));ea.obst.push([huX,huZ,sa.pk==="cri"?.7:.32,.32])}else if(sa.pq)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,sa,0,1.5,0));'
+         'ea.obst.push([da.u,da.w,ta?O[1]:O[0],ta?O[0]:O[1]]);let huDt=/leito|maca|parto|uti|iso|gest|berco/i.test(Ba),huPq=sa.pq&&!huDt,huD=O[1]+(/^maca/.test(sa.po||"")?.95:/^berco/.test(sa.po||"")?.7:.45),huX=da.u+Math.sin(da.r)*huD,huZ=da.w+Math.cos(da.r)*huD;'
+         'if(huPq){ma.at(huX,0,huZ,da.r,()=>huPaciente(ma,sa));huObst(ea,huX,huZ,da.r,sa)}else if(sa.pq&&!sa.huB)ma.at(da.u,0,da.w,da.r,()=>huBalao(ma,sa,0,1.5,0));'
          'let ha=(da.L==="I"?.95:O[1]+.75)+(huPq?.95:0),'),
         ('Ua.obj=b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)',
          'Ua.obj=sa.pq?null:b(ca,Ua.k,Ba==="vitrine"?.36:.34,Da,Ba==="vitrine"?1.5:2.5,oe)'),
+        # pericardite num leito: o leito vem sem o paciente deitado, e ele fica sentado na beira, inclinado para a frente
+        ('ma.at(da.u,0,da.w,da.r,()=>gn[Ba](ma,w));',
+         'window.__huSemPac=sa.po==="maca_sent"&&/leito|uti|iso/i.test(Ba);ma.at(da.u,0,da.w,da.r,()=>gn[Ba](ma,w));'
+         'if(window.__huSemPac){window.__huSemPac=0;ma.at(da.u,0,da.w,da.r,()=>{ma.at(.3,.08,.75,Math.PI/2,()=>gente().sentada(ma,Ns[sa.n.length%Ns.length],"#c9dbe6",yu[sa.n.length%yu.length],{pose:"tripe"}));huBalao(ma,sa,.3,1.72,.75)})}'),
+        ('Vs=(o,a)=>{Pa.leito(o,{cor:a.cor,p:', 'Vs=(o,a)=>{Pa.leito(o,{cor:a.cor,pac:window.__huSemPac?0:1,p:'),
         ('<small>${f.tm.c.length} cartões · ${f.tm.q.length} questões</small></span>`',
          '<small>${f.tm.c.length} cartões · ${f.tm.q.length} questões</small>${f.tm.pq?`<em class="huqa">“${ie(f.tm.pq)}”</em>`:""}</span>`'),
     ]:
@@ -846,7 +890,7 @@ def main():
         'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}huCamIni();huAbre();huLimAviso();const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
         'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,Oa.cfg&&Oa.cfg.cam==="l"?1:3):[];'
         'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
-        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}sp.material.opacity=Math.min(1,(8-d)/1.5);const k=1.3*Math.max(1,Math.min(1.8,re.dd/8));sp.scale.set(k,k*sp.userData.a,1)}}')
+        'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}const dc=sp.position.distanceTo(ti.position),dh=Math.hypot(sp.position.x-ti.position.x,sp.position.z-ti.position.z),dj=Math.hypot(Fa.x-ti.position.x,Fa.z-ti.position.z),lv=2*dc*Math.tan(ti.fov*Math.PI/360)*ti.aspect;sp.material.opacity=dh<dj*.8?0:Math.min(1,(8-d)/1.5,Math.max(0,(dc-1.3)/.9));sp.visible=sp.material.opacity>.02;const k=Math.min(1.3*Math.max(1,Math.min(1.8,re.dd/8)),dc*.42,lv*.34);sp.scale.set(k,k*sp.userData.a,1)}}')
     # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
     # desce o rótulo para logo abaixo do painel; se ainda colidir ou sair da tela, esconde
     HU_CHIPS = (
@@ -1058,6 +1102,72 @@ def main():
     ]:
         assert novo.count(velho) == 1, velho[:50]
         novo = novo.replace(velho, nv)
+    # camiseta, blusa do pijama e camisa saíam como uma caixa: frente reta do peito à cintura, lados retos e ombro
+    # horizontal. Ajusta a malha uma vez, ao carregar (função só da posição, para as costuras entre frente e costas
+    # continuarem fechadas): afina a cintura, recolhe a barriga e a lombar e deixa o ombro cair. Os limites respeitam
+    # o que fica por baixo: o cós da calça vai até y 1,0 (x 0,165, z 0,138), e o colo começa em y 1,26.
+    HU_MOLDA = (
+        'function huMolda(n,m){if(!/^(teeF|teeC|pijF|camisa)$/.test(n))return;const p=m.p,'
+        # peso do ajuste no tronco: 0 até o cós (y 1,0), máximo na cintura (y 1,14), 0 de novo no peito (y 1,30)
+        'w=y=>{const t=y<1||y>1.3?0:y<1.14?(y-1)/.14:(1.3-y)/.16;return t*t*(3-2*t)};'
+        'for(let i=0;i<m.n;i++){let x=p[i*3]/1e4,y=p[i*3+1]/1e4,z=p[i*3+2]/1e4;const a=Math.abs(x),k=w(y);'
+        # cintura até 14% mais fina; barriga recua até 22% e a lombar até 24% (a partir do centro do tronco, z 0,03)
+        'x*=1-.14*k;z=.03+(z-.03)*(1-(z>.03?.22:.24)*k);'
+        # ombro caído: do fim do colo (x 0,18) para fora, desce até 2,2 cm
+        'if(a>.18&&y>1.36)y-=Math.min(.022,(a-.18)*.32)*Math.min(1,(y-1.36)/.06);'
+        'p[i*3]=Math.round(x*1e4);p[i*3+1]=Math.round(y*1e4);p[i*3+2]=Math.round(z*1e4)}}'
+    )
+    for velho, nv in [
+        ("const LA=$.buffer", HU_MOLDA + "const LA=$.buffer"),
+        ("(UA.m[E])),", "(UA.m[E]),huMolda(E,KA[E]),KA[E]),"),
+    ]:
+        assert novo.count(velho) == 1, velho[:50]
+        novo = novo.replace(velho, nv)
+    # dobras de tecido pintadas na textura da camiseta (dobras.py): sem elas o tronco liso parecia um balão
+    import dobras
+    tam0 = len(novo)
+    novo, texels = dobras.aplica(novo)
+    assert texels > 20000, texels
+    print(f"dobras: {texels} texels da camiseta, pessoas2 {tam0 // 1024} -> {len(novo) // 1024} KB")
+    # posturas (posturas.py): o boneco sentado não estende mais os antebraços para a frente; cada um tem uma pose
+    # (mãos no colo, no peito, na barriga, celular, livro, tablet...) e há o boneco em pé (empe).
+    # As mãos seguem a cadeia de ossos de T(): a palma fica a (0, -0,36, 0,035) m do cotovelo, no osso do antebraço.
+    HUP = open(os.path.join(AQUI, "posturas_angulos.json"), encoding="utf-8").read().strip()
+    K_V = ('function K(E,s,X,AA,V={}){const PA=V.fem!==void 0?V.fem:Math.random()<.5,G=X==="#fbfaf6",B=IA(V.idade==="cri"?"c":PA?"f":"m")[8][1];'
+           'E.at(0,.545-B,-.12,0,()=>T(E,{pele:s,cab:AA,uni:G?N(["#1f7a8c","#2f6fc4","#5a6b9b"]):X,jaleco:G,cabelo:N(PA?["longo","chanel","coque","rabo","cacho","tranca"]:["curto","lateral","careca","topete","afro"]),fem:PA,tipo:G?0:"visita",...V},'
+           '{...d,cabeca:[.04,(Math.random()-.5)*.6,0],corpo:[-.05,0,0]}))}')
+    K_N = ('const HUP=' + HUP + ';'
+           'function huMaos(o,X){const V=jA({...o,npc:1}),G=GA(V.os),M=[];h.forEach((j,c)=>{const J=new u.Matrix4().makeRotationFromEuler(new u.Euler(...X[j]||[0,0,0]));J.setPosition(...G[c]);M[c]=EA[c]<0?J:M[EA[c]].clone().multiply(J)});'
+           'const k=Math.hypot(...G[5])/.254,f=c=>new u.Vector3(0,-.36*k,.035*k).applyMatrix4(M[c]);return{r:f(5),l:f(7),olho:new u.Vector3().setFromMatrixPosition(M[3])}}'
+           # celular, tablet ou livro aberto entre as mãos, com a face virada para os olhos
+           'function huObj(E,o,X,ob){if(!ob)return;const m=huMaos(o,X),c=m.r.clone().add(m.l).multiplyScalar(.5),dv=m.olho.clone().sub(c),a=Math.atan2(dv.y,-dv.z);'
+           'E.tilt(c.x,c.y+.012,c.z+.012,a,0,0,()=>{if(ob==="livro"){const k=N(["#8c2f39","#2f5d8c","#2e7d5b","#c9a227","#5a3d7a"]);'
+           'for(const i of[-1,1]){E.box(i*.074,0,.006,.15,.215,.012,k,{r:.004,ry:i*.22});E.box(i*.07,0,-.004,.138,.2,.014,"#f6f1e4",{ry:i*.22})}}'
+           'else{const t=ob==="tablet",w=t?.19:.072,hh=t?.26:.148;E.box(0,0,0,w,hh,.011,t?"#2a2f38":"#1b1f27",{r:.008});E.box(0,0,-.0062,w*.9,hh*.9,.002,"#7fc1ef",{m:"luz"})}})}'
+           'function huPose(ps,sent){const y=(Math.random()-.5)*(ps.obj?.25:.5);return{...(sent?d:{}),...ps,cabeca:[ps.cabeca[0]+(sent?.0:0),y,0]}}'
+           'function K(E,s,X,AA,V={}){const PA=V.fem!==void 0?V.fem:Math.random()<.5,G=X==="#fbfaf6",B=IA(V.idade==="cri"?"c":PA?"f":"m")[8][1],'
+           'pn=V.pose,ps=pn&&HUP[pn],'
+           'o={pele:s,cab:AA,uni:G?N(["#1f7a8c","#2f6fc4","#5a6b9b"]):X,jaleco:G,cabelo:N(PA?["longo","chanel","coque","rabo","cacho","tranca"]:["curto","lateral","careca","topete","afro"]),fem:PA,tipo:G?0:"visita",...V},'
+           'Xp=ps?huPose(ps,1):{...d,cabeca:[.04,(Math.random()-.5)*.6,0],corpo:[-.05,0,0]};'
+           'E.at(0,.545-B,-.12,0,()=>{T(E,o,Xp);ps&&huObj(E,o,Xp,ps.obj)})}'
+           # boneco em pé, parado numa pose (p_aflito, p_costas, p_barriga, p_celular)
+           'function huPe(E,s,X,AA,V={}){const PA=V.fem!==void 0?V.fem:Math.random()<.5,ps=HUP[V.pose]||HUP.p_aflito,'
+           'o={pele:s,cab:AA,uni:X,cabelo:N(PA?["longo","chanel","coque","rabo","cacho","tranca"]:["curto","lateral","careca","topete","afro"]),fem:PA,tipo:"visita",...V},Xp=huPose(ps,0);T(E,o,Xp);huObj(E,o,Xp,ps.obj)}')
+    for velho, nv in [
+        (K_V, K_N),
+        ("sentada:K,mae:U", "sentada:K,empe:huPe,mae:U"),
+        # paciente deitado respeita o sexo e o cabelo pedidos (quem está na maca é quem fala)
+        ('cabelo:s.barriga?"longo":G,fem:s.barriga?1:void 0', 'cabelo:s.barriga?"longo":s.cabelo||G,fem:s.barriga?1:s.fem'),
+        # deitado: braços ao longo do corpo, não mais abertos para o alto
+        ('{cabeca:[.3,(Math.random()-.5)*.5,0],be:[-.1,0,-.16],bd:[-.1,0,.16],cote:[-.24,0,.3],cotd:[-.24,0,-.3]}',
+         '{...HUP.deitado,cabeca:[.3,(Math.random()-.5)*.5,0]}'),
+    ]:
+        assert novo.count(velho) == 1, velho[:50]
+        novo = novo.replace(velho, nv)
+    # quem espera sentado (longarinas, poltronas, salas): mãos no colo, celular, livro, tablet ou curvado, sorteado
+    velho = 'function Ls(o,a,e,i){gente().sentada(o,a,e,i)}'
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, 'function Ls(o,a,e,i){gente().sentada(o,a,e,i,e==="#fbfaf6"?{}:{pose:He(["colo","colo2","celular","celular","celular","livro","tablet","colo","aflito","celular","livro","colo2","tablet","colo"])})}')
     a = texto.index("window.__vdnPecas=")
     b = texto.index("\n", a)
     texto = texto[:a] + "/* peças das pessoas: ver ferramentas/hospital-universitario/pessoas2.js.gz */" + texto[b:]
