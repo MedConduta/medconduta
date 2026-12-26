@@ -348,6 +348,7 @@ function renderHoje(agenda) {
       <div class="card" style="margin-bottom:24px;border-left:4px solid var(--color-success);">
         <div class="list-card__top"><span class="badge badge--tratamento">📅 Hoje, ${hoje}</span></div>
         <p style="color:var(--color-text-secondary);font-size:var(--fs-sm);margin-top:8px;">Tudo em dia — nenhum conteúdo novo ou revisão pendente pra hoje.</p>
+        ${renderConcluidasHoje(agenda.concluidasHoje)}
       </div>
     `;
   }
@@ -362,10 +363,23 @@ function renderHoje(agenda) {
         <div class="stat-tile"><div class="stat-tile__value">${totalAtrasadas}</div><div class="stat-tile__label">🔴 Atrasadas</div></div>
         <div class="stat-tile"><div class="stat-tile__value">${totalHoje}</div><div class="stat-tile__label">🟠 Para hoje</div></div>
       </div>
+      ${renderConcluidasHoje(agenda.concluidasHoje)}
       ${renderAgendaBloco("Atrasadas", agenda.atrasadas)}
       ${renderAgendaBloco("Hoje", agenda.hoje)}
     </div>
   `;
+}
+
+/** Revisões que o app fechou sozinho hoje, ao contar as 10 questões. */
+function renderConcluidasHoje(lista = []) {
+  if (!lista.length) return "";
+  return `
+    <div class="curso-revisoes-feitas" style="margin-top:16px;padding:10px 12px;border-radius:10px;background:var(--color-success-bg, rgba(34,139,34,.08));font-size:var(--fs-sm);">
+      <strong>✓ Revisões concluídas sozinhas hoje</strong>
+      <ul style="margin:6px 0 0;padding-left:18px;">
+        ${lista.map((r) => `<li>${escapeHtml(r.tema.titulo)} — revisão de ${escapeHtml(r.tipo)}</li>`).join("")}
+      </ul>
+    </div>`;
 }
 
 function renderAgendaBloco(titulo, bloco) {
@@ -390,7 +404,7 @@ function renderAgendaBloco(titulo, bloco) {
           <div class="plan-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <a href="#/residencia/conteudo/${r.temaId}?de=curso" style="text-decoration:none;color:inherit;flex:1;">
               <span class="plan-item__duration">🔄 ${r.tipo}</span>
-              <span><strong>${escapeHtml(r.tema.titulo)}</strong><br /><span style="color:var(--color-text-secondary);font-size:var(--fs-sm);">Revisão — estudado em ${formatarData(r.dataEstudo)}${r.questoesMeta ? ` · questões ${r.questoesFeitas}/${r.questoesMeta} (conclui sozinha ao completar)` : ""}</span></span>
+              <span><strong>${escapeHtml(r.tema.titulo)}</strong><br /><span style="color:var(--color-text-secondary);font-size:var(--fs-sm);">Revisão ${r.etapa && r.etapas ? `${r.etapa} de ${r.etapas} ` : ""}— estudado em ${formatarData(r.dataEstudo)}${r.anteriores?.length ? ` · feitas: ${r.anteriores.map((t) => `${escapeHtml(t)} ✓`).join(" ")}` : ""}${r.questoesMeta ? ` · questões ${r.questoesFeitas}/${r.questoesMeta} (conclui sozinha ao completar)` : ""}</span></span>
             </a>
             ${r.questoesMeta ? `<a class="btn btn--secondary" href="#/residencia/questoes?temaId=${encodeURIComponent(r.temaId)}&qtd=10&status=nao-respondidas" style="white-space:nowrap;">${r.questoesMeta} questões</a>` : ""}
             <button class="btn btn--secondary" data-concluir-revisao="${r.id}" style="white-space:nowrap;">✓ Concluir</button>

@@ -182,7 +182,9 @@ export async function concluirRevisoesCumpridas(referencia = new Date()) {
   // assim o que foi respondido depois fica para a próxima revisão do tema, e
   // gravar de novo dá o mesmo registro.
   await Promise.all(
-    cumpridas.map((r) => setItem(STORE_REVISOES, { ...r, status: "concluida", concluidaEm: contagem.get(r.id).ultimaEm, concluidaAutomatica: true }))
+    cumpridas.map((r) =>
+      setItem(STORE_REVISOES, { ...r, status: "concluida", concluidaEm: contagem.get(r.id).ultimaEm, concluidaAutomatica: true, detectadaEm: new Date().toISOString() })
+    )
   );
   return contagem;
 }
@@ -226,5 +228,35 @@ export async function getAgendaRevisoes(referencia = new Date()) {
   const futuras = pendentes.filter((r) => r.dataAgendada > hoje).sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
   const aguardando = pendentes.filter((r) => r.dataAgendada <= hoje && !liberada(r));
 
-  return { vencidas, hoje: hojeLista, futuras, aguardando, total: pendentes.length };
+  // Onde cada revisão está no ciclo do tema ("4 de 5", com as anteriores já
+  // feitas) e quais o app fechou sozinho hoje: quando uma fecha, a seguinte
+  // aparece em 0/10 no lugar dela, e sem esse aviso parecia que nada contou.
+  const porCiclo = new Map();
+  for (const r of todas) {
+    const chave = `${r.temaId}__${r.cicloId}`;
+    if (!porCiclo.has(chave)) porCiclo.set(chave, []);
+    porCiclo.get(chave).push(r);
+  }
+  for (const lista of porCiclo.values()) lista.sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
+  const comCiclo = (r) => {
+    const ciclo = porCiclo.get(`${r.temaId}__${r.cicloId}`) || [r];
+    return {
+      ...r,
+      etapa: ciclo.findIndex((x) => x.id === r.id) + 1,
+      etapas: ciclo.length,
+      anteriores: ciclo.filter((x) => x.status === "concluida" && x.dataAgendada < r.dataAgendada).map((x) => x.tipo),
+    };
+  };
+  const concluidasHoje = todas
+    .filter((r) => r.status === "concluida" && r.concluidaAutomatica && diaLocal(r.detectadaEm || r.concluidaEm) === hoje)
+    .sort((a, b) => (a.detectadaEm || a.concluidaEm).localeCompare(b.detectadaEm || b.concluidaEm));
+
+  return {
+    vencidas: vencidas.map(comCiclo),
+    hoje: hojeLista.map(comCiclo),
+    futuras,
+    aguardando,
+    concluidasHoje,
+    total: pendentes.length,
+  };
 }

@@ -387,6 +387,7 @@ export async function getAgendaHoje() {
     atrasadas: { conteudo: conteudoAtrasado, revisoes: agendaRevisoes.vencidas.map(enriquecerRevisao) },
     hoje: { conteudo: conteudoHoje, revisoes: agendaRevisoes.hoje.map(enriquecerRevisao) },
     totalPendenteHoje: conteudoAtrasado.length + conteudoHoje.length + agendaRevisoes.vencidas.length + agendaRevisoes.hoje.length,
+    concluidasHoje: (agendaRevisoes.concluidasHoje || []).map(enriquecerRevisao).filter((r) => r.tema),
     pausa: grade.pausa,
   };
 }
