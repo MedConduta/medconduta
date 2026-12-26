@@ -927,7 +927,12 @@ def main():
         'function huTrava(x,m){x&&console.error("hospital:",x);const e=te("#fade");if(!e)return;e.classList.add("on");if(!e.querySelector(".hu-tenta")){'
         'const d=document.createElement("div");d.className="hu-tenta";d.innerHTML=`<p>${m||"A ala está demorando para abrir."}</p><button type="button" class="bt o">Tentar de novo</button><small>O seu progresso está salvo.</small>`;'
         'd.querySelector("button").onclick=()=>{try{Ho()}catch(z){}location.reload()};e.appendChild(d)}}'
-        'setInterval(()=>{const e=te("#fade");e&&e.huT&&e.classList.contains("on")&&Date.now()-e.huT>2e4&&huTrava(null)},2e3);'
+        'let huEsp=null;function huBot(on){for(const q of["#ent","#cpe","#cma"]){const b=te(q);if(!b)continue;if(on){b.dataset.huT||(b.dataset.huT=b.textContent);if(q==="#ent")b.textContent="Carregando o hospital…";b.disabled=!0;b.setAttribute("aria-busy","true")}'
+        'else if(b.dataset.huT){b.textContent=b.dataset.huT;delete b.dataset.huT;b.disabled=!1;b.removeAttribute("aria-busy")}}}'
+        'function huEspera(o){huEsp=o||huEsp||1;huBot(1)}'
+        'if(document.readyState==="loading"){const t=setInterval(()=>{document.readyState==="loading"?huBot(1):clearInterval(t)},300);'
+        'document.addEventListener("DOMContentLoaded",()=>{clearInterval(t);huBot(0);const f=huEsp;huEsp=null;f&&uo==="capa"&&ip(typeof f==="function"?f:void 0)},{once:!0})}'
+        'setInterval(()=>{const e=te("#fade");e&&e.huT&&e.classList.contains("on")&&Date.now()-e.huT>3e4&&huTrava(null)},2e3);'
         'setTimeout(()=>{try{Mi.domElement.addEventListener("webglcontextlost",v=>{v.preventDefault();huTrava(null,"A imagem do hospital parou de responder.")})}catch(x){}},0);'
         'let huIni=0;function huCamIni(){if(huIni)return;huIni=1;huLim();if(Oa.cfg.cam==="l")re.d=14;else if(Oa.cfg.cam==="p")re.d=4.2}'
         'let huLimAv=0;function huLimAviso(){if(huLimAv||uo!=="mundo"||!Oa.cfg.lim||Oa.cfg.limAv)return;huLimAv=1;Oa.cfg.limAv=1;Ho();'
@@ -973,10 +978,16 @@ def main():
         assert texto.count(velho) == 1, velho[:60]
         texto = texto.replace(velho, novo, 1)
     for velho, novo in [
+        # a página é grande e chega aos poucos: entrar só quando todas as camadas do jogo já rodaram
+        ('function ip(o){', 'function ip(o){if(document.readyState==="loading"){huEspera(o);return}'),
+        ('te("#ent").onclick=()=>ip();', 'te("#ent").onclick=()=>ip();document.readyState==="loading"&&huBot(1);'),
+        # o painel da plataforma abre na fachada do hospital; quem entra escolhe na tela de abertura
+        ('const yE=X.yE;', 'const yE=(X&&X.yE)||{};'),
+        ('X.gente().limpa()}', 'X&&X.gente&&X.gente().limpa()}'),
         ("balao.style.top=(1-vp.y)/2*innerHeight+'px'}", "balao.style.top=(1-vp.y)/2*innerHeight+'px';window.huK&&(balao.style.transform=window.huK(oiN.g.position.x,2.05,oiN.g.position.z))}"),
         ('var $c=(o,a)=>{let e=te("#fade");e.innerHTML=o,e.classList.add("on"),setTimeout(()=>{a(),setTimeout(()=>e.classList.remove("on"),160)},340)}',
-         'var $c=(o,a)=>{let e=te("#fade");e.innerHTML=o+\'<small class="hu-carr" aria-live="polite">Preparando a ala…</small>\',e.classList.add("on"),e.huT=Date.now(),'
-         'setTimeout(()=>{try{a()}catch(x){huTrava(x,"Não foi possível abrir a ala.");return}huPronta().then(()=>setTimeout(()=>{e.huT=0,e.classList.remove("on")},160))},340)}'),
+         'var $c=(o,a)=>{let e=te("#fade");e.innerHTML=o+\'<small class="hu-carr" aria-live="polite">Preparando a ala…</small>\',e.classList.add("on"),e.huT=0,'
+         'setTimeout(()=>{try{a()}catch(x){huTrava(x,"Não foi possível abrir a ala.");return}e.huT=Date.now(),huPronta().then(()=>setTimeout(()=>{e.huT=0,e.classList.remove("on")},160))},340)}'),
     ]:
         assert texto.count(velho) == 1, velho[:60]
         texto = texto.replace(velho, novo)
@@ -1085,7 +1096,7 @@ def main():
         ('cfg:{...Oa.cfg,...o.cfg}})}catch{}', 'cfg:{...Oa.cfg,...o.cfg}})}catch{}Oa.ab||(Oa.ab=new Date().toLocaleDateString("pt-BR"),setTimeout(()=>Ho(),0));'),
         ('function Br(o,a,e){ks(),', 'function Br(o,a,e){Oa.ult=o.t,Ho(),ks(),'),
         ('function Fb(o,a){', 'function Fb(o,a){{const d=new Date().toLocaleDateString("pt-BR");Oa.hoje&&Oa.hoje.d===d?Oa.hoje.n++:Oa.hoje={d,n:1}}'),
-        ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));', 'te("#cpe").onclick=()=>ip(()=>Qi("eu"));/^#editar/.test(location.hash)?setTimeout(()=>ip(()=>Qi("eu")),60):/^#entrar/.test(location.hash)&&setTimeout(()=>uo==="capa"&&ip(),60);'),
+        ('te("#cpe").onclick=()=>ip(()=>Qi("eu"));', 'te("#cpe").onclick=()=>ip(()=>Qi("eu"));/^#editar/.test(location.hash)&&setTimeout(()=>ip(()=>Qi("eu")),60);'),  # #entrar abre na fachada
     ]:
         assert texto.count(velho) == 1, velho
         texto = texto.replace(velho, novo)
