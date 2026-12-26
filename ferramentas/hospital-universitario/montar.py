@@ -1102,6 +1102,33 @@ def main():
     ]:
         assert novo.count(velho) == 1, velho[:50]
         novo = novo.replace(velho, nv)
+    # camiseta, blusa do pijama e camisa saíam como uma caixa: frente reta do peito à cintura, lados retos e ombro
+    # horizontal. Ajusta a malha uma vez, ao carregar (função só da posição, para as costuras entre frente e costas
+    # continuarem fechadas): afina a cintura, recolhe a barriga e a lombar e deixa o ombro cair. Os limites respeitam
+    # o que fica por baixo: o cós da calça vai até y 1,0 (x 0,165, z 0,138), e o colo começa em y 1,26.
+    HU_MOLDA = (
+        'function huMolda(n,m){if(!/^(teeF|teeC|pijF|camisa)$/.test(n))return;const p=m.p,'
+        # peso do ajuste no tronco: 0 até o cós (y 1,0), máximo na cintura (y 1,14), 0 de novo no peito (y 1,30)
+        'w=y=>{const t=y<1||y>1.3?0:y<1.14?(y-1)/.14:(1.3-y)/.16;return t*t*(3-2*t)};'
+        'for(let i=0;i<m.n;i++){let x=p[i*3]/1e4,y=p[i*3+1]/1e4,z=p[i*3+2]/1e4;const a=Math.abs(x),k=w(y);'
+        # cintura até 14% mais fina; barriga recua até 22% e a lombar até 24% (a partir do centro do tronco, z 0,03)
+        'x*=1-.14*k;z=.03+(z-.03)*(1-(z>.03?.22:.24)*k);'
+        # ombro caído: do fim do colo (x 0,18) para fora, desce até 2,2 cm
+        'if(a>.18&&y>1.36)y-=Math.min(.022,(a-.18)*.32)*Math.min(1,(y-1.36)/.06);'
+        'p[i*3]=Math.round(x*1e4);p[i*3+1]=Math.round(y*1e4);p[i*3+2]=Math.round(z*1e4)}}'
+    )
+    for velho, nv in [
+        ("const LA=$.buffer", HU_MOLDA + "const LA=$.buffer"),
+        ("(UA.m[E])),", "(UA.m[E]),huMolda(E,KA[E]),KA[E]),"),
+    ]:
+        assert novo.count(velho) == 1, velho[:50]
+        novo = novo.replace(velho, nv)
+    # dobras de tecido pintadas na textura da camiseta (dobras.py): sem elas o tronco liso parecia um balão
+    import dobras
+    tam0 = len(novo)
+    novo, texels = dobras.aplica(novo)
+    assert texels > 20000, texels
+    print(f"dobras: {texels} texels da camiseta, pessoas2 {tam0 // 1024} -> {len(novo) // 1024} KB")
     # posturas (posturas.py): o boneco sentado não estende mais os antebraços para a frente; cada um tem uma pose
     # (mãos no colo, no peito, na barriga, celular, livro, tablet...) e há o boneco em pé (empe).
     # As mãos seguem a cadeia de ossos de T(): a palma fica a (0, -0,36, 0,035) m do cotovelo, no osso do antebraço.
