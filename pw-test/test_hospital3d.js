@@ -134,6 +134,17 @@ async function quadroDoHospital(page) {
     ok(n >= 7, `${a + 1}º andar montado com ${n} setores`);
   }
   await p.screenshot({ path: `${SHOTS}/hu_6andar.png` });
+  // posturas dos pacientes conforme a queixa (posturas.py): ninguém mais na mesma pose sentada
+  const po = await f.evaluate(() => {
+    const c = {};
+    for (const t of window.__app.T) if (t.po) c[t.po] = (c[t.po] || 0) + 1;
+    const T = (n) => (window.__app.T.find((t) => t.n === n) || {}).po;
+    return { c, hda: T("hda"), iam: T("iam"), nefro: T("nefrolitiase"), rn: T("reanimacao-neonatal") };
+  });
+  const emPe = Object.entries(po.c).filter(([k]) => k.startsWith("p_")).reduce((s, [, n]) => s + n, 0);
+  ok(Object.keys(po.c).length >= 18 && (po.c.maca || 0) >= 40 && po.c.berco === 5 && emPe >= 10 && (po.c.colo || 0) < 120,
+    `pacientes com postura conforme a queixa (${Object.keys(po.c).length} posturas, ${po.c.maca} na maca, ${emPe} em pé, ${po.c.colo} com as mãos no colo)`);
+  ok(po.hda === "maca" && po.iam === "maca" && po.nefro === "p_costas" && po.rn === "berco", "HDA e IAM deitados, cólica renal em pé com a mão nas costas, recém-nascido grave no berço aquecido");
   await f.evaluate(() => window.__app.W.vai(1));
   await f.waitForTimeout(2500);
 
