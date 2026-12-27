@@ -564,3 +564,70 @@
 @media (max-width: 420px) {
   .topbar-streak { display: none !important; }
 }
+
+/* ---------- Barra de rolagem própria (app/barraRolagem.js) ----------
+   Sempre visível à direita, funciona só com clique: setas, trilho e marcador
+   arrastável. O conteúdo ganha margem do tamanho dela para nada ficar por baixo. */
+:root { --barra-rolagem-largura: 30px; }
+.barra-rolagem {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--barra-rolagem-largura);
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.barra-rolagem[hidden] { display: none; }
+.barra-rolagem__seta {
+  flex: none;
+  height: 40px;
+  border: 0;
+  padding: 0;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.barra-rolagem__seta:hover:not(:disabled) { background: var(--color-border); color: var(--color-text); }
+.barra-rolagem__seta:active:not(:disabled) { background: var(--color-accent); color: var(--color-text-on-accent); }
+.barra-rolagem__seta:disabled { opacity: 0.35; cursor: default; }
+.barra-rolagem__trilho {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  cursor: pointer;
+}
+.barra-rolagem__marcador {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  right: 4px;
+  border-radius: 10px;
+  background: var(--color-text-muted);
+  opacity: 0.7;
+  cursor: grab;
+}
+.barra-rolagem__marcador:hover { opacity: 1; }
+.barra-rolagem__marcador.is-arrastando { opacity: 1; background: var(--color-accent); cursor: grabbing; }
+
+html.com-barra-rolagem { scrollbar-width: none; }
+html.com-barra-rolagem::-webkit-scrollbar { display: none; }
+html.com-barra-rolagem body { padding-right: var(--barra-rolagem-largura); }
+
+@media (max-width: 960px) {
+  .barra-rolagem { bottom: var(--bottomnav-height); }
+}
+/* Celular pequeno sem mouse: a rolagem pelo dedo já basta e a tela é estreita. */
+@media (max-width: 640px) and (not (any-pointer: fine)) {
+  .barra-rolagem { display: none !important; }
+  html.com-barra-rolagem body { padding-right: 0; }
+  html.com-barra-rolagem { scrollbar-width: auto; }
+}
