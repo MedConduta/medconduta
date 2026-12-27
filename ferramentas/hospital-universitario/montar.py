@@ -532,7 +532,24 @@ def main():
     # 2) faculdade: mantém o bloco UNI (ícones, móveis e lousas) e troca os dois andares
     i_uni = next(i for i, l in enumerate(L) if l.startswith("const UNI=(()=>{"))
     i_fim_uni = next(i for i in range(i_uni, len(L)) if L[i].startswith("return{icones,simbolos,moveis,tamanhos,centros}})();"))
-    L[i_fim_uni] = "return{icones,simbolos,moveis,tamanhos,centros,turma}})();"
+    # quadro de vidro pequeno, com moldura e pés de alumínio, encostado na parede da entrada, com piloto azul, vermelho e amarelo (no lugar da lousa da sala de aula)
+    L[i_fim_uni] = (
+        "const vidroDes=(t,l)=>(g,w,h)=>{const F='\"Saira Semi Condensed\",sans-serif';g.fillStyle='#f3f8fa';g.fillRect(0,0,w,h);"
+        "g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(w*.55,0);g.lineTo(w*.72,0);g.lineTo(w*.42,h);g.lineTo(w*.25,h);g.fill();"
+        "g.textBaseline='middle';g.textAlign='left';let n=60;do{g.font=`700 ${n}px ${F}`;n-=2}while(g.measureText(t).width>w-80);"
+        "const tw=g.measureText(t).width;g.fillStyle='rgba(242,194,48,.55)';g.fillRect(34,62,tw+12,28);g.fillStyle='#cf2f2f';g.fillText(t,40,56);"
+        "l.forEach((x,i)=>{let k=48;g.fillStyle='#1d58b8';do{g.font=`600 ${k}px ${F}`;k-=2}while(g.measureText(x).width>w-110);"
+        "const y=140+i*(h-170)/Math.max(5,l.length);g.fillText(x,70,y);g.fillStyle='#e8b820';g.beginPath();g.arc(46,y,9,0,7);g.fill()})};\n"
+        "const vidro=(ch,t,l)=>(o,w,{X,quadro})=>{const r=X.BE.posto(o,w);o.at(-8.2,0,6.2,PI,()=>{"
+        "o.box(0,1.55,.05,1.58,.98,.02,'#e9f3f6',{m:'liso',r:.008});"
+        "for(const sx of[-1,1]){o.box(sx*.84,1.04,.06,.035,2.08,.035,'#c3ccd4',{m:'metal'});o.box(sx*.84,.025,.06,.06,.05,.5,'#9aa6b0',{m:'metal'})}"  # pés de alumínio: quadro móvel encostado na parede
+
+        "for(const sy of[-1,1])o.box(0,1.55+sy*.5,.06,1.72,.03,.03,'#c3ccd4',{m:'metal'});"
+        "o.box(0,1.02,.09,1.0,.025,.08,'#c3ccd4',{m:'metal'});"
+        "['#1d58b8','#cf2f2f','#e8b820'].forEach((c,i)=>{o.box(-.3+i*.15,1.047,.09,.12,.024,.024,'#f2f2f2');o.box(-.25+i*.15,1.047,.09,.03,.026,.026,c)});"
+        "quadro(o,0,1.55,.064,1.5,.9,ch,900,540,vidroDes(t,l))});return r};\n"
+        "return{icones,simbolos,moveis,tamanhos,centros,turma,vidro}})();"
+    )
     i_corr = next(i for i, l in enumerate(L) if l.startswith("window.__vdnCorr="))
     andares_js = []
     for nome, sub, cor, cor2, salas in S.FACULDADE:
@@ -540,14 +557,14 @@ def main():
         for k, (sid, sn, sd, scor, icone, ids, eq) in enumerate(salas):
             dicas = dicas_do_setor(ids, temas_por_id)
             tit, linhas = lousa(dicas, sn)
-            centros.append(f"c{sid}:UNI.turma('c{sid}',{js(tit)},{js(linhas)},null,4,2)")
+            centros.append(f"c{sid}:UNI.vidro('c{sid}',{js(tit)},{js(linhas)})")
             resp, fala, cols = eq
             setores_js.append({
                 "id": sid, "n": sn, "d": sd, "cor": scor, "icone": icone,
                 "piso": ["madeira", "vinil", "tapete"][k % 3],
-                # sem sala de aula no meio dos pacientes: no centro fica um posto de atendimento
+                # sem sala de aula no meio dos pacientes: no centro fica um posto de atendimento, e a dica vai num quadro de vidro na parede
                 "A": [["mesa", "painel", "estante"], ["painel", "mesa", "estante"], ["mesa", "estante", "painel"]][k % 3],
-                "I": ["mesa"], "centro": "posto",
+                "I": ["mesa"], "centro": f"c{sid}",
                 "equipe": {"m": pessoa(resp), "fala": fala,
                            "eq": [pessoa(c, dicas[(j + 1) % len(dicas)] if dicas else None) for j, c in enumerate(cols)]},
             })
