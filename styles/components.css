@@ -2864,74 +2864,46 @@ mark.grifo--vermelho { background: rgba(239, 68, 68, 0.38); }
 mark.grifo--verde { background: rgba(34, 197, 94, 0.38); }
 mark.grifo--azul { background: rgba(59, 130, 246, 0.38); }
 
-.grifo-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background: transparent;
-  border: none;
-  padding: 2px;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+/* Texto da alternativa pode ser selecionado para grifar (o clique de seleção não responde) */
+.grifo-ativo .question-option,
+.grifo-ativo .question-option > span:not(.question-option__letter) {
+  -webkit-user-select: text;
+  user-select: text;
 }
-.grifo-btn:hover, .grifo-btn.tem-grifo { color: var(--color-text-secondary); }
-.grifo-btn.is-ativo { color: var(--color-accent); background: var(--color-accent-soft); }
 
-.grifo-barra {
-  display: flex;
-  flex-wrap: wrap;
+/* Bolinhas flutuantes que aparecem junto do trecho selecionado */
+.grifo-flutuante {
+  position: fixed;
+  z-index: 1000;
+  display: none;
   align-items: center;
-  gap: 8px;
-  margin: 8px 0 4px;
-  padding: 8px 10px;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-bg-subtle);
-  position: sticky;
-  top: calc(var(--topbar-height, 0px) + 4px);
-  z-index: 5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  -webkit-user-select: none;
+  user-select: none;
 }
-.grifo-barra__rotulo { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-text-secondary); }
+.grifo-flutuante.is-visivel { display: inline-flex; }
 .grifo-cor {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 2px solid transparent;
+  border: none;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   color: var(--color-text-secondary);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  transition: transform var(--transition-fast);
 }
+.grifo-cor:hover { transform: scale(1.12); }
 .grifo-cor--amarelo { background: #facc15; }
 .grifo-cor--vermelho { background: #ef4444; }
 .grifo-cor--verde { background: #22c55e; }
 .grifo-cor--azul { background: #3b82f6; }
-.grifo-cor--borracha { background: var(--color-surface); }
-.grifo-cor.is-ativa { border-color: var(--color-text); transform: scale(1.1); }
-.grifo-barra__limpar, .grifo-barra__pronto {
-  min-height: 34px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: var(--fs-xs);
-  cursor: pointer;
-}
-.grifo-barra__pronto { margin-left: auto; background: var(--color-accent); border-color: var(--color-accent); color: var(--color-text-on-accent); font-weight: var(--fw-semibold); }
-.grifo-barra__dica { flex-basis: 100%; font-size: var(--fs-xs); color: var(--color-text-muted); }
-
-/* No modo grifo o texto pode ser selecionado e a alternativa não "pula" ao passar o mouse */
-.is-grifando .enunciado-texto,
-.is-grifando .question-option,
-.is-grifando .question-option > span {
-  -webkit-user-select: text;
-  user-select: text;
-  cursor: text;
-}
-.is-grifando .question-option:hover:not(.is-disabled) { transform: none; box-shadow: none; }
+.grifo-cor--borracha { background: var(--color-bg-subtle); }

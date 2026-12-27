@@ -1,15 +1,14 @@
 /**
  * Grifo colorido nas questões (amarelo, vermelho, verde e azul).
  *
- * Nada vem grifado: a pessoa toca no marca-texto do card, escolhe a cor e
- * grifa o que quiser — tocando numa palavra (grifa a palavra inteira) ou
- * arrastando/selecionando um trecho. Tocar de novo numa palavra já grifada
- * com a mesma cor tira o grifo; a borracha apaga. O caso que motivou: grifar
- * "INCORRETA", "EXCETO", "FALSA" no enunciado para não marcar a certa quando
- * a questão pede a errada.
+ * Nada vem grifado e não há botão: a pessoa seleciona uma palavra ou um
+ * trecho (toque longo no celular, arrastar no computador) e, junto da
+ * seleção, aparecem bolinhas flutuantes com as cores e a borracha. O caso
+ * que motivou: grifar "INCORRETA", "EXCETO", "FALSA" no enunciado para não
+ * marcar a certa quando a questão pede a errada.
  *
- * Enquanto o modo grifo está ligado, tocar numa alternativa grifa o texto
- * dela e NÃO conta como resposta. A tesourinha continua funcionando.
+ * Selecionar texto de uma alternativa não conta como resposta. A tesourinha
+ * continua funcionando.
  *
  * Os grifos ficam salvos por questão no store "grifos" (sincroniza entre
  * celular, tablet e computador pela conta), em posições de caractere do
@@ -26,8 +25,6 @@ const CORES = [
   { id: "azul", nome: "Azul" },
 ];
 const ESPERA_SALVAR_MS = 800;
-const ICONE =
-  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-5 5v3h3l5-5"/><path d="m14 6 4 4-6 6-4-4z"/><path d="M4 22h16" stroke="#f5c400" stroke-width="3"/></svg>';
 const ICONE_BORRACHA =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4 11-11 7 7-8 8z"/><path d="M7 21h13"/><path d="m9 11 7 7"/></svg>';
 
@@ -83,46 +80,7 @@ function posicaoDe(alvo, no, offset) {
   return r.toString().length;
 }
 
-/** Ponto do DOM (nó de texto, offset) para uma posição do texto do alvo. */
-function pontoDe(alvo, pos) {
-  let resto = pos;
-  const nos = nosDeTexto(alvo);
-  for (const no of nos) {
-    if (resto <= no.data.length) return [no, resto];
-    resto -= no.data.length;
-  }
-  const ultimo = nos[nos.length - 1];
-  return ultimo ? [ultimo, ultimo.data.length] : [alvo, 0];
-}
-
-function rangeDe(alvo, ini, fim) {
-  const r = document.createRange();
-  r.setStart(...pontoDe(alvo, ini));
-  r.setEnd(...pontoDe(alvo, fim));
-  return r;
-}
-
-/** Palavra do alvo sob o ponto tocado: [ini, fim] ou null. */
-function palavraNoPonto(alvo, x, y) {
-  const texto = alvo.textContent;
-  const re = /[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu;
-  let m;
-  while ((m = re.exec(texto))) {
-    const ini = m.index;
-    const fim = ini + m[0].length;
-    for (const ret of rangeDe(alvo, ini, fim).getClientRects()) {
-      if (x >= ret.left - 2 && x <= ret.right + 2 && y >= ret.top - 2 && y <= ret.bottom + 2) return [ini, fim];
-    }
-  }
-  return null;
-}
-
 // ---------- Aplicar grifos ----------
-
-function corNaPosicao(runs, pos) {
-  for (const [ini, fim, cor] of runs) if (pos >= ini && pos < fim) return cor;
-  return null;
-}
 
 /** Pinta [ini, fim) com `cor` (null apaga) e devolve os trechos já compactados. */
 function pintar(runs, tamanho, ini, fim, cor) {
@@ -167,12 +125,14 @@ function desenhar(alvo, runs) {
   }
 }
 
-// ---------- Interface ----------
+// ---------- Interface: bolinhas flutuantes sobre a seleção ----------
 
-/** Botão do marca-texto para o cabeçalho do card (ao lado do favorito/reportar). */
-export function renderBotaoGrifo(qid) {
-  return `<button type="button" class="grifo-btn" data-grifo-id="${qid}" title="Grifar trechos da questão" aria-label="Grifar trechos da questão" aria-pressed="false">${ICONE}</button>`;
-}
+const cards = new Set(); // { cardEl, qid, alvos, redesenhar }
+let popup = null;
+let selecaoAtual = null; // { card, range }
+let interagindoAte = 0;
+let timerSelecao = null;
+let timerEsconder = null;
 
 function alvosDoCard(cardEl) {
   const alvos = [];
@@ -185,18 +145,114 @@ function alvosDoCard(cardEl) {
   return alvos;
 }
 
+function cardDaSelecao() {
+  const sel = document.getSelection();
+  if (!sel?.rangeCount || sel.isCollapsed) return null;
+  const range = sel.getRangeAt(0);
+  if (!range.toString().trim()) return null;
+  for (const card of cards) {
+    if (!card.cardEl.isConnected) {
+      cards.delete(card);
+      continue;
+    }
+    if (card.alvos.some((a) => range.intersectsNode(a.el))) return { card, range: range.cloneRange() };
+  }
+  return null;
+}
+
+function criarPopup() {
+  popup = document.createElement("div");
+  popup.className = "grifo-flutuante";
+  popup.setAttribute("role", "toolbar");
+  popup.setAttribute("aria-label", "Grifar trecho selecionado");
+  popup.innerHTML =
+    CORES.map((c) => `<button type="button" class="grifo-cor grifo-cor--${c.id}" data-cor="${c.id}" title="${c.nome}" aria-label="Grifar em ${c.nome.toLowerCase()}"></button>`).join("") +
+    `<button type="button" class="grifo-cor grifo-cor--borracha" data-cor="borracha" title="Apagar grifo" aria-label="Apagar grifo">${ICONE_BORRACHA}</button>`;
+  // O toque nas bolinhas não pode desfazer a seleção antes do clique chegar.
+  popup.addEventListener("pointerdown", (e) => {
+    interagindoAte = Date.now() + 1200;
+    e.preventDefault();
+  });
+  popup.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cor]");
+    if (!btn || !selecaoAtual) return;
+    const { card, range } = selecaoAtual;
+    card.aplicarSelecao(range, btn.dataset.cor);
+    document.getSelection()?.removeAllRanges();
+    esconder();
+  });
+  document.body.appendChild(popup);
+}
+
+function posicionar() {
+  if (!popup || !selecaoAtual) return;
+  const rects = [...selecaoAtual.range.getClientRects()].filter((r) => r.width || r.height);
+  if (!rects.length) return esconder();
+  const primeiro = rects[0];
+  const ultimo = rects[rects.length - 1];
+  const largura = popup.offsetWidth;
+  const altura = popup.offsetHeight;
+  // No celular o menu do próprio sistema (Copiar, Compartilhar) fica em cima da seleção: as bolinhas vão embaixo.
+  const toque = window.matchMedia?.("(pointer: coarse)").matches;
+  let top = toque ? ultimo.bottom + 10 : primeiro.top - altura - 8;
+  if (!toque && top < 8) top = ultimo.bottom + 8;
+  if (toque && top + altura > window.innerHeight - 8) top = primeiro.top - altura - 60;
+  const centro = toque ? (ultimo.left + ultimo.right) / 2 : (primeiro.left + primeiro.right) / 2;
+  const left = Math.min(window.innerWidth - largura - 8, Math.max(8, centro - largura / 2));
+  popup.style.top = `${Math.round(top)}px`;
+  popup.style.left = `${Math.round(left)}px`;
+}
+
+function mostrar(info) {
+  clearTimeout(timerEsconder);
+  selecaoAtual = info;
+  if (!popup) criarPopup();
+  popup.classList.add("is-visivel");
+  posicionar();
+}
+
+function esconder() {
+  clearTimeout(timerEsconder);
+  selecaoAtual = null;
+  popup?.classList.remove("is-visivel");
+}
+
+function aoMudarSelecao() {
+  clearTimeout(timerSelecao);
+  timerSelecao = setTimeout(() => {
+    const info = cardDaSelecao();
+    if (info) return mostrar(info);
+    if (!selecaoAtual) return;
+    // Seleção sumiu: espera um instante, porque no Android tocar na bolinha desfaz a seleção antes do clique.
+    clearTimeout(timerEsconder);
+    timerEsconder = setTimeout(() => {
+      if (Date.now() < interagindoAte) return;
+      if (!cardDaSelecao()) esconder();
+    }, 500);
+  }, 150);
+}
+
+let instalado = false;
+function instalarGlobal() {
+  if (instalado) return;
+  instalado = true;
+  document.addEventListener("selectionchange", aoMudarSelecao);
+  window.addEventListener("scroll", posicionar, { passive: true, capture: true });
+  window.addEventListener("resize", posicionar);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") esconder();
+  });
+}
+
 /**
- * Liga o grifo num card de questão. `cardEl` precisa conter o botão de
- * renderBotaoGrifo, o `.enunciado-texto` e as `.question-option`.
- * `barraDepoisDe` é o elemento após o qual a barra de cores aparece.
+ * Liga o grifo num card de questão (precisa conter `.enunciado-texto` e as
+ * `.question-option`). Nada aparece até a pessoa selecionar um trecho.
  */
-export function ligarGrifo(cardEl, qid, { barraDepoisDe } = {}) {
-  const botao = cardEl?.querySelector(`.grifo-btn[data-grifo-id="${CSS.escape(qid)}"]`);
-  if (!botao) return;
+export function ligarGrifo(cardEl, qid) {
+  if (!cardEl || !qid) return;
+  instalarGlobal();
   const alvos = alvosDoCard(cardEl);
-  let corAtiva = null; // null = modo desligado; "borracha" apaga
-  let barra = null;
-  let ultimaSelecao = null;
+  cardEl.classList.add("grifo-ativo");
 
   const marcasDe = () => {
     if (!grifosPorQuestao.has(qid)) grifosPorQuestao.set(qid, {});
@@ -205,151 +261,51 @@ export function ligarGrifo(cardEl, qid, { barraDepoisDe } = {}) {
   const redesenhar = () => {
     const marcas = grifosPorQuestao.get(qid) || {};
     for (const { chave, el } of alvos) desenhar(el, marcas[chave]);
-    botao.classList.toggle("tem-grifo", Object.values(marcas).some((r) => r?.length));
   };
+
+  function aplicarSelecao(range, cor) {
+    const marcas = marcasDe();
+    for (const alvo of alvos) {
+      if (!range.intersectsNode(alvo.el)) continue;
+      const texto = alvo.el.textContent;
+      const tamanho = texto.length;
+      let ini = alvo.el.contains(range.startContainer) ? posicaoDe(alvo.el, range.startContainer, range.startOffset) : 0;
+      let fim = alvo.el.contains(range.endContainer) ? posicaoDe(alvo.el, range.endContainer, range.endOffset) : tamanho;
+      if (fim <= ini) continue;
+      // Seleção pela metade de uma palavra pega a palavra inteira.
+      const letra = /[\p{L}\p{N}]/u;
+      while (ini > 0 && letra.test(texto[ini - 1]) && letra.test(texto[ini])) ini--;
+      while (fim < tamanho && letra.test(texto[fim]) && letra.test(texto[fim - 1])) fim++;
+      while (ini < fim && /\s/.test(texto[ini])) ini++;
+      while (fim > ini && /\s/.test(texto[fim - 1])) fim--;
+      if (fim <= ini) continue;
+      marcas[alvo.chave] = pintar(marcas[alvo.chave] || [], tamanho, ini, fim, cor === "borracha" ? null : cor);
+      if (!marcas[alvo.chave].length) delete marcas[alvo.chave];
+    }
+    redesenhar();
+    salvarDepois(qid);
+  }
+
+  cards.add({ cardEl, qid, alvos, aplicarSelecao });
 
   carregarGrifos().then(() => {
     if (cardEl.isConnected) redesenhar();
   });
   if (grifosPorQuestao.has(qid)) redesenhar();
 
-  function aplicar(alvo, ini, fim, cor) {
-    if (fim <= ini) return;
-    const marcas = marcasDe();
-    const tamanho = alvo.el.textContent.length;
-    marcas[alvo.chave] = pintar(marcas[alvo.chave] || [], tamanho, ini, fim, cor === "borracha" ? null : cor);
-    if (!marcas[alvo.chave].length) delete marcas[alvo.chave];
-    redesenhar();
-    salvarDepois(qid);
-  }
-
-  /** Grifa a seleção atual (pode cruzar enunciado e alternativas). Devolve true se havia seleção. */
-  function aplicarSelecao(range) {
-    if (!range || range.collapsed) return false;
-    let aplicou = false;
-    for (const alvo of alvos) {
-      if (!range.intersectsNode(alvo.el)) continue;
-      const tamanho = alvo.el.textContent.length;
-      let ini = alvo.el.contains(range.startContainer) ? posicaoDe(alvo.el, range.startContainer, range.startOffset) : 0;
-      let fim = alvo.el.contains(range.endContainer) ? posicaoDe(alvo.el, range.endContainer, range.endOffset) : tamanho;
-      if (fim > ini) {
-        // Seleção pela metade de uma palavra pega a palavra inteira.
-        const texto = alvo.el.textContent;
-        const letra = /[\p{L}\p{N}]/u;
-        while (ini > 0 && letra.test(texto[ini - 1]) && letra.test(texto[ini])) ini--;
-        while (fim < tamanho && letra.test(texto[fim]) && letra.test(texto[fim - 1])) fim++;
-        aplicar(alvo, ini, fim, corAtiva);
-        aplicou = true;
-      }
-    }
-    if (aplicou) {
-      document.getSelection()?.removeAllRanges();
-      ultimaSelecao = null;
-    }
-    return aplicou;
-  }
-
-  function selecaoNoCard() {
-    const sel = document.getSelection();
-    if (!sel?.rangeCount || sel.isCollapsed) return null;
-    const range = sel.getRangeAt(0);
-    return alvos.some((a) => range.intersectsNode(a.el)) ? range.cloneRange() : null;
-  }
-
-  // Tocar na cor pode desfazer a seleção (Android) antes do clique chegar; por
-  // isso a última seleção vale por um instante depois de sumir, e não mais.
-  let selecaoSumiuEm = 0;
-  function aoMudarSelecao() {
-    const r = selecaoNoCard();
-    if (r) {
-      ultimaSelecao = r;
-      selecaoSumiuEm = 0;
-    } else if (ultimaSelecao && !selecaoSumiuEm) selecaoSumiuEm = Date.now();
-  }
-  function selecaoRecente() {
-    if (ultimaSelecao && selecaoSumiuEm && Date.now() - selecaoSumiuEm > 1500) ultimaSelecao = null;
-    return ultimaSelecao;
-  }
-
-  function definirCor(cor) {
-    corAtiva = cor;
-    barra?.querySelectorAll("[data-cor]").forEach((b) => {
-      const ativo = b.dataset.cor === cor;
-      b.classList.toggle("is-ativa", ativo);
-      b.setAttribute("aria-pressed", String(ativo));
-    });
-    // Escolher a cor com um trecho já selecionado (celular: toque longo) grifa o trecho na hora.
-    aplicarSelecao(selecaoNoCard() || selecaoRecente());
-  }
-
-  function abrir() {
-    if (barra) return;
-    barra = document.createElement("div");
-    barra.className = "grifo-barra";
-    barra.innerHTML = `
-      <span class="grifo-barra__rotulo">Grifar:</span>
-      ${CORES.map((c) => `<button type="button" class="grifo-cor grifo-cor--${c.id}" data-cor="${c.id}" title="${c.nome}" aria-label="Grifar em ${c.nome.toLowerCase()}" aria-pressed="false"></button>`).join("")}
-      <button type="button" class="grifo-cor grifo-cor--borracha" data-cor="borracha" title="Borracha" aria-label="Apagar grifo" aria-pressed="false">${ICONE_BORRACHA}</button>
-      <button type="button" class="grifo-barra__limpar" data-limpar>Limpar</button>
-      <button type="button" class="grifo-barra__pronto" data-pronto>Pronto</button>
-      <span class="grifo-barra__dica">Toque na palavra ou selecione um trecho. Enquanto grifa, tocar na alternativa não marca resposta.</span>`;
-    const ancora = barraDepoisDe || botao.closest(".card-acoes")?.parentElement;
-    if (ancora && ancora.parentElement === cardEl) ancora.after(barra);
-    else cardEl.prepend(barra);
-    // Manter a seleção do texto ao tocar nas cores (o toque no botão costuma limpá-la).
-    barra.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("[data-cor]")) e.preventDefault();
-    });
-    barra.addEventListener("click", (e) => {
-      const corBtn = e.target.closest("[data-cor]");
-      if (corBtn) return definirCor(corBtn.dataset.cor);
-      if (e.target.closest("[data-pronto]")) return fechar();
-      if (e.target.closest("[data-limpar]")) {
-        grifosPorQuestao.set(qid, {});
-        redesenhar();
-        salvarDepois(qid);
-      }
-    });
-    cardEl.classList.add("is-grifando");
-    botao.classList.add("is-ativo");
-    botao.setAttribute("aria-pressed", "true");
-    document.addEventListener("selectionchange", aoMudarSelecao);
-    definirCor("amarelo");
-  }
-
-  function fechar() {
-    barra?.remove();
-    barra = null;
-    corAtiva = null;
-    ultimaSelecao = null;
-    cardEl.classList.remove("is-grifando");
-    botao.classList.remove("is-ativo");
-    botao.setAttribute("aria-pressed", "false");
-    document.removeEventListener("selectionchange", aoMudarSelecao);
-  }
-
-  botao.addEventListener("click", () => (barra ? fechar() : abrir()));
-
-  // Captura: no modo grifo, o toque no texto grifa e não chega ao botão da alternativa.
+  // Terminar de selecionar um trecho dentro da alternativa (mouse) gera um clique:
+  // com texto selecionado, esse clique não conta como resposta.
   cardEl.addEventListener(
     "click",
     (e) => {
-      if (!corAtiva || !cardEl.isConnected) return;
-      if (e.target.closest(".grifo-barra, .grifo-btn, .question-option__tesoura")) return;
-      const alvo = alvos.find((a) => a.el.contains(e.target) || a.opcao?.contains(e.target));
-      const selecao = selecaoNoCard();
-      if (!alvo && !selecao) return;
+      if (e.target.closest(".question-option__tesoura")) return;
+      if (!e.target.closest(".question-option")) return;
+      const sel = document.getSelection();
+      if (!sel?.rangeCount || sel.isCollapsed || !sel.toString().trim()) return;
+      const range = sel.getRangeAt(0);
+      if (!alvos.some((a) => range.intersectsNode(a.el))) return;
       e.preventDefault();
       e.stopPropagation();
-      if (aplicarSelecao(selecao) || !alvo) return;
-      if (!alvo.el.contains(e.target)) return; // letra ou borda da alternativa
-      const palavra = palavraNoPonto(alvo.el, e.clientX, e.clientY);
-      if (!palavra) return;
-      const [ini, fim] = palavra;
-      const runs = marcasDe()[alvo.chave] || [];
-      let todaNaCor = true;
-      for (let i = ini; i < fim; i++) if (corNaPosicao(runs, i) !== corAtiva) todaNaCor = false;
-      aplicar(alvo, ini, fim, corAtiva === "borracha" || todaNaCor ? null : corAtiva);
     },
     true
   );

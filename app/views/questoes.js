@@ -21,7 +21,7 @@ import { icon } from "../components/icons.js";
 import { getFocoCurso } from "../focoCurso.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
 import { renderBotaoReportar, ligarBotaoReportar } from "../reportarQuestao.js";
-import { renderBotaoGrifo, ligarGrifo } from "../components/grifo.js";
+import { ligarGrifo } from "../components/grifo.js";
 
 function skeletonCard() {
   return `
@@ -712,7 +712,6 @@ export async function renderLista(container, _params, query = {}) {
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
           <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:6px;">${breadcrumbCard(q)}</p>
           <span class="card-acoes">
-            ${renderBotaoGrifo(q.id)}
             ${renderBotaoReportar(q.id)}
             <button type="button" class="favorito-btn ${favoritada ? "is-ativo" : ""}" data-favorito-id="${q.id}" title="${favoritada ? "Remover dos favoritos" : "Marcar pra revisar depois"}" aria-pressed="${favoritada}">
               ${icon("bookmark", { size: 18 })}
@@ -754,7 +753,7 @@ export async function renderLista(container, _params, query = {}) {
     const favoritoBtn = listaEl.querySelector(`.favorito-btn[data-favorito-id="${CSS.escape(id)}"]`);
     const cardEl = favoritoBtn?.closest(".card");
     ligarBotaoReportar(cardEl, favoritoBtn?.closest("div"), q);
-    ligarGrifo(cardEl, q.id, { barraDepoisDe: favoritoBtn?.closest(".card-acoes")?.parentElement });
+    ligarGrifo(cardEl, q.id);
     favoritoBtn?.addEventListener("click", async () => {
       const novoEstado = await alternarFavoritoNoIndice(indice, id);
       favoritoBtn.classList.toggle("is-ativo", novoEstado);

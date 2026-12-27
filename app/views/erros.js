@@ -4,7 +4,7 @@ import { getQuestoesEmRevisao, registrarResultadoQuestao } from "../erros.js";
 import { diasAteVencer } from "../sm2.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
 import { renderBotaoReportar, ligarBotaoReportar } from "../reportarQuestao.js";
-import { renderBotaoGrifo, ligarGrifo } from "../components/grifo.js";
+import { ligarGrifo } from "../components/grifo.js";
 
 export async function renderErros(container) {
   await renderTela(container);
@@ -62,7 +62,7 @@ async function renderTela(container) {
             <span class="badge badge--accent">${escapeHtml(questao.tema)}</span>
             <span class="badge">${escapeHtml(questao.banca)} · ${questao.ano ?? "s/ ano"}</span>
           </span>
-          <span class="card-acoes">${renderBotaoGrifo(questao.id)}${renderBotaoReportar(questao.id)}</span>
+          <span class="card-acoes">${renderBotaoReportar(questao.id)}</span>
         </div>
         <p class="enunciado-texto" style="font-weight:500;margin:12px 0;">${escapeHtml(questao.enunciado)}</p>
         ${renderImagensQuestao(questao.imagens)}
@@ -89,7 +89,7 @@ async function renderTela(container) {
     const exibidoEm = Date.now();
     const cardEl = opcoesEl.closest(".card");
     ligarBotaoReportar(cardEl, cardEl.querySelector(".list-card__top"), questao);
-    ligarGrifo(cardEl, questao.id, { barraDepoisDe: cardEl.querySelector(".list-card__top") });
+    ligarGrifo(cardEl, questao.id);
 
     opcoesEl.querySelectorAll(".question-option").forEach((btn) => {
       btn.addEventListener("click", async () => {
