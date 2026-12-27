@@ -393,6 +393,63 @@ def lousa(dicas, nome):
 
 
 # ───────────────────────── montagem ─────────────────────────
+def personagens(novo):
+    """Personagens com acabamento melhor (personagens.js): esqueleto com coluna, punhos e tornozelos; mãos relaxadas;
+    malha subdividida de perto; costuras de pele sem linha; respiração; e a animação nova de andar, parar e gesticular."""
+    src = open(os.path.join(AQUI, "personagens.js"), encoding="utf-8").read()
+    partes = dict(re.findall(r"//@@(\w+)\n(.*?)(?=//@@)", src, re.S))
+    sa_a = novo.index("function SA(E,s,X,AA){")
+    sa_b = novo.index("const fA=new u.Vector3,FA=", sa_a)
+    novo = novo[:sa_a] + partes["SA"].strip() + novo[sa_b:]
+    for velho, nv in [
+        ("const LA=$.buffer", partes["topo"] + "const LA=$.buffer"),
+        ("huMolda(E,KA[E]),", "huMolda(E,KA[E]),huManga(E,KA[E]),"),
+        # dedos relaxados
+        ("const eA=Z(kA.n),OA=lA(eA,s),zA=eA.i[AA].length?eA.i[AA]:null;",
+         'const eA=Z(kA.n),OA=lA(eA,s),zA=eA.i[AA].length?eA.i[AA]:null;kA.n==="mao"&&huDedos(OA);'),
+        ("function Q({L:E,M:s,os:X},AA,V){", "function Q({L:E,M:s,os:X},AA,V,huSub){const HJ=huJ(X),HF=Math.random()*255|0;"),
+        ("}let j=0;for(const kA of PA){const eA=new Int32Array(kA.n).fill(-1);",
+         "}B=huRefina(PA,huSub);let j=0;for(const kA of PA){const eA=new Int32Array(kA.n).fill(-1);"),
+        ("w:new Uint8Array(j*4)}", "w:new Uint8Array(j*4),re:new Uint8Array(j*4)}"),
+        ("V&&V(QA,q,VA,gB,_A/255),c.p.set(QA,pA*3);", "huW(VA,gB,_A/255,QA,HJ);V&&V(QA,q,VA,gB,_A/255,HB,HW),c.p.set(QA,pA*3);"),
+        ("c.s[pA*4]=VA,c.s[pA*4+1]=gB,c.w[pA*4]=255-_A,c.w[pA*4+1]=_A}",
+         "c.s.set(HB,pA*4);{const w1=Math.round(HW[1]*255),w2=Math.round(HW[2]*255),w3=Math.round(HW[3]*255);"
+         "c.w[pA*4]=255-w1-w2-w3,c.w[pA*4+1]=w1,c.w[pA*4+2]=w2,c.w[pA*4+3]=w3}"
+         "c.re[pA*4]=Math.round(huRes(QA,HJ)*255),c.re[pA*4+1]=HF}"),
+        ('cA("aC2",c.c2,4,!0),', 'cA("aC2",c.c2,4,!0),cA("aRe",c.re,4,!0),'),
+        # esqueleto: 5 ossos novos no fim (os índices antigos não mudam); HO é a ordem pai antes de filho
+        ('h=["raiz","corpo","cabeca","olhos","be","cote","bd","cotd","pe","joe","pd","jod"],EA=[-1,0,1,2,1,4,1,6,0,8,0,10]',
+         'h=["raiz","corpo","cabeca","olhos","be","cote","bd","cotd","pe","joe","pd","jod","peito","pue","pud","toe","tod"],'
+         'EA=[-1,0,12,2,12,4,12,6,0,8,0,10,1,5,7,9,11],HO=[0,1,12,2,3,4,5,13,6,7,14,8,9,15,10,11,16]'),
+        ("h.forEach((j,c)=>{const J=new u.Matrix4().makeRotationFromEuler(new u.Euler(...X[j]||[0,0,0])),[o,e,QA]=G[c],",
+         "HO.forEach(c=>{const j=h[c],J=new u.Matrix4().makeRotationFromEuler(new u.Euler(...X[j]||[0,0,0])),[o,e,QA]=G[c],"),
+        ("h.forEach((j,c)=>{const J=new u.Matrix4().makeRotationFromEuler(new u.Euler(...X[j]||[0,0,0]));J.setPosition(...G[c]);",
+         "HO.forEach(c=>{const j=h[c],J=new u.Matrix4().makeRotationFromEuler(new u.Euler(...X[j]||[0,0,0]));J.setPosition(...G[c]);"),
+        # boneco parado (sentado, deitado): cada ponto segue até 4 ossos
+        ("(j,c,J,o,e)=>{FA.fromArray(j).applyMatrix4(v[o]),fA.fromArray(j).applyMatrix4(v[J]).lerp(FA,e),P.fromArray(c).transformDirection(v[e>.5?o:J]),fA.toArray(j),P.toArray(c)}",
+         "(j,c,J,o,e,b4,w4)=>{fA.set(0,0,0);let mx=-1,bi=0;for(let i=0;i<4;i++){if(!w4[i])continue;FA.fromArray(j).applyMatrix4(v[b4[i]]);"
+         "fA.addScaledVector(FA,w4[i]);w4[i]>mx&&(mx=w4[i],bi=b4[i])}P.fromArray(c).transformDirection(v[bi]),fA.toArray(j),P.toArray(c)}"),
+        # de perto (o próprio jogador e o retrato), a malha é subdividida
+        ("V||(V=Q(s,X),", "V||(V=Q(s,X,void 0,HS),"),
+        ("X=E.npc&&!E.perto?1:0,AA=JSON.stringify([s.L,s.M,X]);",
+         "X=E.npc&&!E.perto?1:0,HS=!E.npc&&window.__huSub!==0?1:0,AA=JSON.stringify([s.L,s.M,X,HS]);"),
+        ("malha:v},E.h&&", "malha:v,peito:B[12],pue:B[13],pud:B[14],toe:B[15],tod:B[16]},E.h&&"),
+        # respiração no shader (vale também para quem está sentado ou deitado, que não tem esqueleto)
+        ("s.uniforms.pelos={value:H},",
+         's.uniforms.pelos={value:H},s.uniforms.huT=HT,s.vertexShader=s.vertexShader.replace("#include <common>",`#include <common>\n'
+         'attribute vec4 aRe;\nuniform float huT;`).replace("#include <begin_vertex>",`#include <begin_vertex>\n'
+         'transformed+=objectNormal*aRe.x*sin(huT*1.45+aRe.y*6.2832)*.0045;`),'),
+        ('E.customProgramCacheKey=()=>"gente2"', 'E.customProgramCacheKey=()=>"gente3"'),
+        # textura do rosto e das roupas mais nítida vista de lado (Full HD)
+        ("X.flipY=!1,X.anisotropy=4,", "X.flipY=!1,X.anisotropy=8,"),
+        # crachá um pouco mais à frente: com a malha lisa e a respiração, a blusa atravessava o crachá
+        ('oA("cracha","#f7f8f8",{r:.35,em:E.jaleco?.016:.004})', 'oA("cracha","#f7f8f8",{r:.35,em:E.jaleco?.02:.011})'),
+    ]:
+        assert novo.count(velho) == 1, velho[:70]
+        novo = novo.replace(velho, nv)
+    return novo
+
+
 def main():
     modelo = os.path.join(AQUI, "modelo.html.gz")
     base = gzip.open(modelo, "rt", encoding="utf-8").read()
@@ -1164,6 +1221,7 @@ def main():
     ]:
         assert novo.count(velho) == 1, velho[:50]
         novo = novo.replace(velho, nv)
+    novo = personagens(novo)
     # quem espera sentado (longarinas, poltronas, salas): mãos no colo, celular, livro, tablet ou curvado, sorteado
     velho = 'function Ls(o,a,e,i){gente().sentada(o,a,e,i)}'
     assert texto.count(velho) == 1
