@@ -471,6 +471,13 @@ def acabamento(texto):
     velho = "if(!j){let da;ma.at(0,0,7.6,0,()=>{da=BE[w.centro](ma,w)}),ea.obst.push([0,7.6,da[0],da[1]])}"
     assert texto.count(velho) == 1, "centro do setor"
     texto = texto.replace(velho, velho + "else if(/^cu/.test(w.centro))ma.at(0,0,7.6,0,()=>BE[w.centro](ma,{...w,soQuadro:1}));")
+    # lençol aceita o relevo do corpo (alt): onde joelho, pé ou mão ficariam acima do pano, ele sobe por cima
+    velho = "grav:B=0,y:v=0}={}){const n=(j,c)=>{"
+    assert texto.count(velho) == 1, "lençol"
+    texto = texto.replace(velho, "grav:B=0,y:v=0,alt:ZZ=null}={}){const n=(j,c)=>{")
+    velho = "const eA=e-V;let OA=Math.sign(J)*Math.min(e,V+.012);return eA>0"
+    assert texto.count(velho) == 1, "lençol 2"
+    texto = texto.replace(velho, "const eA=e-V;let OA=Math.sign(J)*Math.min(e,V+.012);ZZ&&eA<=0&&(kA=Math.max(kA,ZZ(OA,o)-v-.012));ZZ&&j>.999&&(kA=-.13);return eA>0")
     return texto
 
 
