@@ -545,8 +545,9 @@ def main():
             setores_js.append({
                 "id": sid, "n": sn, "d": sd, "cor": scor, "icone": icone,
                 "piso": ["madeira", "vinil", "tapete"][k % 3],
-                "A": [["uCarteira", "uCavalete", "uEstudo"], ["uCavalete", "uEstudo", "uCarteira"], ["uEstudo", "uCarteira", "uMural"]][k % 3],
-                "I": ["uCarteira"], "centro": f"c{sid}",
+                # sem sala de aula no meio dos pacientes: no centro fica um posto de atendimento
+                "A": [["mesa", "painel", "estante"], ["painel", "mesa", "estante"], ["mesa", "estante", "painel"]][k % 3],
+                "I": ["mesa"], "centro": "posto",
                 "equipe": {"m": pessoa(resp), "fala": fala,
                            "eq": [pessoa(c, dicas[(j + 1) % len(dicas)] if dicas else None) for j, c in enumerate(cols)]},
             })
