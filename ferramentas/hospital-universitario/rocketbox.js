@@ -645,9 +645,9 @@ window.__huRB = function (u, ctx) {
     const out = [];
     for (const [id, nome] of GAL) {
       if (!PK.av[id]) continue;
-      for (const [t, tn] of [["", "pele clara"], ["p", "pele morena"], ["n", "pele negra"]]) {
+      for (const t of ["", "p", "n"]) {
         if (t && !existeTom(id, t)) continue;
-        out.push({ k: id + (t ? "|" + t : ""), f: id + (t ? "_" + t : ""), n: nome + ", " + tn, fem: /Female/.test(id) });
+        out.push({ k: id + (t ? "|" + t : ""), f: id + (t ? "_" + t : ""), n: nome /* o retrato já mostra o tom de pele */, fem: /Female/.test(id) });
       }
     }
     return out;
