@@ -606,6 +606,14 @@ window.__huRB = function (u, ctx) {
     const off = new V3(-q.x, 0.545 - q.y, -0.12 - q.z);
     // poltrona: assento mais fundo que o da cadeira; a pessoa senta mais à frente para os joelhos passarem da borda
     if (V.pol) off.z = Math.max(off.z, 0.47 - Math.max(ps.pos("L_Calf").z, ps.pos("R_Calf").z));
+    // encosto: bancos e cadeiras têm o encosto a uns 22 cm atrás do quadril, um pouco inclinado; o tronco não pode entrar nele
+    let ent = 0;
+    for (const [n, rr] of [["Spine1", 0.12], ["Spine2", 0.12], ["Neck", 0.07]]) {
+      if (r.S.nm[n] == null) continue;
+      const p = ps.pos(n), y = p.y + off.y, fr = -0.235 - (y - 0.72) * 0.14;
+      ent = Math.max(ent, fr - (p.z + off.z - rr));
+    }
+    off.z += ent;
     assa(E, r.S, ps, off, r.tom, ehLo(), (perto ? 0 : ps0 && ps0.obj ? 0.2 : 1));
     ps0 && obj(E, ps, off, op.sup ? "celular" : ps0.obj);
     window.__rbN = (window.__rbN || 0) + 1;
@@ -622,19 +630,45 @@ window.__huRB = function (u, ctx) {
     assa(E, r.S, ps, off, r.tom, ehLo(), (perto ? 0 : ps0 && ps0.obj ? 0.2 : 1));
     ps0.obj && obj(E, ps, off, ps0.obj);
   }
+  // relevo do corpo deitado, em coordenadas da maca (x de lado, y altura, z ao longo): o lençol passa por cima dele.
+  // Cada osso vira uma fileira de esferas; a altura num ponto é o topo da esfera mais alta que o cobre, com folga.
+  function relevo(S, ps, off, Z0) {
+    const has = (n) => S.nm[n] != null, P = (n) => ps.pos(n).add(off);
+    const seg = [["Pelvis", "Spine1", 0.15], ["Spine1", "Neck", 0.15], ["L_Thigh", "L_Calf", 0.095], ["R_Thigh", "R_Calf", 0.095], ["L_Calf", "L_Foot", 0.07], ["R_Calf", "R_Foot", 0.07],
+      ["L_Foot", "L_Toe0", 0.065, 1.7], ["R_Foot", "R_Toe0", 0.065, 1.7], ["L_UpperArm", "L_Forearm", 0.06], ["R_UpperArm", "R_Forearm", 0.06],
+      ["L_Forearm", "L_Hand", 0.05, 1.5], ["R_Forearm", "R_Hand", 0.05, 1.5]];
+    const bs = [];
+    for (const [a, b, rr, ext] of seg) {
+      if (!has(a) || !has(b)) continue;
+      const A = P(a), B = P(b), D = B.clone().sub(A).multiplyScalar(ext || 1);
+      for (let k = 0; k <= 6; k++) { const q = A.clone().addScaledVector(D, k / 6); bs.push([q.x, 0.125 + q.z, Z0 - q.y, rr]); }
+    }
+    return (x, z) => {
+      let h = 0;
+      for (const [bx, by, bz, rr] of bs) {
+        const R = rr + 0.07, d2 = (x - bx) ** 2 + (z - bz) ** 2;
+        if (d2 < R * R) h = Math.max(h, by + (rr + 0.025) * Math.sqrt(1 - d2 / (R * R)));
+      }
+      return h;
+    };
+  }
   // deitado na maca: a pose em pé girada, braços ao longo do corpo, cabeça no travesseiro, coberto pelo lençol
   function paciente(E, s) {
     if (/rbs=0/.test(location.href)) return ctx.old.paciente(E, s);
     const cri = s.idade === "cri";
     const r = alvo({ pele: s.pele, fem: s.barriga ? 1 : s.fem, idade: s.idade, tipo: "visita", npc: 1 });
     if (!r) return ctx.old.paciente(E, s);
-    const dorme = !!(s.touca || s.o2);
-    E.tilt(0, 0.125, cri ? 0.55 : 0.84, -Math.PI / 2, 0, 0, () => {
+    const dorme = !!(s.touca || s.o2), Z0 = cri ? 0.55 : 0.84;
+    let alt = null;
+    E.tilt(0, 0.125, Z0, -Math.PI / 2, 0, 0, () => {
       const ps = posa(r.S, { t: 0.4, ang: { be: [0.05, 0, -0.07], bd: [0.05, 0, 0.07], cote: [-0.15, 0, 0], cotd: [-0.15, 0, 0], cabeca: [0.3, (Math.random() - 0.5) * 0.5, 0], dorme } });
       const ch = Math.min(ps.pos("L_Foot").y - r.S.hF, ps.pos("R_Foot").y - r.S.hF);
-      assa(E, r.S, ps, new V3(0, -ch, 0.02), r.tom, ehLo(), false);
+      const off = new V3(0, -ch, 0.02);
+      assa(E, r.S, ps, off, r.tom, ehLo(), false);
+      alt = relevo(r.S, ps, off, Z0);
     });
-    ctx.lencol(E, s.manta || "#8fb9c9", cri ? { grav: s.barriga, y: 0.08, h: 0.12, w: 0.34, cai: 0.2, z0: 0.15 } : { grav: s.barriga, y: 0.13, h: 0.16, w: 0.48, cai: 0.2, z0: -0.3 }); // o lençol cobre o corpo do peito aos pés
+    const lo = cri ? { grav: s.barriga, y: 0.08, h: 0.12, w: 0.34, cai: 0.2, z0: 0.15 } : { grav: s.barriga, y: 0.13, h: 0.16, w: 0.48, cai: 0.2, z0: -0.3, z1: 1.06 };
+    ctx.lencol(E, s.manta || "#8fb9c9", { ...lo, alt }); // o lençol cobre o corpo do peito aos pés, sem joelho nem sapato furando
     if (s.o2) { E.sph(0, 0.265, -0.7, 0.045, "#bfeef2", { m: "gel", ry2: 0.03 }); E.tube([[0, 0.28, -0.68], [0.2, 0.24, -0.5], [0.4, 0.5, -0.9]], 0.007, "#bfe6ea"); }
   }
 
