@@ -461,13 +461,26 @@ FALAS_RECEPCAO = [
 ]
 
 
+def acabamento(texto):
+    """Acertos de acabamento achados na revisão visual dos setores."""
+    # painel de TV visto por trás era um bloco preto: ganha tampa clara com friso na cor do setor
+    velho = 'painel:(o,a)=>{o.box(0,1.25,0,1.75,1.15,.07,"#101a2b",{r:.04,m:"liso"}),'
+    assert texto.count(velho) == 1, "painel"
+    texto = texto.replace(velho, velho + 'o.box(0,1.25,-.045,1.72,1.12,.03,"#e3e8ed",{r:.035,m:"liso"}),o.box(0,.74,-.06,1.6,.03,.01,a.cor),')
+    # setor da faculdade cheio (leitos extras no centro): o posto sai, mas o quadro de vidro da parede fica
+    velho = "if(!j){let da;ma.at(0,0,7.6,0,()=>{da=BE[w.centro](ma,w)}),ea.obst.push([0,7.6,da[0],da[1]])}"
+    assert texto.count(velho) == 1, "centro do setor"
+    texto = texto.replace(velho, velho + "else if(/^cu/.test(w.centro))ma.at(0,0,7.6,0,()=>BE[w.centro](ma,{...w,soQuadro:1}));")
+    return texto
+
+
 def recepcao(texto):
     """Quem atende nos balcões de recepção também fala, num balão como o dos pacientes."""
     velho = "o.at(0,.0,-.32,0,()=>X.gente().sentada(o,X.He(X.Ne.PELES),['#1f7a8c','#7a5bb8','#2f6fc4'][i%3],X.He(X.Ne.CAB)))"
     assert texto.count(velho) == 1, "balcão de recepção"
     novo = (velho + ";{const e=o.top.elements,y=1.5,z=-.32,F=window.__huRecepF,L=window.__huRecep||(window.__huRecep=[]);"
             "L.push({tm:{pq:F[(L.length+(window.__huRecepN=(window.__huRecepN||0)+1))%F.length],huB:[e[4]*y+e[8]*z+e[12],e[5]*y+e[9]*z+e[13],e[6]*y+e[10]*z+e[14]]}})}")
-    texto = texto.replace(velho, novo)
+    texto = texto.replace(velho, novo.replace("['#1f7a8c','#7a5bb8','#2f6fc4'][i%3]", "'#fbfaf6'"))  # atendente com roupa de equipe (personagem de jaleco), não de visita
     velho = "H.clear(),P.length=0,r.est=[],"
     assert texto.count(velho) == 1, "troca de andar"
     texto = texto.replace(velho, "H.clear(),P.length=0,window.__huRecep=[],r.est=[],")
@@ -566,7 +579,7 @@ def main():
         "const tw=g.measureText(t).width;g.fillStyle='rgba(242,194,48,.55)';g.fillRect(34,62,tw+12,28);g.fillStyle='#cf2f2f';g.fillText(t,40,56);"
         "l.forEach((x,i)=>{let k=48;g.fillStyle='#1d58b8';do{g.font=`600 ${k}px ${F}`;k-=2}while(g.measureText(x).width>w-110);"
         "const y=140+i*(h-170)/Math.max(5,l.length);g.fillText(x,70,y);g.fillStyle='#e8b820';g.beginPath();g.arc(46,y,9,0,7);g.fill()})};\n"
-        "const vidro=(ch,t,l)=>(o,w,{X,quadro})=>{const r=X.BE.posto(o,w);o.at(-8.2,0,6.2,PI,()=>{"
+        "const vidro=(ch,t,l)=>(o,w,{X,quadro})=>{const r=w.soQuadro?null:X.BE.posto(o,w);o.at(-9.6,0,6.2,PI,()=>{"
         "o.box(0,1.55,.05,1.58,.98,.02,'#e9f3f6',{m:'liso',r:.008});"
         "for(const sx of[-1,1]){o.box(sx*.84,1.04,.06,.035,2.08,.035,'#c3ccd4',{m:'metal'});o.box(sx*.84,.025,.06,.06,.05,.5,'#9aa6b0',{m:'metal'})}"  # pés de alumínio: quadro móvel encostado na parede
 
@@ -589,7 +602,7 @@ def main():
                 "id": sid, "n": sn, "d": sd, "cor": scor, "icone": icone,
                 "piso": ["madeira", "vinil", "tapete"][k % 3],
                 # sem sala de aula no meio dos pacientes: no centro fica um posto de atendimento, e a dica vai num quadro de vidro na parede
-                "A": [["mesa", "painel", "estante"], ["painel", "mesa", "estante"], ["mesa", "estante", "painel"]][k % 3],
+                "A": [["leitoSoro", "mesa", "leitoMon"], ["leitoMon", "mesa", "leitoSoro"], ["mesa", "leitoSoro", "leitoMon"]][k % 3],  # estante e painel de costas viravam blocos no meio da sala
                 "I": ["mesa"], "centro": f"c{sid}",
                 "equipe": {"m": pessoa(resp), "fala": fala,
                            "eq": [pessoa(c, dicas[(j + 1) % len(dicas)] if dicas else None) for j, c in enumerate(cols)]},
@@ -1464,6 +1477,7 @@ def main():
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     texto = desempenho(texto)
     texto = recepcao(texto)
+    texto = acabamento(texto)
     with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
     with open(os.path.join(os.path.dirname(SAIDA), "questoes-extra.json"), "w", encoding="utf-8", newline="\n") as f:
