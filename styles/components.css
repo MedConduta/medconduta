@@ -2870,19 +2870,19 @@ mark.grifo--azul { background: rgba(59, 130, 246, 0.38); }
   z-index: 1000;
   display: none;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
+  gap: 5px;
+  padding: 4px 6px;
   border-radius: 999px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
   -webkit-user-select: none;
   user-select: none;
 }
 .grifo-flutuante.is-visivel { display: inline-flex; }
 .grifo-cor {
-  width: 30px;
-  height: 30px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   border: none;
   padding: 0;
@@ -2894,9 +2894,13 @@ mark.grifo--azul { background: rgba(59, 130, 246, 0.38); }
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
   transition: transform var(--transition-fast);
 }
-.grifo-cor:hover { transform: scale(1.12); }
+.grifo-cor:hover { transform: scale(1.15); }
+.grifo-cor svg { width: 11px; height: 11px; }
 .grifo-cor--amarelo { background: #facc15; }
 .grifo-cor--vermelho { background: #ef4444; }
 .grifo-cor--verde { background: #22c55e; }
 .grifo-cor--azul { background: #3b82f6; }
 .grifo-cor--borracha { background: var(--color-bg-subtle); }
+/* Bolinhas pequenas, mas com área de toque um pouco maior que o desenho */
+.grifo-cor { position: relative; }
+.grifo-cor::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; }
