@@ -467,7 +467,7 @@ window.__huRB = function (u, ctx) {
     for (let i = 0; i < nv * 3; i++) p[i] = pos[i] * 1e-4;
     for (let i = 1; i < nv * 3; i += 3) { if (p[i] < fy) fy = p[i]; if (p[i] > ty) ty = p[i]; }
     // coordenadas de textura: cada parte vai para o seu quadrante do atlas 2x2
-    const TL = { head: [0, 0], body: [1, 0], opacity: [0, 1], stetoskop: [1, 1], protection: [1, 1] }, feito = new Uint8Array(nv);
+    const TL = { head: [0, 0], body: [1, 0], opacity: [0, 1], stetoskop: [1, 1], protection: [1, 1], glasses: [1, 1] }, feito = new Uint8Array(nv);
     for (const q of d.parts) {
       const [cx, cy] = TL[q.mat.split("_").slice(1).join("_")] || [1, 1];
       for (const [a0, n0] of [[q.a, q.n], [q.la, q.ln]])
@@ -475,7 +475,7 @@ window.__huRB = function (u, ctx) {
     }
     // índices reordenados: corpo primeiro, cabelo depois (malha completa e malha simplificada)
     const nIdx = new Uint16Array(ni); let w = 0;
-    const junta = (lo) => { const st = w; let n0 = 0; for (const hh of [0, 1]) for (const q of d.parts) { if (/_opacity$/.test(q.mat) !== !!hh) continue; const a = lo ? q.la : q.a, n = lo ? q.ln : q.n; nIdx.set(idx.subarray(a, a + n), w); w += n; if (!hh) n0 += n; } return [st, n0, w - st - n0]; };
+    const junta = (lo) => { const st = w; let n0 = 0; for (const hh of [0, 1]) for (const q of d.parts) { if (/_(opacity|glasses)$/.test(q.mat) !== !!hh) continue; const a = lo ? q.la : q.a, n = lo ? q.ln : q.n; nIdx.set(idx.subarray(a, a + n), w); w += n; if (!hh) n0 += n; } return [st, n0, w - st - n0]; };
     const IF = junta(0), IL = junta(1);
     idx.set(nIdx.subarray(0, w));
     const at = { position: new u.BufferAttribute(p, 3), normal: new u.BufferAttribute(nr, 3, true), uv: new u.BufferAttribute(uv, 2, true), skinIndex: new u.BufferAttribute(si, 4), skinWeight: new u.BufferAttribute(sw, 4, true) };
@@ -759,6 +759,7 @@ window.__huRB = function (u, ctx) {
     else if (o.mascara || o.touca) papel = fem ? "cirF" : "cirM";
     else if (o.jaleco || !o.npc) papel = fem ? "medF" : "medM"; // o jogador é o interno de jaleco
     else if (o.esteto || o.prancheta) papel = fem ? "enfF" : "enfM";
+    else if (o.tipo === "recepcao") papel = fem ? "recF" : "recM";
     else if (o.tipo === "visita" || o.visita) papel = fem ? "visF" : "visM";
     else if (o.npc && o.uni && !o.jaleco && o.tipo !== "visita" && o.tipo != null) papel = fem ? "enfF" : "enfM";
     else papel = o.npc ? (fem ? "enfF" : "enfM") : fem ? "visF" : "visM";
@@ -1009,7 +1010,7 @@ window.__huRB = function (u, ctx) {
   function sentada(E, pele, uni, cab, V = {}) {
     if (/rbs=0/.test(location.href)) return ctx.old.sentada(E, pele, uni, cab, V);
     const jal = uni === "#fbfaf6";
-    const r = alvo({ ...V, pele, fem: V.fem, jaleco: jal, tipo: jal ? 0 : "visita", npc: 1, uni });
+    const r = alvo({ ...V, pele, fem: V.fem, jaleco: jal, tipo: V.recep ? "recepcao" : jal ? 0 : "visita", npc: 1, uni });
     if (!r) return ctx.old.sentada(E, pele, uni, cab, V);
     const ps0 = HUP[V.pose];
     let op;
@@ -1404,7 +1405,7 @@ const M={
  extintor(o){o.cyl(0,.42,.1,.085,.46,'#d02a2f',{m:'liso',s:14});o.sph(0,.65,.1,.084,'#d02a2f',{m:'liso',s:12,ry2:.05});o.cyl(0,.72,.1,.03,.08,'#23282f');o.tube([[.02,.72,.1],[.12,.66,.12],[.12,.42,.15]],.014,'#23282f')},
  balcao(o,w=5,cor='#1f8a8c',mad='#d6bd98',n=2){ // balcão curvo com atendentes
   const N=9,R=w*.62,A=1.05;for(let i=0;i<N;i++){const a=-A+2*A*i/(N-1),x=Math.sin(a)*R,z=Math.cos(a)*R-R*.55,l=2*A*R/(N-1)*1.04;o.at(x,0,z,a,()=>{o.box(0,.55,0,l,1.06,.16,'#fbfcfc',{m:'liso'});o.box(0,.5,.085,l*.96,.62,.02,i%2?mad:mad,{m:'liso'});o.box(0,.86,.09,l,.05,.02,cor,{m:'luz'});o.box(0,1.1,.0,l*1.02,.05,.42,'#ffffff',{m:'liso'});o.box(0,.74,-.34,l*.95,.04,.55,'#e7ecef',{m:'liso'})})}
-  for(let i=0;i<n;i++){const a=(i-(n-1)/2)*.95,x=Math.sin(a)*R*.72,z=Math.cos(a)*R*.72-R*.55;o.at(x,0,z,a,()=>{o.at(0,.76,.3,PI,()=>X.Pa.pc(o),.8);o.box(0,.42,-.34,.42,.06,.42,'#2f3d4c',{r:.02});o.cyl(0,.2,-.34,.03,.4,'#aab5be',{m:'metal'});o.at(0,.0,-.32,0,()=>X.gente().sentada(o,X.He(X.Ne.PELES),'#fbfaf6',X.He(X.Ne.CAB)));{const e=o.top.elements,y=1.5,z=-.32,F=window.__huRecepF,L=window.__huRecep||(window.__huRecep=[]);L.push({tm:{pq:F[(L.length+(window.__huRecepN=(window.__huRecepN||0)+1))%F.length],huB:[e[4]*y+e[8]*z+e[12],e[5]*y+e[9]*z+e[13],e[6]*y+e[10]*z+e[14]]}})}})}},
+  for(let i=0;i<n;i++){const a=(i-(n-1)/2)*.95,x=Math.sin(a)*R*.72,z=Math.cos(a)*R*.72-R*.55;o.at(x,0,z,a,()=>{o.at(0,.76,.3,PI,()=>X.Pa.pc(o),.8);o.box(0,.42,-.34,.42,.06,.42,'#2f3d4c',{r:.02});o.cyl(0,.2,-.34,.03,.4,'#aab5be',{m:'metal'});o.at(0,.0,-.32,0,()=>X.gente().sentada(o,X.He(X.Ne.PELES),'#2b3550',X.He(X.Ne.CAB),{recep:1,fem:Math.random()<.7}));{const e=o.top.elements,y=1.5,z=-.32,F=window.__huRecepF,L=window.__huRecep||(window.__huRecep=[]);L.push({tm:{pq:F[(L.length+(window.__huRecepN=(window.__huRecepN||0)+1))%F.length],huB:[e[4]*y+e[8]*z+e[12],e[5]*y+e[9]*z+e[13],e[6]*y+e[10]*z+e[14]]}})}})}},
  cortina(o,z0=.35,n=9,cor='#a9d3dc'){for(let i=0;i<n;i++)o.cyl((i%2?.035:-.035),1.28,z0+i*.115,.07,1.95,i%2?cor:X.gente().mistura(cor,'#ffffff',.25),{s:7});o.box(0,2.3,z0+1.05,.035,.035,2.6,'#c5ced6',{m:'metal'})},
  regua(o,cor){ // painel de gases e luz na cabeceira
   o.box(0,1.52,.14,2.1,.3,.1,'#ffffff',{r:.02,m:'liso'});o.box(0,1.69,.15,2.0,.035,.12,'#fff6dd',{m:'luz'});o.box(0,1.38,.195,2.0,.02,.01,cor);[['#3f9a55'],['#e9c23a'],['#8a94a0'],['#2f6fc4']].forEach(([c],i)=>{o.cyl(-.78+i*.2,1.53,.2,.045,.05,c,{rx:PI/2,s:12,m:'liso'});o.cyl(-.78+i*.2,1.53,.23,.02,.03,'#eef2f4',{rx:PI/2,s:8,m:'metal'})});for(let i=0;i<3;i++)o.box(.28+i*.2,1.53,.195,.13,.13,.01,'#dfe6ea',{m:'liso'})},

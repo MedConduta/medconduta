@@ -29,6 +29,8 @@ ELENCO = {
              ("Female_Adult_11", .62), ("Female_Adult_12", .77), ("Female_Adult_17", .79)],
     "visM": [("Male_Adult_04", .50), ("Male_Adult_05", .70), ("Male_Adult_06", .77), ("Male_Adult_12", .34),
              ("Male_Adult_14", .76), ("Male_Adult_18", .33)],
+    "recF": [("Business_Female_02", .78), ("Business_Female_01", .40)],  # recepção: tailleur, sem jaleco
+    "recM": [("Business_Male_02", .76)],
     "criM": [("Male_Child_02", .34)],
     "criF": [("Female_Child_01", .80)],
 }
@@ -56,7 +58,7 @@ def main(src):
 
 
 # cada boneco vira uma textura só (2x2: rosto | corpo / cabelo | acessório), para ser desenhado de uma vez
-TILE = {"head": (0, 0), "body": (1, 0), "opacity": (0, 1), "stetoskop": (1, 1), "protection": (1, 1)}
+TILE = {"head": (0, 0), "body": (1, 0), "opacity": (0, 1), "stetoskop": (1, 1), "protection": (1, 1), "glasses": (1, 1)}
 
 
 def atlas(src, av):
@@ -71,7 +73,10 @@ def atlas(src, av):
                     k = m.split("_", 1)[1]
                     nome = m + ("_" + tom if tom and k in ("head", "body") else "") + suf
                     x, y = TILE[k]
-                    im.paste(Image.open(os.path.join(src, "tex", nome + ".webp")).convert("RGBA"), (x * t, y * t))
+                    f = os.path.join(src, "tex", nome + ".webp")
+                    if not os.path.exists(f):  # óculos: a cor vem de <mat>_opacity
+                        f = os.path.join(src, "tex", m + "_opacity" + suf + ".webp")
+                    im.paste(Image.open(f).convert("RGBA"), (x * t, y * t))
                 o = os.path.join(DEST, "tex", b + ("_" + tom if tom else "") + "_a" + str(2 * t) + ".webp")
                 im.save(o, quality=86, method=6)
                 tot += os.path.getsize(o)
