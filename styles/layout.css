@@ -566,9 +566,12 @@
 }
 
 /* ---------- Barra de rolagem própria (app/barraRolagem.js) ----------
-   Sempre visível à direita, funciona só com clique: setas, trilho e marcador
-   arrastável. O conteúdo ganha margem do tamanho dela para nada ficar por baixo. */
-:root { --barra-rolagem-largura: 30px; }
+   Fina e translúcida à direita (pedido do Guilherme, 27/12/2026): sem fundo, o
+   conteúdo passa por baixo; só o traço aparece, e as setinhas ficam invisíveis
+   até o mouse chegar perto (mas sempre clicáveis). Funciona só com
+   clique: setinhas, trilho e marcador arrastável. A área de clique é mais larga
+   que o traço, para ser fácil de acertar. */
+:root { --barra-rolagem-largura: 14px; }
 .barra-rolagem {
   position: fixed;
   top: 0;
@@ -578,8 +581,7 @@
   z-index: 85;
   display: flex;
   flex-direction: column;
-  background: var(--color-surface);
-  border-left: 1px solid var(--color-border);
+  background: transparent;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
@@ -587,18 +589,21 @@
 .barra-rolagem[hidden] { display: none; }
 .barra-rolagem__seta {
   flex: none;
-  height: 40px;
+  height: 18px;
   border: 0;
   padding: 0;
-  background: var(--color-bg-subtle);
-  color: var(--color-text-secondary);
-  font-size: 13px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 8px;
   line-height: 1;
+  opacity: 0;
   cursor: pointer;
+  transition: opacity 150ms ease, color 150ms ease;
 }
-.barra-rolagem__seta:hover:not(:disabled) { background: var(--color-border); color: var(--color-text); }
-.barra-rolagem__seta:active:not(:disabled) { background: var(--color-accent); color: var(--color-text-on-accent); }
-.barra-rolagem__seta:disabled { opacity: 0.35; cursor: default; }
+.barra-rolagem:hover .barra-rolagem__seta:not(:disabled) { opacity: 1; }
+.barra-rolagem__seta:active:not(:disabled) { color: var(--color-accent); }
+.barra-rolagem__seta:disabled { cursor: default; }
+.barra-rolagem:hover .barra-rolagem__seta:disabled { opacity: 0.2; }
 .barra-rolagem__trilho {
   position: relative;
   flex: 1;
@@ -608,19 +613,21 @@
 .barra-rolagem__marcador {
   position: absolute;
   top: 0;
-  left: 4px;
-  right: 4px;
-  border-radius: 10px;
+  right: 3px;
+  width: 4px;
+  border-radius: 999px;
   background: var(--color-text-muted);
-  opacity: 0.7;
+  opacity: 0.35;
   cursor: grab;
+  transition: width 150ms ease, opacity 150ms ease, right 150ms ease;
 }
-.barra-rolagem__marcador:hover { opacity: 1; }
-.barra-rolagem__marcador.is-arrastando { opacity: 1; background: var(--color-accent); cursor: grabbing; }
+/* Área de clique invisível maior que o traço. */
+.barra-rolagem__marcador::before { content: ""; position: absolute; inset: 0 -5px; }
+.barra-rolagem:hover .barra-rolagem__marcador { width: 8px; right: 3px; opacity: 0.6; }
+.barra-rolagem__marcador.is-arrastando { width: 8px; opacity: 1; background: var(--color-accent); cursor: grabbing; }
 
 html.com-barra-rolagem { scrollbar-width: none; }
 html.com-barra-rolagem::-webkit-scrollbar { display: none; }
-html.com-barra-rolagem body { padding-right: var(--barra-rolagem-largura); }
 
 @media (max-width: 960px) {
   .barra-rolagem { bottom: var(--bottomnav-height); }
@@ -628,6 +635,5 @@ html.com-barra-rolagem body { padding-right: var(--barra-rolagem-largura); }
 /* Celular pequeno sem mouse: a rolagem pelo dedo já basta e a tela é estreita. */
 @media (max-width: 640px) and (not (any-pointer: fine)) {
   .barra-rolagem { display: none !important; }
-  html.com-barra-rolagem body { padding-right: 0; }
   html.com-barra-rolagem { scrollbar-width: auto; }
 }
