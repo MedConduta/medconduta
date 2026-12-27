@@ -604,6 +604,8 @@ window.__huRB = function (u, ctx) {
     const { ps, perto } = maoFora(r.S, op);
     const q = ps.pos("L_Thigh").add(ps.pos("R_Thigh")).multiplyScalar(0.5);
     const off = new V3(-q.x, 0.545 - q.y, -0.12 - q.z);
+    // poltrona: assento mais fundo que o da cadeira; a pessoa senta mais à frente para os joelhos passarem da borda
+    if (V.pol) off.z = Math.max(off.z, 0.47 - Math.max(ps.pos("L_Calf").z, ps.pos("R_Calf").z));
     assa(E, r.S, ps, off, r.tom, ehLo(), (perto ? 0 : ps0 && ps0.obj ? 0.2 : 1));
     ps0 && obj(E, ps, off, op.sup ? "celular" : ps0.obj);
     window.__rbN = (window.__rbN || 0) + 1;

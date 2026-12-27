@@ -1262,7 +1262,13 @@ def main():
     # quem espera sentado (longarinas, poltronas, salas): mãos no colo, celular, livro, tablet ou curvado, sorteado
     velho = 'function Ls(o,a,e,i){gente().sentada(o,a,e,i)}'
     assert texto.count(velho) == 1
-    texto = texto.replace(velho, 'function Ls(o,a,e,i){gente().sentada(o,a,e,i,e==="#fbfaf6"?{}:{pose:He(["colo","colo2","celular","celular","celular","livro","tablet","colo","aflito","celular","livro","colo2","tablet","colo"])})}')
+    texto = texto.replace(velho, 'function Ls(o,a,e,i,x){gente().sentada(o,a,e,i,{...(e==="#fbfaf6"?{}:{pose:He(["colo","colo2","celular","celular","celular","livro","tablet","colo","aflito","celular","livro","colo2","tablet","colo"])}),...x})}')
+    # quem senta em poltrona vai mais à frente (assento fundo; antes as pernas atravessavam o assento)
+    for v0, v1 in (("e%2&&Ls(o,He(Ne.PELES),He([\"#e6dcc9\",\"#c0506b\",\"#2e8b62\"]),He(Ne.CAB))", "e%2&&Ls(o,He(Ne.PELES),He([\"#e6dcc9\",\"#c0506b\",\"#2e8b62\"]),He(Ne.CAB),{pol:1})"),
+                   ("()=>Ls(o,He(Ne.PELES),\"#e6dcc9\",\"#8f8d8a\"))},sofa:", "()=>Ls(o,He(Ne.PELES),\"#e6dcc9\",\"#8f8d8a\",{pol:1}))},sofa:"),
+                   ("X.Pa.poltrona(o,'#2aa6a0');X.gente().sentada(o,X.He(X.Ne.PELES),'#e0c56b',X.He(X.Ne.CAB))", "X.Pa.poltrona(o,'#2aa6a0');X.gente().sentada(o,X.He(X.Ne.PELES),'#e0c56b',X.He(X.Ne.CAB),{pol:1})")):
+        if v0 in texto: texto = texto.replace(v0, v1)
+        else: print("aviso: poltrona não achada:", v0[:50])
     a = texto.index("window.__vdnPecas=")
     b = texto.index("\n", a)
     texto = texto[:a] + "/* peças das pessoas: ver ferramentas/hospital-universitario/pessoas2.js.gz */" + texto[b:]
