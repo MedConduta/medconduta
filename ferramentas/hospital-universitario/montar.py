@@ -393,6 +393,88 @@ def lousa(dicas, nome):
 
 
 # ───────────────────────── montagem ─────────────────────────
+def personagens(novo):
+    """Personagens com acabamento melhor (personagens.js): esqueleto com coluna, punhos e tornozelos; mãos relaxadas;
+    malha subdividida de perto; costuras de pele sem linha; respiração; e a animação nova de andar, parar e gesticular."""
+    src = open(os.path.join(AQUI, "personagens.js"), encoding="utf-8").read()
+    partes = dict(re.findall(r"//@@(\w+)\n(.*?)(?=//@@)", src, re.S))
+    sa_a = novo.index("function SA(E,s,X,AA){")
+    sa_b = novo.index("const fA=new u.Vector3,FA=", sa_a)
+    novo = novo[:sa_a] + partes["SA"].strip() + novo[sa_b:]
+    for velho, nv in [
+        ("const LA=$.buffer", partes["topo"] + "const LA=$.buffer"),
+        ("huMolda(E,KA[E]),", "huMolda(E,KA[E]),huManga(E,KA[E]),"),
+        # dedos relaxados
+        ("const eA=Z(kA.n),OA=lA(eA,s),zA=eA.i[AA].length?eA.i[AA]:null;",
+         'const eA=Z(kA.n),OA=lA(eA,s),zA=eA.i[AA].length?eA.i[AA]:null;kA.n==="mao"&&huDedos(OA);'),
+        ("function Q({L:E,M:s,os:X},AA,V){", "function Q({L:E,M:s,os:X},AA,V,huSub){const HJ=huJ(X),HF=Math.random()*255|0;"),
+        ("}let j=0;for(const kA of PA){const eA=new Int32Array(kA.n).fill(-1);",
+         "}B=huRefina(PA,huSub);let j=0;for(const kA of PA){const eA=new Int32Array(kA.n).fill(-1);"),
+        ("w:new Uint8Array(j*4)}", "w:new Uint8Array(j*4),re:new Uint8Array(j*4)}"),
+        ("V&&V(QA,q,VA,gB,_A/255),c.p.set(QA,pA*3);", "huW(VA,gB,_A/255,QA,HJ);V&&V(QA,q,VA,gB,_A/255,HB,HW),c.p.set(QA,pA*3);"),
+        ("c.s[pA*4]=VA,c.s[pA*4+1]=gB,c.w[pA*4]=255-_A,c.w[pA*4+1]=_A}",
+         "c.s.set(HB,pA*4);{const w1=Math.round(HW[1]*255),w2=Math.round(HW[2]*255),w3=Math.round(HW[3]*255);"
+         "c.w[pA*4]=255-w1-w2-w3,c.w[pA*4+1]=w1,c.w[pA*4+2]=w2,c.w[pA*4+3]=w3}"
+         "c.re[pA*4]=Math.round(huRes(QA,HJ)*255),c.re[pA*4+1]=HF}"),
+        ('cA("aC2",c.c2,4,!0),', 'cA("aC2",c.c2,4,!0),cA("aRe",c.re,4,!0),'),
+        # esqueleto: 5 ossos novos no fim (os índices antigos não mudam); HO é a ordem pai antes de filho
+        ('h=["raiz","corpo","cabeca","olhos","be","cote","bd","cotd","pe","joe","pd","jod"],EA=[-1,0,1,2,1,4,1,6,0,8,0,10]',
+         'h=["raiz","corpo","cabeca","olhos","be","cote","bd","cotd","pe","joe","pd","jod","peito","pue","pud","toe","tod"],'
+         'EA=[-1,0,12,2,12,4,12,6,0,8,0,10,1,5,7,9,11],HO=[0,1,12,2,3,4,5,13,6,7,14,8,9,15,10,11,16]'),
+        ("h.forEach((j,c)=>{const J=new u.Matrix4().makeRotationFromEuler(new u.Euler(...X[j]||[0,0,0])),[o,e,QA]=G[c],",
+         "HO.forEach(c=>{const j=h[c],J=new u.Matrix4().makeRotationFromEuler(new u.Euler(...X[j]||[0,0,0])),[o,e,QA]=G[c],"),
+        ("h.forEach((j,c)=>{const J=new u.Matrix4().makeRotationFromEuler(new u.Euler(...X[j]||[0,0,0]));J.setPosition(...G[c]);",
+         "HO.forEach(c=>{const j=h[c],J=new u.Matrix4().makeRotationFromEuler(new u.Euler(...X[j]||[0,0,0]));J.setPosition(...G[c]);"),
+        # boneco parado (sentado, deitado): cada ponto segue até 4 ossos
+        ("(j,c,J,o,e)=>{FA.fromArray(j).applyMatrix4(v[o]),fA.fromArray(j).applyMatrix4(v[J]).lerp(FA,e),P.fromArray(c).transformDirection(v[e>.5?o:J]),fA.toArray(j),P.toArray(c)}",
+         "(j,c,J,o,e,b4,w4)=>{fA.set(0,0,0);let mx=-1,bi=0;for(let i=0;i<4;i++){if(!w4[i])continue;FA.fromArray(j).applyMatrix4(v[b4[i]]);"
+         "fA.addScaledVector(FA,w4[i]);w4[i]>mx&&(mx=w4[i],bi=b4[i])}P.fromArray(c).transformDirection(v[bi]),fA.toArray(j),P.toArray(c)}"),
+        # de perto (o próprio jogador e o retrato), a malha é subdividida
+        ("V||(V=Q(s,X),", "V||(V=Q(s,X,void 0,HS),"),
+        ("X=E.npc&&!E.perto?1:0,AA=JSON.stringify([s.L,s.M,X]);",
+         "X=E.npc&&!E.perto?1:0,HS=!E.npc&&window.__huSub!==0?1:0,AA=JSON.stringify([s.L,s.M,X,HS]);"),
+        ("malha:v},E.h&&", "malha:v,peito:B[12],pue:B[13],pud:B[14],toe:B[15],tod:B[16]},E.h&&"),
+        # respiração no shader (vale também para quem está sentado ou deitado, que não tem esqueleto)
+        ("s.uniforms.pelos={value:H},",
+         's.uniforms.pelos={value:H},s.uniforms.huT=HT,s.vertexShader=s.vertexShader.replace("#include <common>",`#include <common>\n'
+         'attribute vec4 aRe;\nuniform float huT;`).replace("#include <begin_vertex>",`#include <begin_vertex>\n'
+         'transformed+=objectNormal*aRe.x*sin(huT*1.45+aRe.y*6.2832)*.0045;`),'),
+        ('E.customProgramCacheKey=()=>"gente2"', 'E.customProgramCacheKey=()=>"gente3"'),
+        # textura do rosto e das roupas mais nítida vista de lado (Full HD)
+        ("X.flipY=!1,X.anisotropy=4,", "X.flipY=!1,X.anisotropy=8,"),
+        # crachá um pouco mais à frente: com a malha lisa e a respiração, a blusa atravessava o crachá
+        ('oA("cracha","#f7f8f8",{r:.35,em:E.jaleco?.016:.004})', 'oA("cracha","#f7f8f8",{r:.35,em:E.jaleco?.02:.011})'),
+    ]:
+        assert novo.count(velho) == 1, velho[:70]
+        novo = novo.replace(velho, nv)
+    return novo
+
+
+def desempenho(novo):
+    """Vidros e outros materiais transparentes de dois lados: o three.js desenha cada um duas vezes
+    e marca o material como alterado a cada quadro, o que o obriga a refazer a escolha de shader
+    de dezenas de objetos por quadro. Desenhar numa passada só tira esse custo (a diferença visual
+    em vidro fino é imperceptível)."""
+    a = "X.transparent===!0&&X.side===Wo&&X.forceSinglePass===!1?"
+    assert novo.count(a) == 1, "trecho do three.js para vidros mudou"
+    return novo.replace(a, "!1?")
+
+
+def rocketbox(novo):
+    """Personagens realistas (rocketbox.js + app/hospital/gente/pacote.js, Microsoft Rocketbox, MIT): substituem os
+    bonecos de peças. Sem o pacote (ou com ?rb=0 no endereço), volta o boneco antigo."""
+    rb = open(os.path.join(AQUI, "rocketbox.js"), encoding="utf-8").read()
+    velho = "return{limpa:()=>{b.forEach(E=>E.solta()),b.clear()},avatar:aA,anda:SA,"
+    assert novo.count(velho) == 1
+    nv = ("const RBX=window.__huRB&&window.__huRB(u,{Cg:MA,HUP,lencol:t,old:{avatar:aA,anda:SA,paciente:a,sentada:K,empe:huPe}});window.__huRBX=RBX;"
+          "return{limpa:()=>{b.forEach(E=>E.solta()),b.clear()},avatar:RBX?RBX.avatar:aA,anda:RBX?RBX.anda:SA,")
+    novo = novo.replace(velho, nv)
+    velho = "paciente:a,sentada:K,empe:huPe,"
+    assert novo.count(velho) == 1
+    novo = novo.replace(velho, "paciente:RBX?RBX.paciente:a,sentada:RBX?RBX.sentada:K,empe:RBX?RBX.empe:huPe,")
+    return rb + "\n" + novo
+
+
 def main():
     modelo = os.path.join(AQUI, "modelo.html.gz")
     base = gzip.open(modelo, "rt", encoding="utf-8").read()
@@ -1164,6 +1246,8 @@ def main():
     ]:
         assert novo.count(velho) == 1, velho[:50]
         novo = novo.replace(velho, nv)
+    novo = personagens(novo)
+    novo = rocketbox(novo)
     # quem espera sentado (longarinas, poltronas, salas): mãos no colo, celular, livro, tablet ou curvado, sorteado
     velho = 'function Ls(o,a,e,i){gente().sentada(o,a,e,i)}'
     assert texto.count(velho) == 1
@@ -1270,7 +1354,7 @@ def main():
              'const mm=window.matchMedia.bind(window);window.matchMedia=q=>/pointer:\\s*coarse/.test(q)?{matches:!0,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:mm(q);'
              'for(const sh of document.styleSheets){try{for(const r of sh.cssRules)if(r.media&&/pointer:\\s*coarse/.test(r.media.mediaText))r.media.mediaText=r.media.mediaText.replace(/\\(pointer:\\s*coarse\\)/g,"all")}catch{}}}</script>')
     assert texto.count("</style></head><body>") == 1
-    texto = texto.replace("</style></head><body>", "</style></head><body>" + TOQUE, 1)
+    texto = texto.replace("</style></head><body>", "</style></head><body>" + TOQUE + '<script src="gente/pacote.js"></script>', 1)
     cat_de = {x["id"]: x["categoria"] for x in json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))}
     cats = sorted({cat_de.get(tm["n"], "Outros") for tm in wc})
     painel = {"cats": cats, "t": [[cats.index(cat_de.get(tm["n"], "Outros")), len(tm["q"]) + len(EXTRAS.get(tm["n"], []))] for tm in wc]}
@@ -1317,6 +1401,7 @@ def main():
     texto = texto.replace("</style>", "@media(pointer:coarse) and (max-width:620px){#vdn-acao{left:152px;right:8px;transform:none;bottom:112px;padding:9px 12px;font-size:.9em}}</style>", 1)
 
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
+    texto = desempenho(texto)
     with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
     with open(os.path.join(os.path.dirname(SAIDA), "questoes-extra.json"), "w", encoding="utf-8", newline="\n") as f:
