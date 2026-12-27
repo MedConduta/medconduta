@@ -111,13 +111,14 @@ async function quadroDoHospital(page) {
   ok(info.enfermagem === 0, "nenhum tema de enfermagem sobrou");
   ok(info.mentora, "o mentor aparece no andar");
 
-  // personagem masculino
+  // escolha do personagem entre os prontos (galeria com retratos)
   await f.evaluate(() => [...document.querySelectorAll("button,span")].find((x) => /Meu crachá/.test(x.textContent))?.click());
-  await f.waitForSelector('button[data-k="fem"][data-v="0"]', { timeout: 8000 }).catch(() => {});
-  await f.evaluate(() => document.querySelector('button[data-k="fem"][data-v="0"]')?.click());
+  await f.waitForSelector("button[data-rb]", { timeout: 8000 }).catch(() => {});
+  const nGal = await f.evaluate(() => document.querySelectorAll("button[data-rb]").length);
+  await f.evaluate(() => document.querySelector('button[data-rb="Medical_Male_03|n"]')?.click());
   await f.waitForTimeout(1500); // o jogo grava o salvo com um pequeno atraso
-  const masc = await f.evaluate(() => JSON.parse(localStorage.getItem("medconduta.hu.v1") || "{}").av);
-  ok(masc && masc.fem === 0 && masc.cabelo === "social", "dá para trocar o personagem para masculino no crachá");
+  const esc = await f.evaluate(() => JSON.parse(localStorage.getItem("medconduta.hu.v1") || "{}").av);
+  ok(nGal >= 21 && esc && esc.rb === "Medical_Male_03|n", `dá para escolher o personagem na galeria do crachá (${nGal} opções)`);
   await f.evaluate(() => document.querySelector('[data-fecha="1"]')?.click());
 
   // pontos fracos da plataforma chegaram à mentora

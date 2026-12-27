@@ -716,7 +716,18 @@ def main():
         + h('Sapato', cores('sapato', 'SAPATO'))
         + h('Acessórios', '<button class="pl ${e.jaleco?"on":""}" data-t="jaleco">Jaleco</button><button class="pl ${e.esteto?"on":""}" data-t="esteto">Estetoscópio</button><button class="pl ${e.touca?"on":""}" data-t="touca">Touca cirúrgica</button>')
         + fim)
+    # com os personagens realistas, as peças do editor não se aplicam: no lugar delas, uma galeria dos personagens prontos
+    galeria = ('${window.__huRBX?`<h3>Escolha o seu personagem</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px">'
+        '${(()=>{const sel=e.rb||gb().rb;return window.__huRBX.galeria().map(g=>`<button data-rb="${g.k}" aria-label="${g.n}" style="padding:0;border:2px solid ${sel===g.k?"#d4a72c":"transparent"};border-radius:10px;background:#eef2f6;overflow:hidden;cursor:pointer;text-align:center;color:#1d2b3a">'
+        '<img src="gente/retratos/${g.f}.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover"><small style="display:block;padding:4px 3px 6px;font-size:.72em;line-height:1.2">${g.n}</small></button>`).join("")})()}</div>'
+        + '`:`')
+    cab = '<canvas id="pv" width="1" height="1" hidden></canvas>'
+    i0 = html.index(cab) + len(cab)
+    html = html[:i0] + galeria + html[i0:-len(fim)] + '`}' + fim
     texto = texto[:a] + html + texto[b:]
+    velho = 'o.querySelectorAll("[data-t]").forEach(r=>r.onclick=()=>{e[r.dataset.t]=e[r.dataset.t]?0:1,Ho(),zg(),a()})};return a(),Vr.style'
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, velho.replace('})};return a()', '}),o.querySelectorAll("[data-rb]").forEach(r=>r.onclick=()=>{e.rb=r.dataset.rb,Ho(),zg(),a()})};return a()'))
     # Prática: tira as duas práticas de enfermagem sem setor (gotejamento e dimensionamento) que travavam a tela
     a = texto.index(',{id:"gotas",'); b = texto.index('},{id:"', a + 5) + 1
     texto = texto[:a] + texto[b:]
@@ -1266,7 +1277,7 @@ def main():
         "o.cabelo=a.touca?'curto':({militar:'raspado',social:'social',lateral:'lateral',topete:'topete',degrade:'social',crespo:'afro',cachom:'cacho',curto:'curto',careca:'raspado',"
         "longo:'longo',chanel:'chanel',rabo:'rabo',coque:'coque',cacho:'cacho',afro:'afro',trancas:'tranca',pixie:'franja'})[a.cabelo]||(o.fem?'longo':'social');"
         "delete o.extra;delete o.livre;delete o.iris;delete o.batom;o.oculos=a.oculos?1:0;o.barba=o.fem?0:a.barba===1?1:a.barba===2?2:a.bigode?3:0;"
-        "if(c<1)o.peso=-.6;else if(c>1.2)o.peso=.5;else if(c>1)o.forca=.6;delete o.corpo;return o}")
+        "if(c<1)o.peso=-.6;else if(c>1.2)o.peso=.5;else if(c>1)o.forca=.6;delete o.corpo;o.rb=a.rb||(window.__huRBX&&window.__huRBX.padrao(o));return o}")
 
     # revisão geral: textos de celular, busca, contagem da capa e chip da missão longe do controle
     for velho, novo in [

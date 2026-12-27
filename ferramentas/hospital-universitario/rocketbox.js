@@ -584,5 +584,27 @@ window.__huRB = function (u, ctx) {
     if (s.o2) { E.sph(0, 0.265, -0.7, 0.045, "#bfeef2", { m: "gel", ry2: 0.03 }); E.tube([[0, 0.28, -0.68], [0.2, 0.24, -0.5], [0.4, 0.5, -0.9]], 0.007, "#bfe6ea"); }
   }
 
-  return { avatar, anda, sentada, empe, paciente, posa, assa, geo, mat, clip, liga, samp, mistura, mundo, aplica, escolhe, VB, VN, tx };
+  // personagens prontos que o jogador pode escolher no "Meu personagem" (retratos em gente/retratos/)
+  const GAL = [["Medical_Female_02", "Médica"], ["Medical_Male_03", "Médico"], ["Medical_Male_01", "Médico jovem"], ["Medical_Female_01", "Enfermeira"],
+    ["Medical_Male_04", "Cirurgião"], ["Medical_Female_03", "Socorrista"], ["Medical_Male_02", "Socorrista"]];
+  function galeria() {
+    const out = [];
+    for (const [id, nome] of GAL) {
+      if (!PK.av[id]) continue;
+      for (const [t, tn] of [["", "pele clara"], ["p", "pele morena"], ["n", "pele negra"]]) {
+        if (t && !existeTom(id, t)) continue;
+        out.push({ k: id + (t ? "|" + t : ""), f: id + (t ? "_" + t : ""), n: nome + ", " + tn, fem: /Female/.test(id) });
+      }
+    }
+    return out;
+  }
+  // escolha inicial fixa do jogador (sem sorteio, para o boneco não mudar a cada vez): pelo sexo e pelo tom de pele do perfil
+  function padrao(o) {
+    const L = galeria().filter((g) => g.fem === !!o.fem && /Medical_(Male_03|Female_02)/.test(g.k));
+    if (!L.length) return null;
+    const alvo = o.pele ? lum(o.pele) : 0.76, tl = (g) => (g.k.endsWith("|n") ? 0.34 : g.k.endsWith("|p") ? 0.5 : 0.77);
+    return L.reduce((m, g) => (Math.abs(tl(g) - alvo) < Math.abs(tl(m) - alvo) ? g : m)).k;
+  }
+  function existeTom(id, t) { for (const k in C) for (const x of C[k]) if (x[0] === id && x[2] === t) return true; return false; }
+  return { avatar, anda, sentada, empe, paciente, posa, assa, geo, mat, clip, liga, samp, mistura, mundo, aplica, escolhe, galeria, padrao, VB, VN, tx };
 };
