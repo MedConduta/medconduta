@@ -7,12 +7,12 @@
  * que motivou: grifar "INCORRETA", "EXCETO", "FALSA" no enunciado para não
  * marcar a certa quando a questão pede a errada.
  *
- * Selecionar texto de uma alternativa não conta como resposta. A tesourinha
- * continua funcionando.
+ * Só vale para o enunciado: selecionar texto das alternativas não mostra as
+ * bolinhas. A tesourinha continua funcionando.
  *
  * Os grifos ficam salvos por questão no store "grifos" (sincroniza entre
  * celular, tablet e computador pela conta), em posições de caractere do
- * texto do enunciado ("e") e de cada alternativa ("a0", "a1"...).
+ * texto do enunciado ("e").
  */
 
 import { getAll, setItem, removeItem } from "../db.js";
@@ -134,15 +134,10 @@ let interagindoAte = 0;
 let timerSelecao = null;
 let timerEsconder = null;
 
+// Só o enunciado: nas alternativas as bolinhas não aparecem (pedido do Guilherme).
 function alvosDoCard(cardEl) {
-  const alvos = [];
   const enunciado = cardEl.querySelector(".enunciado-texto");
-  if (enunciado) alvos.push({ chave: "e", el: enunciado });
-  cardEl.querySelectorAll(".question-option").forEach((opcao) => {
-    const texto = opcao.querySelector(".question-option__texto") || opcao.querySelector("span:not(.question-option__letter)");
-    if (texto) alvos.push({ chave: `a${opcao.dataset.i}`, el: texto, opcao });
-  });
-  return alvos;
+  return enunciado ? [{ chave: "e", el: enunciado }] : [];
 }
 
 function cardDaSelecao() {
@@ -155,7 +150,7 @@ function cardDaSelecao() {
       cards.delete(card);
       continue;
     }
-    if (card.alvos.some((a) => range.intersectsNode(a.el))) return { card, range: range.cloneRange() };
+    if (card.alvos.some((a) => a.el.contains(range.startContainer) || a.el.contains(range.endContainer))) return { card, range: range.cloneRange() };
   }
   return null;
 }
@@ -245,14 +240,13 @@ function instalarGlobal() {
 }
 
 /**
- * Liga o grifo num card de questão (precisa conter `.enunciado-texto` e as
- * `.question-option`). Nada aparece até a pessoa selecionar um trecho.
+ * Liga o grifo no enunciado de um card de questão (`.enunciado-texto`).
+ * Nada aparece até a pessoa selecionar um trecho.
  */
 export function ligarGrifo(cardEl, qid) {
   if (!cardEl || !qid) return;
   instalarGlobal();
   const alvos = alvosDoCard(cardEl);
-  cardEl.classList.add("grifo-ativo");
 
   const marcasDe = () => {
     if (!grifosPorQuestao.has(qid)) grifosPorQuestao.set(qid, {});
@@ -292,23 +286,6 @@ export function ligarGrifo(cardEl, qid) {
     if (cardEl.isConnected) redesenhar();
   });
   if (grifosPorQuestao.has(qid)) redesenhar();
-
-  // Terminar de selecionar um trecho dentro da alternativa (mouse) gera um clique:
-  // com texto selecionado, esse clique não conta como resposta.
-  cardEl.addEventListener(
-    "click",
-    (e) => {
-      if (e.target.closest(".question-option__tesoura")) return;
-      if (!e.target.closest(".question-option")) return;
-      const sel = document.getSelection();
-      if (!sel?.rangeCount || sel.isCollapsed || !sel.toString().trim()) return;
-      const range = sel.getRangeAt(0);
-      if (!alvos.some((a) => range.intersectsNode(a.el))) return;
-      e.preventDefault();
-      e.stopPropagation();
-    },
-    true
-  );
 }
 
 export const _teste = { pintar };

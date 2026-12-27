@@ -2864,13 +2864,6 @@ mark.grifo--vermelho { background: rgba(239, 68, 68, 0.38); }
 mark.grifo--verde { background: rgba(34, 197, 94, 0.38); }
 mark.grifo--azul { background: rgba(59, 130, 246, 0.38); }
 
-/* Texto da alternativa pode ser selecionado para grifar (o clique de seleção não responde) */
-.grifo-ativo .question-option,
-.grifo-ativo .question-option > span:not(.question-option__letter) {
-  -webkit-user-select: text;
-  user-select: text;
-}
-
 /* Bolinhas flutuantes que aparecem junto do trecho selecionado */
 .grifo-flutuante {
   position: fixed;

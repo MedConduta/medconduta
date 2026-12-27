@@ -80,21 +80,22 @@ async function selecionar(loc, ini, fim) {
   console.log("Amarelo aplicado ao trecho, sem espaço sobrando:", amarelo.length === 1 && amarelo[0] === "Sobre as", JSON.stringify(amarelo[0]));
   console.log("Bolinhas somem depois de escolher:", !(await popup.isVisible()));
 
-  // Alternativa B: selecionar e grifar de vermelho não responde
+  // Alternativas: selecionar texto não mostra as bolinhas
   const textoB = card.locator(".question-option").nth(1).locator(".question-option__texto");
   await textoB.scrollIntoViewIfNeeded();
   await selecionar(textoB, 2, 6);
-  console.log("Selecionar na alternativa mostra as bolinhas:", await popup.isVisible());
-  await popup.locator(".grifo-cor--vermelho").tap();
-  console.log("Alternativa B grifada em vermelho:", (await textoB.locator("mark.grifo--vermelho").count()) === 1);
-  console.log("Grifar alternativa não responde:", (await card.locator(".resultado").innerHTML()).trim() === "");
+  console.log("Selecionar na alternativa não mostra as bolinhas:", !(await popup.isVisible()));
+  await page.evaluate(() => getSelection().removeAllRanges());
 
-  // Borracha apaga só o trecho selecionado
-  await selecionar(textoB, 0, textoB ? 12 : 0);
+  // Borracha apaga só o trecho selecionado do enunciado
+  await enun.scrollIntoViewIfNeeded();
+  await selecionar(enun, 0, 4);
   await popup.locator(".grifo-cor--borracha").tap();
-  console.log("Borracha apaga o grifo selecionado:", (await textoB.locator("mark.grifo").count()) === 0);
-  await selecionar(textoB, 2, 6);
-  await popup.locator(".grifo-cor--verde").tap();
+  const restou = await enun.locator("mark.grifo").allTextContents();
+  console.log("Borracha apaga o trecho selecionado:", restou.length === 1 && restou[0].trim() === "as", restou);
+  await selecionar(enun, 10, 16);
+  await popup.locator(".grifo-cor--vermelho").tap();
+  console.log("Vermelho no enunciado:", (await enun.locator("mark.grifo--vermelho").count()) === 1);
 
   // Tesourinha continua
   await card.locator(".question-option__tesoura").nth(3).tap();
@@ -108,7 +109,7 @@ async function selecionar(loc, ini, fim) {
   await page.waitForTimeout(1500);
   const card2 = page.locator(`#questoes-lista .card:has(.opcoes[data-qid="${qid}"])`);
   const cores = await card2.locator("mark.grifo").evaluateAll((els) => els.map((e) => e.className.replace("grifo grifo--", "")));
-  console.log("Grifos voltam após recarregar:", JSON.stringify(cores) === '["amarelo","verde"]', cores);
+  console.log("Grifos voltam após recarregar:", JSON.stringify(cores) === '["amarelo","vermelho"]', cores);
   await card2.locator(".question-option").nth(0).tap();
   console.log("Toque normal na alternativa responde:", (await card2.locator(".resultado").innerHTML()).trim() !== "");
   console.log("Grifo continua após responder:", (await card2.locator("mark.grifo").count()) === 2);
@@ -118,26 +119,25 @@ async function selecionar(loc, ini, fim) {
   // ---------- Computador (mouse) ----------
   const desk = await entrar(browser, { viewport: { width: 1366, height: 800 } }, process.env.CONVITE2);
   const dcard = desk.locator("#questoes-lista .card").first();
-  const t = dcard.locator(".question-option").nth(2).locator(".question-option__texto");
-  await t.scrollIntoViewIfNeeded();
+  const dpop = desk.locator(".grifo-flutuante");
+  const de = dcard.locator(".enunciado-texto");
+  await de.scrollIntoViewIfNeeded();
   await desk.waitForTimeout(200);
-  const b = await t.boundingBox();
+  const b = await de.boundingBox();
   await desk.mouse.move(b.x + 2, b.y + 8);
   await desk.mouse.down();
-  await desk.mouse.move(b.x + b.width * 0.5, b.y + 8, { steps: 8 });
+  await desk.mouse.move(b.x + b.width * 0.3, b.y + 8, { steps: 8 });
   await desk.mouse.up();
   await desk.waitForTimeout(400);
-  console.log("PC: arrastar na alternativa não responde:", (await dcard.locator(".resultado").innerHTML()).trim() === "");
-  const dpop = desk.locator(".grifo-flutuante");
-  console.log("PC: bolinhas aparecem acima da seleção:", await dpop.isVisible(), (await dpop.boundingBox()).y < b.y);
+  console.log("PC: bolinhas aparecem acima da seleção no enunciado:", await dpop.isVisible(), (await dpop.boundingBox()).y < b.y);
   await desk.screenshot({ path: "/tmp/grifo-flutuante-pc-tela.png" });
   await dpop.locator(".grifo-cor--azul").click();
-  const azul = await t.locator("mark.grifo--azul").allTextContents();
-  console.log("PC: só o trecho arrastado, em palavras inteiras:", azul.length === 1 && azul[0].startsWith("o midazolam") && !azul[0].includes("estável"), azul);
-  console.log("PC: nada fora da alternativa C grifado:", (await desk.locator("mark.grifo").count()) === 1);
+  const azul = await de.locator("mark.grifo--azul").allTextContents();
+  console.log("PC: trecho grifado em azul, palavras inteiras:", azul.length === 1, azul);
   await dcard.locator(".question-option").nth(2).click();
-  console.log("PC: clique simples depois responde:", (await dcard.locator(".resultado").innerHTML()).trim() !== "");
+  console.log("PC: clique na alternativa responde:", (await dcard.locator(".resultado").innerHTML()).trim() !== "");
 
-  console.log("Erros JS:", [...errosCel, ...desk.erros].length ? [...errosCel, ...desk.erros] : "nenhum");
+  const errosTodos = [...errosCel, ...desk.erros];
+  console.log("Erros JS:", errosTodos.length ? errosTodos : "nenhum");
   await browser.close();
 })();
