@@ -450,6 +450,16 @@ def personagens(novo):
     return novo
 
 
+def desempenho(novo):
+    """Vidros e outros materiais transparentes de dois lados: o three.js desenha cada um duas vezes
+    e marca o material como alterado a cada quadro, o que o obriga a refazer a escolha de shader
+    de dezenas de objetos por quadro. Desenhar numa passada só tira esse custo (a diferença visual
+    em vidro fino é imperceptível)."""
+    a = "X.transparent===!0&&X.side===Wo&&X.forceSinglePass===!1?"
+    assert novo.count(a) == 1, "trecho do three.js para vidros mudou"
+    return novo.replace(a, "!1?")
+
+
 def rocketbox(novo):
     """Personagens realistas (rocketbox.js + app/hospital/gente/pacote.js, Microsoft Rocketbox, MIT): substituem os
     bonecos de peças. Sem o pacote (ou com ?rb=0 no endereço), volta o boneco antigo."""
@@ -1391,6 +1401,7 @@ def main():
     texto = texto.replace("</style>", "@media(pointer:coarse) and (max-width:620px){#vdn-acao{left:152px;right:8px;transform:none;bottom:112px;padding:9px 12px;font-size:.9em}}</style>", 1)
 
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
+    texto = desempenho(texto)
     with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
     with open(os.path.join(os.path.dirname(SAIDA), "questoes-extra.json"), "w", encoding="utf-8", newline="\n") as f:

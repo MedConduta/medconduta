@@ -70,7 +70,8 @@ window.__huRB = function (u, ctx) {
       for (const k in at) g.setAttribute(k, at[k]);
       g.setIndex(ix);
       const [a0, n0, n1] = lo ? IL : IF;
-      g.addGroup(a0, n0, 0); if (n1) g.addGroup(a0 + n0, n1, 1);
+      // de longe, corpo e cabelo num desenho só (com o material do cabelo)
+      if (lo) g.addGroup(a0, n0 + n1, 1); else { g.addGroup(a0, n0, 0); if (n1) g.addGroup(a0 + n0, n1, 1); }
       g.boundingSphere = new u.Sphere(new V3(0, 0.9, 0), 1.25);
       g.boundingBox = new u.Box3(new V3(-0.7, -0.1, -0.7), new V3(0.7, 1.95, 0.7));
       return g;
@@ -295,6 +296,9 @@ window.__huRB = function (u, ctx) {
     let dy = yr - (V.ry0 ?? yr);
     dy = Math.atan2(TA(dy), nA(dy)); V.ry0 = yr;
     V.gi = (V.gi || 0) + ((X > 0 ? dy / X : 0) - (V.gi || 0)) * Math.min(1, X * 5);
+    // fora da tela: só avança o tempo (o passo é calculado de novo quando a pessoa voltar a aparecer)
+    const fr = V.malha && V.malha.userData.fr;
+    if (fr != null && CAM.fr - fr > 2) { V.rbT = (V.rbT || 0) + X; V.rbG = G; V.rbJ = Jl; V.rbD = 1; return; }
     const inc = Math.max(-0.1, Math.min(0.1, -V.gi * 0.045 * G));
     // pernas
     const o = (0.4 + 0.34 * B) * am, e = 0.2 * B, QA = (1 + 0.75 * B) * am, q = (0.1 + 0.2 * B) * am;
@@ -477,7 +481,7 @@ window.__huRB = function (u, ctx) {
     for (const gr of (lo ? S.gl : S.g).groups) {
       const mp = new Map(), vi = [], id = new Uint16Array(gr.count);
       for (let j = 0; j < gr.count; j++) { const v = ix[gr.start + j]; let n = mp.get(v); if (n === undefined) { n = vi.length; mp.set(v, n); vi.push(v); } id[j] = n; }
-      out.push({ vi: Uint16Array.from(vi), id });
+      out.push({ vi: Uint16Array.from(vi), id, mi: gr.materialIndex });
     }
     return (S[k] = out);
   }
@@ -508,9 +512,9 @@ window.__huRB = function (u, ctx) {
       bg.setAttribute("normal", new u.BufferAttribute(nn, 3));
       bg.setAttribute("uv", new u.BufferAttribute(uu, 2, true));
       bg.setIndex(new u.BufferAttribute(pt.id.slice(), 1));
-      const key = "rb_" + mats[gi] + (tom ? "_" + tom : "");
+      const key = "rb_" + mats[pt.mi] + (tom ? "_" + tom : "");
       // material próprio para os parados (dividir com os animados obriga o three a recompilar a escolha de shader a cada desenho)
-      if (!ctx.Cg[key]) { const m0 = mat(mats[gi], tom), m = m0.clone(); m.name = m0.name + "_s"; ctx.Cg[key] = m; }
+      if (!ctx.Cg[key]) { const m0 = mat(mats[pt.mi], tom), m = m0.clone(); m.name = m0.name + "_s"; ctx.Cg[key] = m; }
       (E.b[key] ||= []).push(bg);
     });
   }
