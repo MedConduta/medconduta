@@ -632,7 +632,7 @@ window.__huRB = function (u, ctx) {
       const ch = Math.min(ps.pos("L_Foot").y - r.S.hF, ps.pos("R_Foot").y - r.S.hF);
       assa(E, r.S, ps, new V3(0, -ch, 0.02), r.tom, ehLo(), false);
     });
-    s.mk ? E.mark("manta", 0, 0.1, 0.3, s.manta || "#8fb9c9") : ctx.lencol(E, s.manta || "#8fb9c9", cri ? { grav: s.barriga, y: 0.08, h: 0.12, w: 0.34, cai: 0.2, z0: 0.15 } : { grav: s.barriga, y: 0.13, h: 0.16, w: 0.48, cai: 0.2, z0: -0.3 }); // o lençol cobre o corpo do peito aos pés
+    ctx.lencol(E, s.manta || "#8fb9c9", cri ? { grav: s.barriga, y: 0.08, h: 0.12, w: 0.34, cai: 0.2, z0: 0.15 } : { grav: s.barriga, y: 0.13, h: 0.16, w: 0.48, cai: 0.2, z0: -0.3 }); // o lençol cobre o corpo do peito aos pés
     if (s.o2) { E.sph(0, 0.265, -0.7, 0.045, "#bfeef2", { m: "gel", ry2: 0.03 }); E.tube([[0, 0.28, -0.68], [0.2, 0.24, -0.5], [0.4, 0.5, -0.9]], 0.007, "#bfe6ea"); }
   }
 
