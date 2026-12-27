@@ -450,6 +450,21 @@ def personagens(novo):
     return novo
 
 
+def rocketbox(novo):
+    """Personagens realistas (rocketbox.js + app/hospital/gente/pacote.js, Microsoft Rocketbox, MIT): substituem os
+    bonecos de peças. Sem o pacote (ou com ?rb=0 no endereço), volta o boneco antigo."""
+    rb = open(os.path.join(AQUI, "rocketbox.js"), encoding="utf-8").read()
+    velho = "return{limpa:()=>{b.forEach(E=>E.solta()),b.clear()},avatar:aA,anda:SA,"
+    assert novo.count(velho) == 1
+    nv = ("const RBX=window.__huRB&&window.__huRB(u,{Cg:MA,HUP,lencol:t,old:{avatar:aA,anda:SA,paciente:a,sentada:K,empe:huPe}});window.__huRBX=RBX;"
+          "return{limpa:()=>{b.forEach(E=>E.solta()),b.clear()},avatar:RBX?RBX.avatar:aA,anda:RBX?RBX.anda:SA,")
+    novo = novo.replace(velho, nv)
+    velho = "paciente:a,sentada:K,empe:huPe,"
+    assert novo.count(velho) == 1
+    novo = novo.replace(velho, "paciente:RBX?RBX.paciente:a,sentada:RBX?RBX.sentada:K,empe:RBX?RBX.empe:huPe,")
+    return rb + "\n" + novo
+
+
 def main():
     modelo = os.path.join(AQUI, "modelo.html.gz")
     base = gzip.open(modelo, "rt", encoding="utf-8").read()
@@ -1222,6 +1237,7 @@ def main():
         assert novo.count(velho) == 1, velho[:50]
         novo = novo.replace(velho, nv)
     novo = personagens(novo)
+    novo = rocketbox(novo)
     # quem espera sentado (longarinas, poltronas, salas): mãos no colo, celular, livro, tablet ou curvado, sorteado
     velho = 'function Ls(o,a,e,i){gente().sentada(o,a,e,i)}'
     assert texto.count(velho) == 1
@@ -1328,7 +1344,7 @@ def main():
              'const mm=window.matchMedia.bind(window);window.matchMedia=q=>/pointer:\\s*coarse/.test(q)?{matches:!0,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:mm(q);'
              'for(const sh of document.styleSheets){try{for(const r of sh.cssRules)if(r.media&&/pointer:\\s*coarse/.test(r.media.mediaText))r.media.mediaText=r.media.mediaText.replace(/\\(pointer:\\s*coarse\\)/g,"all")}catch{}}}</script>')
     assert texto.count("</style></head><body>") == 1
-    texto = texto.replace("</style></head><body>", "</style></head><body>" + TOQUE, 1)
+    texto = texto.replace("</style></head><body>", "</style></head><body>" + TOQUE + '<script src="gente/pacote.js"></script>', 1)
     cat_de = {x["id"]: x["categoria"] for x in json.load(open(os.path.join(DATA, "temas.json"), encoding="utf-8"))}
     cats = sorted({cat_de.get(tm["n"], "Outros") for tm in wc})
     painel = {"cats": cats, "t": [[cats.index(cat_de.get(tm["n"], "Outros")), len(tm["q"]) + len(EXTRAS.get(tm["n"], []))] for tm in wc]}
