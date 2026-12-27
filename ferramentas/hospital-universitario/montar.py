@@ -450,6 +450,32 @@ def personagens(novo):
     return novo
 
 
+FALAS_RECEPCAO = [
+    "Bom plantão! Os pacientes de hoje já estão nos setores.",
+    "Classificação de risco: vermelho é atendimento imediato; laranja, em até 10 minutos.",
+    "Na classificação de risco, amarelo é em até 60 minutos, verde em até 120 e azul em até 240.",
+    "Dor torácica na chegada: o ECG sai em até 10 minutos.",
+    "Procurando um setor? O mapa no canto da tela leva você até lá.",
+    "Higiene das mãos nos cinco momentos, em todo atendimento.",
+    "Notificação compulsória imediata: em até 24 horas.",
+]
+
+
+def recepcao(texto):
+    """Quem atende nos balcões de recepção também fala, num balão como o dos pacientes."""
+    velho = "o.at(0,.0,-.32,0,()=>X.gente().sentada(o,X.He(X.Ne.PELES),['#1f7a8c','#7a5bb8','#2f6fc4'][i%3],X.He(X.Ne.CAB)))"
+    assert texto.count(velho) == 1, "balcão de recepção"
+    novo = (velho + ";{const e=o.top.elements,y=1.5,z=-.32,F=window.__huRecepF,L=window.__huRecep||(window.__huRecep=[]);"
+            "L.push({tm:{pq:F[(L.length+(window.__huRecepN=(window.__huRecepN||0)+1))%F.length],huB:[e[4]*y+e[8]*z+e[12],e[5]*y+e[9]*z+e[13],e[6]*y+e[10]*z+e[14]]}})}")
+    texto = texto.replace(velho, novo)
+    velho = "H.clear(),P.length=0,r.est=[],"
+    assert texto.count(velho) == 1, "troca de andar"
+    texto = texto.replace(velho, "H.clear(),P.length=0,window.__huRecep=[],r.est=[],")
+    texto = texto.replace("<script", "<script>window.__huRecepF=" + json.dumps(FALAS_RECEPCAO, ensure_ascii=False) + ";</script><script", 1)
+    return texto
+
+
+
 def desempenho(novo):
     """Vidros e outros materiais transparentes de dois lados: o three.js desenha cada um duas vezes
     e marca o material como alterado a cada quadro, o que o obriga a refazer a escolha de shader
@@ -999,7 +1025,7 @@ def main():
         'const sp=new ga.Sprite(new ga.SpriteMaterial({map:tx,transparent:!0,fog:!1,toneMapped:!1,depthWrite:!1}));const w=1.75;sp.scale.set(w,w*c.height/512,1);sp.userData.a=c.height/512;sp.center.set(.5,0);sp.renderOrder=6;return sp}'
         'let huFM=null;function huFaixas(){for(const q of ja.par){const m=q.m;if(!m||m.userData.huF)continue;m.userData.huF=1;const bb=new ga.Box3().setFromObject(m);if(bb.isEmpty())continue;const top=bb.max.y,h=4.06-top;if(h<.05||top<2)continue;huFM=huFM||new ga.MeshLambertMaterial({color:"#eef0ee"});const tx=bb.max.x-bb.min.x,tz=bb.max.z-bb.min.z,f=new ga.Mesh(new ga.BoxGeometry(tx,h,tz),huFM);f.position.copy(m.worldToLocal(new ga.Vector3((bb.min.x+bb.max.x)/2,top+h/2,(bb.min.z+bb.max.z)/2)));m.add(f)}}'
         'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}huCamIni();huAbre();huLimAviso();const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
-        'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,Oa.cfg&&Oa.cfg.cam==="l"?1:3):[];'
+        'const L=on?ja.est.concat(window.__huRecep||[]).filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,Oa.cfg&&Oa.cfg.cam==="l"?1:3):[];'
         'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
         'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}const dc=sp.position.distanceTo(ti.position),dh=Math.hypot(sp.position.x-ti.position.x,sp.position.z-ti.position.z),dj=Math.hypot(Fa.x-ti.position.x,Fa.z-ti.position.z),lv=2*dc*Math.tan(ti.fov*Math.PI/360)*ti.aspect;sp.material.opacity=dh<dj*.8?0:Math.min(1,(8-d)/1.5,Math.max(0,(dc-1.3)/.9));sp.visible=sp.material.opacity>.02;const k=Math.min(1.3*Math.max(1,Math.min(1.8,re.dd/8)),dc*.42,lv*.34);sp.scale.set(k,k*sp.userData.a,1)}}')
     # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
@@ -1437,6 +1463,7 @@ def main():
 
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     texto = desempenho(texto)
+    texto = recepcao(texto)
     with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
     with open(os.path.join(os.path.dirname(SAIDA), "questoes-extra.json"), "w", encoding="utf-8", newline="\n") as f:
