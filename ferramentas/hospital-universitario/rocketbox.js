@@ -438,6 +438,27 @@ window.__huRB = function (u, ctx) {
     }
     return M;
   }
+  // mão que encosta no rosto: se ela entra na cabeça (corpos e cabeças variam de boneco para boneco),
+  // abre um pouco o cotovelo e o ombro até a mão ficar apoiada por fora, perto de onde dói
+  function maoFora(S, op) {
+    let ps = posa(S, op), perto = false;
+    if (!op.ang) return { ps, perto };
+    const ang = { ...op.ang };
+    for (let it = 0; it < 16; it++) {
+      const H = ps.pos("Head"), Nk = ps.pos("Neck"), up = H.clone().sub(Nk).normalize();
+      const c = H.clone().addScaledVector(up, 0.09);
+      let mexe = false;
+      for (const [L, kb, kc] of [["R", "be", "cote"], ["L", "bd", "cotd"]]  /* "be" move o osso R (lados trocados no mapeamento VB) */) {
+        const h = ps.pos(L + "_Hand"), f = ps.pos(L + "_Forearm"), dir = h.clone().sub(f).normalize();
+        const d = Math.min(h.distanceTo(c) - 0.02, h.clone().addScaledVector(dir, 0.08).distanceTo(c), h.clone().addScaledVector(dir, 0.15).distanceTo(c) + 0.015);
+        if (d < 0.3) perto = true;
+        if (d < 0.14 && ang[kc]) { ang[kc] = [ang[kc][0] * 0.97, ang[kc][1], ang[kc][2]]; if (ang[kb]) ang[kb] = [ang[kb][0] * 0.99, ang[kb][1], ang[kb][2]]; mexe = true; }
+      }
+      if (!mexe) break;
+      ps = posa(S, { ...op, ang });
+    }
+    return { ps, perto };
+  }
   function posa(S, op) {
     const N = S.N, P = new Float32Array(N * 4), T = new Float32Array(N * 4), WQ = new Float32Array(N * 4), rp = new V3(), r2 = new V3();
     for (let i = 0; i < N; i++) S.rest[i].q.toArray(P, i * 4);
@@ -580,10 +601,10 @@ window.__huRB = function (u, ctx) {
     if (!ps0 || V.pose === "colo" || V.pose === "colo2") op = { clip: "sit_chair_idle_neutral_01", t: Math.random() * 10, ang: { cabeca: [0, (Math.random() - 0.5) * 0.5, 0] } };
     else if (ps0.obj === "celular" && !V.forcaAng) op = { clip: "sit_chair_idle_neutral_01", t: 2, sup: "cell_phone_textmessage", supT: 2 + Math.random() * 2.3 };
     else op = { ang: { ...SENTA, ...ps0, cabeca: [ps0.cabeca ? ps0.cabeca[0] : 0.04, (Math.random() - 0.5) * (ps0.obj ? 0.25 : 0.5), 0] } };
-    const ps = posa(r.S, op);
+    const { ps, perto } = maoFora(r.S, op);
     const q = ps.pos("L_Thigh").add(ps.pos("R_Thigh")).multiplyScalar(0.5);
     const off = new V3(-q.x, 0.545 - q.y, -0.12 - q.z);
-    assa(E, r.S, ps, off, r.tom, ehLo(), (ps0 && (ps0.obj || /aflito|tripe|queixo|cabeca/.test(V.pose)) ? 0.2 : 1));
+    assa(E, r.S, ps, off, r.tom, ehLo(), (perto ? 0 : ps0 && ps0.obj ? 0.2 : 1));
     ps0 && obj(E, ps, off, op.sup ? "celular" : ps0.obj);
     window.__rbN = (window.__rbN || 0) + 1;
   }
@@ -593,10 +614,10 @@ window.__huRB = function (u, ctx) {
     if (!r) return ctx.old.empe(E, pele, uni, cab, V);
     const ps0 = HUP[V.pose] || HUP.p_aflito || {};
     const op = ps0.obj === "celular" ? { clip: "cell_phone_textmessage", t: 2 + Math.random() * 2.3 } : { t: Math.random() * 2, ang: { ...ps0, cabeca: [ps0.cabeca ? ps0.cabeca[0] : 0, (Math.random() - 0.5) * 0.3, 0] } };
-    const ps = posa(r.S, op);
+    const { ps, perto } = maoFora(r.S, op);
     const ch = Math.min(ps.pos("L_Toe0").y - r.S.hT, ps.pos("R_Toe0").y - r.S.hT, ps.pos("L_Foot").y - r.S.hF, ps.pos("R_Foot").y - r.S.hF);
     const off = new V3(0, -ch, 0);
-    assa(E, r.S, ps, off, r.tom, ehLo(), (ps0 && (ps0.obj || /aflito|tripe|queixo|cabeca/.test(V.pose)) ? 0.2 : 1));
+    assa(E, r.S, ps, off, r.tom, ehLo(), (perto ? 0 : ps0 && ps0.obj ? 0.2 : 1));
     ps0.obj && obj(E, ps, off, ps0.obj);
   }
   // deitado na maca: a pose em pé girada, braços ao longo do corpo, cabeça no travesseiro, coberto pelo lençol
