@@ -450,6 +450,32 @@ def personagens(novo):
     return novo
 
 
+FALAS_RECEPCAO = [
+    "Bom plantão! Os pacientes de hoje já estão nos setores.",
+    "Classificação de risco: vermelho é atendimento imediato; laranja, em até 10 minutos.",
+    "Na classificação de risco, amarelo é em até 60 minutos, verde em até 120 e azul em até 240.",
+    "Dor torácica na chegada: o ECG sai em até 10 minutos.",
+    "Procurando um setor? O mapa no canto da tela leva você até lá.",
+    "Higiene das mãos nos cinco momentos, em todo atendimento.",
+    "Notificação compulsória imediata: em até 24 horas.",
+]
+
+
+def recepcao(texto):
+    """Quem atende nos balcões de recepção também fala, num balão como o dos pacientes."""
+    velho = "o.at(0,.0,-.32,0,()=>X.gente().sentada(o,X.He(X.Ne.PELES),['#1f7a8c','#7a5bb8','#2f6fc4'][i%3],X.He(X.Ne.CAB)))"
+    assert texto.count(velho) == 1, "balcão de recepção"
+    novo = (velho + ";{const e=o.top.elements,y=1.5,z=-.32,F=window.__huRecepF,L=window.__huRecep||(window.__huRecep=[]);"
+            "L.push({tm:{pq:F[(L.length+(window.__huRecepN=(window.__huRecepN||0)+1))%F.length],huB:[e[4]*y+e[8]*z+e[12],e[5]*y+e[9]*z+e[13],e[6]*y+e[10]*z+e[14]]}})}")
+    texto = texto.replace(velho, novo)
+    velho = "H.clear(),P.length=0,r.est=[],"
+    assert texto.count(velho) == 1, "troca de andar"
+    texto = texto.replace(velho, "H.clear(),P.length=0,window.__huRecep=[],r.est=[],")
+    texto = texto.replace("<script", "<script>window.__huRecepF=" + json.dumps(FALAS_RECEPCAO, ensure_ascii=False) + ";</script><script", 1)
+    return texto
+
+
+
 def desempenho(novo):
     """Vidros e outros materiais transparentes de dois lados: o three.js desenha cada um duas vezes
     e marca o material como alterado a cada quadro, o que o obriga a refazer a escolha de shader
@@ -532,7 +558,24 @@ def main():
     # 2) faculdade: mantém o bloco UNI (ícones, móveis e lousas) e troca os dois andares
     i_uni = next(i for i, l in enumerate(L) if l.startswith("const UNI=(()=>{"))
     i_fim_uni = next(i for i in range(i_uni, len(L)) if L[i].startswith("return{icones,simbolos,moveis,tamanhos,centros}})();"))
-    L[i_fim_uni] = "return{icones,simbolos,moveis,tamanhos,centros,turma}})();"
+    # quadro de vidro pequeno, com moldura e pés de alumínio, encostado na parede da entrada, com piloto azul, vermelho e amarelo (no lugar da lousa da sala de aula)
+    L[i_fim_uni] = (
+        "const vidroDes=(t,l)=>(g,w,h)=>{const F='\"Saira Semi Condensed\",sans-serif';g.fillStyle='#f3f8fa';g.fillRect(0,0,w,h);"
+        "g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(w*.55,0);g.lineTo(w*.72,0);g.lineTo(w*.42,h);g.lineTo(w*.25,h);g.fill();"
+        "g.textBaseline='middle';g.textAlign='left';let n=60;do{g.font=`700 ${n}px ${F}`;n-=2}while(g.measureText(t).width>w-80);"
+        "const tw=g.measureText(t).width;g.fillStyle='rgba(242,194,48,.55)';g.fillRect(34,62,tw+12,28);g.fillStyle='#cf2f2f';g.fillText(t,40,56);"
+        "l.forEach((x,i)=>{let k=48;g.fillStyle='#1d58b8';do{g.font=`600 ${k}px ${F}`;k-=2}while(g.measureText(x).width>w-110);"
+        "const y=140+i*(h-170)/Math.max(5,l.length);g.fillText(x,70,y);g.fillStyle='#e8b820';g.beginPath();g.arc(46,y,9,0,7);g.fill()})};\n"
+        "const vidro=(ch,t,l)=>(o,w,{X,quadro})=>{const r=X.BE.posto(o,w);o.at(-8.2,0,6.2,PI,()=>{"
+        "o.box(0,1.55,.05,1.58,.98,.02,'#e9f3f6',{m:'liso',r:.008});"
+        "for(const sx of[-1,1]){o.box(sx*.84,1.04,.06,.035,2.08,.035,'#c3ccd4',{m:'metal'});o.box(sx*.84,.025,.06,.06,.05,.5,'#9aa6b0',{m:'metal'})}"  # pés de alumínio: quadro móvel encostado na parede
+
+        "for(const sy of[-1,1])o.box(0,1.55+sy*.5,.06,1.72,.03,.03,'#c3ccd4',{m:'metal'});"
+        "o.box(0,1.02,.09,1.0,.025,.08,'#c3ccd4',{m:'metal'});"
+        "['#1d58b8','#cf2f2f','#e8b820'].forEach((c,i)=>{o.box(-.3+i*.15,1.047,.09,.12,.024,.024,'#f2f2f2');o.box(-.25+i*.15,1.047,.09,.03,.026,.026,c)});"
+        "quadro(o,0,1.55,.064,1.5,.9,ch,900,540,vidroDes(t,l))});return r};\n"
+        "return{icones,simbolos,moveis,tamanhos,centros,turma,vidro}})();"
+    )
     i_corr = next(i for i, l in enumerate(L) if l.startswith("window.__vdnCorr="))
     andares_js = []
     for nome, sub, cor, cor2, salas in S.FACULDADE:
@@ -540,13 +583,14 @@ def main():
         for k, (sid, sn, sd, scor, icone, ids, eq) in enumerate(salas):
             dicas = dicas_do_setor(ids, temas_por_id)
             tit, linhas = lousa(dicas, sn)
-            centros.append(f"c{sid}:UNI.turma('c{sid}',{js(tit)},{js(linhas)},null,4,2)")
+            centros.append(f"c{sid}:UNI.vidro('c{sid}',{js(tit)},{js(linhas)})")
             resp, fala, cols = eq
             setores_js.append({
                 "id": sid, "n": sn, "d": sd, "cor": scor, "icone": icone,
                 "piso": ["madeira", "vinil", "tapete"][k % 3],
-                "A": [["uCarteira", "uCavalete", "uEstudo"], ["uCavalete", "uEstudo", "uCarteira"], ["uEstudo", "uCarteira", "uMural"]][k % 3],
-                "I": ["uCarteira"], "centro": f"c{sid}",
+                # sem sala de aula no meio dos pacientes: no centro fica um posto de atendimento, e a dica vai num quadro de vidro na parede
+                "A": [["mesa", "painel", "estante"], ["painel", "mesa", "estante"], ["mesa", "estante", "painel"]][k % 3],
+                "I": ["mesa"], "centro": f"c{sid}",
                 "equipe": {"m": pessoa(resp), "fala": fala,
                            "eq": [pessoa(c, dicas[(j + 1) % len(dicas)] if dicas else None) for j, c in enumerate(cols)]},
             })
@@ -716,7 +760,18 @@ def main():
         + h('Sapato', cores('sapato', 'SAPATO'))
         + h('Acessórios', '<button class="pl ${e.jaleco?"on":""}" data-t="jaleco">Jaleco</button><button class="pl ${e.esteto?"on":""}" data-t="esteto">Estetoscópio</button><button class="pl ${e.touca?"on":""}" data-t="touca">Touca cirúrgica</button>')
         + fim)
+    # com os personagens realistas, as peças do editor não se aplicam: no lugar delas, uma galeria dos personagens prontos
+    galeria = ('${window.__huRBX?`<h3>Escolha o seu personagem</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px">'
+        '${(()=>{const sel=e.rb||gb().rb;return window.__huRBX.galeria().map(g=>`<button data-rb="${g.k}" aria-label="${g.n}" style="padding:0;border:2px solid ${sel===g.k?"#d4a72c":"transparent"};border-radius:10px;background:#eef2f6;overflow:hidden;cursor:pointer;text-align:center;color:#1d2b3a">'
+        '<img src="gente/retratos/${g.f}.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover"><small style="display:block;padding:4px 3px 6px;font-size:.72em;line-height:1.2">${g.n}</small></button>`).join("")})()}</div>'
+        + '`:`')
+    cab = '<canvas id="pv" width="1" height="1" hidden></canvas>'
+    i0 = html.index(cab) + len(cab)
+    html = html[:i0] + galeria + html[i0:-len(fim)] + '`}' + fim
     texto = texto[:a] + html + texto[b:]
+    velho = 'o.querySelectorAll("[data-t]").forEach(r=>r.onclick=()=>{e[r.dataset.t]=e[r.dataset.t]?0:1,Ho(),zg(),a()})};return a(),Vr.style'
+    assert texto.count(velho) == 1
+    texto = texto.replace(velho, velho.replace('})};return a()', '}),o.querySelectorAll("[data-rb]").forEach(r=>r.onclick=()=>{e.rb=r.dataset.rb,Ho(),zg(),a()})};return a()'))
     # Prática: tira as duas práticas de enfermagem sem setor (gotejamento e dimensionamento) que travavam a tela
     a = texto.index(',{id:"gotas",'); b = texto.index('},{id:"', a + 5) + 1
     texto = texto[:a] + texto[b:]
@@ -970,7 +1025,7 @@ def main():
         'const sp=new ga.Sprite(new ga.SpriteMaterial({map:tx,transparent:!0,fog:!1,toneMapped:!1,depthWrite:!1}));const w=1.75;sp.scale.set(w,w*c.height/512,1);sp.userData.a=c.height/512;sp.center.set(.5,0);sp.renderOrder=6;return sp}'
         'let huFM=null;function huFaixas(){for(const q of ja.par){const m=q.m;if(!m||m.userData.huF)continue;m.userData.huF=1;const bb=new ga.Box3().setFromObject(m);if(bb.isEmpty())continue;const top=bb.max.y,h=4.06-top;if(h<.05||top<2)continue;huFM=huFM||new ga.MeshLambertMaterial({color:"#eef0ee"});const tx=bb.max.x-bb.min.x,tz=bb.max.z-bb.min.z,f=new ga.Mesh(new ga.BoxGeometry(tx,h,tz),huFM);f.position.copy(m.worldToLocal(new ga.Vector3((bb.min.x+bb.max.x)/2,top+h/2,(bb.min.z+bb.max.z)/2)));m.add(f)}}'
         'function huFala(){if(huTk++%3)return;try{huFaixas()}catch(e){}huCamIni();huAbre();huLimAviso();const on=uo==="mundo"&&!te("#modal").classList.contains("on");'
-        'const L=on?ja.est.filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,Oa.cfg&&Oa.cfg.cam==="l"?1:3):[];'
+        'const L=on?ja.est.concat(window.__huRecep||[]).filter(e=>e.tm.pq&&e.tm.huB).map(e=>[e,Math.hypot(e.tm.huB[0]-Fa.x,e.tm.huB[2]-Fa.z)]).filter(a=>a[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,Oa.cfg&&Oa.cfg.cam==="l"?1:3):[];'
         'const q=new Set(L.map(a=>a[0]));for(const[e,sp]of huS)if(!q.has(e)){ja.cena.remove(sp);sp.material.map.dispose();sp.material.dispose();huS.delete(e)}'
         'for(const[e,d]of L){let sp=huS.get(e);if(!sp){sp=huBalaoTx(e.tm.pq);sp.position.set(...e.tm.huB);ja.cena.add(sp);huS.set(e,sp)}const dc=sp.position.distanceTo(ti.position),dh=Math.hypot(sp.position.x-ti.position.x,sp.position.z-ti.position.z),dj=Math.hypot(Fa.x-ti.position.x,Fa.z-ti.position.z),lv=2*dc*Math.tan(ti.fov*Math.PI/360)*ti.aspect;sp.material.opacity=dh<dj*.8?0:Math.min(1,(8-d)/1.5,Math.max(0,(dc-1.3)/.9));sp.visible=sp.material.opacity>.02;const k=Math.min(1.3*Math.max(1,Math.min(1.8,re.dd/8)),dc*.42,lv*.34);sp.scale.set(k,k*sp.userData.a,1)}}')
     # nomes dos temas nunca por baixo do menu, do cartão da ala, dos painéis ou do minimapa:
@@ -1251,7 +1306,13 @@ def main():
     # quem espera sentado (longarinas, poltronas, salas): mãos no colo, celular, livro, tablet ou curvado, sorteado
     velho = 'function Ls(o,a,e,i){gente().sentada(o,a,e,i)}'
     assert texto.count(velho) == 1
-    texto = texto.replace(velho, 'function Ls(o,a,e,i){gente().sentada(o,a,e,i,e==="#fbfaf6"?{}:{pose:He(["colo","colo2","celular","celular","celular","livro","tablet","colo","aflito","celular","livro","colo2","tablet","colo"])})}')
+    texto = texto.replace(velho, 'function Ls(o,a,e,i,x){gente().sentada(o,a,e,i,{...(e==="#fbfaf6"?{}:{pose:He(["colo","colo2","celular","celular","celular","livro","tablet","colo","aflito","celular","livro","colo2","tablet","colo"])}),...x})}')
+    # quem senta em poltrona vai mais à frente (assento fundo; antes as pernas atravessavam o assento)
+    for v0, v1 in (("e%2&&Ls(o,He(Ne.PELES),He([\"#e6dcc9\",\"#c0506b\",\"#2e8b62\"]),He(Ne.CAB))", "e%2&&Ls(o,He(Ne.PELES),He([\"#e6dcc9\",\"#c0506b\",\"#2e8b62\"]),He(Ne.CAB),{pol:1})"),
+                   ("()=>Ls(o,He(Ne.PELES),\"#e6dcc9\",\"#8f8d8a\"))},sofa:", "()=>Ls(o,He(Ne.PELES),\"#e6dcc9\",\"#8f8d8a\",{pol:1}))},sofa:"),
+                   ("X.Pa.poltrona(o,'#2aa6a0');X.gente().sentada(o,X.He(X.Ne.PELES),'#e0c56b',X.He(X.Ne.CAB))", "X.Pa.poltrona(o,'#2aa6a0');X.gente().sentada(o,X.He(X.Ne.PELES),'#e0c56b',X.He(X.Ne.CAB),{pol:1})")):
+        if v0 in texto: texto = texto.replace(v0, v1)
+        else: print("aviso: poltrona não achada:", v0[:50])
     a = texto.index("window.__vdnPecas=")
     b = texto.index("\n", a)
     texto = texto[:a] + "/* peças das pessoas: ver ferramentas/hospital-universitario/pessoas2.js.gz */" + texto[b:]
@@ -1266,7 +1327,7 @@ def main():
         "o.cabelo=a.touca?'curto':({militar:'raspado',social:'social',lateral:'lateral',topete:'topete',degrade:'social',crespo:'afro',cachom:'cacho',curto:'curto',careca:'raspado',"
         "longo:'longo',chanel:'chanel',rabo:'rabo',coque:'coque',cacho:'cacho',afro:'afro',trancas:'tranca',pixie:'franja'})[a.cabelo]||(o.fem?'longo':'social');"
         "delete o.extra;delete o.livre;delete o.iris;delete o.batom;o.oculos=a.oculos?1:0;o.barba=o.fem?0:a.barba===1?1:a.barba===2?2:a.bigode?3:0;"
-        "if(c<1)o.peso=-.6;else if(c>1.2)o.peso=.5;else if(c>1)o.forca=.6;delete o.corpo;return o}")
+        "if(c<1)o.peso=-.6;else if(c>1.2)o.peso=.5;else if(c>1)o.forca=.6;delete o.corpo;o.rb=a.rb||(window.__huRBX&&window.__huRBX.padrao(o));return o}")
 
     # revisão geral: textos de celular, busca, contagem da capa e chip da missão longe do controle
     for velho, novo in [
@@ -1402,6 +1463,7 @@ def main():
 
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     texto = desempenho(texto)
+    texto = recepcao(texto)
     with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
     with open(os.path.join(os.path.dirname(SAIDA), "questoes-extra.json"), "w", encoding="utf-8", newline="\n") as f:

@@ -438,6 +438,27 @@ window.__huRB = function (u, ctx) {
     }
     return M;
   }
+  // mão que encosta no rosto: se ela entra na cabeça (corpos e cabeças variam de boneco para boneco),
+  // abre um pouco o cotovelo e o ombro até a mão ficar apoiada por fora, perto de onde dói
+  function maoFora(S, op) {
+    let ps = posa(S, op), perto = false;
+    if (!op.ang) return { ps, perto };
+    const ang = { ...op.ang };
+    for (let it = 0; it < 16; it++) {
+      const H = ps.pos("Head"), Nk = ps.pos("Neck"), up = H.clone().sub(Nk).normalize();
+      const c = H.clone().addScaledVector(up, 0.09);
+      let mexe = false;
+      for (const [L, kb, kc] of [["R", "be", "cote"], ["L", "bd", "cotd"]]  /* "be" move o osso R (lados trocados no mapeamento VB) */) {
+        const h = ps.pos(L + "_Hand"), f = ps.pos(L + "_Forearm"), dir = h.clone().sub(f).normalize();
+        const d = Math.min(h.distanceTo(c) - 0.02, h.clone().addScaledVector(dir, 0.08).distanceTo(c), h.clone().addScaledVector(dir, 0.15).distanceTo(c) + 0.015);
+        if (d < 0.3) perto = true;
+        if (d < 0.14 && ang[kc]) { ang[kc] = [ang[kc][0] * 0.97, ang[kc][1], ang[kc][2]]; if (ang[kb]) ang[kb] = [ang[kb][0] * 0.99, ang[kb][1], ang[kb][2]]; mexe = true; }
+      }
+      if (!mexe) break;
+      ps = posa(S, { ...op, ang });
+    }
+    return { ps, perto };
+  }
   function posa(S, op) {
     const N = S.N, P = new Float32Array(N * 4), T = new Float32Array(N * 4), WQ = new Float32Array(N * 4), rp = new V3(), r2 = new V3();
     for (let i = 0; i < N; i++) S.rest[i].q.toArray(P, i * 4);
@@ -486,14 +507,40 @@ window.__huRB = function (u, ctx) {
     return (S[k] = out);
   }
   // cozinha a pose: pele por CPU (4 ossos por vértice) e entrega cada material ao construtor (E.b["rb_..."])
-  function assa(E, S, ps, off, tom, lo) {
+  // movimento dos parados feito na placa de vídeo: respiração, balanço do tronco e a cabeça olhando em volta.
+  // Cada vértice leva o pivô do tronco e do pescoço, a fase da pessoa e quanto ele segue o tronco e a cabeça.
+  const SWU = { value: 0 };
+  const SWAY = (sh) => {
+    sh.uniforms.rbT = SWU;
+    sh.vertexShader = "attribute vec4 rbp;attribute vec3 rbn;attribute vec2 rbw;uniform float rbT;\n" + sh.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+      if (rbp.w >= 0.0) {
+        float ph = rbp.w;
+        vec3 h = transformed - rbn;
+        float yaw = (0.32 * sin(rbT * 0.23 + ph * 2.3) + 0.1 * sin(rbT * 0.71 + ph)) * rbw.x;
+        float cy = cos(yaw), sy = sin(yaw);
+        h = vec3(cy * h.x + sy * h.z, h.y, -sy * h.x + cy * h.z);
+        float nod = 0.05 * sin(rbT * 0.37 + ph * 1.3) * rbw.x;
+        h = vec3(h.x, h.y - nod * h.z, h.z + nod * h.y);
+        vec3 r = rbn + h - rbp.xyz;
+        float a = 0.02 * sin(rbT * 0.9 + ph) * rbw.y, b = 0.012 * sin(rbT * 0.63 + ph * 1.7) * rbw.y;
+        r = vec3(r.x - b * r.y, r.y - a * r.z + b * r.x, r.z + a * r.y);
+        float br = 0.012 * sin(rbT * 1.6 + ph) * rbw.y * smoothstep(0.05, 0.25, r.y) * (1.0 - smoothstep(0.35, 0.5, r.y));
+        r.xz *= 1.0 + br;
+        transformed = rbp.xyz + r;
+      }`);
+  };
+  const tique = () => { SWU.value = performance.now() / 1000; };
+  function assa(E, S, ps, off, tom, lo, parado) {
     const N = S.N, K = [];
+    const mov = parado !== false && !/rbm=0/.test(location.href);
+    const piv = ps.pos("Spine1").add(off).applyMatrix4(E.top), pesc = ps.pos("Neck").add(off).applyMatrix4(E.top), fase = mov ? Math.random() * 6.283 : -1;
+    const iH = S.nm.Head, iN = S.nm.Neck, cima = S.cima, ampH = typeof parado === "number" ? parado : 1; // quem segura algo ou apoia o rosto quase não vira a cabeça
     for (let i = 0; i < N; i++) K[i] = ps.M[i].clone().multiply(S.inv[i]);
     const top = E.top.clone().multiply(_m2.makeTranslation(off.x, off.y, off.z));
     const g = S.g, P = g.attributes.position.array, Nn = g.attributes.normal.array, U = g.attributes.uv.array, SI = g.attributes.skinIndex.array, SW = g.attributes.skinWeight.array;
     const pts = partes(S, lo), mats = S.mats, e = new Float32Array(16);
     pts.forEach((pt, gi) => {
-      const n = pt.vi.length, pp = new Float32Array(n * 3), nn = new Float32Array(n * 3), uu = new Uint16Array(n * 2);
+      const n = pt.vi.length, pp = new Float32Array(n * 3), nn = new Float32Array(n * 3), uu = new Uint16Array(n * 2), A4 = new Float32Array(n * 4), A3 = new Float32Array(n * 3), A2 = new Float32Array(n * 2);
       for (let j = 0; j < n; j++) {
         const v = pt.vi[j], x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2], nx = Nn[v * 3] / 127, ny = Nn[v * 3 + 1] / 127, nz = Nn[v * 3 + 2] / 127;
         e.fill(0);
@@ -506,15 +553,20 @@ window.__huRB = function (u, ctx) {
         const l = 1 / (Math.hypot(X, Y, Z) || 1);
         nn[j * 3] = X * l; nn[j * 3 + 1] = Y * l; nn[j * 3 + 2] = Z * l;
         uu[j * 2] = U[v * 2]; uu[j * 2 + 1] = U[v * 2 + 1];
+        A4[j * 4] = piv.x; A4[j * 4 + 1] = piv.y; A4[j * 4 + 2] = piv.z; A4[j * 4 + 3] = fase; A3[j * 3] = pesc.x; A3[j * 3 + 1] = pesc.y; A3[j * 3 + 2] = pesc.z;
+        let wh = 0, wc = 0;
+        for (let a = 0; a < 4; a++) { const w = SW[v * 4 + a] / 255, bi = SI[v * 4 + a]; if (bi === iH) wh += w; else if (bi === iN) wh += w * 0.4; if (cima[bi]) wc += w; }
+        A2[j * 2] = wh * ampH; A2[j * 2 + 1] = wc;
       }
       const bg = new u.BufferGeometry();
       bg.setAttribute("position", new u.BufferAttribute(pp, 3));
       bg.setAttribute("normal", new u.BufferAttribute(nn, 3));
       bg.setAttribute("uv", new u.BufferAttribute(uu, 2, true));
       bg.setIndex(new u.BufferAttribute(pt.id.slice(), 1));
+      bg.setAttribute("rbp", new u.BufferAttribute(A4, 4)); bg.setAttribute("rbn", new u.BufferAttribute(A3, 3)); bg.setAttribute("rbw", new u.BufferAttribute(A2, 2));
       const key = "rb_" + mats[pt.mi] + (tom ? "_" + tom : "");
       // material próprio para os parados (dividir com os animados obriga o three a recompilar a escolha de shader a cada desenho)
-      if (!ctx.Cg[key]) { const m0 = mat(mats[pt.mi], tom), m = m0.clone(); m.name = m0.name + "_s"; ctx.Cg[key] = m; }
+      if (!ctx.Cg[key]) { const m0 = mat(mats[pt.mi], tom), m = m0.clone(); m.name = m0.name + "_s"; m.onBeforeCompile = SWAY; m.customProgramCacheKey = () => "rbsway"; m.onBeforeRender = tique; ctx.Cg[key] = m; }
       (E.b[key] ||= []).push(bg);
     });
   }
@@ -549,10 +601,12 @@ window.__huRB = function (u, ctx) {
     if (!ps0 || V.pose === "colo" || V.pose === "colo2") op = { clip: "sit_chair_idle_neutral_01", t: Math.random() * 10, ang: { cabeca: [0, (Math.random() - 0.5) * 0.5, 0] } };
     else if (ps0.obj === "celular" && !V.forcaAng) op = { clip: "sit_chair_idle_neutral_01", t: 2, sup: "cell_phone_textmessage", supT: 2 + Math.random() * 2.3 };
     else op = { ang: { ...SENTA, ...ps0, cabeca: [ps0.cabeca ? ps0.cabeca[0] : 0.04, (Math.random() - 0.5) * (ps0.obj ? 0.25 : 0.5), 0] } };
-    const ps = posa(r.S, op);
+    const { ps, perto } = maoFora(r.S, op);
     const q = ps.pos("L_Thigh").add(ps.pos("R_Thigh")).multiplyScalar(0.5);
     const off = new V3(-q.x, 0.545 - q.y, -0.12 - q.z);
-    assa(E, r.S, ps, off, r.tom, ehLo());
+    // poltrona: assento mais fundo que o da cadeira; a pessoa senta mais à frente para os joelhos passarem da borda
+    if (V.pol) off.z = Math.max(off.z, 0.47 - Math.max(ps.pos("L_Calf").z, ps.pos("R_Calf").z));
+    assa(E, r.S, ps, off, r.tom, ehLo(), (perto ? 0 : ps0 && ps0.obj ? 0.2 : 1));
     ps0 && obj(E, ps, off, op.sup ? "celular" : ps0.obj);
     window.__rbN = (window.__rbN || 0) + 1;
   }
@@ -562,10 +616,10 @@ window.__huRB = function (u, ctx) {
     if (!r) return ctx.old.empe(E, pele, uni, cab, V);
     const ps0 = HUP[V.pose] || HUP.p_aflito || {};
     const op = ps0.obj === "celular" ? { clip: "cell_phone_textmessage", t: 2 + Math.random() * 2.3 } : { t: Math.random() * 2, ang: { ...ps0, cabeca: [ps0.cabeca ? ps0.cabeca[0] : 0, (Math.random() - 0.5) * 0.3, 0] } };
-    const ps = posa(r.S, op);
+    const { ps, perto } = maoFora(r.S, op);
     const ch = Math.min(ps.pos("L_Toe0").y - r.S.hT, ps.pos("R_Toe0").y - r.S.hT, ps.pos("L_Foot").y - r.S.hF, ps.pos("R_Foot").y - r.S.hF);
     const off = new V3(0, -ch, 0);
-    assa(E, r.S, ps, off, r.tom, ehLo());
+    assa(E, r.S, ps, off, r.tom, ehLo(), (perto ? 0 : ps0 && ps0.obj ? 0.2 : 1));
     ps0.obj && obj(E, ps, off, ps0.obj);
   }
   // deitado na maca: a pose em pé girada, braços ao longo do corpo, cabeça no travesseiro, coberto pelo lençol
@@ -578,11 +632,33 @@ window.__huRB = function (u, ctx) {
     E.tilt(0, 0.125, cri ? 0.55 : 0.84, -Math.PI / 2, 0, 0, () => {
       const ps = posa(r.S, { t: 0.4, ang: { be: [0.05, 0, -0.07], bd: [0.05, 0, 0.07], cote: [-0.15, 0, 0], cotd: [-0.15, 0, 0], cabeca: [0.3, (Math.random() - 0.5) * 0.5, 0], dorme } });
       const ch = Math.min(ps.pos("L_Foot").y - r.S.hF, ps.pos("R_Foot").y - r.S.hF);
-      assa(E, r.S, ps, new V3(0, -ch, 0.02), r.tom, ehLo());
+      assa(E, r.S, ps, new V3(0, -ch, 0.02), r.tom, ehLo(), false);
     });
-    s.mk ? E.mark("manta", 0, 0.1, 0.3, s.manta || "#8fb9c9") : ctx.lencol(E, s.manta || "#8fb9c9", { grav: s.barriga });
+    ctx.lencol(E, s.manta || "#8fb9c9", cri ? { grav: s.barriga, y: 0.08, h: 0.12, w: 0.34, cai: 0.2, z0: 0.15 } : { grav: s.barriga, y: 0.13, h: 0.16, w: 0.48, cai: 0.2, z0: -0.3 }); // o lençol cobre o corpo do peito aos pés
     if (s.o2) { E.sph(0, 0.265, -0.7, 0.045, "#bfeef2", { m: "gel", ry2: 0.03 }); E.tube([[0, 0.28, -0.68], [0.2, 0.24, -0.5], [0.4, 0.5, -0.9]], 0.007, "#bfe6ea"); }
   }
 
-  return { avatar, anda, sentada, empe, paciente, posa, assa, geo, mat, clip, liga, samp, mistura, mundo, aplica, escolhe, VB, VN, tx };
+  // personagens prontos que o jogador pode escolher no "Meu personagem" (retratos em gente/retratos/)
+  const GAL = [["Medical_Female_02", "Médica"], ["Medical_Male_03", "Médico"], ["Medical_Male_01", "Médico jovem"], ["Medical_Female_01", "Enfermeira"],
+    ["Medical_Male_04", "Cirurgião"], ["Medical_Female_03", "Socorrista"], ["Medical_Male_02", "Socorrista"]];
+  function galeria() {
+    const out = [];
+    for (const [id, nome] of GAL) {
+      if (!PK.av[id]) continue;
+      for (const t of ["", "p", "n"]) {
+        if (t && !existeTom(id, t)) continue;
+        out.push({ k: id + (t ? "|" + t : ""), f: id + (t ? "_" + t : ""), n: nome /* o retrato já mostra o tom de pele */, fem: /Female/.test(id) });
+      }
+    }
+    return out;
+  }
+  // escolha inicial fixa do jogador (sem sorteio, para o boneco não mudar a cada vez): pelo sexo e pelo tom de pele do perfil
+  function padrao(o) {
+    const L = galeria().filter((g) => g.fem === !!o.fem && /Medical_(Male_03|Female_02)/.test(g.k));
+    if (!L.length) return null;
+    const alvo = o.pele ? lum(o.pele) : 0.76, tl = (g) => (g.k.endsWith("|n") ? 0.34 : g.k.endsWith("|p") ? 0.5 : 0.77);
+    return L.reduce((m, g) => (Math.abs(tl(g) - alvo) < Math.abs(tl(m) - alvo) ? g : m)).k;
+  }
+  function existeTom(id, t) { for (const k in C) for (const x of C[k]) if (x[0] === id && x[2] === t) return true; return false; }
+  return { avatar, anda, sentada, empe, paciente, posa, assa, geo, mat, clip, liga, samp, mistura, mundo, aplica, escolhe, galeria, padrao, VB, VN, tx };
 };
