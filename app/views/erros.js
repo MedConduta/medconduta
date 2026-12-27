@@ -4,6 +4,7 @@ import { getQuestoesEmRevisao, registrarResultadoQuestao } from "../erros.js";
 import { diasAteVencer } from "../sm2.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
 import { renderBotaoReportar, ligarBotaoReportar } from "../reportarQuestao.js";
+import { ligarGrifo } from "../components/grifo.js";
 
 export async function renderErros(container) {
   await renderTela(container);
@@ -88,6 +89,7 @@ async function renderTela(container) {
     const exibidoEm = Date.now();
     const cardEl = opcoesEl.closest(".card");
     ligarBotaoReportar(cardEl, cardEl.querySelector(".list-card__top"), questao);
+    ligarGrifo(cardEl, questao.id);
 
     opcoesEl.querySelectorAll(".question-option").forEach((btn) => {
       btn.addEventListener("click", async () => {

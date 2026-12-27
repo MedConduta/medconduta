@@ -21,6 +21,7 @@ import { icon } from "../components/icons.js";
 import { getFocoCurso } from "../focoCurso.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
 import { renderBotaoReportar, ligarBotaoReportar } from "../reportarQuestao.js";
+import { ligarGrifo } from "../components/grifo.js";
 
 function skeletonCard() {
   return `
@@ -752,6 +753,7 @@ export async function renderLista(container, _params, query = {}) {
     const favoritoBtn = listaEl.querySelector(`.favorito-btn[data-favorito-id="${CSS.escape(id)}"]`);
     const cardEl = favoritoBtn?.closest(".card");
     ligarBotaoReportar(cardEl, favoritoBtn?.closest("div"), q);
+    ligarGrifo(cardEl, q.id);
     favoritoBtn?.addEventListener("click", async () => {
       const novoEstado = await alternarFavoritoNoIndice(indice, id);
       favoritoBtn.classList.toggle("is-ativo", novoEstado);

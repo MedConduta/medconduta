@@ -12,6 +12,7 @@ import {
 } from "../simulados.js";
 import { carregarFavoritos, alternarFavorito } from "../favoritos.js";
 import { icon } from "../components/icons.js";
+import { ligarGrifo } from "../components/grifo.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
 
 /** " · R+ Cirurgia" para provas de R+; nada para R1/acesso direto (o padrão). */
@@ -171,7 +172,7 @@ export async function renderSimulados(container) {
             .join("")}
         </div>
 
-        <div class="card" style="margin-bottom:24px;">
+        <div class="card" id="simulado-questao-card" style="margin-bottom:24px;">
           <div class="list-card__top">
             <span class="badge badge--accent">${escapeHtml(questao.tema)}</span>
             <span class="badge">${escapeHtml(questao.banca)} · ${questao.ano ?? "s/ ano"}</span>
@@ -202,6 +203,7 @@ export async function renderSimulados(container) {
       </div>
     `;
 
+    ligarGrifo(container.querySelector("#simulado-questao-card"), questao.id);
     container.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => {
         indiceAtual = Number(btn.dataset.nav);
