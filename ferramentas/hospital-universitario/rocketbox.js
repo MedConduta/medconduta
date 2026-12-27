@@ -52,7 +52,7 @@ window.__huRB = function (u, ctx) {
     for (let i = 0; i < nv * 3; i++) p[i] = pos[i] * 1e-4;
     for (let i = 1; i < nv * 3; i += 3) { if (p[i] < fy) fy = p[i]; if (p[i] > ty) ty = p[i]; }
     // coordenadas de textura: cada parte vai para o seu quadrante do atlas 2x2
-    const TL = { head: [0, 0], body: [1, 0], opacity: [0, 1], stetoskop: [1, 1], protection: [1, 1] }, feito = new Uint8Array(nv);
+    const TL = { head: [0, 0], body: [1, 0], opacity: [0, 1], stetoskop: [1, 1], protection: [1, 1], glasses: [1, 1] }, feito = new Uint8Array(nv);
     for (const q of d.parts) {
       const [cx, cy] = TL[q.mat.split("_").slice(1).join("_")] || [1, 1];
       for (const [a0, n0] of [[q.a, q.n], [q.la, q.ln]])
@@ -60,7 +60,7 @@ window.__huRB = function (u, ctx) {
     }
     // índices reordenados: corpo primeiro, cabelo depois (malha completa e malha simplificada)
     const nIdx = new Uint16Array(ni); let w = 0;
-    const junta = (lo) => { const st = w; let n0 = 0; for (const hh of [0, 1]) for (const q of d.parts) { if (/_opacity$/.test(q.mat) !== !!hh) continue; const a = lo ? q.la : q.a, n = lo ? q.ln : q.n; nIdx.set(idx.subarray(a, a + n), w); w += n; if (!hh) n0 += n; } return [st, n0, w - st - n0]; };
+    const junta = (lo) => { const st = w; let n0 = 0; for (const hh of [0, 1]) for (const q of d.parts) { if (/_(opacity|glasses)$/.test(q.mat) !== !!hh) continue; const a = lo ? q.la : q.a, n = lo ? q.ln : q.n; nIdx.set(idx.subarray(a, a + n), w); w += n; if (!hh) n0 += n; } return [st, n0, w - st - n0]; };
     const IF = junta(0), IL = junta(1);
     idx.set(nIdx.subarray(0, w));
     const at = { position: new u.BufferAttribute(p, 3), normal: new u.BufferAttribute(nr, 3, true), uv: new u.BufferAttribute(uv, 2, true), skinIndex: new u.BufferAttribute(si, 4), skinWeight: new u.BufferAttribute(sw, 4, true) };
@@ -344,6 +344,7 @@ window.__huRB = function (u, ctx) {
     else if (o.mascara || o.touca) papel = fem ? "cirF" : "cirM";
     else if (o.jaleco || !o.npc) papel = fem ? "medF" : "medM"; // o jogador é o interno de jaleco
     else if (o.esteto || o.prancheta) papel = fem ? "enfF" : "enfM";
+    else if (o.tipo === "recepcao") papel = fem ? "recF" : "recM";
     else if (o.tipo === "visita" || o.visita) papel = fem ? "visF" : "visM";
     else if (o.npc && o.uni && !o.jaleco && o.tipo !== "visita" && o.tipo != null) papel = fem ? "enfF" : "enfM";
     else papel = o.npc ? (fem ? "enfF" : "enfM") : fem ? "visF" : "visM";
@@ -594,7 +595,7 @@ window.__huRB = function (u, ctx) {
   function sentada(E, pele, uni, cab, V = {}) {
     if (/rbs=0/.test(location.href)) return ctx.old.sentada(E, pele, uni, cab, V);
     const jal = uni === "#fbfaf6";
-    const r = alvo({ ...V, pele, fem: V.fem, jaleco: jal, tipo: jal ? 0 : "visita", npc: 1, uni });
+    const r = alvo({ ...V, pele, fem: V.fem, jaleco: jal, tipo: V.recep ? "recepcao" : jal ? 0 : "visita", npc: 1, uni });
     if (!r) return ctx.old.sentada(E, pele, uni, cab, V);
     const ps0 = HUP[V.pose];
     let op;

@@ -487,7 +487,9 @@ def recepcao(texto):
     assert texto.count(velho) == 1, "balcão de recepção"
     novo = (velho + ";{const e=o.top.elements,y=1.5,z=-.32,F=window.__huRecepF,L=window.__huRecep||(window.__huRecep=[]);"
             "L.push({tm:{pq:F[(L.length+(window.__huRecepN=(window.__huRecepN||0)+1))%F.length],huB:[e[4]*y+e[8]*z+e[12],e[5]*y+e[9]*z+e[13],e[6]*y+e[10]*z+e[14]]}})}")
-    texto = texto.replace(velho, novo.replace("['#1f7a8c','#7a5bb8','#2f6fc4'][i%3]", "'#fbfaf6'"))  # atendente com roupa de equipe (personagem de jaleco), não de visita
+    novo = novo.replace("['#1f7a8c','#7a5bb8','#2f6fc4'][i%3],X.He(X.Ne.CAB))", "'#2b3550',X.He(X.Ne.CAB),{recep:1,fem:Math.random()<.7})")
+    assert "recep:1" in novo, "atendente"
+    texto = texto.replace(velho, novo)  # atendente com roupa social de recepção (tailleur ou terno)
     velho = "H.clear(),P.length=0,r.est=[],"
     assert texto.count(velho) == 1, "troca de andar"
     texto = texto.replace(velho, "H.clear(),P.length=0,window.__huRecep=[],r.est=[],")
