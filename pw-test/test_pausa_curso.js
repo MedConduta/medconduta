@@ -1,6 +1,8 @@
 // Pausa do cronograma do Curso (pedido 2026-12-19): "pausar novas semanas"
 // mantém as revisões programadas; "pausar tudo" para semanas e revisões; ao
-// retomar, início e revisões andam os dias parados.
+// retomar, o aluno escolhe: "voltar da semana onde parei" (início e revisões
+// andam os dias parados) ou "juntar o que faltou" (calendário e fim ficam; as
+// aulas das semanas puladas vão para as semanas que faltam).
 // Requer o Worker local (wrangler dev --local --var ADMIN_EMAILS:<email>) e o site em :8744.
 const { chromium } = require("playwright");
 const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
@@ -86,8 +88,9 @@ const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
   ok("Hoje avisa que está pausado", (await page.textContent("#app, body")).includes("Cronograma pausado"));
   await page.screenshot({ path: "/tmp/pausa_tudo.png", fullPage: false });
 
-  // Retomar pelo botão.
-  await page.click('[data-pausa-acao="retomar"]');
+  ok("card oferece as duas formas de retomar", (await page.$('[data-pausa-acao="retomar:onde-parei"]')) && (await page.$('[data-pausa-acao="retomar:juntar"]')));
+  // Retomar pelo botão "voltar da semana onde parei".
+  await page.click('[data-pausa-acao="retomar:onde-parei"]');
   await page.waitForSelector('[data-pausa-acao="novas"]:not(.curso-pausa--ativa *)', { timeout: 20000 });
   const depois = await page.evaluate(async ({ temaId, inicioAntes }) => {
     const rc = await import("/app/revisaoCurso.js");
@@ -106,6 +109,42 @@ const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
   ok("retomar empurra o início pelos dias parados", depois.inicio === depois.inicioEsperado, `${depois.inicio} vs ${depois.inicioEsperado}`);
   ok("revisão atrasada antes da pausa fica onde estava", depois.por["3d"] === -3, JSON.stringify(depois.por));
   ok("revisões que venceriam na pausa andam 2 dias", depois.por["5d"] === 1 && depois.por["7d"] === 3, JSON.stringify(depois.por));
+
+  // "Juntar": curso começou há 30 dias (semana 5 hoje), pausa aberta há 16
+  // dias (semana 3). Retomando, a semana 4 fica vazia, as aulas seguintes
+  // começam na semana 5 e o fim do curso não muda.
+  const juntar = await page.evaluate(async () => {
+    const rc = await import("/app/revisaoCurso.js");
+    const cur = await import("/app/curriculo.js");
+    const db = await import("/app/db.js");
+    await cur.recomecarCurso(rc.somarDias(rc.hojeIso(), -30));
+    const antes = await cur.gerarGradeCurso();
+    const aulaSemana = (g) => Object.fromEntries(g.todosOsItens.map((i) => [i.temaId, i.semana]));
+    const semanaAntes = aulaSemana(antes);
+    await db.setPref("curso_pausa", { tipo: "novas", desde: rc.somarDias(rc.hojeIso(), -16) });
+    const dash = await cur.getDashboardCurso();
+    await cur.retomarCurso("juntar");
+    const depois = await cur.gerarGradeCurso();
+    const semanaDepois = aulaSemana(depois);
+    const ids = Object.keys(semanaAntes);
+    return {
+      semanasPuladas: dash.pausa.semanasPuladas,
+      inicioIgual: (await cur.getCursoInicio()) === rc.somarDias(rc.hojeIso(), -30),
+      mesclas: await db.getPref("curso_mesclas", []),
+      ate3Igual: ids.filter((id) => semanaAntes[id] <= 3).every((id) => semanaDepois[id] === semanaAntes[id]),
+      semana4: ids.filter((id) => semanaDepois[id] === 4).length,
+      primeiraDepois: Math.min(...ids.filter((id) => semanaAntes[id] > 3).map((id) => semanaDepois[id])),
+      fimAntes: antes.distribuicao.semanas,
+      fimDepois: depois.distribuicao.semanas,
+      hojeAtrasado: (await cur.getAgendaHoje()).atrasadas.conteudo.filter((i) => i.semana >= 4).length,
+    };
+  });
+  ok("conta as semanas que começaram na pausa", juntar.semanasPuladas === 2, String(juntar.semanasPuladas));
+  ok("juntar não mexe no início e grava o corte", juntar.inicioIgual && juntar.mesclas.at(-1)?.corte === 3 && juntar.mesclas.at(-1)?.retorno === 5, JSON.stringify(juntar.mesclas));
+  ok("semanas até a pausa ficam iguais", juntar.ate3Igual);
+  ok("semana pulada fica vazia e o resto começa hoje", juntar.semana4 === 0 && juntar.primeiraDepois === 5, `s4=${juntar.semana4} primeira=${juntar.primeiraDepois}`);
+  ok("fim do curso não anda", juntar.fimDepois <= juntar.fimAntes, `${juntar.fimAntes} → ${juntar.fimDepois}`);
+  ok("nada das semanas puladas aparece como atrasado", juntar.hojeAtrasado === 0, String(juntar.hojeAtrasado));
 
   ok("sem erros de página", !erros.length, erros.join(" | "));
   await browser.close();

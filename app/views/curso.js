@@ -155,7 +155,7 @@ export async function renderCurso(container, _params = {}, query = {}) {
     btn.addEventListener("click", async () => {
       container.querySelectorAll("[data-pausa-acao]").forEach((b) => (b.disabled = true));
       const acao = btn.dataset.pausaAcao;
-      if (acao === "retomar") await retomarCurso();
+      if (acao.startsWith("retomar:")) await retomarCurso(acao.slice("retomar:".length));
       else await pausarCurso(acao);
       renderCurso(container);
     });
@@ -215,7 +215,7 @@ function renderPausa(pausa) {
     return `
       <div class="card curso-pausa" style="margin-bottom:24px;">
         <div class="list-card__top"><strong>⏸ Pausar o cronograma</strong></div>
-        <p class="curso-pausa__desc">Precisa dar um tempo? As semanas que faltam esperam você voltar, e o fim do curso anda os mesmos dias.</p>
+        <p class="curso-pausa__desc">Precisa dar um tempo? Na volta você escolhe: continuar da semana onde parou (o fim do curso anda os dias parados) ou juntar o que faltou às próximas semanas (o fim fica onde estava).</p>
         <div class="curso-pausa__acoes">
           <button class="btn btn--secondary" data-pausa-acao="novas">Pausar novas semanas</button>
           <button class="btn btn--secondary" data-pausa-acao="tudo">Pausar tudo</button>
@@ -229,6 +229,9 @@ function renderPausa(pausa) {
     pausa.tipo === "tudo"
       ? "Semanas novas e revisões estão paradas. Nada fica atrasado enquanto isso."
       : "Nenhuma semana nova chega. As revisões programadas continuam aparecendo normalmente.";
+  const semanasPuladasTexto = pausa.semanasPuladas
+    ? `das ${pausa.semanasPuladas === 1 ? "1 semana" : `${pausa.semanasPuladas} semanas`} que começaram na pausa`
+    : "que começariam durante a pausa (por enquanto, nenhuma semana nova chegou)";
   const trocar = pausa.tipo === "tudo" ? ["novas", "Liberar só as revisões"] : ["tudo", "Pausar tudo"];
   return `
     <div class="card curso-pausa curso-pausa--ativa" style="margin-bottom:24px;border-left:4px solid var(--color-warning);">
@@ -236,11 +239,13 @@ function renderPausa(pausa) {
         <strong>⏸ ${pausa.tipo === "tudo" ? "Cronograma todo pausado" : "Novas semanas pausadas"}</strong>
         <span class="badge badge--warning">desde ${formatarData(pausa.desde)} · ${dias}</span>
       </div>
-      <p class="curso-pausa__desc">${descricao} Ao retomar, o curso continua de onde parou e o fim anda os dias parados.</p>
+      <p class="curso-pausa__desc">${descricao}</p>
       <div class="curso-pausa__acoes">
-        <button class="btn btn--primary" data-pausa-acao="retomar">▶ Retomar cronograma</button>
+        <button class="btn btn--primary" data-pausa-acao="retomar:onde-parei">▶ Voltar da semana onde parei</button>
+        <button class="btn btn--primary" data-pausa-acao="retomar:juntar">⇉ Juntar o que faltou às próximas semanas</button>
         <button class="btn btn--secondary" data-pausa-acao="${trocar[0]}">${trocar[1]}</button>
       </div>
+      <p class="curso-pausa__nota"><strong>Voltar da semana onde parei:</strong> o curso continua exatamente de onde parou e todas as semanas seguintes andam ${dias}, então o fim do curso também anda. <strong>Juntar o que faltou:</strong> o calendário e o fim do curso ficam como estavam, e as aulas ${semanasPuladasTexto} se juntam às semanas que faltam (elas ficam mais cheias).</p>
     </div>
   `;
 }
