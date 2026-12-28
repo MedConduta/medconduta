@@ -13,6 +13,7 @@ import {
 import { carregarFavoritos, alternarFavorito } from "../favoritos.js";
 import { icon } from "../components/icons.js";
 import { ligarGrifo } from "../components/grifo.js";
+import { renderSeloNivel } from "../bancoQuestoes.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
 import { getEmail } from "../auth.js";
 
@@ -270,7 +271,7 @@ export async function renderSimulados(container) {
         <div class="card" id="simulado-questao-card" style="margin-bottom:24px;">
           <div class="list-card__top">
             <span class="badge badge--accent">${escapeHtml(questao.tema)}</span>
-            <span class="badge">${escapeHtml(questao.banca)} · ${questao.ano ?? "s/ ano"}</span>
+            <span class="badge-grupo"><span class="badge">${escapeHtml(questao.banca)} · ${questao.ano ?? "s/ ano"}</span>${renderSeloNivel(questao)}</span>
           </div>
           <p class="enunciado-texto" style="font-weight:500;margin:12px 0;">${escapeHtmlInline(questao.enunciado)}</p>
           ${renderImagensQuestao(questao.imagens)}

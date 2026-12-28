@@ -206,6 +206,9 @@
 .badge--warning { background: var(--color-warning-soft); color: var(--color-warning); border-color: var(--color-warning-border); }
 .badge--danger { background: var(--color-danger-soft); color: var(--color-danger); border-color: var(--color-danger-border); }
 .badge--ia { background: var(--color-accent-soft); color: var(--color-accent); border-color: var(--color-accent-soft-border); font-style: italic; }
+.badge--r1 { background: var(--color-success-soft); color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 35%, transparent); font-weight: 700; }
+.badge--rmais { background: var(--color-warning-soft); color: var(--color-warning); border-color: var(--color-warning-border); font-weight: 700; }
+.badge-grupo { display: inline-flex; align-items: center; gap: 4px; }
 
 .tag-filter-bar {
   display: flex;

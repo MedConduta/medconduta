@@ -127,6 +127,10 @@ function corresponde(indice, questao, filtros, ignorarCampo) {
   if (f.temaIds && !f.temaIds.has(questao.temaId)) return false; // ex.: temas da semana do Curso
   if (f.banca && ignorarCampo !== "banca" && questao.banca !== f.banca) return false;
   if (f.ano && ignorarCampo !== "ano" && questao.ano !== f.ano) return false;
+  if (f.nivel && ignorarCampo !== "nivel") {
+    const nivel = questao.nivel || null; // geradas por IA não têm prova de origem
+    if (f.nivel === "sem" ? nivel !== null : nivel !== f.nivel) return false;
+  }
 
   if (f.status && f.status !== STATUS.TODAS) {
     const st = indice.statusPorQuestao.get(questao.id);
@@ -179,7 +183,7 @@ export function filtrar(indice, filtros = {}) {
   return ids;
 }
 
-/** Contagem por valor de um nível (grandeArea/especialidade/temaId/banca/ano), respeitando os demais filtros ativos. */
+/** Contagem por valor de um nível (grandeArea/especialidade/temaId/banca/ano/nivel), respeitando os demais filtros ativos. */
 export function contarPorNivel(indice, filtros, campo) {
   const contagem = new Map();
   for (const q of indice.questoesPorId.values()) {
