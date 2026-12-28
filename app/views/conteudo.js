@@ -407,14 +407,14 @@ export async function renderDetalhe(container, { id }, query = {}) {
   const qtdFlashcards = await contarFlashcardsDoTema(tema.id);
   const prioridade = infoPrioridade(tema.prioridadeProva);
 
-  // O aviso de aulas bônus do MEDCURSO fecha o resumo: vem depois dos mnemônicos.
+  // O aviso de aulas bônus do MEDCURSO fecha o resumo: vem depois das dicas para decorar.
   const TITULO_BONUS = "Aulas bônus no MEDCURSO";
   const todasSecoes = (tema.secoes || []).map((sec, i) => ({ ...sec, idDom: `secao-${i}` }));
   const secoes = todasSecoes.filter((s) => s.titulo !== TITULO_BONUS);
   const secaoBonus = todasSecoes.find((s) => s.titulo === TITULO_BONUS) || null;
   const itensSumario = [
     ...secoes.map((sec) => ({ id: sec.idDom, titulo: sec.titulo })),
-    ...((tema.mnemonicos || []).length ? [{ id: "secao-mnemonicos", titulo: "Mnemônicos" }] : []),
+    ...((tema.mnemonicos || []).length ? [{ id: "secao-mnemonicos", titulo: "Dicas para decorar" }] : []),
     ...(secaoBonus ? [{ id: secaoBonus.idDom, titulo: secaoBonus.titulo }] : []),
     { id: "secao-anotacoes", titulo: "Suas anotações" },
   ];
@@ -482,7 +482,7 @@ export async function renderDetalhe(container, { id }, query = {}) {
           .map(
             (m) => `
           <div class="mnemonic">
-            <div class="mnemonic__label">Mnemônico</div>
+            <div class="mnemonic__label">Dica</div>
             <div class="mnemonic__word">${escapeHtml(m.palavra)}</div>
             <p style="margin:0;color:var(--color-text-secondary);">${escapeHtmlInline(m.explicacao)}</p>
           </div>`

@@ -35,6 +35,31 @@ export function rotuloInstituicao(q) {
   return q.instituicao || "Instituição não informada";
 }
 
+/**
+ * Tipo da prova de origem: "R1" (acesso direto, o nível da prova que o aluno
+ * vai fazer) ou "R+" (prova com pré-requisito, para quem já faz residência).
+ * Vem do campo `prova` gravado na importação ("R1 — Acesso Direto",
+ * "R+ — Cirurgia"...). ENAMED, Revalida e "Especialização — Acesso Direto"
+ * são provas de médico generalista, então contam como R1. Sem o campo (texto
+ * reescrito, sem a prova de origem) fica null: melhor sem selo do que um selo
+ * errado.
+ */
+export function nivelProva(q) {
+  const prova = q?.prova || "";
+  if (/^R1\b/.test(prova) || /^Revalida/.test(prova) || /^Especializa/.test(prova)) return "R1";
+  if (/^R\+/.test(prova) || /^R[2-9]\b/.test(prova)) return "R+";
+  if (!prova && (q?.instituicao === "ENAMED" || q?.instituicao === "REVALIDA")) return "R1";
+  return null;
+}
+
+/** Selo R1/R+ para pôr ao lado de "banca · ano" (vazio quando o tipo é desconhecido). */
+export function renderSeloNivel(q) {
+  const nivel = q?.nivel !== undefined ? q.nivel : nivelProva(q);
+  if (nivel === "R1") return '<span class="badge badge--r1" title="Prova de acesso direto (R1)">R1</span>';
+  if (nivel === "R+") return '<span class="badge badge--rmais" title="Prova com pré-requisito, para especialista (R+)">R+</span>';
+  return "";
+}
+
 function linhaParaRegistro(linha, campos, dic, temaPorId) {
   const r = {};
   campos.forEach((campo, i) => {
@@ -49,6 +74,7 @@ function linhaParaRegistro(linha, campos, dic, temaPorId) {
   r.categoria = r.especialidade;
   r.grandeArea = AREA_POR_CATEGORIA[r.especialidade] || "Outros";
   r.banca = rotuloInstituicao(r);
+  r.nivel = nivelProva(r);
   return r;
 }
 
@@ -84,6 +110,7 @@ function normalizar(q) {
     categoria: especialidade,
     grandeArea: q.grandeArea || AREA_POR_CATEGORIA[especialidade] || "Outros",
     banca: rotuloInstituicao(q),
+    nivel: nivelProva(q),
     imagens: q.imagens || [],
   };
 }

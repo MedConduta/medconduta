@@ -1,10 +1,13 @@
-import { escapeHtml, renderImagensQuestao } from "../utils.js";
+import { escapeHtml, escapeHtmlInline, textoSemTags, renderImagensQuestao } from "../utils.js";
 import { setItem } from "../db.js";
 import { getQuestoesEmRevisao, registrarResultadoQuestao } from "../erros.js";
 import { diasAteVencer } from "../sm2.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
 import { renderBotaoReportar, ligarBotaoReportar } from "../reportarQuestao.js";
 import { ligarGrifo } from "../components/grifo.js";
+import { renderSeloNivel } from "../bancoQuestoes.js";
+
+const POR_LOTE = 10;
 
 export async function renderErros(container) {
   await renderTela(container);
@@ -12,6 +15,9 @@ export async function renderErros(container) {
 
 async function renderTela(container) {
   const { vencidas, proximas, total } = await getQuestoesEmRevisao();
+  const todas = [...vencidas, ...proximas];
+  const errosR1 = todas.filter(({ questao }) => questao.nivel === "R1").length;
+  const errosRMais = todas.filter(({ questao }) => questao.nivel === "R+").length;
 
   if (!total) {
     container.innerHTML = `
@@ -40,6 +46,8 @@ async function renderTela(container) {
       <div class="stat-row">
         <div class="stat-tile"><div class="stat-tile__value">${vencidas.length}</div><div class="stat-tile__label">Para revisar agora</div></div>
         <div class="stat-tile"><div class="stat-tile__value">${total}</div><div class="stat-tile__label">Questões já erradas</div></div>
+        <div class="stat-tile" title="Erros em provas de acesso direto, o nível da sua prova"><div class="stat-tile__value">${errosR1}</div><div class="stat-tile__label">Erradas de R1</div></div>
+        <div class="stat-tile" title="Erros em provas para especialista (com pré-requisito)"><div class="stat-tile__value">${errosRMais}</div><div class="stat-tile__label">Erradas de R+</div></div>
       </div>
       ${
         vencidas.length
@@ -53,18 +61,37 @@ async function renderTela(container) {
   if (!vencidas.length) return;
 
   const listaEl = container.querySelector("#erros-lista");
-  listaEl.innerHTML = vencidas
+  // Muitas questões vencidas de uma vez deixavam a página enorme e pesada no
+  // celular: mostra de 10 em 10, com botão para carregar mais.
+  let mostradas = 0;
+  function mostrarMais() {
+    const lote = vencidas.slice(mostradas, mostradas + POR_LOTE);
+    mostradas += lote.length;
+    listaEl.querySelector(".erros-mais")?.remove();
+    listaEl.insertAdjacentHTML("beforeend", renderCards(lote));
+    lote.forEach(({ questao }) => ligarCard(listaEl.querySelector(`.opcoes[data-qid="${CSS.escape(questao.id)}"]`)));
+    const faltam = vencidas.length - mostradas;
+    if (faltam > 0) {
+      listaEl.insertAdjacentHTML(
+        "beforeend",
+        `<button type="button" class="btn btn--secondary erros-mais" style="align-self:center;">Mostrar mais ${Math.min(POR_LOTE, faltam)} (faltam ${faltam})</button>`
+      );
+      listaEl.querySelector(".erros-mais").addEventListener("click", mostrarMais);
+    }
+  }
+
+  const renderCards = (lote) => lote
     .map(
       ({ questao }) => `
       <div class="card">
         <div class="list-card__top" style="justify-content:space-between;">
           <span style="display:flex;flex-wrap:wrap;gap:6px;">
             <span class="badge badge--accent">${escapeHtml(questao.tema)}</span>
-            <span class="badge">${escapeHtml(questao.banca)} · ${questao.ano ?? "s/ ano"}</span>
+            <span class="badge-grupo"><span class="badge">${escapeHtml(questao.banca)} · ${questao.ano ?? "s/ ano"}</span>${renderSeloNivel(questao)}</span>
           </span>
           <span class="card-acoes">${renderBotaoReportar(questao.id)}</span>
         </div>
-        <p class="enunciado-texto" style="font-weight:500;margin:12px 0;">${escapeHtml(questao.enunciado)}</p>
+        <p class="enunciado-texto" style="font-weight:500;margin:12px 0;">${escapeHtmlInline(questao.enunciado)}</p>
         ${renderImagensQuestao(questao.imagens)}
         <div class="opcoes" data-qid="${questao.id}">
           ${questao.alternativas
@@ -72,7 +99,7 @@ async function renderTela(container) {
               (alt, i) => `
             <button class="question-option" data-i="${i}">
               <span class="question-option__letter">${String.fromCharCode(65 + i)}</span>
-              <span>${escapeHtml(alt)}</span>
+              <span>${escapeHtmlInline(alt)}</span>
             </button>`
             )
             .join("")}
@@ -82,7 +109,8 @@ async function renderTela(container) {
     )
     .join("");
 
-  listaEl.querySelectorAll(".opcoes").forEach((opcoesEl) => {
+  function ligarCard(opcoesEl) {
+    if (!opcoesEl) return;
     const qid = opcoesEl.dataset.qid;
     const item = vencidas.find((i) => i.questao.id === qid);
     const questao = item.questao;
@@ -93,6 +121,8 @@ async function renderTela(container) {
 
     opcoesEl.querySelectorAll(".question-option").forEach((btn) => {
       btn.addEventListener("click", async () => {
+        // Já respondida: um segundo toque não pode gravar outra resposta nem mexer no intervalo.
+        if (btn.classList.contains("is-disabled")) return;
         const escolhida = Number(btn.dataset.i);
         const acertou = escolhida === questao.correta;
         opcoesEl.querySelectorAll(".question-option").forEach((b, i) => {
@@ -129,7 +159,9 @@ async function renderTela(container) {
         await registrarResultadoQuestao(questao.id, acertou);
       });
     });
-  });
+  }
+
+  mostrarMais();
 }
 
 function renderProximas(proximas) {
@@ -140,7 +172,8 @@ function renderProximas(proximas) {
         ${proximas
           .slice(0, 8)
           .map(({ questao, estado }) => {
-            const resumo = questao.enunciado.length > 80 ? `${questao.enunciado.slice(0, 80)}…` : questao.enunciado;
+            const texto = textoSemTags(questao.enunciado);
+            const resumo = texto.length > 80 ? `${texto.slice(0, 80)}…` : texto;
             return `
           <div class="plan-item">
             <span class="plan-item__duration">em ${diasAteVencer(estado)}d</span>

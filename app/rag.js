@@ -42,7 +42,7 @@ export function formatarTemaComoContexto(tema) {
     .map((s) => `## ${s.titulo}\n${s.conteudo.replace(/<[^>]+>/g, "")}`)
     .join("\n\n");
   const mnemonicos = (tema.mnemonicos || [])
-    .map((m) => `Mnemônico "${m.palavra}": ${m.explicacao}`)
+    .map((m) => `Dica "${m.palavra}": ${m.explicacao}`)
     .join("\n");
   const fonte = tema.fonte ? `\nFonte de referência indicada: ${tema.fonte}` : "";
   return `# ${tema.titulo} [${tema.categoria}]\n${secoesTexto}\n\n${mnemonicos}${fonte}`;

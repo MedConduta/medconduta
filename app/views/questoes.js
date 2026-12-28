@@ -18,6 +18,10 @@ import {
   STATUS,
 } from "../questoesIndex.js";
 import { icon } from "../components/icons.js";
+import { renderSeloNivel } from "../bancoQuestoes.js";
+
+const NIVEIS_PROVA = ["todos", "R1", "R+", "sem"];
+const ROTULOS_NIVEL = { R1: "Só R1 (acesso direto)", "R+": "Só R+ (especialista)", sem: "Sem tipo de prova informado" };
 import { getFocoCurso } from "../focoCurso.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
 import { renderBotaoReportar, ligarBotaoReportar } from "../reportarQuestao.js";
@@ -81,6 +85,7 @@ export async function renderLista(container, _params, query = {}) {
   let filtroCurso = query.curso === "1" && Boolean(focoCurso);
   let bancaInicial = "todas";
   let anoInicial = "todos";
+  let nivelInicial = "todos";
   let buscaInicial = "";
   let ordenacaoInicial = ORDENACAO.RECENTES;
   let qtdInicial = "10";
@@ -106,6 +111,7 @@ export async function renderLista(container, _params, query = {}) {
   }
   if (query.banca && indice.bancas.includes(query.banca)) bancaInicial = query.banca;
   if (query.ano && indice.anos.includes(Number(query.ano))) anoInicial = query.ano;
+  if (query.nivel && NIVEIS_PROVA.includes(query.nivel)) nivelInicial = query.nivel;
   if (query.status && Object.values(STATUS).includes(query.status)) filtroStatus = query.status;
   if (query.busca) buscaInicial = query.busca;
   if (query.ordenacao && Object.values(ORDENACAO).includes(query.ordenacao)) ordenacaoInicial = query.ordenacao;
@@ -171,6 +177,12 @@ export async function renderLista(container, _params, query = {}) {
             </select>
           </div>
           <div class="field">
+            <label for="filtro-nivel">Tipo de prova</label>
+            <select id="filtro-nivel">
+              <option value="todos">Todos os tipos</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="filtro-ordenacao">Ordenar por</label>
             <select id="filtro-ordenacao">
               <option value="${ORDENACAO.RECENTES}" ${ordenacaoInicial === ORDENACAO.RECENTES ? "selected" : ""}>Mais recentes</option>
@@ -226,6 +238,8 @@ export async function renderLista(container, _params, query = {}) {
   const selectTema = container.querySelector("#filtro-tema");
   const filtroBanca = container.querySelector("#filtro-banca");
   const filtroAno = container.querySelector("#filtro-ano");
+  const filtroNivel = container.querySelector("#filtro-nivel");
+  filtroNivel.dataset.valor = nivelInicial;
   const filtroBusca = container.querySelector("#filtro-busca");
   const filtroOrdenacao = container.querySelector("#filtro-ordenacao");
   const filtroQuantidade = container.querySelector("#filtro-quantidade");
@@ -283,6 +297,7 @@ export async function renderLista(container, _params, query = {}) {
       temaId: filtroTemaId,
       banca: filtroBanca.value,
       ano: filtroAno.value,
+      nivel: valorNivel(),
       status: filtroStatus,
       favoritas: filtroFavoritas,
       curso: filtroCurso,
@@ -298,6 +313,7 @@ export async function renderLista(container, _params, query = {}) {
     filtroTemaId = estado.temaId || undefined;
     filtroBanca.value = estado.banca || "todas";
     filtroAno.value = estado.ano || "todos";
+    definirNivel(estado.nivel || "todos");
     filtroStatus = estado.status || STATUS.TODAS;
     filtroFavoritas = !!estado.favoritas;
     filtroCurso = !!estado.curso && Boolean(focoCurso);
@@ -347,10 +363,36 @@ export async function renderLista(container, _params, query = {}) {
 
   carregarFiltrosSalvos();
 
+  // Tipo de prova (R1/R+): as opções mostram quantas questões há de cada tipo
+  // com os demais filtros ativos. O valor escolhido fica em data-valor para não
+  // se perder quando as opções são refeitas.
+  function valorNivel() {
+    return filtroNivel.dataset.valor || "todos";
+  }
+  function definirNivel(valor) {
+    filtroNivel.dataset.valor = NIVEIS_PROVA.includes(valor) ? valor : "todos";
+    filtroNivel.value = filtroNivel.dataset.valor;
+  }
+  function renderOpcoesNivel() {
+    const filtros = { ...filtrosBase(), grandeArea: filtroGrandeArea, especialidade: filtroEspecialidade, temaId: filtroTemaId };
+    const contagem = contarPorNivel(indice, filtros, "nivel");
+    const total = [...contagem.values()].reduce((a, b) => a + b, 0);
+    const n = (v) => contagem.get(v) || 0;
+    const opcoes = [
+      ["todos", `Todos os tipos (${total})`],
+      ["R1", `R1 — acesso direto (${n("R1")})`],
+      ["R+", `R+ — especialista (${n("R+")})`],
+    ];
+    if (n(null) || valorNivel() === "sem") opcoes.push(["sem", `Sem tipo informado (${n(null)})`]);
+    filtroNivel.innerHTML = opcoes.map(([v, r]) => `<option value="${v}">${escapeHtml(r)}</option>`).join("");
+    filtroNivel.value = valorNivel();
+  }
+
   function filtrosBase() {
     return {
       banca: filtroBanca.value === "todas" ? undefined : filtroBanca.value,
       ano: filtroAno.value === "todos" ? undefined : Number(filtroAno.value),
+      nivel: valorNivel() === "todos" ? undefined : valorNivel(),
       status: filtroStatus,
       busca: filtroBusca.value.trim() || undefined,
       temaIds: filtroCurso ? focoCurso.temaIdsSemana : undefined,
@@ -364,6 +406,7 @@ export async function renderLista(container, _params, query = {}) {
     filtroCurso = false;
     filtroBanca.value = "todas";
     filtroAno.value = "todos";
+    definirNivel("todos");
     filtroBusca.value = "";
   }
 
@@ -394,6 +437,9 @@ export async function renderLista(container, _params, query = {}) {
     }
     if (filtroAno.value !== "todos") {
       chips.push({ label: `Ano: ${filtroAno.value}`, remover: () => { filtroAno.value = "todos"; } });
+    }
+    if (valorNivel() !== "todos") {
+      chips.push({ label: ROTULOS_NIVEL[valorNivel()], remover: () => { definirNivel("todos"); } });
     }
     if (filtroBusca.value.trim()) {
       chips.push({ label: `Busca: "${filtroBusca.value.trim()}"`, remover: () => { filtroBusca.value = ""; } });
@@ -623,6 +669,7 @@ export async function renderLista(container, _params, query = {}) {
     renderStats();
     renderChips();
 
+    renderOpcoesNivel();
     const contagemAreas = contarPorNivel(indice, filtrosBase(), "grandeArea");
     selectGrandeArea.innerHTML =
       `<option value="">Todas as áreas</option>` +
@@ -720,7 +767,7 @@ export async function renderLista(container, _params, query = {}) {
         </div>
         <div class="list-card__top">
           <span class="badge badge--accent">${escapeHtml(q.tema)}</span>
-          <span class="badge">${escapeHtml(q.banca)} · ${q.ano ?? "s/ ano"}</span>
+          <span class="badge-grupo"><span class="badge">${escapeHtml(q.banca)} · ${q.ano ?? "s/ ano"}</span>${renderSeloNivel(q)}</span>
           ${q.origem === "ia" ? '<span class="badge badge--ia">✨ IA</span>' : ""}
           ${badgeStatus}
         </div>
@@ -945,6 +992,7 @@ export async function renderLista(container, _params, query = {}) {
     if (filtroTemaId) params.set("temaId", filtroTemaId);
     if (filtroBanca.value !== "todas") params.set("banca", filtroBanca.value);
     if (filtroAno.value !== "todos") params.set("ano", filtroAno.value);
+    if (valorNivel() !== "todos") params.set("nivel", valorNivel());
     if (filtroStatus !== STATUS.TODAS) params.set("status", filtroStatus);
     if (filtroFavoritas) params.set("favoritas", "1");
     if (filtroCurso) params.set("curso", "1");
@@ -1024,6 +1072,12 @@ export async function renderLista(container, _params, query = {}) {
   });
 
   filtroAno.addEventListener("change", () => {
+    renderHierarquia();
+    refazerFiltro();
+  });
+
+  filtroNivel.addEventListener("change", () => {
+    filtroNivel.dataset.valor = filtroNivel.value;
     renderHierarquia();
     refazerFiltro();
   });

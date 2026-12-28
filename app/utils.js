@@ -71,6 +71,7 @@ export function renderImagensQuestao(imagens) {
           const alt = total > 1 ? `Imagem ${i + 1} de ${total} da questão` : "Imagem da questão";
           return `
         <button type="button" class="questao-imagem" data-zoom-src="${escapeHtml(url)}" aria-label="${alt} — tocar para ampliar">
+          ${total > 1 ? `<span class="questao-imagem__num" aria-hidden="true">${i + 1}</span>` : ""}
           <img src="${escapeHtml(url)}" alt="${alt}" loading="lazy" />
         </button>`;
         })
