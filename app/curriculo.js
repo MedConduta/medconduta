@@ -14,11 +14,11 @@
 import { fetchJsonCached } from "./utils.js";
 import { getAll, getPref, setPref, setItem, removeItem } from "./db.js";
 import { getAgendaRevisoes, hojeIso, somarDias, diffDias } from "./revisaoCurso.js";
-import { getPausaCurso, PREF_CURSO_PAUSA, PREF_CURSO_PAUSAS_HISTORICO, TIPOS_PAUSA } from "./pausaCurso.js";
+import { getPausaCurso, PREF_CURSO_PAUSA, PREF_CURSO_PAUSAS_HISTORICO, PREF_CURSO_MESCLAS, TIPOS_PAUSA, MODOS_RETOMAR } from "./pausaCurso.js";
 
 
 import { carregarIndiceBanco } from "./bancoQuestoes.js";
-import { getPlanoEstudo, cargaTema, cargaVideosAula, planejarSemanas, semanasAteRevisao } from "./cargaCurso.js";
+import { getPlanoEstudo, cargaTema, cargaVideosAula, planejarSemanas, semanasAteRevisao, SEMANAS_RESERVA_PROVA } from "./cargaCurso.js";
 import { PREF_PROVA_DATA } from "./cronograma.js";
 const PREF_CURSO_INICIO = "curso_inicio_real";
 
@@ -86,6 +86,7 @@ export async function recomecarCurso(novaDataIso) {
     }
   }
   await setPref(PREF_CURSO_PAUSA, null);
+  await setPref(PREF_CURSO_MESCLAS, []);
   await setCursoInicio(novaDataIso);
 }
 
@@ -94,50 +95,89 @@ function diasDaPausa(pausa, hoje = hojeIso()) {
   return pausa ? Math.max(0, diffDias(pausa.desde, hoje)) : 0;
 }
 
+/** Semana do curso (1, 2, ...) em que cai uma data, contada do início gravado. */
+function semanaDaData(inicio, dataIso) {
+  return Math.floor(diffDias(inicio, dataIso) / 7) + 1;
+}
+
+/**
+ * Empurra as revisões pendentes que venceriam durante uma pausa "tudo" pelos
+ * dias parados. Revisão que já estava atrasada antes da pausa fica com a data
+ * dela (continua atrasada); revisão de tema estudado durante a pausa conta o
+ * ciclo a partir de hoje.
+ */
+async function empurrarRevisoes(desdeRevisoes, hoje) {
+  const empurrar = (await getAll("revisoes_curso"))
+    .filter((r) => r.status === "pendente" && r.dataAgendada >= desdeRevisoes)
+    .map((r) => {
+      const desde = r.dataEstudo && r.dataEstudo > desdeRevisoes ? r.dataEstudo : desdeRevisoes;
+      const atraso = Math.max(0, diffDias(desde, hoje));
+      return atraso ? { ...r, dataAgendada: somarDias(r.dataAgendada, atraso) } : null;
+    })
+    .filter(Boolean);
+  for (let i = 0; i < empurrar.length; i += 10) {
+    await Promise.all(empurrar.slice(i, i + 10).map((r) => setItem("revisoes_curso", r)));
+  }
+}
+
 /**
  * Pausa o cronograma a partir de hoje (ver pausaCurso.js). Trocar de um tipo
- * para o outro fecha a pausa atual (empurrando o que já parou) e abre a nova.
+ * para o outro mantém as semanas paradas desde o começo da pausa; só as
+ * revisões mudam: de "tudo" para "novas" elas voltam a vencer (empurradas
+ * pelos dias que ficaram paradas) e de "novas" para "tudo" param a partir de hoje.
  */
 export async function pausarCurso(tipo) {
   if (!TIPOS_PAUSA.includes(tipo)) throw new Error(`Tipo de pausa inválido: ${tipo}`);
   const atual = await getPausaCurso();
   if (atual?.tipo === tipo) return;
-  if (atual) await retomarCurso();
   await garantirInicioCurso();
-  await setPref(PREF_CURSO_PAUSA, { tipo, desde: hojeIso() });
+  const hoje = hojeIso();
+  if (!atual) {
+    await setPref(PREF_CURSO_PAUSA, { tipo, desde: hoje });
+    return;
+  }
+  if (atual.tipo === "tudo") {
+    await empurrarRevisoes(atual.desdeRevisoes || atual.desde, hoje);
+    await setPref(PREF_CURSO_PAUSA, { tipo, desde: atual.desde });
+  } else {
+    await setPref(PREF_CURSO_PAUSA, { tipo, desde: atual.desde, desdeRevisoes: hoje });
+  }
+}
+
+/** Cortes de "juntar" já gravados ([{ corte, retorno }], semanas contadas do início gravado). */
+async function getMesclas() {
+  const lista = await getPref(PREF_CURSO_MESCLAS, []);
+  return Array.isArray(lista) ? lista.filter((m) => m && m.retorno > m.corte) : [];
 }
 
 /**
- * Retoma o cronograma: a data de início anda os dias parados (as semanas
- * continuam de onde pararam) e, se a pausa era de tudo, as revisões
- * pendentes também. Revisão que já estava atrasada antes da pausa fica com a
- * data dela (continua atrasada); revisão de tema estudado durante a pausa
- * conta o ciclo a partir de hoje.
+ * Retoma o cronograma (ver pausaCurso.js), no modo que o aluno escolheu:
+ *  - "onde-parei": a data de início anda os dias parados; o curso volta da
+ *    semana em que parou e o fim anda junto.
+ *  - "juntar": o início fica; as aulas das semanas que começaram durante a
+ *    pausa (e as seguintes) são redistribuídas da semana de hoje até o fim que
+ *    já estava previsto — o que faltou se junta às próximas semanas.
+ * Se a pausa era "tudo", as revisões andam os dias parados nos dois modos.
  */
-export async function retomarCurso() {
+export async function retomarCurso(modo = "onde-parei") {
+  if (!MODOS_RETOMAR.includes(modo)) throw new Error(`Modo de retomar inválido: ${modo}`);
   const pausa = await getPausaCurso();
   if (!pausa) return;
   const hoje = hojeIso();
   const dias = diasDaPausa(pausa, hoje);
-  if (dias > 0) {
-    const inicio = await getPref(PREF_CURSO_INICIO, null);
-    if (inicio) await setCursoInicio(somarDias(inicio, dias));
-    if (pausa.tipo === "tudo") {
-      const empurrar = (await getAll("revisoes_curso"))
-        .filter((r) => r.status === "pendente" && r.dataAgendada >= pausa.desde)
-        .map((r) => {
-          const desde = r.dataEstudo && r.dataEstudo > pausa.desde ? r.dataEstudo : pausa.desde;
-          const atraso = Math.max(0, diffDias(desde, hoje));
-          return atraso ? { ...r, dataAgendada: somarDias(r.dataAgendada, atraso) } : null;
-        })
-        .filter(Boolean);
-      for (let i = 0; i < empurrar.length; i += 10) {
-        await Promise.all(empurrar.slice(i, i + 10).map((r) => setItem("revisoes_curso", r)));
-      }
+  const inicio = await getPref(PREF_CURSO_INICIO, null);
+  if (dias > 0 && inicio) {
+    if (modo === "onde-parei") {
+      await setCursoInicio(somarDias(inicio, dias));
+    } else {
+      const corte = semanaDaData(inicio, pausa.desde);
+      const retorno = semanaDaData(inicio, hoje);
+      if (retorno > corte) await setPref(PREF_CURSO_MESCLAS, [...(await getMesclas()), { corte, retorno }]);
     }
   }
+  if (dias > 0 && pausa.tipo === "tudo") await empurrarRevisoes(pausa.desdeRevisoes || pausa.desde, hoje);
   const historico = await getPref(PREF_CURSO_PAUSAS_HISTORICO, []);
-  await setPref(PREF_CURSO_PAUSAS_HISTORICO, [...(Array.isArray(historico) ? historico : []), { tipo: pausa.tipo, desde: pausa.desde, ate: hoje, dias }]);
+  await setPref(PREF_CURSO_PAUSAS_HISTORICO, [...(Array.isArray(historico) ? historico : []), { tipo: pausa.tipo, desde: pausa.desde, ate: hoje, dias, modo }]);
   await setPref(PREF_CURSO_PAUSA, null);
 }
 
@@ -148,7 +188,7 @@ export async function retomarCurso() {
  * (ver focoCurso.js) mudava sem o usuário ter começado o Curso de fato.
  */
 async function carregarDados({ ancorar = true } = {}) {
-  const [curriculoBruto, temas, questoes, progresso, respostas, inicioSalvo, videoaulas, plano, dataProva, pausa] = await Promise.all([
+  const [curriculoBruto, temas, questoes, progresso, respostas, inicioSalvo, videoaulas, plano, dataProva, pausa, mesclas] = await Promise.all([
     fetchJsonCached("data/curriculo.json"),
     fetchJsonCached("data/temas.json"),
     carregarIndiceBanco().then((banco) => banco.registros), // índice leve: aqui só importa o temaId
@@ -159,12 +199,13 @@ async function carregarDados({ ancorar = true } = {}) {
     getPlanoEstudo(),
     getPref(PREF_PROVA_DATA, null),
     getPausaCurso().catch(() => null),
+    getMesclas().catch(() => []),
   ]);
 
   // Com o cronograma pausado, a grade anda junto com o calendário: nenhuma
   // semana nova chega e o que estava em andamento não vira atraso.
   const inicioReal = somarDias(inicioSalvo, diasDaPausa(pausa));
-  const { curriculo, distribuicao } = distribuirCurriculo({ curriculoBruto, temas, questoes, inicioReal, videoaulas, plano, dataProva });
+  const { curriculo, distribuicao } = distribuirCurriculo({ curriculoBruto, temas, questoes, inicioReal, videoaulas, plano, dataProva, mesclas });
   return { curriculo, distribuicao, temas, questoes, progresso, respostas, inicioReal, inicioSalvo, plano, dataProva, pausa };
 }
 
@@ -175,7 +216,7 @@ async function carregarDados({ ancorar = true } = {}) {
  * semana. `dataProgramada` passa a ser a segunda-feira (ou o dia de início)
  * de cada semana a partir de `inicioReal`.
  */
-function distribuirCurriculo({ curriculoBruto, temas, questoes, inicioReal, videoaulas, plano, dataProva }) {
+function distribuirCurriculo({ curriculoBruto, temas, questoes, inicioReal, videoaulas, plano, dataProva, mesclas = [] }) {
   const temaPorId = new Map(temas.map((t) => [t.id, t]));
   const disponiveisPorTema = new Map();
   for (const q of questoes) {
@@ -201,6 +242,21 @@ function distribuirCurriculo({ curriculoBruto, temas, questoes, inicioReal, vide
   const semanasAteProva = dataProva ? Math.floor(diffDias(inicioReal, dataProva) / 7) : null;
   const calc = planejarSemanas(aulas, { horasSemana, semanasAteProva });
   const semanaDaAula = new Map(calc.semanaDaAula.map((s, i) => [aulas[i].ordem, s]));
+
+  // "Juntar" ao retomar uma pausa (ver retomarCurso): as aulas depois da
+  // semana em que o aluno parou vão para a semana em que voltou até o fim que
+  // já estava previsto, apertando as semanas que faltam em vez de empurrar o fim.
+  let orcamentoMin = calc.orcamentoMin;
+  for (const { corte, retorno } of mesclas) {
+    const restantes = aulas.filter((a) => semanaDaAula.get(a.ordem) > corte);
+    if (!restantes.length) continue;
+    const fim = Math.max(...aulas.map((a) => semanaDaAula.get(a.ordem)));
+    const limite = Math.max(1, fim - retorno + 1);
+    const junto = planejarSemanas(restantes, { horasSemana, semanasAteProva: limite + SEMANAS_RESERVA_PROVA });
+    junto.semanaDaAula.forEach((s, i) => semanaDaAula.set(restantes[i].ordem, retorno - 1 + s));
+    orcamentoMin = Math.max(orcamentoMin, junto.orcamentoMin);
+  }
+  const semanasTotal = Math.max(...aulas.map((a) => semanaDaAula.get(a.ordem)));
 
   // Carga por semana: estudo da própria semana + revisões que vencem nela
   // (estudo suposto no meio da semana; revisão em +dias depois).
@@ -243,16 +299,17 @@ function distribuirCurriculo({ curriculoBruto, temas, questoes, inicioReal, vide
   return {
     curriculo,
     distribuicao: {
-      semanas: calc.semanas,
+      semanas: semanasTotal,
       limite: calc.limite,
       necessarias: calc.necessarias,
       cabe: calc.cabe,
-      orcamentoMin: calc.orcamentoMin,
+      orcamentoMin,
+      mesclado: mesclas.length > 0,
       totalMin,
       horasSemana,
       semanasAteProva,
       dataProva,
-      fimPrevisto: somarDias(inicioReal, calc.semanas * 7 - 1),
+      fimPrevisto: somarDias(inicioReal, semanasTotal * 7 - 1),
       cargaPorSemana: [...porSemana.values()].sort((a, b) => a.numero - b.numero),
     },
   };
@@ -418,6 +475,6 @@ export async function getDashboardCurso() {
     totalQuestoesRespondidas: respostas.length,
     percentualAcerto: respostas.length ? Math.round((acertos / respostas.length) * 100) : null,
     inicioReal: inicioSalvo,
-    pausa: pausa ? { ...pausa, dias: diasDaPausa(pausa) } : null,
+    pausa: pausa ? { ...pausa, dias: diasDaPausa(pausa), semanasPuladas: Math.max(0, semanaDaData(inicioSalvo, hojeIso()) - semanaDaData(inicioSalvo, pausa.desde)) } : null,
   };
 }
