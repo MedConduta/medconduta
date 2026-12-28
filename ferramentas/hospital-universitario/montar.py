@@ -478,6 +478,24 @@ def acabamento(texto):
     velho = "const eA=e-V;let OA=Math.sign(J)*Math.min(e,V+.012);return eA>0"
     assert texto.count(velho) == 1, "lençol 2"
     texto = texto.replace(velho, "const eA=e-V;let OA=Math.sign(J)*Math.min(e,V+.012);ZZ&&eA<=0&&(kA=Math.max(kA,ZZ(OA,o)-v-.012));ZZ&&j>.999&&(kA=-.13);return eA>0")
+    # tela de transição ("Bom plantão", elevador, ir para um setor): cartão central com marca, título e barra de progresso
+    css = ("#fade{flex-direction:column;font:400 16px var(--T);color:#fff;background:radial-gradient(120% 90% at 50% 0%,#1f4296 0%,#122a68 48%,#0a1838 100%)}"
+           "#fade::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;"
+           "-webkit-mask-image:radial-gradient(60% 55% at 50% 50%,#000,transparent);mask-image:radial-gradient(60% 55% at 50% 50%,#000,transparent)}"
+           ".hu-ld{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 24px;max-width:620px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}"
+           "#fade.on .hu-ld{opacity:1;transform:none}"
+           ".hu-ld-m{width:56px;height:56px;margin-bottom:24px;filter:drop-shadow(0 10px 28px rgba(56,208,230,.35))}"
+           ".hu-ld-m rect{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.22);stroke-width:1.5}.hu-ld-m path{fill:#38d0e6}"
+           ".hu-ld-s{font:600 12px/1.4 var(--T);letter-spacing:.2em;text-transform:uppercase;color:#a9bde0;margin-bottom:10px}"
+           ".hu-ld-t{font:700 clamp(28px,5.2vw,46px)/1.12 var(--T);color:#fff;text-wrap:balance}"
+           ".hu-ld-b{width:200px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:28px}"
+           ".hu-ld-b i{display:block;width:40%;height:100%;border-radius:3px;background:linear-gradient(90deg,#38d0e6,#e8cd86);animation:huLd 1.15s ease-in-out infinite}"
+           "@keyframes huLd{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}"
+           "#fade .hu-ld .hu-carr{margin-top:12px;font:500 13px var(--T);letter-spacing:.03em;color:#a9bde0;opacity:1;animation:none}"
+           "#fade .hu-tenta{font-size:15px}"
+           "@media (prefers-reduced-motion:reduce){.hu-ld{transition:none}.hu-ld-b i{animation-duration:2.6s}}")
+    assert texto.count("#fade.on{opacity:1}") == 1, "fade css"
+    texto = texto.replace("#fade.on{opacity:1}", "#fade.on{opacity:1}" + css)
     # placa de parede das salas do 4º andar: o rótulo do tema ficava por cima dela, e o nome da sala já está no letreiro da porta
     velho = "o.box(0,3.12,.2,5.6,.96,.24,'#5e3b25',{m:'liso'});f.poe(local(o,0,3.12,.33),5.4,.9,a)"
     assert texto.count(velho) == 1, "placa do 4º andar"
@@ -1231,7 +1249,7 @@ def main():
         ('X.gente().limpa()}', 'X&&X.gente&&X.gente().limpa()}'),
         ("balao.style.top=(1-vp.y)/2*innerHeight+'px'}", "balao.style.top=(1-vp.y)/2*innerHeight+'px';window.huK&&(balao.style.transform=window.huK(oiN.g.position.x,2.05,oiN.g.position.z))}"),
         ('var $c=(o,a)=>{let e=te("#fade");e.innerHTML=o,e.classList.add("on"),setTimeout(()=>{a(),setTimeout(()=>e.classList.remove("on"),160)},340)}',
-         'var $c=(o,a)=>{let e=te("#fade");e.innerHTML=o+\'<small class="hu-carr" aria-live="polite">Preparando a ala…</small>\',e.classList.add("on"),e.huT=0,'
+         'var $c=(o,a)=>{let e=te("#fade"),p=String(o).split("<br>"),t=p.pop();e.innerHTML=\'<div class="hu-ld"><svg class="hu-ld-m" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12"/><path d="M19.5 11h9v8.5H37v9h-8.5V37h-9v-8.5H11v-9h8.5z"/></svg><div class="hu-ld-s">\'+(p.length?p.join(" · "):"Hospital Universitário Dr. Luís Silva")+\'</div><div class="hu-ld-t">\'+t+\'</div><div class="hu-ld-b"><i></i></div><small class="hu-carr" aria-live="polite">Preparando a ala…</small></div>\',e.classList.add("on"),e.huT=0,'
          'setTimeout(()=>{try{a()}catch(x){huTrava(x,"Não foi possível abrir a ala.");return}e.huT=Date.now(),huPronta().then(()=>setTimeout(()=>{e.huT=0,e.classList.remove("on")},160))},340)}'),
     ]:
         assert texto.count(velho) == 1, velho[:60]
