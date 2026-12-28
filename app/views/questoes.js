@@ -337,7 +337,10 @@ export async function renderLista(container, _params, query = {}) {
   filtrosSalvosSelect.addEventListener("change", () => {
     const escolhido = filtrosSalvos.find((f) => f.id === filtrosSalvosSelect.value);
     filtrosSalvosRemoverBtn.style.display = escolhido ? "inline-flex" : "none";
-    if (escolhido) aplicarEstadoFiltros(escolhido.filtros);
+    if (escolhido) {
+      aplicarEstadoFiltros(escolhido.filtros);
+      fecharPainelFiltros();
+    }
   });
 
   filtrosSalvosRemoverBtn.addEventListener("click", async () => {
@@ -348,9 +351,29 @@ export async function renderLista(container, _params, query = {}) {
     filtrosSalvosRemoverBtn.style.display = "none";
   });
 
+  // Aviso curto que aparece por cima das questões depois que o painel fecha.
+  function avisoRapido(texto) {
+    const el = document.createElement("div");
+    el.className = "copy-toast";
+    el.style.bottom = "calc(96px + env(safe-area-inset-bottom, 0px))"; // acima da barra inferior do celular
+    el.setAttribute("role", "status");
+    el.textContent = texto;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("is-visible"));
+    setTimeout(() => {
+      el.classList.remove("is-visible");
+      setTimeout(() => el.remove(), 400);
+    }, 2200);
+  }
+
+  // Salvar já fecha o painel e volta para as questões (pedido do Guilherme,
+  // 28/12/2026): antes o painel ficava aberto e parecia que não tinha salvado.
+  // Sem nome digitado, o filtro recebe um nome com a data e a hora.
   filtrosSalvosCriarBtn.addEventListener("click", async () => {
-    const nome = filtrosSalvosNomeInput.value.trim();
-    if (!nome) return;
+    const agora = new Date();
+    const nome =
+      filtrosSalvosNomeInput.value.trim() ||
+      `Filtro de ${agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })} às ${agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
     await setItem("filtros_salvos", {
       id: `fs-${Date.now()}`,
       nome,
@@ -358,7 +381,15 @@ export async function renderLista(container, _params, query = {}) {
       filtros: estadoFiltrosAtual(),
     });
     filtrosSalvosNomeInput.value = "";
+    fecharPainelFiltros();
+    avisoRapido(`Filtro "${nome}" salvo`);
     await carregarFiltrosSalvos();
+  });
+  filtrosSalvosNomeInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      filtrosSalvosCriarBtn.click();
+    }
   });
 
   carregarFiltrosSalvos();
