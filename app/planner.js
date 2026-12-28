@@ -1,4 +1,4 @@
-import { fetchJsonCached } from "./utils.js";
+import { fetchJsonCached, textoSemTags } from "./utils.js";
 import { getAll } from "./db.js";
 import { pesoProva } from "./areas.js";
 import { getEstadoPreparo, aplicarModoNoPeso } from "./modo.js";
@@ -206,7 +206,8 @@ export async function gerarPlanoDoDia(horasDisponiveis) {
   for (const { questao } of errosVencidos) {
     if (minutosRestantes < MIN_POR_REVISAO_ERRO / 2) break;
     if (minutosGastosRevisoes + MIN_POR_REVISAO_ERRO > orcamentoRevisoes) break;
-    const resumo = questao.enunciado.length > 100 ? `${questao.enunciado.slice(0, 100)}…` : questao.enunciado;
+    const texto = textoSemTags(questao.enunciado || "");
+    const resumo = texto.length > 100 ? `${texto.slice(0, 100)}…` : texto;
     fila.push({
       tipo: "revisao-erro",
       titulo: `Revisar erro: ${questao.tema}`,

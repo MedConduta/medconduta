@@ -14,6 +14,29 @@ import { carregarFavoritos, alternarFavorito } from "../favoritos.js";
 import { icon } from "../components/icons.js";
 import { ligarGrifo } from "../components/grifo.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
+import { getEmail } from "../auth.js";
+
+// Simulado em andamento fica guardado no aparelho: sair da tela, dar F5 ou a
+// versão nova do site pedir login de novo não perde as respostas marcadas.
+// O relógio fica parado enquanto a pessoa está fora do simulado.
+const chaveAndamento = () => `medconduta:simulado-andamento:${getEmail() || "anonimo"}`;
+
+function lerAndamento() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(chaveAndamento()) || "null");
+    return salvo?.questoes?.length ? salvo : null;
+  } catch {
+    return null;
+  }
+}
+
+function apagarAndamento() {
+  try {
+    localStorage.removeItem(chaveAndamento());
+  } catch {
+    /* sem espaço ou modo privado: nada a apagar */
+  }
+}
 
 /** " · R+ Cirurgia" para provas de R+; nada para R1/acesso direto (o padrão). */
 function rotuloRMais(prova) {
@@ -34,8 +57,51 @@ export async function renderSimulados(container) {
   let iniciadoEm = null;
   let intervalId = null;
   let resultado = null;
+  let finalizando = false;
+
+  function salvarAndamento() {
+    if (estado !== "rodando" || !questoes.length) return;
+    try {
+      localStorage.setItem(
+        chaveAndamento(),
+        JSON.stringify({
+          tipoEscolhido,
+          tamanhoEscolhido,
+          provaAtual,
+          categoriasEstrategicas,
+          questoes,
+          respostas: [...respostasPorQuestaoId.entries()],
+          indiceAtual,
+          segundosRestantes,
+          iniciadoEm,
+          salvoEm: new Date().toISOString(),
+        })
+      );
+    } catch {
+      /* armazenamento cheio: segue sem guardar */
+    }
+  }
+
+  function retomar(salvo) {
+    tipoEscolhido = salvo.tipoEscolhido || "completo";
+    tamanhoEscolhido = salvo.tamanhoEscolhido || salvo.questoes.length;
+    provaAtual = salvo.provaAtual || null;
+    categoriasEstrategicas = salvo.categoriasEstrategicas || [];
+    questoes = salvo.questoes;
+    respostasPorQuestaoId.clear();
+    for (const [id, i] of salvo.respostas || []) respostasPorQuestaoId.set(id, i);
+    indiceAtual = Math.min(Math.max(0, salvo.indiceAtual || 0), questoes.length - 1);
+    segundosRestantes = Math.max(1, salvo.segundosRestantes || 1);
+    iniciadoEm = salvo.iniciadoEm || new Date().toISOString();
+    estado = "rodando";
+    finalizando = false;
+    window.addEventListener("hashchange", limparTimer);
+    intervalId = setInterval(tick, 1000);
+    montar();
+  }
 
   function limparTimer() {
+    salvarAndamento();
     if (intervalId) clearInterval(intervalId);
     intervalId = null;
     window.removeEventListener("hashchange", limparTimer);
@@ -45,6 +111,7 @@ export async function renderSimulados(container) {
     if (estado === "config") {
       const [historico, provas] = await Promise.all([getHistoricoSimulados(), listarProvasCompletas().catch(() => [])]);
       if (!provaEscolhida && provas.length) provaEscolhida = provas[0].chave;
+      const andamento = lerAndamento();
       container.innerHTML = `
         <div class="main__container">
           <div class="page-header">
@@ -52,6 +119,18 @@ export async function renderSimulados(container) {
             <h1>Prova simulada</h1>
             <p class="page-header__desc">Questões na proporção de incidência das áreas na prova real, com tempo cronometrado e feedback só no final.</p>
           </div>
+          ${
+            andamento
+              ? `<div class="card" id="simulado-andamento" style="margin-bottom:24px;border-color:var(--color-accent);">
+            <h3 style="margin-bottom:6px;">Simulado em andamento</h3>
+            <p style="color:var(--color-text-secondary);font-size:var(--fs-sm);margin-bottom:12px;">${andamento.respostas?.length || 0} de ${andamento.questoes.length} respondidas · ${formatarTempo(andamento.segundosRestantes)} restantes. O relógio ficou parado enquanto você estava fora.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--primary" id="btn-continuar-simulado">Continuar simulado</button>
+              <button type="button" class="btn btn--secondary" id="btn-descartar-simulado">Descartar</button>
+            </div>
+          </div>`
+              : ""
+          }
 
           <div class="card" style="margin-bottom:24px;">
             <div class="field">
@@ -99,6 +178,12 @@ export async function renderSimulados(container) {
         tamanhoEscolhido = Number(e.target.value);
       });
       container.querySelector("#btn-iniciar").addEventListener("click", iniciarSimulado);
+      container.querySelector("#btn-continuar-simulado")?.addEventListener("click", () => retomar(andamento));
+      container.querySelector("#btn-descartar-simulado")?.addEventListener("click", () => {
+        if (!confirm("Descartar o simulado em andamento? As respostas marcadas nele serão perdidas.")) return;
+        apagarAndamento();
+        montar();
+      });
       return;
     }
 
@@ -133,6 +218,14 @@ export async function renderSimulados(container) {
     segundosRestantes = Math.round(tamanhoEscolhido * MIN_POR_QUESTAO * 60);
     iniciadoEm = new Date().toISOString();
     estado = "rodando";
+    finalizando = false;
+    if (!questoes.length) {
+      estado = "config";
+      container.innerHTML = `<div class="main__container"><div class="empty-state"><h2>Não foi possível montar o simulado</h2><p>Verifique sua conexão e tente novamente.</p><button type="button" class="btn btn--primary" id="btn-voltar-config" style="margin-top:16px;">Voltar</button></div></div>`;
+      container.querySelector("#btn-voltar-config").addEventListener("click", () => montar());
+      return;
+    }
+    salvarAndamento();
     window.addEventListener("hashchange", limparTimer);
     intervalId = setInterval(tick, 1000);
     await montar();
@@ -142,10 +235,12 @@ export async function renderSimulados(container) {
     segundosRestantes -= 1;
     const timerEl = container.querySelector("#simulado-timer");
     if (timerEl) timerEl.textContent = formatarTempo(segundosRestantes);
+    if (segundosRestantes % 10 === 0) salvarAndamento();
     if (segundosRestantes <= 0) finalizar();
   }
 
   function renderProva() {
+    salvarAndamento();
     const questao = questoes[indiceAtual];
     const respondida = respostasPorQuestaoId.get(questao.id);
 
@@ -224,11 +319,19 @@ export async function renderSimulados(container) {
       indiceAtual += 1;
       renderProva();
     });
-    container.querySelector("#btn-finalizar").addEventListener("click", () => finalizar());
+    container.querySelector("#btn-finalizar").addEventListener("click", () => {
+      const faltam = questoes.length - respostasPorQuestaoId.size;
+      if (faltam > 0 && !confirm(`Ainda ${faltam === 1 ? "falta 1 questão" : `faltam ${faltam} questões`} sem resposta. Finalizar mesmo assim?`)) return;
+      finalizar();
+    });
   }
 
   async function finalizar() {
-    limparTimer();
+    if (finalizando) return; // duplo clique ou fim do tempo junto com o clique
+    finalizando = true;
+    if (intervalId) clearInterval(intervalId);
+    intervalId = null;
+    window.removeEventListener("hashchange", limparTimer);
     const duracaoUsadaMin = Math.round(tamanhoEscolhido * MIN_POR_QUESTAO - segundosRestantes / 60);
     resultado = await registrarResultadoSimulado({
       questoes,
@@ -236,6 +339,7 @@ export async function renderSimulados(container) {
       iniciadoEm,
       duracaoUsadaMin: Math.max(0, duracaoUsadaMin),
     });
+    apagarAndamento();
     estado = "resultado";
     await montar();
   }

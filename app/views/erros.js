@@ -1,4 +1,4 @@
-import { escapeHtml, renderImagensQuestao } from "../utils.js";
+import { escapeHtml, escapeHtmlInline, textoSemTags, renderImagensQuestao } from "../utils.js";
 import { setItem } from "../db.js";
 import { getQuestoesEmRevisao, registrarResultadoQuestao } from "../erros.js";
 import { diasAteVencer } from "../sm2.js";
@@ -64,7 +64,7 @@ async function renderTela(container) {
           </span>
           <span class="card-acoes">${renderBotaoReportar(questao.id)}</span>
         </div>
-        <p class="enunciado-texto" style="font-weight:500;margin:12px 0;">${escapeHtml(questao.enunciado)}</p>
+        <p class="enunciado-texto" style="font-weight:500;margin:12px 0;">${escapeHtmlInline(questao.enunciado)}</p>
         ${renderImagensQuestao(questao.imagens)}
         <div class="opcoes" data-qid="${questao.id}">
           ${questao.alternativas
@@ -72,7 +72,7 @@ async function renderTela(container) {
               (alt, i) => `
             <button class="question-option" data-i="${i}">
               <span class="question-option__letter">${String.fromCharCode(65 + i)}</span>
-              <span>${escapeHtml(alt)}</span>
+              <span>${escapeHtmlInline(alt)}</span>
             </button>`
             )
             .join("")}
@@ -93,6 +93,8 @@ async function renderTela(container) {
 
     opcoesEl.querySelectorAll(".question-option").forEach((btn) => {
       btn.addEventListener("click", async () => {
+        // Já respondida: um segundo toque não pode gravar outra resposta nem mexer no intervalo.
+        if (btn.classList.contains("is-disabled")) return;
         const escolhida = Number(btn.dataset.i);
         const acertou = escolhida === questao.correta;
         opcoesEl.querySelectorAll(".question-option").forEach((b, i) => {
@@ -140,7 +142,8 @@ function renderProximas(proximas) {
         ${proximas
           .slice(0, 8)
           .map(({ questao, estado }) => {
-            const resumo = questao.enunciado.length > 80 ? `${questao.enunciado.slice(0, 80)}…` : questao.enunciado;
+            const texto = textoSemTags(questao.enunciado);
+            const resumo = texto.length > 80 ? `${texto.slice(0, 80)}…` : texto;
             return `
           <div class="plan-item">
             <span class="plan-item__duration">em ${diasAteVencer(estado)}d</span>
