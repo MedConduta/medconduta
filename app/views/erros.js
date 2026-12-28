@@ -5,6 +5,7 @@ import { diasAteVencer } from "../sm2.js";
 import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } from "../motivoErro.js";
 import { renderBotaoReportar, ligarBotaoReportar } from "../reportarQuestao.js";
 import { ligarGrifo } from "../components/grifo.js";
+import { renderSeloNivel } from "../bancoQuestoes.js";
 
 export async function renderErros(container) {
   await renderTela(container);
@@ -12,6 +13,9 @@ export async function renderErros(container) {
 
 async function renderTela(container) {
   const { vencidas, proximas, total } = await getQuestoesEmRevisao();
+  const todas = [...vencidas, ...proximas];
+  const errosR1 = todas.filter(({ questao }) => questao.nivel === "R1").length;
+  const errosRMais = todas.filter(({ questao }) => questao.nivel === "R+").length;
 
   if (!total) {
     container.innerHTML = `
@@ -40,6 +44,8 @@ async function renderTela(container) {
       <div class="stat-row">
         <div class="stat-tile"><div class="stat-tile__value">${vencidas.length}</div><div class="stat-tile__label">Para revisar agora</div></div>
         <div class="stat-tile"><div class="stat-tile__value">${total}</div><div class="stat-tile__label">Questões já erradas</div></div>
+        <div class="stat-tile" title="Erros em provas de acesso direto, o nível da sua prova"><div class="stat-tile__value">${errosR1}</div><div class="stat-tile__label">Erradas de R1</div></div>
+        <div class="stat-tile" title="Erros em provas para especialista (com pré-requisito)"><div class="stat-tile__value">${errosRMais}</div><div class="stat-tile__label">Erradas de R+</div></div>
       </div>
       ${
         vencidas.length
@@ -60,7 +66,7 @@ async function renderTela(container) {
         <div class="list-card__top" style="justify-content:space-between;">
           <span style="display:flex;flex-wrap:wrap;gap:6px;">
             <span class="badge badge--accent">${escapeHtml(questao.tema)}</span>
-            <span class="badge">${escapeHtml(questao.banca)} · ${questao.ano ?? "s/ ano"}</span>
+            <span class="badge-grupo"><span class="badge">${escapeHtml(questao.banca)} · ${questao.ano ?? "s/ ano"}</span>${renderSeloNivel(questao)}</span>
           </span>
           <span class="card-acoes">${renderBotaoReportar(questao.id)}</span>
         </div>
