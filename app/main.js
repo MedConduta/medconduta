@@ -40,6 +40,7 @@ import { rodarBackupDiarioSeNecessario } from "./backup.js";
 import { iniciarSincronizacao, estadoSync, sincronizarPendentes } from "./db.js";
 import { instalarZoomImagens } from "./utils.js";
 import { instalarBarraRolagem } from "./barraRolagem.js";
+import { instalarArrastarRolagem } from "./arrastarRolagem.js";
 
 const mainEl = document.getElementById("main-content");
 const sidebarNavEl = document.getElementById("sidebar-nav");
@@ -232,6 +233,7 @@ function iniciarApp() {
     initTheme([document.getElementById("theme-toggle")]);
     instalarZoomImagens();
     instalarBarraRolagem();
+    instalarArrastarRolagem();
     instalarAvisoSync();
     iniciarSincronizacao();
   }
