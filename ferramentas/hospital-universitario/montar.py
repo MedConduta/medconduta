@@ -478,6 +478,10 @@ def acabamento(texto):
     velho = "const eA=e-V;let OA=Math.sign(J)*Math.min(e,V+.012);return eA>0"
     assert texto.count(velho) == 1, "lençol 2"
     texto = texto.replace(velho, "const eA=e-V;let OA=Math.sign(J)*Math.min(e,V+.012);ZZ&&eA<=0&&(kA=Math.max(kA,ZZ(OA,o)-v-.012));ZZ&&j>.999&&(kA=-.13);return eA>0")
+    # placa de parede das salas do 4º andar: o rótulo do tema ficava por cima dela, e o nome da sala já está no letreiro da porta
+    velho = "o.box(0,3.12,.2,5.6,.96,.24,'#5e3b25',{m:'liso'});f.poe(local(o,0,3.12,.33),5.4,.9,a)"
+    assert texto.count(velho) == 1, "placa do 4º andar"
+    texto = texto.replace(velho, "void a")
     return texto
 
 
