@@ -699,6 +699,7 @@ window.__huRB = function (u, ctx) {
   // ---------- passada (por cima da pose de base) ----------
   const I = Math.max, TA = Math.sin, nA = Math.cos;
   const huSS = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const PEY = [[0.31, -0.11], [0.17, -0.18]]; // [homem, mulher]: [pé direito, pé esquerdo], deixa uns 6 graus para fora
   function anda(E, s, X, AA) {
     const V = E.userData;
     if (!V.rb) return ctx.old.anda(E, s, X, AA);
@@ -722,7 +723,9 @@ window.__huRB = function (u, ctx) {
     V.pe.rotation.set(pe, 0, 0); V.pd.rotation.set(pd, 0, 0); V.joe.rotation.set(joe, 0, 0); V.jod.rotation.set(jod, 0, 0);
     // tornozelo: pé apoiado plano, sai na ponta e chega de calcanhar
     const tor = (h, k, fa) => { const fl = -(h + k), st = huSS(-0.3, 0.3, nA(fa)); let a = fl * (0.55 + 0.45 * st); a += 0.5 * Math.pow(I(0, TA(fa - 0.3)), 6) - 0.26 * Math.pow(I(0, -TA(fa + 0.25)), 6); return Math.max(-0.5, Math.min(0.75, a)) * G; };
-    V.toe.rotation.set(tor(pe, joe, f), 0, 0); V.tod.rotation.set(tor(pd, jod, f + Math.PI), 0, 0);
+    // pés menos abertos: a pose de base deixa a ponta dos pés virada para fora (15 a 30 graus); gira o tornozelo para dentro
+    const PY = window.__peY || PEY[V.fem ? 1 : 0];
+    V.toe.rotation.set(tor(pe, joe, f), PY[0] * G, 0); V.tod.rotation.set(tor(pd, jod, f + Math.PI), PY[1] * G, 0);
     // quadril gira com a perna que vai à frente; tronco inclina e o peito gira ao contrário
     const hy = n * (0.1 + 0.05 * B) * G, hz = -n * 0.03 * G + inc;
     V.pelve.rotation.set(0, hy, -n * 0.025 * G);
