@@ -4,7 +4,7 @@
  * pré-cacheadas são armazenadas em runtime na primeira visita.
  */
 
-const CACHE_VERSION = "medconduta-v361";
+const CACHE_VERSION = "medconduta-v362";
 
 const PRECACHE_URLS = [
   "./",
@@ -65,6 +65,7 @@ const PRECACHE_URLS = [
   "./app/focoCurso.js",
   "./app/ultimaAtividade.js",
   "./app/barraRolagem.js",
+  "./app/arrastarRolagem.js",
   "./app/versao.js",
   // demais módulos: o main.js importa todos de uma vez, então o app só abre
   // sem internet se todos estiverem no cache

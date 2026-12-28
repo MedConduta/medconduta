@@ -637,3 +637,6 @@ html.com-barra-rolagem::-webkit-scrollbar { display: none; }
   .barra-rolagem { display: none !important; }
   html.com-barra-rolagem { scrollbar-width: auto; }
 }
+
+/* Arrastar a tela com o mouse (app/arrastarRolagem.js): mãozinha fechada enquanto rola. */
+html.arrastando-rolagem, html.arrastando-rolagem * { cursor: grabbing !important; user-select: none !important; }
