@@ -401,8 +401,8 @@ function renderAgendaBloco(titulo, bloco) {
           .map((r) =>
             r.tema
               ? `
-          <div class="plan-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-            <a href="#/residencia/conteudo/${r.temaId}?de=curso" style="text-decoration:none;color:inherit;flex:1;">
+          <div class="plan-item" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <a href="#/residencia/conteudo/${r.temaId}?de=curso" style="text-decoration:none;color:inherit;flex:1 1 220px;min-width:0;">
               <span class="plan-item__duration">🔄 ${r.tipo}</span>
               <span><strong>${escapeHtml(r.tema.titulo)}</strong><br /><span style="color:var(--color-text-secondary);font-size:var(--fs-sm);">Revisão ${r.etapa && r.etapas ? `${r.etapa} de ${r.etapas} ` : ""}— estudado em ${formatarData(r.dataEstudo)}${r.anteriores?.length ? ` · feitas: ${r.anteriores.map((t) => `${escapeHtml(t)} ✓`).join(" ")}` : ""}${r.questoesMeta ? ` · questões ${r.questoesFeitas}/${r.questoesMeta} (conclui sozinha ao completar)` : ""}</span></span>
             </a>

@@ -6,6 +6,8 @@ import { renderSeletorMotivoErro, ligarSeletorMotivoErro, registrarMotivoErro } 
 import { renderBotaoReportar, ligarBotaoReportar } from "../reportarQuestao.js";
 import { ligarGrifo } from "../components/grifo.js";
 
+const POR_LOTE = 10;
+
 export async function renderErros(container) {
   await renderTela(container);
 }
@@ -53,7 +55,26 @@ async function renderTela(container) {
   if (!vencidas.length) return;
 
   const listaEl = container.querySelector("#erros-lista");
-  listaEl.innerHTML = vencidas
+  // Muitas questões vencidas de uma vez deixavam a página enorme e pesada no
+  // celular: mostra de 10 em 10, com botão para carregar mais.
+  let mostradas = 0;
+  function mostrarMais() {
+    const lote = vencidas.slice(mostradas, mostradas + POR_LOTE);
+    mostradas += lote.length;
+    listaEl.querySelector(".erros-mais")?.remove();
+    listaEl.insertAdjacentHTML("beforeend", renderCards(lote));
+    lote.forEach(({ questao }) => ligarCard(listaEl.querySelector(`.opcoes[data-qid="${CSS.escape(questao.id)}"]`)));
+    const faltam = vencidas.length - mostradas;
+    if (faltam > 0) {
+      listaEl.insertAdjacentHTML(
+        "beforeend",
+        `<button type="button" class="btn btn--secondary erros-mais" style="align-self:center;">Mostrar mais ${Math.min(POR_LOTE, faltam)} (faltam ${faltam})</button>`
+      );
+      listaEl.querySelector(".erros-mais").addEventListener("click", mostrarMais);
+    }
+  }
+
+  const renderCards = (lote) => lote
     .map(
       ({ questao }) => `
       <div class="card">
@@ -82,7 +103,8 @@ async function renderTela(container) {
     )
     .join("");
 
-  listaEl.querySelectorAll(".opcoes").forEach((opcoesEl) => {
+  function ligarCard(opcoesEl) {
+    if (!opcoesEl) return;
     const qid = opcoesEl.dataset.qid;
     const item = vencidas.find((i) => i.questao.id === qid);
     const questao = item.questao;
@@ -131,7 +153,9 @@ async function renderTela(container) {
         await registrarResultadoQuestao(questao.id, acertou);
       });
     });
-  });
+  }
+
+  mostrarMais();
 }
 
 function renderProximas(proximas) {

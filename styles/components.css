@@ -446,6 +446,24 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   cursor: zoom-in;
+  position: relative;
+}
+/* Questão com várias imagens: o número de cada uma, para casar com "imagem 1", "curva 2" do enunciado. */
+.questao-imagem__num {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  z-index: 1;
 }
 .questao-imagem img {
   display: block;
@@ -2904,3 +2922,8 @@ mark.grifo--azul { background: rgba(59, 130, 246, 0.38); }
 /* Bolinhas pequenas, mas com área de toque um pouco maior que o desenho */
 .grifo-cor { position: relative; }
 .grifo-cor::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; }
+
+/* Troca de página nas questões: o começo da lista não fica escondido sob a barra do topo. */
+#questoes-lista {
+  scroll-margin-top: calc(var(--topbar-height) + var(--space-4));
+}
