@@ -14,7 +14,9 @@ def norm(s):
 
 
 def palavras(q):
-    return [w for w in norm(q["enunciado"] + " " + " ".join(q.get("alternativas") or [])).split() if len(w) > 2]
+    # alternativas em ordem alfabética: a mesma questão com as alternativas embaralhadas casa igual
+    alts = " ".join(sorted(norm(a) for a in (q.get("alternativas") or [])))
+    return [w for w in (norm(q["enunciado"]) + " " + alts).split() if len(w) > 2]
 
 
 def sh(ws, k=4):
