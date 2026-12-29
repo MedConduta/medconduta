@@ -293,8 +293,10 @@ for q in fila:
         continue
     q = limpar_medway(q)
     b, sc = no_banco(q)
-    if sc >= 0.6 and sc < 1.0 and b is not None and not mesma_questao(q, b):
-        sc = 0.0  # enunciado parecido, mas outras alternativas ou outra resposta: é outra questão
+    if sc >= 0.6 and b is not None and mesmo_slot(q) is None:  # mesma prova e número: a marca d'água não deve separar
+        _e, _a, _g, _c = montar_base(q, d)  # compara já com as correções da decisão (alternativas, gabarito)
+        if not mesma_questao(dict(q, alternativas=_a, gabarito=_g), b):
+            sc = 0.0  # enunciado parecido ou idêntico, mas outras alternativas ou outra resposta: é outra questão
     if sc >= 0.6 and not d.get("forcar"):
         res["já no banco agora"] += 1
         avisos.append(f"{k}: já no banco como {b['id']} ({b.get('prova')} {b.get('ano')} {b.get('edicao') or ''})")
