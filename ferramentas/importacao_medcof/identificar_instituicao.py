@@ -66,7 +66,7 @@ for i,cs in cand.items():
         if (inst,ano) in EDIC or not confiavel((inst,ano,prova)): continue
         oc=slot.get((inst,ano,prova,num))
         if oc:
-            if oc['id']!=i and mesma(q,oc):
+            if oc['id']!=i and oc.get('repetidaDe')!=i and mesma(q,oc):
                 out.append((i,'copia',oc.get('repetidaDe') or oc['id'])); n_rep+=1; feito=True; break
             continue
         q.update(instituicao=inst,ano=ano,prova=prova,numero=num,edicao=None)
