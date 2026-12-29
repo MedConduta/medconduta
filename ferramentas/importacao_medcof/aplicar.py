@@ -105,13 +105,23 @@ for i, q in enumerate(todas):
 
 # mesma prova e mesmo número já no banco (outra origem: MedCof x Medway x prova oficial)
 _slot = collections.defaultdict(list)
+
+
+def _pv(p):
+    """Nome da prova normalizado para comparar: 'R+ — Neuro Pediatria' = 'R+ — Neuropediatria' = 'r-neuropediatria'."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (p or "").lower()).encode("ascii", "ignore").decode()
+    t = t.replace("neurologia pediatrica", "neuropediatria").replace("r1 — ", "r1").replace("r+ — ", "r+")
+    return re.sub(r"[^a-z0-9+]", "", t)
+
+
 for _b in todas:
     if _b.get("numero") is not None:
-        _slot[(_b.get("instituicao"), _b.get("ano"), _b.get("prova"), _b.get("numero"))].append(_b)
+        _slot[(_b.get("instituicao"), _b.get("ano"), _pv(_b.get("prova")), _b.get("numero"))].append(_b)
 
 
 def mesmo_slot(q):
-    for b in _slot.get((q["instituicao"], q["ano"], q["prova"], q["numero"]), ()):
+    for b in _slot.get((q["instituicao"], q["ano"], _pv(q["prova"]), q["numero"]), ()):
         # sem edição dos dois lados, ou a mesma edição; se só um lado tem edição, decide o texto
         if (q.get("edicao") or None) == (b.get("edicao") or None):
             return b
