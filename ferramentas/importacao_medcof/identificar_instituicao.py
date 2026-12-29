@@ -25,7 +25,7 @@ sp=util.spec_from_file_location('BQ',R+'ferramentas/banco_questoes.py'); BQ=util
 slot={}
 for q in bank:
     if q.get('instituicao') and q.get('numero'): slot[(q['instituicao'],q['ano'],q.get('prova'),int(q['numero']))]=q
-EXCL={'q24902','q25153','q26399','q26469','q2419'}
+EXCL={'q22345','q17038','q24902','q25153','q26399','q26469','q2419'}
 alvo=[q for q in bank if not q.get('instituicao') and not q.get('repetidaDe') and q['id'] not in EXCL and not ce(q['alternativas'])]
 idx=collections.defaultdict(list)
 for q in alvo: idx[nz(q['enunciado'])[:120]].append(q)
