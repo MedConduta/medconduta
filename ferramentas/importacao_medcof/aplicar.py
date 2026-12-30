@@ -15,7 +15,7 @@ Nesta pasta, lote2024A/dec guarda as decisões do lote 2024-A.
   ache parecida no banco (questão adaptada de outra prova, com outras alternativas).
 - Questões da Medway passam por rodape.limpar (tira "ENAMED - 2027" etc. do fim das alternativas).
 """
-import collections, glob, hashlib, json, os, random, re, shutil, sys, unicodedata
+import collections, difflib, glob, hashlib, json, os, random, re, shutil, sys, unicodedata
 
 REPO, LOTE = sys.argv[1], sys.argv[2]
 PUBLICAR = "--publicar" in sys.argv
@@ -42,7 +42,36 @@ def norm(s):
 
 
 def palavras(q):
-    return [w for w in norm(q["enunciado"] + " " + " ".join(q.get("alternativas") or [])).split() if len(w) > 2]
+    # alternativas em ordem alfabética: a mesma questão com as alternativas embaralhadas casa igual
+    alts = " ".join(sorted(norm(a) for a in (q.get("alternativas") or [])))
+    return [w for w in (norm(q["enunciado"]) + " " + alts).split() if len(w) > 2]
+
+
+def _txt(a):
+    return norm(a).replace(" ", "")
+
+
+def alt_iguais(a1, a2):
+    """Alternativas iguais, em qualquer ordem: todas menos uma têm par do outro lado 85% parecido."""
+    A, B = [_txt(a) for a in (a1 or [])], [_txt(a) for a in (a2 or [])]
+    if not A or not B:
+        return False
+    ok = sum(1 for x in A if any(x == y or difflib.SequenceMatcher(None, x, y).ratio() >= 0.85 for y in B))
+    return ok >= len(A) - 1
+
+
+def mesma_certa(q, b):
+    """A alternativa correta das duas tem o mesmo texto (a letra muda quando a banca embaralha)."""
+    ga, gb, aa, ab = q.get("gabarito"), b.get("gabarito"), q.get("alternativas") or [], b.get("alternativas") or []
+    if not ga or not gb or "ABCDE".find(ga) >= len(aa) or "ABCDE".find(gb) >= len(ab):
+        return True
+    x, y = _txt(aa["ABCDE".find(ga)]), _txt(ab["ABCDE".find(gb)])
+    return x == y or difflib.SequenceMatcher(None, x, y).ratio() >= 0.85
+
+
+def mesma_questao(q, b):
+    """Enunciado parecido só é cópia se as alternativas e a resposta certa também coincidem."""
+    return alt_iguais(q.get("alternativas"), b.get("alternativas")) and mesma_certa(q, b)
 
 
 def sh(ws, k=4):
@@ -76,13 +105,23 @@ for i, q in enumerate(todas):
 
 # mesma prova e mesmo número já no banco (outra origem: MedCof x Medway x prova oficial)
 _slot = collections.defaultdict(list)
+
+
+def _pv(p):
+    """Nome da prova normalizado para comparar: 'R+ — Neuro Pediatria' = 'R+ — Neuropediatria' = 'r-neuropediatria'."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (p or "").lower()).encode("ascii", "ignore").decode()
+    t = t.replace("neurologia pediatrica", "neuropediatria").replace("r1 — ", "r1").replace("r+ — ", "r+")
+    return re.sub(r"[^a-z0-9+]", "", t)
+
+
 for _b in todas:
     if _b.get("numero") is not None:
-        _slot[(_b.get("instituicao"), _b.get("ano"), _b.get("prova"), _b.get("numero"))].append(_b)
+        _slot[(_b.get("instituicao"), _b.get("ano"), _pv(_b.get("prova")), _b.get("numero"))].append(_b)
 
 
 def mesmo_slot(q):
-    for b in _slot.get((q["instituicao"], q["ano"], q["prova"], q["numero"]), ()):
+    for b in _slot.get((q["instituicao"], q["ano"], _pv(q["prova"]), q["numero"]), ()):
         # sem edição dos dois lados, ou a mesma edição; se só um lado tem edição, decide o texto
         if (q.get("edicao") or None) == (b.get("edicao") or None):
             return b
@@ -264,6 +303,10 @@ for q in fila:
         continue
     q = limpar_medway(q)
     b, sc = no_banco(q)
+    if sc >= 0.6 and b is not None and mesmo_slot(q) is None:  # mesma prova e número: a marca d'água não deve separar
+        _e, _a, _g, _c = montar_base(q, d)  # compara já com as correções da decisão (alternativas, gabarito)
+        if not mesma_questao(dict(q, alternativas=_a, gabarito=_g), b):
+            sc = 0.0  # enunciado parecido ou idêntico, mas outras alternativas ou outra resposta: é outra questão
     if sc >= 0.6 and not d.get("forcar"):
         res["já no banco agora"] += 1
         avisos.append(f"{k}: já no banco como {b['id']} ({b.get('prova')} {b.get('ano')} {b.get('edicao') or ''})")
