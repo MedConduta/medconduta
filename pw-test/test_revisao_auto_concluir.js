@@ -102,6 +102,31 @@ const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
   const botoes = await page.$$eval("[data-concluir-revisao]", (els, tema) => els.filter((e) => e.dataset.concluirRevisao.startsWith(tema + "__")).length, r.tema);
   ok("Curso não lista mais as revisões do tema", botoes === 0);
 
+  // Marcar o tema de novo como estudado (novo ciclo) substitui as pendentes do
+  // ciclo antigo: cada revisão aparece uma vez só (pedido 2026-12-30).
+  const ciclos = await page.evaluate(async () => {
+    const rc = await import("/app/revisaoCurso.js");
+    const db = await import("/app/db.js");
+    const temas = await (await fetch("/data/temas.json")).json();
+    const jaUsados = new Set((await db.getAll("revisoes_curso")).map((x) => x.temaId));
+    const tema = temas.find((t) => t.prioridadeProva === "alta" && !jaUsados.has(t.id));
+    const cicloA = rc.somarDias(rc.hojeIso(), -19);
+    const cicloB = rc.somarDias(rc.hojeIso(), -16);
+    await rc.gerarRevisoesParaTema(tema.id, cicloA);
+    await rc.gerarRevisoesParaTema(tema.id, cicloB);
+    const agenda = await rc.getAgendaRevisoes();
+    const todas = (await db.getAll("revisoes_curso")).filter((x) => x.temaId === tema.id);
+    return {
+      visiveis: [...agenda.vencidas, ...agenda.hoje].filter((x) => x.temaId === tema.id).map((x) => `${x.cicloId === cicloB ? "B" : "A"} ${x.tipo}`),
+      substituidasA: todas.filter((x) => x.cicloId === cicloA && x.status === "substituida").length,
+      pendentesA: todas.filter((x) => x.cicloId === cicloA && x.status === "pendente").length,
+      totalA: todas.filter((x) => x.cicloId === cicloA).length,
+    };
+  });
+  console.log(JSON.stringify(ciclos));
+  ok("novo ciclo: só a revisão do ciclo novo aparece", ciclos.visiveis.join() === "B 3d");
+  ok("ciclo antigo: pendentes viram 'substituida', nada apagado", ciclos.pendentesA === 0 && ciclos.substituidasA === 5 && ciclos.totalA === 5);
+
   ok("sem erros JS", !erros.length);
   if (erros.length) console.log(erros);
   await browser.close();
