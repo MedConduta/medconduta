@@ -8,7 +8,7 @@ import { formatarTemaComoContexto } from "../rag.js";
 import { renderFlowchart } from "../components/flowchart.js";
 import { icon } from "../components/icons.js";
 import { gerarDiagnostico } from "../prontidao.js";
-import { gerarRevisoesParaTema, hojeIso } from "../revisaoCurso.js";
+import { abrirCicloAoMarcarEstudado } from "../revisaoCurso.js";
 import { infoPrioridade, badgePrioridade } from "../prioridadeProva.js";
 import { contarFlashcardsDoTema } from "../flashcards.js";
 import { getAnotacao, salvarAnotacao } from "../anotacoes.js";
@@ -55,11 +55,9 @@ async function salvarAbaIA(temaId, tipo, dados) {
 async function marcarConcluido(temaId, concluido, categoria) {
   const atualizadoEm = new Date().toISOString();
   await setItem("progresso", { id: temaId, concluido, categoria, atualizadoEm });
-  // Curso (Fase A): estudo concluído abre o ciclo de revisão espaçada do tema
-  // (3/5/7/15/30 dias), ancorado nesta data real — nunca na data programada
-  // do cronograma (ver app/revisaoCurso.js). Idempotente: marcar de novo no
-  // mesmo dia só sobrescreve as mesmas 5 revisões, não duplica.
-  if (concluido) await gerarRevisoesParaTema(temaId, hojeIso(new Date(atualizadoEm)));
+  // As revisões contam do dia em que as questões iniciais do tema ficam
+  // completas, não deste clique (ver revisaoCurso.js:abrirCicloAoMarcarEstudado).
+  if (concluido) await abrirCicloAoMarcarEstudado(temaId, new Date(atualizadoEm));
 }
 
 async function todosOsTemas() {

@@ -49,7 +49,7 @@ const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
     const porTema = new Map();
     for (const q of banco.registros) if (!q.anulada && !q.repetida) (porTema.get(q.temaId) || porTema.set(q.temaId, []).get(q.temaId)).push(q.id);
     // Tema ainda sem respostas nesta conta (o teste pode rodar mais de uma vez).
-    const jaRespondidos = new Set((await db.getAll("respostas")).map((x) => x.temaId));
+    const jaRespondidos = new Set([...(await db.getAll("respostas")).map((x) => x.temaId), ...(await db.getAll("revisoes_curso")).map((x) => x.temaId), ...(await db.getAll("progresso")).map((x) => x.id)]);
     const tema = temas.find((t) => t.prioridadeProva === "alta" && !jaRespondidos.has(t.id) && (porTema.get(t.id) || []).length >= 25);
     const estudo = rc.somarDias(rc.hojeIso(), -6);
     await rc.gerarRevisoesParaTema(tema.id, estudo);
@@ -112,7 +112,7 @@ const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
     const rc = await import("/app/revisaoCurso.js");
     const db = await import("/app/db.js");
     const temas = await (await fetch("/data/temas.json")).json();
-    const jaUsados = new Set((await db.getAll("revisoes_curso")).map((x) => x.temaId));
+    const jaUsados = new Set([...(await db.getAll("revisoes_curso")).map((x) => x.temaId), ...(await db.getAll("respostas")).map((x) => x.temaId)]);
     const tema = temas.find((t) => t.prioridadeProva === "alta" && !jaUsados.has(t.id));
     const cicloA = rc.somarDias(rc.hojeIso(), -19);
     const cicloB = rc.somarDias(rc.hojeIso(), -16);
@@ -172,6 +172,63 @@ const EMAIL = process.env.EMAIL_ADMIN || "teste.plano@example.com";
   ok("a seguinte não aparece junto (vence daqui a 2 dias)", atraso.visA === 0);
   ok("manual 7 dias atrasada: as seguintes andam 7 dias", igual(atraso.b, { "3d": "-7c", "5d": "2", "7d": "4", "15d": "12", "30d": "27" }));
   ok("feita no dia: nada muda", igual(atraso.c, { "3d": "0c", "5d": "2", "7d": "4", "15d": "12", "30d": "27" }));
+  // O ciclo abre quando as questões iniciais do tema ficam completas, não no
+  // clique em "Estudado"; ao completar, o tema é marcado como estudado (pedido 2026-12-30).
+  const inicial = await page.evaluate(async () => {
+    const rc = await import("/app/revisaoCurso.js");
+    const db = await import("/app/db.js");
+    const { carregarIndiceBanco } = await import("/app/bancoQuestoes.js");
+    const { metasDoTema } = await import("/app/cargaCurso.js");
+    const temas = await (await fetch("/data/temas.json")).json();
+    const banco = await carregarIndiceBanco();
+    const porTema = new Map();
+    for (const q of banco.registros) if (!q.anulada && !q.repetida) (porTema.get(q.temaId) || porTema.set(q.temaId, []).get(q.temaId)).push(q.id);
+    const usados = new Set([...(await db.getAll("revisoes_curso")).map((x) => x.temaId), ...(await db.getAll("respostas")).map((x) => x.temaId), ...(await db.getAll("progresso")).map((x) => x.id)]);
+    const livres = temas.filter((t) => !usados.has(t.id) && (porTema.get(t.id) || []).length >= 40);
+    if (!(await db.getPref("curso_inicio_real", null))) await db.setPref("curso_inicio_real", rc.somarDias(rc.hojeIso(), -30));
+    const responder = async (temaId, n, quando = () => new Date().toISOString()) => {
+      for (const qid of porTema.get(temaId).slice(0, n)) {
+        await db.setItem("respostas", { id: `${qid}-ini-${Date.now()}-${Math.random()}`, questaoId: qid, temaId, acertou: true, respondidoEm: quando() });
+      }
+    };
+    const ciclosDe = async (temaId) => [...new Set((await db.getAll("revisoes_curso")).filter((x) => x.temaId === temaId).map((x) => x.cicloId))];
+    const progressoDe = async (temaId) => (await db.getAll("progresso")).find((p) => p.id === temaId) || null;
+
+    // A: clica "Estudado" com 5 questões → sem revisões; completa a meta → ciclo de hoje.
+    const a = livres[0];
+    const metaA = metasDoTema(a.prioridadeProva).questoesEstudo;
+    await responder(a.id, 5);
+    await db.setItem("progresso", { id: a.id, concluido: true, categoria: a.categoria, atualizadoEm: new Date().toISOString() });
+    await rc.abrirCicloAoMarcarEstudado(a.id);
+    await rc.getAgendaRevisoes();
+    const aAntes = await ciclosDe(a.id);
+    await responder(a.id, metaA); // as 5 primeiras repetem; completam a meta
+    await rc.getAgendaRevisoes();
+    const aDepois = await ciclosDe(a.id);
+
+    // B: nunca clicou; faz as questões da meta → estudado sozinho e ciclo de hoje.
+    const b = livres[1];
+    await responder(b.id, metasDoTema(b.prioridadeProva).questoesEstudo);
+    await rc.getAgendaRevisoes();
+    const bProg = await progressoDe(b.id);
+
+    // C: questões de antes do início do Curso não abrem ciclo.
+    const c = livres[2];
+    const antigo = new Date(Date.now() - 60 * 86400000).toISOString();
+    await responder(c.id, metasDoTema(c.prioridadeProva).questoesEstudo, () => antigo);
+    await rc.getAgendaRevisoes();
+    return {
+      hoje: rc.hojeIso(), metaA,
+      aAntes, aDepois,
+      bCiclos: await ciclosDe(b.id), bEstudado: !!(bProg && bProg.concluido && bProg.automatico),
+      cCiclos: await ciclosDe(c.id), cProg: await progressoDe(c.id),
+    };
+  });
+  console.log(JSON.stringify(inicial));
+  ok("clicar 'Estudado' antes das questões iniciais não abre revisões", inicial.aAntes.length === 0);
+  ok("completar as questões iniciais abre o ciclo nesse dia", inicial.aDepois.join() === inicial.hoje);
+  ok("tema marcado como estudado sozinho ao completar as questões", inicial.bEstudado && inicial.bCiclos.join() === inicial.hoje);
+  ok("questões de antes do início do Curso não abrem ciclo", inicial.cCiclos.length === 0 && inicial.cProg === null);
   ok("ciclo antigo: pendentes viram 'substituida', nada apagado", ciclos.pendentesA === 0 && ciclos.substituidasA === 5 && ciclos.totalA === 5);
 
   ok("sem erros JS", !erros.length);

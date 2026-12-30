@@ -15,7 +15,7 @@
  * registro — idempotente por construção, sem precisar checar duplicata.
  */
 
-import { getAll, setItem } from "./db.js";
+import { getAll, setItem, getPref } from "./db.js";
 import { fetchJsonCached } from "./utils.js";
 import { metasDoTema, QUESTOES_POR_REVISAO } from "./cargaCurso.js";
 import { carregarIndiceBanco } from "./bancoQuestoes.js";
@@ -83,6 +83,97 @@ export async function gerarRevisoesParaTema(temaId, dataEstudoIso) {
     )
   );
   await substituirCiclosAntigos();
+}
+
+// ---------- Ciclo aberto pelas questões iniciais (pedido 2026-12-30) ----------
+// As revisões contam do dia em que o aluno completa as questões iniciais do
+// tema (meta de estudo do plano: 30 ou 20 por prioridade, ou todas se o banco
+// tiver menos), não do clique em "Estudado". Ao completar, o tema também é
+// marcado como estudado sozinho.
+
+const PREF_CURSO_INICIO = "curso_inicio_real"; // mesma chave de curriculo.js
+
+/** Meta de questões da etapa de estudo de cada tema e as respostas da conta. */
+async function carregarMetasEstudo() {
+  const [temas, banco, respostas] = await Promise.all([
+    fetchJsonCached("data/temas.json").catch(() => []),
+    carregarIndiceBanco().catch(() => ({ registros: [] })),
+    getAll("respostas"),
+  ]);
+  const disponiveis = new Map();
+  for (const q of banco.registros || []) {
+    if (q.anulada || q.repetida) continue;
+    disponiveis.set(q.temaId, (disponiveis.get(q.temaId) || 0) + 1);
+  }
+  const temaPorId = new Map(temas.map((t) => [t.id, t]));
+  const metaEstudo = (temaId) => {
+    const tema = temaPorId.get(temaId);
+    if (!tema) return 0;
+    return Math.min(metasDoTema(tema.prioridadeProva).questoesEstudo, disponiveis.get(temaId) || 0);
+  };
+  return { temaPorId, metaEstudo, respostas };
+}
+
+/**
+ * Quando cada tema completou as questões iniciais: hora (ISO) da resposta que
+ * fechou a meta de questões DIFERENTES. Map temaId → ISO.
+ */
+export function conclusaoQuestoesIniciais(respostas, metaEstudo) {
+  const porTema = new Map();
+  for (const x of [...respostas].filter((r) => r.temaId && r.respondidoEm).sort((a, b) => a.respondidoEm.localeCompare(b.respondidoEm))) {
+    if (!porTema.has(x.temaId)) porTema.set(x.temaId, { vistas: new Set(), em: null });
+    const t = porTema.get(x.temaId);
+    if (t.em) continue;
+    t.vistas.add(x.questaoId || x.id);
+    const meta = metaEstudo(x.temaId);
+    if (meta > 0 && t.vistas.size >= meta) t.em = x.respondidoEm;
+  }
+  return new Map([...porTema].filter(([, t]) => t.em).map(([temaId, t]) => [temaId, t.em]));
+}
+
+/**
+ * Abre o ciclo dos temas que completaram as questões iniciais e ainda não têm
+ * ciclo, com a data em que completaram, e marca o tema como estudado se ele
+ * nunca foi marcado (quem desmarcou de propósito não é remarcado). Só conta o
+ * que foi feito a partir do início do Curso, para não criar revisões de
+ * questões antigas. Temas que já têm revisões ficam como estão.
+ */
+export async function iniciarCiclosPorQuestoes() {
+  const inicio = await getPref(PREF_CURSO_INICIO, null);
+  if (!inicio) return 0;
+  const [{ temaPorId, metaEstudo, respostas }, revisoes, progresso] = await Promise.all([
+    carregarMetasEstudo(),
+    getAll(STORE_REVISOES),
+    getAll("progresso"),
+  ]);
+  const comCiclo = new Set(revisoes.map((r) => r.temaId));
+  const progressoPorId = new Map(progresso.map((p) => [p.id, p]));
+  let abertos = 0;
+  for (const [temaId, em] of conclusaoQuestoesIniciais(respostas, metaEstudo)) {
+    const dia = hojeIso(new Date(em));
+    if (dia < inicio || !temaPorId.has(temaId)) continue;
+    if (!progressoPorId.has(temaId)) {
+      await setItem("progresso", { id: temaId, concluido: true, categoria: temaPorId.get(temaId).categoria, atualizadoEm: em, automatico: true });
+    }
+    if (!comCiclo.has(temaId)) {
+      await gerarRevisoesParaTema(temaId, dia);
+      abertos++;
+    }
+  }
+  return abertos;
+}
+
+/**
+ * Clique em "Estudado". Tema com questões: o ciclo só abre quando as questões
+ * iniciais estiverem completas (na data em que completaram); se o tema já tem
+ * ciclo, nada muda. Tema sem questões no banco: abre o ciclo hoje, como antes.
+ */
+export async function abrirCicloAoMarcarEstudado(temaId, referencia = new Date()) {
+  const [{ metaEstudo, respostas }, revisoes] = await Promise.all([carregarMetasEstudo(), getAll(STORE_REVISOES)]);
+  if (metaEstudo(temaId) === 0) return gerarRevisoesParaTema(temaId, hojeIso(referencia));
+  if (revisoes.some((r) => r.temaId === temaId)) return;
+  const em = conclusaoQuestoesIniciais(respostas.filter((r) => r.temaId === temaId), metaEstudo).get(temaId);
+  if (em) await gerarRevisoesParaTema(temaId, hojeIso(new Date(em)));
 }
 
 /**
@@ -247,6 +338,7 @@ export async function concluirRevisoesCumpridas(referencia = new Date()) {
  */
 export async function getAgendaRevisoes(referencia = new Date()) {
   const hoje = hojeIso(referencia);
+  await iniciarCiclosPorQuestoes().catch((e) => console.warn("[revisaoCurso] início do ciclo pelas questões falhou", e));
   await substituirCiclosAntigos().catch((e) => console.warn("[revisaoCurso] substituição de ciclos falhou", e));
   // "Pausar tudo" (ver pausaCurso.js): nada vence nem conclui sozinho até
   // retomar; ao retomar, as datas são empurradas pelos dias parados.
