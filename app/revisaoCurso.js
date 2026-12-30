@@ -82,6 +82,29 @@ export async function gerarRevisoesParaTema(temaId, dataEstudoIso) {
       })
     )
   );
+  await substituirCiclosAntigos();
+}
+
+/**
+ * Um tema tem um ciclo de revisões ativo de cada vez: ao marcar de novo como
+ * estudado (novo ciclo), as revisões pendentes dos ciclos anteriores saem da
+ * agenda como "substituida" — nada é apagado (pedido 2026-12-30). Sem isso,
+ * desmarcar e marcar "Estudado" abria um segundo ciclo e cada revisão do
+ * tema aparecia duas vezes. Também corrige contas que já têm ciclos dobrados.
+ */
+export async function substituirCiclosAntigos(todas = null) {
+  const lista = todas || (await getAll(STORE_REVISOES));
+  const cicloAtual = new Map();
+  for (const r of lista) {
+    if (!r.cicloId) continue;
+    if (!cicloAtual.has(r.temaId) || r.cicloId > cicloAtual.get(r.temaId)) cicloAtual.set(r.temaId, r.cicloId);
+  }
+  const antigas = lista.filter((r) => r.status === "pendente" && r.cicloId && r.cicloId < cicloAtual.get(r.temaId));
+  const agora = new Date().toISOString();
+  await Promise.all(
+    antigas.map((r) => setItem(STORE_REVISOES, { ...r, status: "substituida", substituidaEm: agora, substituidaPorCiclo: cicloAtual.get(r.temaId) }))
+  );
+  return antigas.length;
 }
 
 export async function marcarRevisaoConcluida(revisaoId) {
@@ -195,6 +218,7 @@ export async function concluirRevisoesCumpridas(referencia = new Date()) {
  */
 export async function getAgendaRevisoes(referencia = new Date()) {
   const hoje = hojeIso(referencia);
+  await substituirCiclosAntigos().catch((e) => console.warn("[revisaoCurso] substituição de ciclos falhou", e));
   // "Pausar tudo" (ver pausaCurso.js): nada vence nem conclui sozinho até
   // retomar; ao retomar, as datas são empurradas pelos dias parados.
   const pausa = await getPausaCurso().catch(() => null);
