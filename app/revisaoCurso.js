@@ -111,7 +111,31 @@ export async function marcarRevisaoConcluida(revisaoId) {
   const todas = await getAll(STORE_REVISOES);
   const revisao = todas.find((r) => r.id === revisaoId);
   if (!revisao) return;
-  await setItem(STORE_REVISOES, { ...revisao, status: "concluida", concluidaEm: new Date().toISOString() });
+  const concluidaEm = new Date().toISOString();
+  await setItem(STORE_REVISOES, { ...revisao, status: "concluida", concluidaEm });
+  await Promise.all(empurrarSeguintes(revisao, concluidaEm, todas).map((r) => setItem(STORE_REVISOES, r)));
+}
+
+/**
+ * Revisão feita com atraso empurra as seguintes do mesmo ciclo pelos mesmos
+ * dias, mantendo o intervalo entre elas (pedido 2026-12-30: "não faz sentido
+ * fazer tudo uma atrás da outra"). Ex.: a de 15d feita 5 dias depois → a de
+ * 30d anda 5 dias. Feita no dia ou adiantada, nada muda. Altera `todas` em
+ * memória (para conclusões em sequência na mesma passada) e devolve as
+ * revisões a gravar. `dataAgendadaOriginal` guarda a data do primeiro plano.
+ */
+export function empurrarSeguintes(revisao, concluidaEmIso, todas) {
+  const atraso = diffDias(revisao.dataAgendada, diaLocal(concluidaEmIso));
+  if (!(atraso > 0)) return [];
+  const mudadas = [];
+  for (let i = 0; i < todas.length; i++) {
+    const r = todas[i];
+    if (r.temaId !== revisao.temaId || r.cicloId !== revisao.cicloId || r.status !== "pendente" || r.dataAgendada <= revisao.dataAgendada) continue;
+    const nova = { ...r, dataAgendada: somarDias(r.dataAgendada, atraso), dataAgendadaOriginal: r.dataAgendadaOriginal || r.dataAgendada };
+    todas[i] = nova;
+    mudadas.push(nova);
+  }
+  return mudadas;
 }
 
 /** Data local (YYYY-MM-DD) de um instante ISO — `respondidoEm` é gravado em UTC. */
@@ -204,11 +228,16 @@ export async function concluirRevisoesCumpridas(referencia = new Date()) {
   // concluidaEm = hora da 10ª questão (não a hora em que o app percebeu):
   // assim o que foi respondido depois fica para a próxima revisão do tema, e
   // gravar de novo dá o mesmo registro.
-  await Promise.all(
-    cumpridas.map((r) =>
-      setItem(STORE_REVISOES, { ...r, status: "concluida", concluidaEm: contagem.get(r.id).ultimaEm, concluidaAutomatica: true, detectadaEm: new Date().toISOString() })
-    )
-  );
+  const aGravar = new Map();
+  for (const r of cumpridas.sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada))) {
+    const atual = todas.find((x) => x.id === r.id) || r;
+    const concluidaEm = contagem.get(r.id).ultimaEm;
+    const fechada = { ...atual, status: "concluida", concluidaEm, concluidaAutomatica: true, detectadaEm: new Date().toISOString() };
+    todas[todas.findIndex((x) => x.id === r.id)] = fechada;
+    aGravar.set(r.id, fechada);
+    for (const seguinte of empurrarSeguintes(atual, concluidaEm, todas)) aGravar.set(seguinte.id, seguinte);
+  }
+  await Promise.all([...aGravar.values()].map((r) => setItem(STORE_REVISOES, r)));
   return contagem;
 }
 
