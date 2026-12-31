@@ -1,6 +1,6 @@
 import { escapeHtml } from "../utils.js";
-import { gerarGradeCurso, getAgendaHoje, getDashboardCurso, recomecarCurso, pausarCurso, retomarCurso } from "../curriculo.js";
-import { marcarRevisaoConcluida } from "../revisaoCurso.js";
+import { gerarGradeCurso, getAgendaHoje, getDashboardCurso, recomecarCurso, pausarCurso, retomarCurso, encontrarSemanaAtual } from "../curriculo.js";
+import { marcarRevisaoConcluida, hojeIso } from "../revisaoCurso.js";
 import { infoPrioridade, badgePrioridade } from "../prioridadeProva.js";
 import { statTile } from "../components/statTile.js";
 import { setPlanoEstudo, SEMANAS_RESERVA_PROVA, PALAVRAS_POR_MIN, MIN_POR_QUESTAO } from "../cargaCurso.js";
@@ -71,7 +71,11 @@ export async function renderCurso(container, _params = {}, query = {}) {
       </div>
 
       <div class="content-tree" id="curso-semanas">
-        ${grade.semanas.map((semana) => renderSemana(semana)).join("")}
+        ${(() => {
+          // Só a semana em que o curso está hoje fica aberta; as outras, recolhidas.
+          const numeroAtual = encontrarSemanaAtual(grade.semanas, hojeIso())?.numero;
+          return grade.semanas.map((semana) => renderSemana(semana, semana.numero === numeroAtual)).join("");
+        })()}
       </div>
     </div>
   `;
@@ -422,7 +426,7 @@ function renderAgendaBloco(titulo, bloco) {
   `;
 }
 
-function renderSemana(semana) {
+function renderSemana(semana, aberta) {
   // Agrupa os temas da semana pela aula do MEDCURSO (ordem do cronograma).
   const grupos = [];
   for (const item of semana.itens) {
@@ -432,7 +436,7 @@ function renderSemana(semana) {
     grupo.itens.push(item);
   }
   return `
-    <details class="card content-area" data-semana-card data-semana="${semana.numero}" ${semana.numero <= 2 ? "open" : ""}>
+    <details class="card content-area" data-semana-card data-semana="${semana.numero}" ${aberta ? "open" : ""}>
       <summary class="content-area__title">
         ${semana.extra ? `Semana extra ${semana.numero - 50}` : `Semana ${semana.numero}`}
         <span class="content-area__count">${semana.concluidos}/${semana.total}</span>
